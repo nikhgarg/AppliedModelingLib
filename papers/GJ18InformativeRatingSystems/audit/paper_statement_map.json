@@ -1,0 +1,1069 @@
+{
+  "approved_review_context_schema": 1,
+  "author_confirmed_clarifications": [
+    {
+      "claim": "For every seller type theta, 0 < g(theta) <= 1.",
+      "id": "GJ18-AUTHOR-CLARIFICATION-MATCH-RATES-2026-07-24",
+      "lean_scope": "Corrected asymptotic rows keep hpositive_sample explicit. The finite source-model record also contains the at-most-one-match schedule; no archive-derived standalone g<=1 theorem is claimed.",
+      "literal_archive_status": "The archive-only formulation remains partial because its reviewed text states nondecreasing g, not this strict lower-bound clarification.",
+      "provenance": "Author clarification relayed by the repository user; not a literal assertion in the pinned TeX archive.",
+      "recorded_at": "2026-07-24"
+    },
+    {
+      "claim": "Ratings are conditionally IID given seller type and independent across sellers.",
+      "id": "GJ18-AUTHOR-CLARIFICATION-IID-2026-07-24",
+      "lean_scope": "ClarifiedSourceModel.stateLaw is equal to iidFloorSourceStateLaw, the explicit finite product-law realization with checked P_k, weak-inversion, and W_k bridges.",
+      "literal_archive_status": "The archive-only recurrence and uniform type-score conditioning remain partial source-fidelity obligations.",
+      "provenance": "Author clarification relayed by the repository user; not a theorem derived from the pinned TeX mu_k recurrence.",
+      "recorded_at": "2026-07-24"
+    },
+    {
+      "claim": "The finite ordered seller carrier has an explicit uniform type prior in the governing clarified model.",
+      "id": "GJ18-AUTHOR-CLARIFICATION-UNIFORM-TYPE-PRIOR-2026-07-24",
+      "lean_scope": "ClarifiedSourceModel contains type_prior and type_prior_uniform, checked by PaperInterface.author_confirmed_clarified_uniform_type_prior.",
+      "literal_archive_status": "The archive's joint type-score conditioning and state recurrence remain partial even though the clarified model records the prior explicitly.",
+      "provenance": "The pinned archive says types are independently and uniformly drawn at cited publication:22; the explicit PMF record and its use in the corrected finite model are author-confirmed rather than derived from the archive recurrence.",
+      "recorded_at": "2026-07-24"
+    }
+  ],
+  "checked_model_records": [
+    {
+      "declaration": "GJ18InformativeRatingSystems.ClarifiedSourceModel",
+      "fields": [
+        "seller_type_count_pos",
+        "at_least_two_seller_types",
+        "type_prior = clarifiedUniformTypePrior",
+        "forall theta, 0 < g(theta) and g(theta) <= 1",
+        "1 <= m",
+        "ordinal_source_model",
+        "stateLaw k = iidFloorSourceStateLaw M sampleRate k"
+      ],
+      "reviewed_rows": [
+        "author_confirmed_clarified_uniform_type_prior",
+        "author_confirmed_clarified_iid_state_law",
+        "author_confirmed_clarified_model_theorem1_state_rate",
+        "author_approved_corrected_model_theorem1_finite_real_rate"
+      ],
+      "source_relation": "This is not a claim that the pinned archive's mu_k recurrence proves the record fields. It is the explicit author-confirmed model governing the corrected theorems.",
+      "status": "author-confirmed governing corrected-model record"
+    }
+  ],
+  "checked_rate_diagnostics": [
+    {
+      "corrected_extended_fact": "The WithTop pairwise threshold rate has a finite real representative and is strictly positive under the clarified nontrivial ordinal model and positive rates.",
+      "evidence_declarations": [
+        "GJ18InformativeRatingSystems.PaperInterface.source_fidelity_diagnostic_unrestricted_real_pairwise_rate_mismatch",
+        "GJ18InformativeRatingSystems.source_legacy_real_pairwiseThresholdRate_eq_zero",
+        "GJ18InformativeRatingSystems.source_pairwiseThresholdRateTop_has_finite_real_representative",
+        "GJ18InformativeRatingSystems.source_pairwiseThresholdRateTop_pos"
+      ],
+      "legacy_real_fact": "Under the source score bound [0,1] and nonnegative rates, the unrestricted legacy Real pairwise threshold-rate infimum is provably zero, because its out-of-support Real.sSup values default to zero.",
+      "scope": "This is a diagnostic of the formal legacy Real API, not a claim that the paper's intended exponent is zero."
+    }
+  ],
+  "generated_at": "2026-07-26T22:16:10Z",
+  "items": {
+    "author_approved_corrected_finite_chain_model": {
+      "aliases": [
+        "ClarifiedSourceModel"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "GJ18InformativeRatingSystems.ClarifiedSourceModel"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 26,
+          "line_start": 19,
+          "publication_locator": "cited publication",
+          "quoted_text": "| `GJ18-CORR-SELLER-CARRIER-2026-07-24` | `adjectivesmodel.tex:22-24,85-90,111-125` | Seller types are `theta_0 < ... < theta_{M-1}` with `M >= 2` and a uniform prior. | Makes the objective's nonzero denominator and adjacent-pair carrier explicit. |\n| `GJ18-CORR-MATCH-RATES-2026-07-24` | `adjectivesmodel.tex:26-29` | For every type, `0 < g(theta) <= 1`; `n_k(theta) = floor(k g(theta))`. | Strengthens the displayed nondecreasing rate condition so every comparison has diverging sample size while preserving at most one match per period. |\n| `GJ18-CORR-AGGREGATE-INDEX-2026-07-24` | `adjectivesmodel.tex:54-59` | The aggregate is the average of exactly `n_k(theta)` ratings, indexed for example by `ell = 1, ..., n_k(theta)`, with the stated zero-sample convention. | Corrects the displayed off-by-one summation endpoint. |\n| `GJ18-CORR-RATING-CARRIER-2026-07-24` | `adjectivesmodel.tex:32-51` | The ordered rating scale has at least two levels; scores are strictly increasing; within-type tails decrease at displayed cutoffs; cross-type upper tails are strict only above the bottom cutoff. | Excludes the vacuous singleton scale and the impossible strict bottom-tail condition. No terminal full-support clause is added. |\n| `GJ18-CORR-IID-STATE-LAW-2026-07-24` | `adjectivesmodel.tex:40,67-73` | Conditional on seller type, rating draws are iid with law `rho(theta, . | Y)` and histories are independent across sellers. At horizon `k`, the state law is the induced finite product law. | Replaces the archive's informal/ill-typed `mu_k` recurrence as the governing state-evolution clause. |\n| `GJ18-CORR-ADJACENT-INDEX-2026-07-24` | `adjectivesmodel.tex:111-125; appendix_theory.tex:77-95` | The Theorem 1 minimum ranges over `0 <= i <= M-2`, exactly the valid adjacent pairs. | Corrects the endpoint that can name nonexistent `theta_M`. |\n| `GJ18-CORR-EXTENDED-RATE-2026-07-24` | `adjectivesmodel.tex:111-125; appendix_theory.tex:7-8,44-53` | `I(a | theta) = sup_z {z a - Lambda(z | theta)}` is extended-real valued. The pairwise and adjacent minima use extended-real arithmetic; the final corrected-model rate is proved finite and then identified with its real representative. | Corrects the codomain required for out-of-support thresholds. |\n| `GJ18-CORR-APPENDIX-DISCRETE-PROOF-2026-07-24` | `appendix_theory.tex:7-69` | The weak-inversion and `1-P_k` rate are proved directly for finite iid product laws, including the fixed-constant comparison. | Replaces the unsupported continuum-integral/Laplace transfer. |",
+          "quoted_text_sha256": "5e22929f4d74f63216dba4c6062b76cb8d14c246b6c440a52a045f313c22e0af"
+        },
+        {
+          "line_end": 60,
+          "line_start": 49,
+          "publication_locator": "cited publication",
+          "quoted_text": "## Checked Realization\n\n`ClarifiedSourceModel` is the complete Lean model record for these clauses.\nIt visibly contains the seller-count, uniform-prior, match-rate, rating-scale,\nordinal-tail, and iid-state-law fields. `PaperInterface.lean` exposes both the\nstate-level extended-rate theorem and the finite-real-rate theorem for the\ncorrected `W_k` objective.\n\nThe archived `mu_k` recurrence and unrestricted real-valued rate display are\nretained only as explicitly recorded archival deltas and diagnostics. No\nchecked theorem claims to derive the corrected iid state law or corrected rate\ncodomain from those archived expressions.",
+          "quoted_text_sha256": "7c29a0bc91e79d02c7a54d2209e8c58a421b0f41790b5c1e009a7786cf43c01a"
+        }
+      ],
+      "source_kind": "model",
+      "source_location": "docs/GOVERNING_CORRECTED_MODEL_2026-07-24.md:19-26; docs/GOVERNING_CORRECTED_MODEL_2026-07-24.md:49-60",
+      "source_note": "This is the user-and-author-approved governing corrected model. It supplies the complete actual Lean model declaration consumed by the corrected Theorem 1 Spec and does not claim archival equivalence.",
+      "statement": "The author-approved governing target is the complete finite-chain model with at least two uniformly distributed ordered seller types, positive at-most-one-per-period match rates, a nontrivial ordinal rating scale with the stated tail conditions, and the iid finite product state law; it is not a derivation from the archival population-state recurrence."
+    },
+    "author_approved_corrected_model_theorem1_finite_real_rate": {
+      "aliases": [
+        "author_approved_corrected_model_theorem1_finite_real_rate"
+      ],
+      "claim_bearing": true,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "cited publication:754-764",
+        "archival_source_quote_sha256": "e63468dac3b2c6a9547d94fdf512af4589b7a6b4475db2e65edc08ff9a6e1c3f",
+        "corrected_target_review_sha256": "e58a0f8655f6057645bdbcbc53cee9d1a246fd0f64e4b96efd6dd3c3b511d201",
+        "corrected_target_sha256": "98ddba1551d209b726cc269b49c0a823f19d74d1a68199740a050474eaf6ccdb",
+        "governing_defect_ids": [
+          "GJ18-THEOREM1-ADJACENT-INDEX-01",
+          "GJ18-QUALITY-TAIL-BOTTOM-01",
+          "GJ18-POSITIVE-MATCH-RATE-01",
+          "GJ18-NONTRIVIAL-RATING-SCALE-01",
+          "GJ18-IID-STATE-COMPLETION-01",
+          "GJ18-STATE-RECURRENCE-INDEX-01",
+          "GJ18-UNIFORM-TYPE-PRIOR-01",
+          "GJ18-EXTENDED-RATE-CODOMAIN-01"
+        ],
+        "schema": 1,
+        "statement": "For the author-approved corrected finite ordinal IID model with at least two uniformly distributed seller types, positive at-most-one-per-period match rates, a nontrivial ordinal rating scale, and valid adjacent pairs 0 <= i <= M-2, one minus the state-level W_k objective has a finite real exponential rate equal to the finite representative of the support-safe adjacent-pair rate."
+      },
+      "coverage_status": "corrected_source_statement",
+      "lean_declarations": [
+        "GJ18InformativeRatingSystems.PaperInterface.author_approved_corrected_model_theorem1_finite_real_rate"
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "GJ18InformativeRatingSystems.PaperInterface.author_approved_corrected_model_theorem1_finite_real_rate",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "GJ18InformativeRatingSystems.PaperInterface.author_approved_corrected_model_theorem1_finite_real_rateSpec"
+      },
+      "source_anchor_evidence": [
+        {
+          "line_end": 764,
+          "line_start": 754,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{theorem}{lemhatW}\n\t\\label{lem:hatW}\n\t\\begin{equation}\n\t\\label{eq:rW}\n\tr \\triangleq - \\lim_{k \\to \\infty} \\frac{1}{k} \\log (1- {W}_k) = \\min_{0 \\leq i < M} \\inf_{a \\in \\bbR} \\left \\{ g(\\theta_{i+1}) I(a|\\theta_{i+1}) + g(\\theta_i) I(a|\\theta_i)\\right\\}\n\t\\end{equation}\n\twhere\n\t$I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} {\\rho(\\theta, y | Y)} \\exp( z \\phi(y))$ is the log moment generating function of a single rating given to seller of type $\\theta$.\n%\n%\n\\end{restatable}",
+          "quoted_text_sha256": "e63468dac3b2c6a9547d94fdf512af4589b7a6b4475db2e65edc08ff9a6e1c3f"
+        }
+      ],
+      "source_claim_atoms": [
+        {
+          "id": "author.approved.corrected.model.theorem1.finite.real.rate",
+          "identity_schema": 2,
+          "reviewed_lean_route": "GJ18InformativeRatingSystems.PaperInterface.author_approved_corrected_model_theorem1_finite_real_rate",
+          "semantic_claim": "Theorem 1: the archival display sets r = -lim_k (1/k) log(1-W_k) equal to the minimum over adjacent types of the real-valued rate-function expression shown in the source.",
+          "source_locator": "cited publication:754-764",
+          "source_quote_sha256": "e63468dac3b2c6a9547d94fdf512af4589b7a6b4475db2e65edc08ff9a6e1c3f"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-AGGREGATE-INDEX-01",
+        "GJ18-THEOREM1-ADJACENT-INDEX-01",
+        "GJ18-PAIR-CARRIER-NORMALIZATION-01",
+        "GJ18-QUALITY-TAIL-BOTTOM-01",
+        "GJ18-TERMINAL-SUPPORT-01",
+        "GJ18-POSITIVE-MATCH-RATE-01",
+        "GJ18-NONTRIVIAL-RATING-SCALE-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01",
+        "GJ18-APPENDIX-DISCRETE-INTEGRAL-01",
+        "GJ18-PKLD-CONSTANT-SANDWICH-01",
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "theorem",
+      "source_location": "cited publication:754-764",
+      "source_note": "This is the governing finite-real conclusion authorized in docs/GOVERNING_CORRECTED_MODEL_2026-07-24.md. It proves that the support-safe extended rate is finite and equals the embedded real exponent. It does not identify that exponent with the archive's unrestricted Real.sSup expression or derive the corrected iid state law from the printed mu_k recurrence.",
+      "source_status": "corrected",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Theorem 1: the archival display sets r = -lim_k (1/k) log(1-W_k) equal to the minimum over adjacent types of the real-valued rate-function expression shown in the source.",
+      "support_lean_declarations": [
+        "GJ18InformativeRatingSystems.PaperInterface.author_approved_corrected_model_theorem1_finite_real_rateSpec"
+      ]
+    },
+    "author_confirmed_clarified_iid_state_law": {
+      "aliases": [
+        "author_confirmed_clarified_iid_state_law"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "subsumed_by_corrected_model",
+      "scope_disposition_note": "The iid product-law equality is a field of the complete author-approved ClarifiedSourceModel route, so its wrapper theorem is proof support rather than a second semantic source target.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 683,
+          "line_start": 683,
+          "publication_locator": "cited publication",
+          "quoted_text": "At each rating opportunity (i.e., match made), the seller receives a rating from the set $Y$, and we assume that this rating depends only on the true quality of the seller. In particular, we presume that, given scale $Y$, the probability a seller of type $\\theta$ receives a rating $y$ is $\\rho(\\theta, y | Y)$, with corresponding cumulative mass function $R(\\theta,y| Y)$ reflecting the probability a seller of type $\\theta$ receives a rating $y$ or higher. In other words, the scale $Y$ induces a joint distribution between the underlying seller quality and the rating choices buyers make. We make the natural assumptions that $R(\\theta,y| Y)$ is strictly increasing in $\\theta$ and strictly decreasing with $y$.",
+          "quoted_text_sha256": "e55af7af36f7a6f0d4bb00af3966f6c54befaf399e8eb7d2b6752666ef58f426"
+        },
+        {
+          "line_end": 716,
+          "line_start": 710,
+          "publication_locator": "cited publication",
+          "quoted_text": "{\\bf System state}.  We represent the state of the system defined above by a joint distribution $\\mu_k(\\Theta, X)$, which gives the mass of sellers of type $\\theta \\in \\Theta$ with aggregate score $x_k(\\theta) \\in X$ at time $k$. Throughout our model presentation, we describe the system model as one emerging from interactions between individual buyers and sellers. However, we assume a unit mass of sellers (and some mass of buyers), and so all such descriptions should be viewed as illuminating the evolution of a joint distribution $\\mu_k (\\Theta, X)$ of the types of sellers on the platform and their current scores. To formally describe the evolution of $\\mu_k$, let $E_k = \\{ \\theta : n_k(\\theta) = n_{k-1}(\\theta) + 1 \\}$.  These are the sellers who receive an additional rating at time $k$; for all $\\theta \\in E_k^c$, $n_k(\\theta) = n_{k-1}(\\theta)$.  Next, for each $x, x' \\in [0,1]$, define $\\chi_k(x, x',\\theta | Y, {\\phi})$ as:\n\\[\n{\\chi_k(x, x',\\theta | Y, \\phi) =} \\{ y : n_k(\\theta)x - n_{k-1}(\\theta)x' = \\phi(y) \\}.\n\\]\nThe set $\\chi$ describes the rating(s) a seller of type $\\theta$ at time $k$ with aggregate score $x'$ can receive to transition to aggregate score $x$.  We then have:\n\\[ \\mu_{k+1}(\\Theta, X) = \\int_{E_k} \\int_0^1 \\int_X \\sum_{y \\in \\chi_k(\\theta, x, x' | Y, \\phi)} \\rho(\\theta, y | Y)  dx \\mu_k(d\\theta, dx') + \\int_{E_k^c} \\int_X \\mu_k(d\\theta, dx'). \\]\nIt is straightforward but tedious to check that the preceding dynamics are well defined, given our primitives.",
+          "quoted_text_sha256": "ab69c188d760c1d996729d79bba743107dae78dcc44fdd2c6abfc4f45df52b47"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:683; cited publication:710-716",
+      "source_note": "ClarifiedSourceModel records stateLaw k = iidFloorSourceStateLaw M sampleRate k. The checked equality formalizes the author-confirmed IID model, while leaving the archive's mu_k transition and conditioning derivation explicitly partial.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Author-confirmed clarified-model row: at every horizon k, the recorded state law equals the finite product law of conditionally IID ratings given seller type and independent seller histories."
+    },
+    "author_confirmed_clarified_model_theorem1_state_rate": {
+      "aliases": [
+        "author_confirmed_clarified_model_theorem1_state_rate"
+      ],
+      "claim_bearing": false,
+      "inventory_role": "proof_support",
+      "scope_disposition": "subsumed_by_corrected_theorem1",
+      "scope_disposition_note": "This state-level wrapper theorem supports the selected finite-real corrected Theorem 1 endpoint and does not add an independently presented source claim.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 764,
+          "line_start": 754,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{theorem}{lemhatW}\n\t\\label{lem:hatW}\n\t\\begin{equation}\n\t\\label{eq:rW}\n\tr \\triangleq - \\lim_{k \\to \\infty} \\frac{1}{k} \\log (1- {W}_k) = \\min_{0 \\leq i < M} \\inf_{a \\in \\bbR} \\left \\{ g(\\theta_{i+1}) I(a|\\theta_{i+1}) + g(\\theta_i) I(a|\\theta_i)\\right\\}\n\t\\end{equation}\n\twhere\n\t$I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} {\\rho(\\theta, y | Y)} \\exp( z \\phi(y))$ is the log moment generating function of a single rating given to seller of type $\\theta$.\n%\n%\n\\end{restatable}",
+          "quoted_text_sha256": "e63468dac3b2c6a9547d94fdf512af4589b7a6b4475db2e65edc08ff9a6e1c3f"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-THEOREM1-ADJACENT-INDEX-01",
+        "GJ18-PAIR-CARRIER-NORMALIZATION-01",
+        "GJ18-QUALITY-TAIL-BOTTOM-01",
+        "GJ18-TERMINAL-SUPPORT-01",
+        "GJ18-POSITIVE-MATCH-RATE-01",
+        "GJ18-NONTRIVIAL-RATING-SCALE-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01",
+        "GJ18-APPENDIX-DISCRETE-INTEGRAL-01",
+        "GJ18-PKLD-CONSTANT-SANDWICH-01",
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:754-764",
+      "source_note": "ClarifiedSourceModel visibly supplies at least two seller types, the explicit uniform type prior, 0<g(theta)<=1, nontrivial scale, ordinal source primitives, and stateLaw equality to the IID product law. The conclusion is a WithTop support-safe rate for literal sourceStateWk, not the archive's unrestricted legacy Real infimum and not a derivation from the printed mu_k recurrence.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Author-approved corrected-model Theorem 1, extended-rate form: the literal finite state-level W_k under the record's IID state law has the exact support-safe extended exponential rate given by the minimum adjacent threshold rate."
+    },
+    "author_confirmed_clarified_uniform_type_prior": {
+      "aliases": [
+        "author_confirmed_clarified_uniform_type_prior"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "subsumed_by_corrected_model",
+      "scope_disposition_note": "The uniform prior is a field of the complete author-approved ClarifiedSourceModel route, so its wrapper theorem is proof support rather than a second semantic source target.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 665,
+          "line_start": 665,
+          "publication_locator": "cited publication",
+          "quoted_text": "{\\bf Sellers}.  The system consists of a unit mass of sellers, each associated with a quality \\textit{type} $\\theta$, which is (initially) unknown to the platform. We assume $\\theta$ is drawn independently and uniformly at random from a finite and totally ordered set $\\Theta$, with $|\\Theta| = M$. We use $\\theta_i$ to denote the $i$th element of $\\Theta$ within this order, for $0\\leq i < M$.",
+          "quoted_text_sha256": "4c6fe893b409d91d809b90a6fbd69d25b79034552ba9b9a28820a120929d0132"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-UNIFORM-TYPE-PRIOR-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:665",
+      "source_note": "The archive says types are independently and uniformly drawn. This row checks the explicit PMF field in ClarifiedSourceModel, but does not claim the archive's later joint state formulas derive the field or its conditional score laws.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Author-confirmed clarified-model row: the record's finite seller-type prior equals the explicit uniform PMF on the nonempty ordered carrier Fin n."
+    },
+    "source_appendix_pk_ld_complement_rate_iid_completion": {
+      "aliases": [
+        "source_appendix_pk_ld_complement_rate_iid_completion"
+      ],
+      "claim_bearing": true,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "cited publication:1670-1681",
+        "archival_source_quote_sha256": "3d6ec04a845188543d635ce597a39cdace93315ebcbf3c4b9861d771e794a122",
+        "corrected_target_review_sha256": "a08ed804021cc7dc87d843df1f09a64e0bc7b7acffd7521efe552b9850ef4a24",
+        "corrected_target_sha256": "7e5529c0d48e5762dda5ca8d6487e742341b9f2d32de94eb4f644e8bfcaf81d6",
+        "governing_defect_ids": [
+          "GJ18-QUALITY-TAIL-BOTTOM-01",
+          "GJ18-POSITIVE-MATCH-RATE-01",
+          "GJ18-NONTRIVIAL-RATING-SCALE-01",
+          "GJ18-IID-STATE-COMPLETION-01",
+          "GJ18-STATE-RECURRENCE-INDEX-01",
+          "GJ18-EXTENDED-RATE-CODOMAIN-01"
+        ],
+        "schema": 1,
+        "statement": "For every ordered high/low seller pair in the author-approved finite ordinal IID model, with positive match rates, a nontrivial rating scale, corrected ordinal tails, and an extended-real rate convention, one minus the source-state P_k objective has an exponential-rate certificate with the same finite real representative of the support-safe pairwise threshold rate."
+      },
+      "coverage_status": "corrected_source_statement",
+      "lean_declarations": [
+        "GJ18InformativeRatingSystems.PaperInterface.source_appendix_pk_ld_complement_rate_iid_completion"
+      ],
+      "semantic_context_requirements": [
+        {
+          "explanation": "The source orders its finite seller-type carrier as theta_i, then defines P_k only given theta_1 > theta_2 and sums only those pairs in W_k; its proof rewrites that aggregate as i < j with P_k(theta_j, theta_i). Review a Lean restricted pair carrier as exactly one finite high/low pair with strict low < high, not as a theorem for arbitrary, equal, or reversed seller pairs and not as an unrecorded model assumption.",
+          "kind": "restricted_subtype_domain",
+          "semantic_role": "scope",
+          "source_anchor_evidence": [
+            {
+              "line_end": 665,
+              "line_start": 665,
+              "publication_locator": "cited publication",
+              "quoted_text": "{\\bf Sellers}.  The system consists of a unit mass of sellers, each associated with a quality \\textit{type} $\\theta$, which is (initially) unknown to the platform. We assume $\\theta$ is drawn independently and uniformly at random from a finite and totally ordered set $\\Theta$, with $|\\Theta| = M$. We use $\\theta_i$ to denote the $i$th element of $\\Theta$ within this order, for $0\\leq i < M$.",
+              "quoted_text_sha256": "4c6fe893b409d91d809b90a6fbd69d25b79034552ba9b9a28820a120929d0132"
+            },
+            {
+              "line_end": 731,
+              "line_start": 721,
+              "publication_locator": "cited publication",
+              "quoted_text": "Formally, given $\\theta_1 > \\theta_2$, define $P_k(\\theta_1, \\theta_2)$ as follows:\n\\begin{equation}\n\\label{eq:Pk}\nP_k(\\theta_1, \\theta_2) = \\mu_k(x_k(\\theta_1) > x_k(\\theta_2)|\\theta_1, \\theta_2) - \\mu_k(x_k(\\theta_1) < x_k(\\theta_2)|\\theta_1, \\theta_2).\n\\end{equation}\nThis expression captures the ``errors'' made by the ranking according to observed score.  In particular, when $\\theta_1 > \\theta_2$ but $x_k(\\theta_1) < x_k(\\theta_2)$, the aggregate score ranking swaps the ordering of sellers $\\theta_1$ and $\\theta_2$.  Thus, a good rating system has large $P_k(\\theta_1, \\theta_2)$.\n\nWe consider the problem of maximizing the following objective, a scaled version of {\\em Kendall's $\\tau$ rank correlation} between the estimated ranking of sellers and the true ranking:\n\\begin{equation}\n\\label{eq:objective}\nW_k = \\frac{2}{M(M-1)}\\sum_{\\theta_1 > \\theta_2 \\in \\Theta} P_k(\\theta_1, \\theta_2)",
+              "quoted_text_sha256": "570ed0ffc6d8958e85ae9fd11f3e78f6f2122f1ff62291afbd76183971bac4ff"
+            },
+            {
+              "line_end": 1718,
+              "line_start": 1714,
+              "publication_locator": "cited publication",
+              "quoted_text": "\t& = - \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\left(1 - \\frac{2}{M(M-1)}\\sum_{\\theta_1 > \\theta_2 \\in \\Theta} P_k(\\theta_1, \\theta_2)\\right)\\\\\n\t&= - \\lim_{k \\to \\infty} \\frac{1}{k} \\log\\frac{2}{M(M-1)} \\sum_{0  \\leq i < j \\leq M} \\b{P}_k(\\theta_j, \\theta_i)\\\\\n\t&= -\\max_{0\\leq i < j \\leq M}\\left( \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\left( \\b{P}_k(\\theta_j, \\theta_i)\\right)\\right)\\label{eqnstep:ldpproperty} \n\t= \\min_{0\\leq i < j \\leq M}\\left( -\\lim_{k \\to \\infty} \\frac{1}{k} \\left[\\log \\left(\\b{P}_k(\\theta_j, \\theta_i)\\right)\\right]\\right)\\\\\n\t&= \\min_{0 \\leq i < j \\leq M} \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_j) I(a|\\theta_j) + g(\\theta_i) I(a|\\theta_i)\\right\\}\\\\",
+              "quoted_text_sha256": "474978bf045aafe2a2a6b185eb8d3952c502505ea13ff956bd6ec6b9e1374657"
+            }
+          ],
+          "source_location": "cited publication:665; cited publication:721-731; cited publication:1714-1718"
+        }
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "GJ18InformativeRatingSystems.PaperInterface.source_appendix_pk_ld_complement_rate_iid_completion",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "GJ18InformativeRatingSystems.PaperInterface.source_appendix_pk_ld_complement_rate_iid_completionSpec"
+      },
+      "source_anchor_evidence": [
+        {
+          "line_end": 1681,
+          "line_start": 1670,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{lemma}{lemPkld}\n\t%\n\t\\label{lem:Pk_LD}\n\tGiven $\\theta_1, \\theta_2$, let $\\b{P}_k(\\theta_1, \\theta_2) = 1 - P_k(\\theta_1, \\theta_2)$.  Then:\n\t\\begin{equation}\n\t\\label{eq:LDrate}\n\t- \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\b{P}_k(\\theta_1, \\theta_2) = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\},\n\t\\end{equation}\n\twhere $I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta)$ is the log moment generating function of a single rating given to seller of type $\\theta$:\n\t\\[ \\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} \\rho(\\theta, y | Y) \\exp( z \\phi(y) ). \\]\n\t%\n\\end{restatable}",
+          "quoted_text_sha256": "3d6ec04a845188543d635ce597a39cdace93315ebcbf3c4b9861d771e794a122"
+        }
+      ],
+      "source_claim_atoms": [
+        {
+          "id": "source.appendix.pk.ld.complement.rate.iid.completion",
+          "identity_schema": 2,
+          "reviewed_lean_route": "GJ18InformativeRatingSystems.PaperInterface.source_appendix_pk_ld_complement_rate_iid_completion",
+          "semantic_claim": "Appendix Lemma P_k-LD: in the paper's ordered seller-pair scope theta_1 > theta_2, Pbar_k = 1 - P_k has the displayed real-valued exponential rate equal to the same infimum of the two sellers' match-rate-weighted rate functions.",
+          "source_locator": "cited publication:1670-1681",
+          "source_quote_sha256": "3d6ec04a845188543d635ce597a39cdace93315ebcbf3c4b9861d771e794a122"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-QUALITY-TAIL-BOTTOM-01",
+        "GJ18-POSITIVE-MATCH-RATE-01",
+        "GJ18-NONTRIVIAL-RATING-SCALE-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-APPENDIX-DISCRETE-INTEGRAL-01",
+        "GJ18-PKLD-CONSTANT-SANDWICH-01",
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "lemma",
+      "source_location": "cited publication:1670-1681",
+      "source_note": "The appendix display leaves its pair-order qualifier implicit, but it is the P_k defined only for theta_1 > theta_2 at lines 721-731; its proof then applies the result inside the ordered-pair W_k aggregate. The formal target quantifies exactly over a finite strict high/low pair, not arbitrary or reversed pairs. The proof checks the complement-error transfer rather than treating it as direct. It implements the author-confirmed corrected IID/rate model but does not prove the source recurrence or literal Real-only rate formula.",
+      "source_status": "corrected",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Appendix Lemma P_k-LD: in the paper's ordered seller-pair scope theta_1 > theta_2, Pbar_k = 1 - P_k has the displayed real-valued exponential rate equal to the same infimum of the two sellers' match-rate-weighted rate functions.",
+      "support_lean_declarations": [
+        "GJ18InformativeRatingSystems.PaperInterface.source_appendix_pk_ld_complement_rate_iid_completionSpec"
+      ]
+    },
+    "source_appendix_problessthan_score_gap_rate_iid_completion": {
+      "aliases": [
+        "source_appendix_problessthan_score_gap_rate_iid_completion"
+      ],
+      "claim_bearing": true,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "cited publication:1633-1635",
+        "archival_source_quote_sha256": "82007966668f2c65d91a6d2c3b2afa92da2dd4b3d4cec280ba3d3fbc25c0e10c",
+        "corrected_target_review_sha256": "e13adaacf84620fb6be5b72ea35d51cda87024997e07bcf7755d3101e70cf893",
+        "corrected_target_sha256": "2510c49faf6061314737bd657e120feaf769de2ed1d8402d9098d6a43324b31b",
+        "governing_defect_ids": [
+          "GJ18-QUALITY-TAIL-BOTTOM-01",
+          "GJ18-POSITIVE-MATCH-RATE-01",
+          "GJ18-NONTRIVIAL-RATING-SCALE-01",
+          "GJ18-IID-STATE-COMPLETION-01",
+          "GJ18-STATE-RECURRENCE-INDEX-01",
+          "GJ18-EXTENDED-RATE-CODOMAIN-01"
+        ],
+        "schema": 1,
+        "statement": "For every ordered high/low seller pair in the author-approved finite ordinal IID model, with positive match rates, a nontrivial rating scale, corrected ordinal tails, and an extended-real rate convention, the source-state weak-inversion probability has an exponential-rate certificate with a finite real representative of the support-safe pairwise threshold rate."
+      },
+      "coverage_status": "corrected_source_statement",
+      "lean_declarations": [
+        "GJ18InformativeRatingSystems.PaperInterface.source_appendix_problessthan_score_gap_rate_iid_completion"
+      ],
+      "semantic_context_requirements": [
+        {
+          "explanation": "The source orders its finite seller-type carrier as theta_i, then defines P_k only given theta_1 > theta_2 and sums only those pairs in W_k; its proof rewrites that aggregate as i < j with P_k(theta_j, theta_i). Review a Lean restricted pair carrier as exactly one finite high/low pair with strict low < high, not as a theorem for arbitrary, equal, or reversed seller pairs and not as an unrecorded model assumption.",
+          "kind": "restricted_subtype_domain",
+          "semantic_role": "scope",
+          "source_anchor_evidence": [
+            {
+              "line_end": 665,
+              "line_start": 665,
+              "publication_locator": "cited publication",
+              "quoted_text": "{\\bf Sellers}.  The system consists of a unit mass of sellers, each associated with a quality \\textit{type} $\\theta$, which is (initially) unknown to the platform. We assume $\\theta$ is drawn independently and uniformly at random from a finite and totally ordered set $\\Theta$, with $|\\Theta| = M$. We use $\\theta_i$ to denote the $i$th element of $\\Theta$ within this order, for $0\\leq i < M$.",
+              "quoted_text_sha256": "4c6fe893b409d91d809b90a6fbd69d25b79034552ba9b9a28820a120929d0132"
+            },
+            {
+              "line_end": 731,
+              "line_start": 721,
+              "publication_locator": "cited publication",
+              "quoted_text": "Formally, given $\\theta_1 > \\theta_2$, define $P_k(\\theta_1, \\theta_2)$ as follows:\n\\begin{equation}\n\\label{eq:Pk}\nP_k(\\theta_1, \\theta_2) = \\mu_k(x_k(\\theta_1) > x_k(\\theta_2)|\\theta_1, \\theta_2) - \\mu_k(x_k(\\theta_1) < x_k(\\theta_2)|\\theta_1, \\theta_2).\n\\end{equation}\nThis expression captures the ``errors'' made by the ranking according to observed score.  In particular, when $\\theta_1 > \\theta_2$ but $x_k(\\theta_1) < x_k(\\theta_2)$, the aggregate score ranking swaps the ordering of sellers $\\theta_1$ and $\\theta_2$.  Thus, a good rating system has large $P_k(\\theta_1, \\theta_2)$.\n\nWe consider the problem of maximizing the following objective, a scaled version of {\\em Kendall's $\\tau$ rank correlation} between the estimated ranking of sellers and the true ranking:\n\\begin{equation}\n\\label{eq:objective}\nW_k = \\frac{2}{M(M-1)}\\sum_{\\theta_1 > \\theta_2 \\in \\Theta} P_k(\\theta_1, \\theta_2)",
+              "quoted_text_sha256": "570ed0ffc6d8958e85ae9fd11f3e78f6f2122f1ff62291afbd76183971bac4ff"
+            },
+            {
+              "line_end": 1718,
+              "line_start": 1714,
+              "publication_locator": "cited publication",
+              "quoted_text": "\t& = - \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\left(1 - \\frac{2}{M(M-1)}\\sum_{\\theta_1 > \\theta_2 \\in \\Theta} P_k(\\theta_1, \\theta_2)\\right)\\\\\n\t&= - \\lim_{k \\to \\infty} \\frac{1}{k} \\log\\frac{2}{M(M-1)} \\sum_{0  \\leq i < j \\leq M} \\b{P}_k(\\theta_j, \\theta_i)\\\\\n\t&= -\\max_{0\\leq i < j \\leq M}\\left( \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\left( \\b{P}_k(\\theta_j, \\theta_i)\\right)\\right)\\label{eqnstep:ldpproperty} \n\t= \\min_{0\\leq i < j \\leq M}\\left( -\\lim_{k \\to \\infty} \\frac{1}{k} \\left[\\log \\left(\\b{P}_k(\\theta_j, \\theta_i)\\right)\\right]\\right)\\\\\n\t&= \\min_{0 \\leq i < j \\leq M} \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_j) I(a|\\theta_j) + g(\\theta_i) I(a|\\theta_i)\\right\\}\\\\",
+              "quoted_text_sha256": "474978bf045aafe2a2a6b185eb8d3952c502505ea13ff956bd6ec6b9e1374657"
+            }
+          ],
+          "source_location": "cited publication:665; cited publication:721-731; cited publication:1714-1718"
+        }
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "GJ18InformativeRatingSystems.PaperInterface.source_appendix_problessthan_score_gap_rate_iid_completion",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "GJ18InformativeRatingSystems.PaperInterface.source_appendix_problessthan_score_gap_rate_iid_completionSpec"
+      },
+      "source_anchor_evidence": [
+        {
+          "line_end": 1635,
+          "line_start": 1633,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{lemma} \n\t$$\t\\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\mu((x_k(\\theta_1) - x_k(\\theta_2)) \\leq 0 | \\theta_1 , \\theta_2)\\right] = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\}$$ where $I(a|\\ell) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, $\\Lambda(z|\\theta)$ is the log moment generating function of a single sample from $x(\\theta_1)$, and $g(\\theta)$ is the sampling rate. \\label{lem:problessthan}\n\\end{lemma}",
+          "quoted_text_sha256": "82007966668f2c65d91a6d2c3b2afa92da2dd4b3d4cec280ba3d3fbc25c0e10c"
+        }
+      ],
+      "source_claim_atoms": [
+        {
+          "id": "source.appendix.problessthan.score.gap.rate.iid.completion",
+          "identity_schema": 2,
+          "reviewed_lean_route": "GJ18InformativeRatingSystems.PaperInterface.source_appendix_problessthan_score_gap_rate_iid_completion",
+          "semantic_claim": "Appendix Lemma problessthan: in the paper's ordered seller-pair scope theta_1 > theta_2, the weak score-gap event has the displayed real-valued rate infimum over a in R of the two sampled sellers' match-rate-weighted rate functions.",
+          "source_locator": "cited publication:1633-1635",
+          "source_quote_sha256": "82007966668f2c65d91a6d2c3b2afa92da2dd4b3d4cec280ba3d3fbc25c0e10c"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-QUALITY-TAIL-BOTTOM-01",
+        "GJ18-POSITIVE-MATCH-RATE-01",
+        "GJ18-NONTRIVIAL-RATING-SCALE-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-APPENDIX-DISCRETE-INTEGRAL-01",
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "lemma",
+      "source_location": "cited publication:1633-1635",
+      "source_note": "The appendix display leaves its pair-order qualifier implicit, but the source defines P_k and its W_k use only for theta_1 > theta_2 at lines 721-731. The formal target therefore quantifies exactly over a finite strict high/low pair, not arbitrary or reversed pairs. This is not the source's continuum-integral proof or its unrestricted Real infimum. It retains the source ordinal-tail primitives, implements the author-confirmed IID and 0<g(theta)<=1 model additions, and exposes the nontrivial-scale and support-safe-codomain repairs.",
+      "source_status": "corrected",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Appendix Lemma problessthan: in the paper's ordered seller-pair scope theta_1 > theta_2, the weak score-gap event has the displayed real-valued rate infimum over a in R of the two sampled sellers' match-rate-weighted rate functions.",
+      "support_lean_declarations": [
+        "GJ18InformativeRatingSystems.PaperInterface.source_appendix_problessthan_score_gap_rate_iid_completionSpec"
+      ]
+    },
+    "source_definition_aggregate_score_formula": {
+      "aliases": [
+        "source_definition_aggregate_score_formula"
+      ],
+      "claim_bearing": true,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "cited publication:697-702",
+        "archival_source_quote_sha256": "e20467c150ddd3f7fdb08f7c10067af63a1ab5264cb479ed26db90c25c008d66",
+        "corrected_target_review_sha256": "ae2a48b5acf95d5d294441f05c2975728a7035f8c845ab5587f47b1f6af790f0",
+        "corrected_target_sha256": "fd62e0249a7d93136cb1db068dbe89509f6c1720e7928d45521580f355caf72c",
+        "governing_defect_ids": [
+          "GJ18-AGGREGATE-INDEX-01"
+        ],
+        "schema": 1,
+        "statement": "For each seller type theta and horizon k, if n_k(theta) = floor(k g(theta)), the aggregate score averages exactly n_k(theta) rating scores over a finite family indexed by Fin n_k(theta); the zero-sample convention remains explicit."
+      },
+      "coverage_status": "corrected_source_statement",
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "AppliedModelingLib.Probability.finiteChainJointFloorAverageScore"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 702,
+          "line_start": 697,
+          "publication_locator": "cited publication",
+          "quoted_text": "Let $y_0(\\theta), y_1(\\theta), y_2(\\theta), \\ldots$ be the sequence of ratings received by the seller of type $\\theta$.  The {\\em aggregate score} up to time $k$ of this seller is the average score from ratings received:\n\\begin{equation}\n\\label{eq:aggscore}\n x_k(\\theta) =  \\frac{1}{n_k(\\theta)} \\sum_{\\ell = 0}^{n_k(\\theta)} \\phi(y_\\ell(\\theta)).\n\\end{equation}\n(We presume $x_0(\\theta) = 0$ for all $\\theta$.)  Since $\\phi(y) \\in [0,1]$ for all $y$, the score $x_k$ also lies in $[0,1]$.",
+          "quoted_text_sha256": "e20467c150ddd3f7fdb08f7c10067af63a1ab5264cb479ed26db90c25c008d66"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-AGGREGATE-INDEX-01"
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:697-702",
+      "source_note": "Lean indexes the exactly n_k(theta) observations by Fin (n_k(theta)); this corrects GJ18-AGGREGATE-INDEX-01 and does not establish the source state evolution.",
+      "source_status": "corrected",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "The archival aggregate-score display divides by n_k(theta) while summing from ell = 0 through n_k(theta), although the surrounding prose calls it the average of ratings received by time k."
+    },
+    "source_definition_extended_rate_function_formula": {
+      "aliases": [
+        "source_definition_extended_rate_function_formula"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "AppliedModelingLib.Probability.ratingRateFunctionTop"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 761,
+          "line_start": 754,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{theorem}{lemhatW}\n\t\\label{lem:hatW}\n\t\\begin{equation}\n\t\\label{eq:rW}\n\tr \\triangleq - \\lim_{k \\to \\infty} \\frac{1}{k} \\log (1- {W}_k) = \\min_{0 \\leq i < M} \\inf_{a \\in \\bbR} \\left \\{ g(\\theta_{i+1}) I(a|\\theta_{i+1}) + g(\\theta_i) I(a|\\theta_i)\\right\\}\n\t\\end{equation}\n\twhere\n\t$I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} {\\rho(\\theta, y | Y)} \\exp( z \\phi(y))$ is the log moment generating function of a single rating given to seller of type $\\theta$.",
+          "quoted_text_sha256": "2e30ce12249f90b59e8165cd7b7439390c65e6d7b9f8b626559d78a52ef7ba43"
+        },
+        {
+          "line_end": 1635,
+          "line_start": 1633,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{lemma} \n\t$$\t\\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\mu((x_k(\\theta_1) - x_k(\\theta_2)) \\leq 0 | \\theta_1 , \\theta_2)\\right] = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\}$$ where $I(a|\\ell) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, $\\Lambda(z|\\theta)$ is the log moment generating function of a single sample from $x(\\theta_1)$, and $g(\\theta)$ is the sampling rate. \\label{lem:problessthan}\n\\end{lemma}",
+          "quoted_text_sha256": "82007966668f2c65d91a6d2c3b2afa92da2dd4b3d4cec280ba3d3fbc25c0e10c"
+        },
+        {
+          "line_end": 1679,
+          "line_start": 1670,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{lemma}{lemPkld}\n\t%\n\t\\label{lem:Pk_LD}\n\tGiven $\\theta_1, \\theta_2$, let $\\b{P}_k(\\theta_1, \\theta_2) = 1 - P_k(\\theta_1, \\theta_2)$.  Then:\n\t\\begin{equation}\n\t\\label{eq:LDrate}\n\t- \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\b{P}_k(\\theta_1, \\theta_2) = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\},\n\t\\end{equation}\n\twhere $I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta)$ is the log moment generating function of a single rating given to seller of type $\\theta$:\n\t\\[ \\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} \\rho(\\theta, y | Y) \\exp( z \\phi(y) ). \\]",
+          "quoted_text_sha256": "c0893d181d49ead93669af0c9430494a2d848dd2b24fafee7d2020332b4b7db6"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:754-761; cited publication:1633-1635; cited publication:1670-1679",
+      "source_note": "This row repairs GJ18-EXTENDED-RATE-CODOMAIN-01 by using WithTop Real. The support-safe rate has a checked positive finite representative under the clarified model; it must not be read as an equality to the source's unrestricted real infimum formula, which is diagnostically zero in the legacy API.",
+      "source_status": "corrected codomain; not a literal source display",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "The corrected support-safe rate is the extended-real supremum of z a minus Lambda(z|theta), so thresholds outside finite score support may have infinite cost."
+    },
+    "source_definition_floor_sample_count_formula": {
+      "aliases": [
+        "source_definition_floor_sample_count_formula"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "AppliedModelingLib.Probability.floorSampleCount"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 670,
+          "line_start": 669,
+          "publication_locator": "cited publication",
+          "quoted_text": "{\\bf Rating accumulation}.  Sellers accumulate ratings over time by matching with buyers. At each time step, each seller matches with at most a single buyer. We make one key assumption that drives the accumulation of ratings: in particular, that sellers of higher quality are more likely to be matched. %\nWe consider an analysis that is asymptotic in the number of ratings received by sellers and so we model this visibility benefit by assuming that {\\em sellers of higher quality accumulate ratings at a faster rate}. In particular, we assume the existence of a nondecreasing {\\em match function} $g(\\theta)$, where a seller of type $\\theta$ receives $n_k(\\theta) = \\lfloor k g(\\theta) \\rfloor$ matches, and thus ratings, up to time $k$.",
+          "quoted_text_sha256": "5f6f56f076ca80a84303c588e41f1f1c0a5dbe7eda1ea1fbb2a9ddfb8e0325a9"
+        }
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:669-670",
+      "source_note": "This row checks the floor-count syntax only. The governing corrected model also has the author-confirmed condition 0<g(theta)<=1, but that addition is not asserted by this pinned source line and is not hidden in the formula row.",
+      "source_status": "literal finite formula",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "The source defines the number of matches/ratings received by seller type theta by time k as n_k(theta)=floor(k g(theta))."
+    },
+    "source_definition_log_mgf_formula": {
+      "aliases": [
+        "source_definition_log_mgf_formula"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "AppliedModelingLib.Probability.ratingLogMGF"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 761,
+          "line_start": 754,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{theorem}{lemhatW}\n\t\\label{lem:hatW}\n\t\\begin{equation}\n\t\\label{eq:rW}\n\tr \\triangleq - \\lim_{k \\to \\infty} \\frac{1}{k} \\log (1- {W}_k) = \\min_{0 \\leq i < M} \\inf_{a \\in \\bbR} \\left \\{ g(\\theta_{i+1}) I(a|\\theta_{i+1}) + g(\\theta_i) I(a|\\theta_i)\\right\\}\n\t\\end{equation}\n\twhere\n\t$I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} {\\rho(\\theta, y | Y)} \\exp( z \\phi(y))$ is the log moment generating function of a single rating given to seller of type $\\theta$.",
+          "quoted_text_sha256": "2e30ce12249f90b59e8165cd7b7439390c65e6d7b9f8b626559d78a52ef7ba43"
+        },
+        {
+          "line_end": 1635,
+          "line_start": 1633,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{lemma} \n\t$$\t\\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\mu((x_k(\\theta_1) - x_k(\\theta_2)) \\leq 0 | \\theta_1 , \\theta_2)\\right] = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\}$$ where $I(a|\\ell) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, $\\Lambda(z|\\theta)$ is the log moment generating function of a single sample from $x(\\theta_1)$, and $g(\\theta)$ is the sampling rate. \\label{lem:problessthan}\n\\end{lemma}",
+          "quoted_text_sha256": "82007966668f2c65d91a6d2c3b2afa92da2dd4b3d4cec280ba3d3fbc25c0e10c"
+        },
+        {
+          "line_end": 1679,
+          "line_start": 1670,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{lemma}{lemPkld}\n\t%\n\t\\label{lem:Pk_LD}\n\tGiven $\\theta_1, \\theta_2$, let $\\b{P}_k(\\theta_1, \\theta_2) = 1 - P_k(\\theta_1, \\theta_2)$.  Then:\n\t\\begin{equation}\n\t\\label{eq:LDrate}\n\t- \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\b{P}_k(\\theta_1, \\theta_2) = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\},\n\t\\end{equation}\n\twhere $I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta)$ is the log moment generating function of a single rating given to seller of type $\\theta$:\n\t\\[ \\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} \\rho(\\theta, y | Y) \\exp( z \\phi(y) ). \\]",
+          "quoted_text_sha256": "c0893d181d49ead93669af0c9430494a2d848dd2b24fafee7d2020332b4b7db6"
+        }
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:754-761; cited publication:1633-1635; cited publication:1670-1679",
+      "source_note": "This row unfolds the single-rating finite PMF formula. It makes no claim that the source state recurrence supplies independent copies of that PMF.",
+      "source_status": "literal finite formula",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Lambda(z|theta) is the logarithm of the finite sum over rating levels of rho(theta,y|Y) exp(z phi(y))."
+    },
+    "source_definition_pairwise_objective_formula": {
+      "aliases": [
+        "source_definition_pairwise_objective_formula"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "GJ18InformativeRatingSystems.sourceStatePairwisePk"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 725,
+          "line_start": 721,
+          "publication_locator": "cited publication",
+          "quoted_text": "Formally, given $\\theta_1 > \\theta_2$, define $P_k(\\theta_1, \\theta_2)$ as follows:\n\\begin{equation}\n\\label{eq:Pk}\nP_k(\\theta_1, \\theta_2) = \\mu_k(x_k(\\theta_1) > x_k(\\theta_2)|\\theta_1, \\theta_2) - \\mu_k(x_k(\\theta_1) < x_k(\\theta_2)|\\theta_1, \\theta_2).\n\\end{equation}",
+          "quoted_text_sha256": "9ecd7d8ec6d976300d5b3b867406058ff2af8eb4c247799d53261ab3a74fdfad"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01"
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:721-725",
+      "source_note": "The reviewed row represents the formula over an arbitrary finite score-state PMF and selected ordered seller pair. It deliberately does not identify that PMF with the source recurrence or a product law.",
+      "source_status": "literal state-level formula only",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "For theta_hi>theta_lo, P_k(theta_hi,theta_lo) is the conditional probability of a strict correct aggregate-score ordering minus the conditional probability of a strict reversed ordering."
+    },
+    "source_definition_rate_function_formula": {
+      "aliases": [
+        "source_definition_rate_function_formula"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "AppliedModelingLib.Probability.ratingRateFunction"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 761,
+          "line_start": 754,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{theorem}{lemhatW}\n\t\\label{lem:hatW}\n\t\\begin{equation}\n\t\\label{eq:rW}\n\tr \\triangleq - \\lim_{k \\to \\infty} \\frac{1}{k} \\log (1- {W}_k) = \\min_{0 \\leq i < M} \\inf_{a \\in \\bbR} \\left \\{ g(\\theta_{i+1}) I(a|\\theta_{i+1}) + g(\\theta_i) I(a|\\theta_i)\\right\\}\n\t\\end{equation}\n\twhere\n\t$I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} {\\rho(\\theta, y | Y)} \\exp( z \\phi(y))$ is the log moment generating function of a single rating given to seller of type $\\theta$.",
+          "quoted_text_sha256": "2e30ce12249f90b59e8165cd7b7439390c65e6d7b9f8b626559d78a52ef7ba43"
+        },
+        {
+          "line_end": 1635,
+          "line_start": 1633,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{lemma} \n\t$$\t\\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\mu((x_k(\\theta_1) - x_k(\\theta_2)) \\leq 0 | \\theta_1 , \\theta_2)\\right] = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\}$$ where $I(a|\\ell) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, $\\Lambda(z|\\theta)$ is the log moment generating function of a single sample from $x(\\theta_1)$, and $g(\\theta)$ is the sampling rate. \\label{lem:problessthan}\n\\end{lemma}",
+          "quoted_text_sha256": "82007966668f2c65d91a6d2c3b2afa92da2dd4b3d4cec280ba3d3fbc25c0e10c"
+        },
+        {
+          "line_end": 1679,
+          "line_start": 1670,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{lemma}{lemPkld}\n\t%\n\t\\label{lem:Pk_LD}\n\tGiven $\\theta_1, \\theta_2$, let $\\b{P}_k(\\theta_1, \\theta_2) = 1 - P_k(\\theta_1, \\theta_2)$.  Then:\n\t\\begin{equation}\n\t\\label{eq:LDrate}\n\t- \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\b{P}_k(\\theta_1, \\theta_2) = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\},\n\t\\end{equation}\n\twhere $I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta)$ is the log moment generating function of a single rating given to seller of type $\\theta$:\n\t\\[ \\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} \\rho(\\theta, y | Y) \\exp( z \\phi(y) ). \\]",
+          "quoted_text_sha256": "c0893d181d49ead93669af0c9430494a2d848dd2b24fafee7d2020332b4b7db6"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:754-761; cited publication:1633-1635; cited publication:1670-1679",
+      "source_note": "The row records the printed real expression syntactically. In the checked finite [0,1]-score model, the unrestricted legacy Real pairwise infimum is diagnostically zero because off-support Real.sSup values default to zero; it is not the intended exponent. The corrected theorem uses WithTop Real.",
+      "source_status": "literal real-valued display only",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "The paper displays I(a|theta) as the real supremum over z of z a minus Lambda(z|theta)."
+    },
+    "source_definition_uniform_ranking_normalization": {
+      "aliases": [
+        "source_definition_uniform_ranking_normalization"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "finite_carrier_normalization_support",
+      "scope_disposition_note": "The displayed W_k formula is separately routed to sourceStateWk. The alternate uniform-carrier equality is a checked finite-cardinality proof normalization, not a second source presentation.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 733,
+          "line_start": 729,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{equation}\n\\label{eq:objective}\nW_k = \\frac{2}{M(M-1)}\\sum_{\\theta_1 > \\theta_2 \\in \\Theta} P_k(\\theta_1, \\theta_2)\n\\end{equation}\nThe coefficient ensures that ${W}_k$ remains bounded even as $M$ increases. This objective depends on the model primitives $R$ (rater behavior) and $g$ (matching rates), as well as the platform's decisions $Y$ (levels) and $\\phi$ (score).",
+          "quoted_text_sha256": "13c59b3a194f611b8cc8265a781988f11fbf1b1ce60dd63395a7f070c70dcd26"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-PAIR-CARRIER-NORMALIZATION-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:729-733",
+      "source_note": "This is the exact finite normalization bridge for M>=2, not a generic-pair approximation. The source's displayed denominator is zero for a singleton seller set, so the premise is visible.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "For at least two seller types, the source coefficient 2/(M(M-1)) equals the inverse cardinality of the strict ordered comparison-pair carrier."
+    },
+    "source_definition_uniform_ranking_objective_formula": {
+      "aliases": [
+        "source_definition_uniform_ranking_objective_formula"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "GJ18InformativeRatingSystems.sourceStateWk"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 733,
+          "line_start": 728,
+          "publication_locator": "cited publication",
+          "quoted_text": "We consider the problem of maximizing the following objective, a scaled version of {\\em Kendall's $\\tau$ rank correlation} between the estimated ranking of sellers and the true ranking:\n\\begin{equation}\n\\label{eq:objective}\nW_k = \\frac{2}{M(M-1)}\\sum_{\\theta_1 > \\theta_2 \\in \\Theta} P_k(\\theta_1, \\theta_2)\n\\end{equation}\nThe coefficient ensures that ${W}_k$ remains bounded even as $M$ increases. This objective depends on the model primitives $R$ (rater behavior) and $g$ (matching rates), as well as the platform's decisions $Y$ (levels) and $\\phi$ (score).",
+          "quoted_text_sha256": "dfd9cdaed0777d4756986f6ee578c32016005959bf645f1894c9abb9e245aa4d"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-PAIR-CARRIER-NORMALIZATION-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01"
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:728-733",
+      "source_note": "The row preserves the displayed coefficient and strict ordered-pair carrier. It is not a derivation of W_k from the source's joint type-score recurrence.",
+      "source_status": "literal state-level formula only",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "W_k is 2/(M(M-1)) times the sum of P_k over strict ordered seller-quality pairs."
+    },
+    "source_fidelity_diagnostic_unrestricted_real_pairwise_rate_mismatch": {
+      "aliases": [
+        "source_fidelity_diagnostic_unrestricted_real_pairwise_rate_mismatch"
+      ],
+      "claim_bearing": false,
+      "inventory_role": "deep_only",
+      "scope_disposition": "archival_rate_diagnostic",
+      "scope_disposition_note": "This checked discrepancy explains the approved extended-rate correction but is neither a source presentation nor an additional normal-scope paper result.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 683,
+          "line_start": 679,
+          "publication_locator": "cited publication",
+          "quoted_text": "Second, whenever a seller receives a rating $y \\in Y$, the platform gives the seller a {\\em score} $\\phi(y) \\in [0,1]$ depending only on the rating received. The score represents the relative positivity assigned to a rating $y$: high scores positively affect the seller's aggregate score (as we formally describe below).  Platforms often %\nuse equally spaced scores when translating rater's choices to an aggregate score {(e.g., the choice ``5 stars'' translates to a numeric $5$ when averaging, the choice ``4 stars'' translates to a numeric $4$ when averaging, etc.)}, but we allow the possibility that this choice should also be optimized.\n\n\nAt each rating opportunity (i.e., match made), the seller receives a rating from the set $Y$, and we assume that this rating depends only on the true quality of the seller. In particular, we presume that, given scale $Y$, the probability a seller of type $\\theta$ receives a rating $y$ is $\\rho(\\theta, y | Y)$, with corresponding cumulative mass function $R(\\theta,y| Y)$ reflecting the probability a seller of type $\\theta$ receives a rating $y$ or higher. In other words, the scale $Y$ induces a joint distribution between the underlying seller quality and the rating choices buyers make. We make the natural assumptions that $R(\\theta,y| Y)$ is strictly increasing in $\\theta$ and strictly decreasing with $y$.",
+          "quoted_text_sha256": "6bf229c9636562a5392368e12ba55284fc18c31acbb6038edc317d9655c3ac64"
+        },
+        {
+          "line_end": 761,
+          "line_start": 754,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{theorem}{lemhatW}\n\t\\label{lem:hatW}\n\t\\begin{equation}\n\t\\label{eq:rW}\n\tr \\triangleq - \\lim_{k \\to \\infty} \\frac{1}{k} \\log (1- {W}_k) = \\min_{0 \\leq i < M} \\inf_{a \\in \\bbR} \\left \\{ g(\\theta_{i+1}) I(a|\\theta_{i+1}) + g(\\theta_i) I(a|\\theta_i)\\right\\}\n\t\\end{equation}\n\twhere\n\t$I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} {\\rho(\\theta, y | Y)} \\exp( z \\phi(y))$ is the log moment generating function of a single rating given to seller of type $\\theta$.",
+          "quoted_text_sha256": "2e30ce12249f90b59e8165cd7b7439390c65e6d7b9f8b626559d78a52ef7ba43"
+        },
+        {
+          "line_end": 1635,
+          "line_start": 1633,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{lemma} \n\t$$\t\\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\mu((x_k(\\theta_1) - x_k(\\theta_2)) \\leq 0 | \\theta_1 , \\theta_2)\\right] = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\}$$ where $I(a|\\ell) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, $\\Lambda(z|\\theta)$ is the log moment generating function of a single sample from $x(\\theta_1)$, and $g(\\theta)$ is the sampling rate. \\label{lem:problessthan}\n\\end{lemma}",
+          "quoted_text_sha256": "82007966668f2c65d91a6d2c3b2afa92da2dd4b3d4cec280ba3d3fbc25c0e10c"
+        },
+        {
+          "line_end": 1679,
+          "line_start": 1670,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{lemma}{lemPkld}\n\t%\n\t\\label{lem:Pk_LD}\n\tGiven $\\theta_1, \\theta_2$, let $\\b{P}_k(\\theta_1, \\theta_2) = 1 - P_k(\\theta_1, \\theta_2)$.  Then:\n\t\\begin{equation}\n\t\\label{eq:LDrate}\n\t- \\lim_{k \\to \\infty} \\frac{1}{k} \\log \\b{P}_k(\\theta_1, \\theta_2) = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\},\n\t\\end{equation}\n\twhere $I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta)$ is the log moment generating function of a single rating given to seller of type $\\theta$:\n\t\\[ \\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} \\rho(\\theta, y | Y) \\exp( z \\phi(y) ). \\]",
+          "quoted_text_sha256": "c0893d181d49ead93669af0c9430494a2d848dd2b24fafee7d2020332b4b7db6"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:679-683; cited publication:754-761; cited publication:1633-1635; cited publication:1670-1679",
+      "source_note": "This row is the direct checked reason the literal unrestricted real infimum cannot be used as the paper's exponent in the finite [0,1]-score model. It proves zero for the legacy Real wrapper and strict positivity for the corrected WithTop rate without attributing either conclusion to the archive's prose.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Source-fidelity diagnostic, not an advertised source theorem: under the finite ordinal source primitives, positive match rates, and a nontrivial scale, the legacy unrestricted Real pairwise threshold rate is zero while the support-safe WithTop pairwise threshold rate is strictly positive."
+    },
+    "source_iid_completion_pairwise_objective_bridge": {
+      "aliases": [
+        "source_iid_completion_pairwise_objective_bridge"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_model_bridge_support",
+      "scope_disposition_note": "This is a proved bridge from the author-approved product state law to the literal P_k formula; it supports, but is not a separately presented source claim beyond the governing model and corrected results.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 683,
+          "line_start": 683,
+          "publication_locator": "cited publication",
+          "quoted_text": "At each rating opportunity (i.e., match made), the seller receives a rating from the set $Y$, and we assume that this rating depends only on the true quality of the seller. In particular, we presume that, given scale $Y$, the probability a seller of type $\\theta$ receives a rating $y$ is $\\rho(\\theta, y | Y)$, with corresponding cumulative mass function $R(\\theta,y| Y)$ reflecting the probability a seller of type $\\theta$ receives a rating $y$ or higher. In other words, the scale $Y$ induces a joint distribution between the underlying seller quality and the rating choices buyers make. We make the natural assumptions that $R(\\theta,y| Y)$ is strictly increasing in $\\theta$ and strictly decreasing with $y$.",
+          "quoted_text_sha256": "e55af7af36f7a6f0d4bb00af3966f6c54befaf399e8eb7d2b6752666ef58f426"
+        },
+        {
+          "line_end": 725,
+          "line_start": 710,
+          "publication_locator": "cited publication",
+          "quoted_text": "{\\bf System state}.  We represent the state of the system defined above by a joint distribution $\\mu_k(\\Theta, X)$, which gives the mass of sellers of type $\\theta \\in \\Theta$ with aggregate score $x_k(\\theta) \\in X$ at time $k$. Throughout our model presentation, we describe the system model as one emerging from interactions between individual buyers and sellers. However, we assume a unit mass of sellers (and some mass of buyers), and so all such descriptions should be viewed as illuminating the evolution of a joint distribution $\\mu_k (\\Theta, X)$ of the types of sellers on the platform and their current scores. To formally describe the evolution of $\\mu_k$, let $E_k = \\{ \\theta : n_k(\\theta) = n_{k-1}(\\theta) + 1 \\}$.  These are the sellers who receive an additional rating at time $k$; for all $\\theta \\in E_k^c$, $n_k(\\theta) = n_{k-1}(\\theta)$.  Next, for each $x, x' \\in [0,1]$, define $\\chi_k(x, x',\\theta | Y, {\\phi})$ as:\n\\[\n{\\chi_k(x, x',\\theta | Y, \\phi) =} \\{ y : n_k(\\theta)x - n_{k-1}(\\theta)x' = \\phi(y) \\}.\n\\]\nThe set $\\chi$ describes the rating(s) a seller of type $\\theta$ at time $k$ with aggregate score $x'$ can receive to transition to aggregate score $x$.  We then have:\n\\[ \\mu_{k+1}(\\Theta, X) = \\int_{E_k} \\int_0^1 \\int_X \\sum_{y \\in \\chi_k(\\theta, x, x' | Y, \\phi)} \\rho(\\theta, y | Y)  dx \\mu_k(d\\theta, dx') + \\int_{E_k^c} \\int_X \\mu_k(d\\theta, dx'). \\]\nIt is straightforward but tedious to check that the preceding dynamics are well defined, given our primitives.\n\n\n{\\bf Platform objective}.  We assume that the platform wants the ranking of sellers by observed aggregate score to reflect the underlying true quality ranking as closely as possible.\n\nFormally, given $\\theta_1 > \\theta_2$, define $P_k(\\theta_1, \\theta_2)$ as follows:\n\\begin{equation}\n\\label{eq:Pk}\nP_k(\\theta_1, \\theta_2) = \\mu_k(x_k(\\theta_1) > x_k(\\theta_2)|\\theta_1, \\theta_2) - \\mu_k(x_k(\\theta_1) < x_k(\\theta_2)|\\theta_1, \\theta_2).\n\\end{equation}",
+          "quoted_text_sha256": "c4a99c214de8279e2288871ee0f0f98d1cb21d29e319db3009ec3d11f66e5fc0"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:683; cited publication:710-725",
+      "source_note": "The bridge is a direct product-law theorem for iidFloorSourceStateLaw and implements the author-confirmed conditional-IID/cross-seller-independence clarification. The source's rating description and mu_k recurrence do not prove this law; see GJ18-IID-STATE-COMPLETION-01 and GJ18-STATE-RECURRENCE-INDEX-01.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Under an explicitly defined finite IID completion at horizon k, the literal state-level P_k equals the existing two-seller floor-sample P_k objective for the same ordered pair."
+    },
+    "source_iid_completion_uniform_ranking_objective_bridge": {
+      "aliases": [
+        "source_iid_completion_uniform_ranking_objective_bridge"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_model_bridge_support",
+      "scope_disposition_note": "This is a proved bridge from the author-approved product state law to W_k and is support for the corrected theorem, not a separate source result.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 665,
+          "line_start": 665,
+          "publication_locator": "cited publication",
+          "quoted_text": "{\\bf Sellers}.  The system consists of a unit mass of sellers, each associated with a quality \\textit{type} $\\theta$, which is (initially) unknown to the platform. We assume $\\theta$ is drawn independently and uniformly at random from a finite and totally ordered set $\\Theta$, with $|\\Theta| = M$. We use $\\theta_i$ to denote the $i$th element of $\\Theta$ within this order, for $0\\leq i < M$.",
+          "quoted_text_sha256": "4c6fe893b409d91d809b90a6fbd69d25b79034552ba9b9a28820a120929d0132"
+        },
+        {
+          "line_end": 683,
+          "line_start": 683,
+          "publication_locator": "cited publication",
+          "quoted_text": "At each rating opportunity (i.e., match made), the seller receives a rating from the set $Y$, and we assume that this rating depends only on the true quality of the seller. In particular, we presume that, given scale $Y$, the probability a seller of type $\\theta$ receives a rating $y$ is $\\rho(\\theta, y | Y)$, with corresponding cumulative mass function $R(\\theta,y| Y)$ reflecting the probability a seller of type $\\theta$ receives a rating $y$ or higher. In other words, the scale $Y$ induces a joint distribution between the underlying seller quality and the rating choices buyers make. We make the natural assumptions that $R(\\theta,y| Y)$ is strictly increasing in $\\theta$ and strictly decreasing with $y$.",
+          "quoted_text_sha256": "e55af7af36f7a6f0d4bb00af3966f6c54befaf399e8eb7d2b6752666ef58f426"
+        },
+        {
+          "line_end": 733,
+          "line_start": 710,
+          "publication_locator": "cited publication",
+          "quoted_text": "{\\bf System state}.  We represent the state of the system defined above by a joint distribution $\\mu_k(\\Theta, X)$, which gives the mass of sellers of type $\\theta \\in \\Theta$ with aggregate score $x_k(\\theta) \\in X$ at time $k$. Throughout our model presentation, we describe the system model as one emerging from interactions between individual buyers and sellers. However, we assume a unit mass of sellers (and some mass of buyers), and so all such descriptions should be viewed as illuminating the evolution of a joint distribution $\\mu_k (\\Theta, X)$ of the types of sellers on the platform and their current scores. To formally describe the evolution of $\\mu_k$, let $E_k = \\{ \\theta : n_k(\\theta) = n_{k-1}(\\theta) + 1 \\}$.  These are the sellers who receive an additional rating at time $k$; for all $\\theta \\in E_k^c$, $n_k(\\theta) = n_{k-1}(\\theta)$.  Next, for each $x, x' \\in [0,1]$, define $\\chi_k(x, x',\\theta | Y, {\\phi})$ as:\n\\[\n{\\chi_k(x, x',\\theta | Y, \\phi) =} \\{ y : n_k(\\theta)x - n_{k-1}(\\theta)x' = \\phi(y) \\}.\n\\]\nThe set $\\chi$ describes the rating(s) a seller of type $\\theta$ at time $k$ with aggregate score $x'$ can receive to transition to aggregate score $x$.  We then have:\n\\[ \\mu_{k+1}(\\Theta, X) = \\int_{E_k} \\int_0^1 \\int_X \\sum_{y \\in \\chi_k(\\theta, x, x' | Y, \\phi)} \\rho(\\theta, y | Y)  dx \\mu_k(d\\theta, dx') + \\int_{E_k^c} \\int_X \\mu_k(d\\theta, dx'). \\]\nIt is straightforward but tedious to check that the preceding dynamics are well defined, given our primitives.\n\n\n{\\bf Platform objective}.  We assume that the platform wants the ranking of sellers by observed aggregate score to reflect the underlying true quality ranking as closely as possible.\n\nFormally, given $\\theta_1 > \\theta_2$, define $P_k(\\theta_1, \\theta_2)$ as follows:\n\\begin{equation}\n\\label{eq:Pk}\nP_k(\\theta_1, \\theta_2) = \\mu_k(x_k(\\theta_1) > x_k(\\theta_2)|\\theta_1, \\theta_2) - \\mu_k(x_k(\\theta_1) < x_k(\\theta_2)|\\theta_1, \\theta_2).\n\\end{equation}\nThis expression captures the ``errors'' made by the ranking according to observed score.  In particular, when $\\theta_1 > \\theta_2$ but $x_k(\\theta_1) < x_k(\\theta_2)$, the aggregate score ranking swaps the ordering of sellers $\\theta_1$ and $\\theta_2$.  Thus, a good rating system has large $P_k(\\theta_1, \\theta_2)$.\n\nWe consider the problem of maximizing the following objective, a scaled version of {\\em Kendall's $\\tau$ rank correlation} between the estimated ranking of sellers and the true ranking:\n\\begin{equation}\n\\label{eq:objective}\nW_k = \\frac{2}{M(M-1)}\\sum_{\\theta_1 > \\theta_2 \\in \\Theta} P_k(\\theta_1, \\theta_2)\n\\end{equation}\nThe coefficient ensures that ${W}_k$ remains bounded even as $M$ increases. This objective depends on the model primitives $R$ (rater behavior) and $g$ (matching rates), as well as the platform's decisions $Y$ (levels) and $\\phi$ (score).",
+          "quoted_text_sha256": "7cfc4cea8b19ea0fc31ae178c30c6b7ec79d17aec641745441df3afb1f12d4b4"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-PAIR-CARRIER-NORMALIZATION-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:665; cited publication:683; cited publication:710-733",
+      "source_note": "This bridge combines the direct IID product calculation implementing the author clarification with the exact strict-pair normalization. It does not derive an IID state or the uniform source type prior from mu_k.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Under the explicit finite IID completion and at least two seller types, the literal state-level W_k equals the finite uniform floor-count ranking objective."
+    },
+    "source_iid_completion_weak_inversion_bridge": {
+      "aliases": [
+        "source_iid_completion_weak_inversion_bridge"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_model_bridge_support",
+      "scope_disposition_note": "This is a proved finite-IID weak-inversion bridge supporting the corrected Appendix lemma rather than an independent source result.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 683,
+          "line_start": 683,
+          "publication_locator": "cited publication",
+          "quoted_text": "At each rating opportunity (i.e., match made), the seller receives a rating from the set $Y$, and we assume that this rating depends only on the true quality of the seller. In particular, we presume that, given scale $Y$, the probability a seller of type $\\theta$ receives a rating $y$ is $\\rho(\\theta, y | Y)$, with corresponding cumulative mass function $R(\\theta,y| Y)$ reflecting the probability a seller of type $\\theta$ receives a rating $y$ or higher. In other words, the scale $Y$ induces a joint distribution between the underlying seller quality and the rating choices buyers make. We make the natural assumptions that $R(\\theta,y| Y)$ is strictly increasing in $\\theta$ and strictly decreasing with $y$.",
+          "quoted_text_sha256": "e55af7af36f7a6f0d4bb00af3966f6c54befaf399e8eb7d2b6752666ef58f426"
+        },
+        {
+          "line_end": 725,
+          "line_start": 721,
+          "publication_locator": "cited publication",
+          "quoted_text": "Formally, given $\\theta_1 > \\theta_2$, define $P_k(\\theta_1, \\theta_2)$ as follows:\n\\begin{equation}\n\\label{eq:Pk}\nP_k(\\theta_1, \\theta_2) = \\mu_k(x_k(\\theta_1) > x_k(\\theta_2)|\\theta_1, \\theta_2) - \\mu_k(x_k(\\theta_1) < x_k(\\theta_2)|\\theta_1, \\theta_2).\n\\end{equation}",
+          "quoted_text_sha256": "9ecd7d8ec6d976300d5b3b867406058ff2af8eb4c247799d53261ab3a74fdfad"
+        },
+        {
+          "line_end": 1646,
+          "line_start": 1633,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{lemma} \n\t$$\t\\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\mu((x_k(\\theta_1) - x_k(\\theta_2)) \\leq 0 | \\theta_1 , \\theta_2)\\right] = \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\}$$ where $I(a|\\ell) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, $\\Lambda(z|\\theta)$ is the log moment generating function of a single sample from $x(\\theta_1)$, and $g(\\theta)$ is the sampling rate. \\label{lem:problessthan}\n\\end{lemma}\n%\n\t\\proof\n\t\\noindent$\\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\mu((x_k(\\theta_1) - x_k(\\theta_2)) \\leq 0 | \\theta_1 , \\theta_2)\\right]$\n\t\\begin{align}\n\t&= \\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\int_{a\\in \\mathcal{R}} \\mu((x_k(\\theta_1) = a | \\theta_1 ) \\mu(x_k(\\theta_2) \\geq a |\\theta_2)da\\right]\\\\\n\t&= \\lim_{k \\to \\infty}- \\frac{1}{k} \\log \\left[\\int_{a\\in \\mathcal{R}} e^{-kg(\\theta_1) I (a | \\theta_1)} e^{-kg(\\theta_2) I (a | \\theta_2)}da\\right] \\label{eqnpart:applyld}\\\\\n\t&= \\inf_{a \\in \\mathcal{R}} \\left \\{ g(\\theta_1) I(a|\\theta_1) + g(\\theta_2) I(a|\\theta_2) \\right \\} & \\text{Laplace principle}\n\t\\end{align}\n%\n\nWhere~\\eqref{eqnpart:applyld} is a basic result from large deviations, and $kg(\\theta_i)$ is the number of samples item of quality $\\theta_i$ has received. \\Halmos",
+          "quoted_text_sha256": "5b193dca27d9fa371b188c27c69f2ec688a229174261f3e1c9ac1dc8808b6ac9"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-APPENDIX-DISCRETE-INTEGRAL-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:683; cited publication:721-725; cited publication:1633-1646",
+      "source_note": "This theorem connects the actual non-strict Appendix event to the product model implementing the author-confirmed IID clarification. It does not validate the source's continuum-integral proof step or derive IID from mu_k.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Under the explicit finite IID completion, the source-state non-strict score-gap event equals the two-seller floor-sample weak-inversion probability used in the Appendix rate argument."
+    },
+    "source_pairwise_objective_tendsto_one_iid_completion": {
+      "aliases": [
+        "source_pairwise_objective_tendsto_one_iid_completion"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_model_convergence_support",
+      "scope_disposition_note": "The unnumbered convergence observation supports the corrected model proof; the normal source result is the selected Theorem 1 rate.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 745,
+          "line_start": 744,
+          "publication_locator": "cited publication",
+          "quoted_text": "No single choice of $Y$ and $\\phi$ can simultaneously optimize $W_k$ for all $k$: some designs may be effective in separating the best sellers from the worst quickly, but then never separate all sellers. Further, as long as $\\phi(y)$ is strictly increasing, then because $R(\\theta, y)$ is strictly increasing in $\\theta$, we have, for all $\\theta_1\\neq \\theta_2$, and all choices of $Y$ and $\\phi$:\n$\\lim_{k \\to \\infty} P_k(\\theta_1, \\theta_2) = 1$. Using the bounded convergence theorem we conclude that $\\lim_{k \\to \\infty} W_k = 1 $, independent of the design choice $Y$ and $\\phi$.  Thus {\\em any} design asymptotically  -- with enough ratings -- recovers the true ranking of sellers.",
+          "quoted_text_sha256": "a1279ddf6b85f16447156cef9a4f40e115ef92a86df2242eebd7b9eaa094d927"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-QUALITY-TAIL-BOTTOM-01",
+        "GJ18-TERMINAL-SUPPORT-01",
+        "GJ18-POSITIVE-MATCH-RATE-01",
+        "GJ18-NONTRIVIAL-RATING-SCALE-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:744-745",
+      "source_note": "The source states convergence from strict phi and strict R alone. The reviewed proof uses the author-confirmed 0<g(theta)<=1 and IID additions, makes the nontrivial scale explicit, and does not infer IID from mu_k.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Corrected form of the source convergence prose: under the explicit finite IID completion, literal ordinal-tail primitives, positive match rates, and at least two rating levels, P_k for every ordered seller pair tends to one."
+    },
+    "source_theorem1_informative_rating_system_rate_iid_completion": {
+      "aliases": [
+        "source_theorem1_informative_rating_system_rate_iid_completion"
+      ],
+      "claim_bearing": false,
+      "inventory_role": "proof_support",
+      "scope_disposition": "subsumed_by_corrected_theorem1",
+      "scope_disposition_note": "This supporting iid-completion theorem variant is subsumed by the selected finite-real author-approved corrected Theorem 1 endpoint.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 764,
+          "line_start": 754,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\begin{restatable}{theorem}{lemhatW}\n\t\\label{lem:hatW}\n\t\\begin{equation}\n\t\\label{eq:rW}\n\tr \\triangleq - \\lim_{k \\to \\infty} \\frac{1}{k} \\log (1- {W}_k) = \\min_{0 \\leq i < M} \\inf_{a \\in \\bbR} \\left \\{ g(\\theta_{i+1}) I(a|\\theta_{i+1}) + g(\\theta_i) I(a|\\theta_i)\\right\\}\n\t\\end{equation}\n\twhere\n\t$I(a|\\theta) = \\sup_z \\{ za - \\Lambda(z|\\theta) \\}$, and $\\Lambda(z|\\theta) = \\log \\sum_{y \\in Y} {\\rho(\\theta, y | Y)} \\exp( z \\phi(y))$ is the log moment generating function of a single rating given to seller of type $\\theta$.\n%\n%\n\\end{restatable}",
+          "quoted_text_sha256": "e63468dac3b2c6a9547d94fdf512af4589b7a6b4475db2e65edc08ff9a6e1c3f"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-THEOREM1-ADJACENT-INDEX-01",
+        "GJ18-PAIR-CARRIER-NORMALIZATION-01",
+        "GJ18-QUALITY-TAIL-BOTTOM-01",
+        "GJ18-TERMINAL-SUPPORT-01",
+        "GJ18-POSITIVE-MATCH-RATE-01",
+        "GJ18-NONTRIVIAL-RATING-SCALE-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01",
+        "GJ18-APPENDIX-DISCRETE-INTEGRAL-01",
+        "GJ18-PKLD-CONSTANT-SANDWICH-01",
+        "GJ18-EXTENDED-RATE-CODOMAIN-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:754-764",
+      "source_note": "This checked endpoint implements the author-confirmed 0<g(theta)<=1 and IID additions, repairs the finite adjacent-index range, and avoids terminal-full-support assumptions, including the binary low-terminal-zero case. It intentionally does not claim the printed mu_k recurrence, source uniform-prior conditioning, or unrestricted Real infimum formula implies the theorem.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Corrected Theorem 1: for the explicit finite IID completion of the finite ordinal source model, with positive match rates, at least two rating levels, and at least one adjacent seller pair, one minus the finite uniform ranking objective has the exact support-safe extended exponential rate given by the minimum adjacent threshold rate."
+    },
+    "source_uniform_ranking_objective_tendsto_one_iid_completion": {
+      "aliases": [
+        "source_uniform_ranking_objective_tendsto_one_iid_completion"
+      ],
+      "claim_bearing": true,
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_model_convergence_support",
+      "scope_disposition_note": "The unnumbered convergence observation supports the corrected model proof; the normal source result is the selected Theorem 1 rate.",
+      "source_anchor_evidence": [
+        {
+          "line_end": 745,
+          "line_start": 744,
+          "publication_locator": "cited publication",
+          "quoted_text": "No single choice of $Y$ and $\\phi$ can simultaneously optimize $W_k$ for all $k$: some designs may be effective in separating the best sellers from the worst quickly, but then never separate all sellers. Further, as long as $\\phi(y)$ is strictly increasing, then because $R(\\theta, y)$ is strictly increasing in $\\theta$, we have, for all $\\theta_1\\neq \\theta_2$, and all choices of $Y$ and $\\phi$:\n$\\lim_{k \\to \\infty} P_k(\\theta_1, \\theta_2) = 1$. Using the bounded convergence theorem we conclude that $\\lim_{k \\to \\infty} W_k = 1 $, independent of the design choice $Y$ and $\\phi$.  Thus {\\em any} design asymptotically  -- with enough ratings -- recovers the true ranking of sellers.",
+          "quoted_text_sha256": "a1279ddf6b85f16447156cef9a4f40e115ef92a86df2242eebd7b9eaa094d927"
+        }
+      ],
+      "source_defect_ids": [
+        "GJ18-PAIR-CARRIER-NORMALIZATION-01",
+        "GJ18-POSITIVE-MATCH-RATE-01",
+        "GJ18-NONTRIVIAL-RATING-SCALE-01",
+        "GJ18-IID-STATE-COMPLETION-01",
+        "GJ18-STATE-RECURRENCE-INDEX-01",
+        "GJ18-UNIFORM-TYPE-PRIOR-01"
+      ],
+      "source_kind": "prose_assertion",
+      "source_location": "cited publication:744-745",
+      "source_note": "The checked result averages the proved pairwise limits over the exact strict-pair carrier under the author-confirmed corrected IID/rate model. It does not use bounded convergence on an unformalized source mu_k process.",
+      "source_url": "https://arxiv.org/pdf/1810.13028",
+      "statement": "Corrected form of the source convergence prose: under the explicit finite IID completion, literal ordinal-tail primitives, positive match rates, at least two rating levels, and a nonempty adjacent seller carrier, W_k tends to one."
+    }
+  },
+  "library_semantic_prerequisite_sources": {
+    "AppliedModelingLib.Probability.finiteChainJointFloorAverageScore": "source_definition_aggregate_score_formula",
+    "AppliedModelingLib.Probability.floorSampleCount": "source_definition_floor_sample_count_formula",
+    "AppliedModelingLib.Probability.ratingLogMGF": "source_definition_log_mgf_formula",
+    "AppliedModelingLib.Probability.ratingRateFunction": "source_definition_rate_function_formula",
+    "AppliedModelingLib.Probability.ratingRateFunctionTop": "source_definition_extended_rate_function_formula"
+  },
+  "paper": "GJ18InformativeRatingSystems",
+  "paper_interface_namespace": "GJ18InformativeRatingSystems",
+  "paper_semantic_prerequisite_sources": {
+    "GJ18InformativeRatingSystems.ClarifiedSourceModel": "author_approved_corrected_finite_chain_model",
+    "GJ18InformativeRatingSystems.sourceStatePairwisePk": "source_definition_pairwise_objective_formula",
+    "GJ18InformativeRatingSystems.sourceStateWk": "source_definition_uniform_ranking_objective_formula"
+  },
+  "publication_corrected_target_projection": {
+    "approval_material_included": false,
+    "schema": 1
+  },
+  "publication_source_display_projection": {
+    "manifest": "audit/public_source_display_projection.json",
+    "raw_source_bytes_included": false,
+    "schema": 1
+  },
+  "schema": 1,
+  "semantic_contract_schema": 1,
+  "semantic_route_schema": 2,
+  "source_anchor_evidence_required": true,
+  "source_archive_path": "cited publication",
+  "source_archive_sha256": "b5378ae6f1ada1674d9f07dd4c1405655a9109e89a9977debab1b89d599f19de",
+  "source_artifact_sha256": "5b813bc9f600735f17fd6061c9d9ce0814b47c07f22f12273e7b21d22d547da5",
+  "source_claim_atoms_schema": 1,
+  "source_coverage_mode": "named_theoretical_statements",
+  "source_curated": true,
+  "source_inventory_kind": "source_curated",
+  "source_inventory_policy": "Source-first inventory of the exact flattened arXiv TeX entry cited publication, mechanically extracted from the separately pinned cited publication. Independent source-presentation inspection finds three active named mathematical results: Theorem 1 and the Appendix problessthan and P_k-LD lemmas. The 21 PaperInterface rows remain the semantic review surface, but only those three source-presented results receive ordinary named-theory coverage credit. Literal formulas, corrected-model bridges, and the legacy-rate diagnostic remain support/deep material. The author-approved additions govern corrected targets but are never represented as derivations of the archival recurrence or unrestricted real-valued rate display. Lean identifiers are routing only, never semantic evidence. Canonical v11 review binds one transparent PaperInterface Spec to each selected source claim; retained source claims without a current Spec route remain explicit audit work rather than disappearing from the inventory.",
+  "source_named_result_inventory_review": {
+    "candidate_presentations": [],
+    "complete": true,
+    "discovered_candidate_presentation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "discovered_named_result_sha256": "a56d546f6c540508b402b16cc3347dd8a8ce96b4c8d2efaebf6cce926b9d7cf0",
+    "discovered_prose_definition_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "method": "Complete source-first read of the exact pinned flattened archival TeX (cited publication, lines 1-1880) on 2026-09-04. The labelled-presentation scan adds no candidates beyond the independently inventoried Theorem 1 and two Appendix lemmas; the full-text pass found no additional material mathematical presentation outside that inventory. Empirical, simulation, calibration, and explanatory material remains deep-only rather than normal named-theory scope.",
+    "prose_definition_presentations": [],
+    "schema": 1,
+    "source_artifact_sha256": "5b813bc9f600735f17fd6061c9d9ce0814b47c07f22f12273e7b21d22d547da5",
+    "validated_at": "2026-09-04T07:17:01Z",
+    "validator": "Codex Agent 1 GJ18 source-inventory candidate review"
+  },
+  "source_spec_correspondence_schema": 1,
+  "source_url": "https://arxiv.org/pdf/1810.13028",
+  "source_version": "Byte-pinned arXiv 1810.13028 TeX plus the author-approved finite-chain corrected model recorded 2026-07-24",
+  "title": "Designing Informative Rating Systems: Evidence from an Online Labor Market"
+}

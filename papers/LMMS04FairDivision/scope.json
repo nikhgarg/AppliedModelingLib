@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "LMMS04FairDivision",
+  "title": "On Approximately Fair Allocations of Indivisible Goods",
+  "authors": "Richard J. Lipton, Evangelos Markakis, Elchanan Mossel, and Amin Saberi",
+  "publication": "ACM EC, 2004",
+  "publication_year": 2004,
+  "source_url": "https://www.cs.cmu.edu/~arielpro/15896s15/docs/paper12a.pdf",
+  "human_review": "0/6",
+  "status": "partially formalized",
+  "results": "Theorem 4.1 and Lemma 2.2. Parts of Theorems 2.1, 2.3 and 4.2 and Lemma 2.4.",
+  "lean_sha256": "fe84f07bf252555ac0b9fa0eb007c8eded68fa5c7308d42920d99e283aa6f35c"
+}

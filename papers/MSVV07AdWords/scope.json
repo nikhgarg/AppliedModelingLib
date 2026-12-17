@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "MSVV07AdWords",
+  "title": "AdWords and Generalized Online Matching",
+  "authors": "Aranyak Mehta, Amin Saberi, Umesh Vazirani, and Vijay V. Vazirani",
+  "publication": "Journal of the ACM, 2007",
+  "publication_year": 2007,
+  "source_url": "https://people.eecs.berkeley.edu/~vazirani/pubs/adwords.pdf",
+  "human_review": "0/50",
+  "status": "formalized",
+  "results": "Theorems 8–9 and Lemmas 1–7.",
+  "lean_sha256": "96aa7e924cb26d67654548f127da36d8012846a0385564ce12cf8648bca77a03"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "NoothigattuEtAl2020PairwiseComparisons",
+  "title": "Axioms for Learning from Pairwise Comparisons",
+  "authors": "Ritesh Noothigattu, Dominik Peters, and Ariel D. Procaccia",
+  "publication": "NeurIPS, 2020",
+  "publication_year": 2020,
+  "source_url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/cdaa9b682e10c291d3bbadca4c96f5de-Abstract.html",
+  "human_review": "0/10",
+  "status": "formalized",
+  "results": "Theorems 3.2, 4.2, 5.3 and 6.3, Lemmas 2.1–2.4 and Claims A.1 and C.1.",
+  "lean_sha256": "699c85070b0d4ceec6dc7c652ee4de37cc192960960a0717cc93f7d0fd73b9dc"
+}

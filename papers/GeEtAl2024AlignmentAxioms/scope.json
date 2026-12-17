@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "GeEtAl2024AlignmentAxioms",
+  "title": "Axioms for AI Alignment from Human Feedback",
+  "authors": "Luise Ge, Daniel Halpern, Evi Micha, Ariel D. Procaccia, Itai Shapira, Yevgeniy Vorobeychik, and Junlin Wu",
+  "publication": "NeurIPS, 2024",
+  "publication_year": 2024,
+  "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/9328208f88ec69420031647e6ff97727-Abstract-Conference.html",
+  "human_review": "0/27",
+  "status": "formalized",
+  "results": "Theorems 3.1, 3.6–3.7, 4.3 and C.2–C.6 and Lemmas 3.2–3.5.",
+  "lean_sha256": "d7236b066c34fcb2974b220a90d13164674fba1e83fbc4da9f9457ccd9008750"
+}

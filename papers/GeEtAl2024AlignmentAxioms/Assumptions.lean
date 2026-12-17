@@ -1,0 +1,6 @@
+import GeEtAl2024AlignmentAxioms.MainTheorems
+
+
+namespace GeEtAl2024AlignmentAxioms
+
+end GeEtAl2024AlignmentAxioms

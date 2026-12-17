@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "Roth82StableMatching",
+  "title": "The Economics of Matching: Stability and Incentives",
+  "authors": "Alvin E. Roth",
+  "publication": "Mathematics of Operations Research, 1982",
+  "publication_year": 1982,
+  "source_url": "https://pubsonline.informs.org/doi/epdf/10.1287/moor.7.4.617",
+  "human_review": "0/10",
+  "status": "formalized",
+  "results": "Theorems 1–7, Lemmas 1–2 and Corollary 5.1.",
+  "lean_sha256": "581ca58a07c7abc287ec123bd03b52d96495d39c1e5e2de7a1ef5b3eaa27c841"
+}

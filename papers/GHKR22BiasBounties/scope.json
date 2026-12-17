@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "GHKR22BiasBounties",
+  "title": "An Algorithmic Framework for Bias Bounties",
+  "authors": "Ira Globus-Harris, Michael Kearns, and Aaron Roth",
+  "publication": "ACM FAccT, 2022",
+  "publication_year": 2022,
+  "source_url": "https://arxiv.org/abs/2201.10408v4",
+  "human_review": "0/15",
+  "status": "formalized",
+  "results": "Theorems 8–12, 14, 16, 20 and 23, Lemmas 15 and 21–22, Observation 4 and Remark 13.",
+  "lean_sha256": "853460bc95a9b09f76a556067ccb54fc361a62e58302fe0c483a7ce85c925f05"
+}

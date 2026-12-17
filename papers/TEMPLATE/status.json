@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "TEMPLATE",
+  "repository_visibility": "private_only",
+  "title": "Legacy paper template (do not copy)",
+  "authors": "Not a source paper",
+  "source_version": "Use scripts/paper_contribution.py new",
+  "build_target": "not applicable",
+  "status": "not started",
+  "main_caveat": "This reference directory is not a formalization target or audit result.",
+  "human_summary": "Start every contribution with scripts/paper_contribution.py; this directory only preserves reference layouts.",
+  "human_summary_review": {
+    "status": "human_written",
+    "note": "Maintainer-authored template warning."
+  },
+  "review_entrypoint": "papers/TEMPLATE/FINAL_VALIDATION_REPORT.md",
+  "human_review": {
+    "reviewed_rows": 0,
+    "total_rows": 0,
+    "stale_rows": 0,
+    "mismatch_rows": 0,
+    "source": "paper-local status.json review_surface; human entries come from dashboard logs"
+  },
+  "paper_interface": {
+    "path": "papers/TEMPLATE/PaperInterface.lean",
+    "line_count": 21,
+    "declaration_rows": 0,
+    "review_rows": 0,
+    "oversized": false,
+    "maintainability_issue": null
+  },
+  "artifacts": {
+    "readme": "papers/TEMPLATE/README.md",
+    "paper_interface": "papers/TEMPLATE/PaperInterface.lean",
+    "assumptions": "papers/TEMPLATE/Assumptions.lean",
+    "final_validation_report": "papers/TEMPLATE/FINAL_VALIDATION_REPORT.md",
+    "dependency_dag_tex": "papers/TEMPLATE/docs/DependencyDAG.tex",
+    "dependency_dag_pdf": "papers/TEMPLATE/docs/DependencyDAG.pdf",
+    "source_proof_fidelity": "papers/TEMPLATE/audit/source_proof_fidelity.json"
+  },
+  "review_surface": {
+    "source_file": "papers/TEMPLATE/PaperInterface.lean",
+    "assumption_source_file": "papers/TEMPLATE/Assumptions.lean",
+    "llm_statement_review": {
+      "lean_to_tex_file": "papers/TEMPLATE/audit/lean_to_tex_llm.json",
+      "match_judgment_file": "papers/TEMPLATE/audit/statement_match_llm.json",
+      "review_surface_audit_file": "papers/TEMPLATE/audit/review_surface_llm.json",
+      "paper_coverage_audit_file": "papers/TEMPLATE/audit/paper_coverage_llm.json",
+      "assumption_judgment_file": "papers/TEMPLATE/audit/assumption_match_llm.json",
+      "surface_audit_threshold": 30,
+      "surface_warning_threshold": 120,
+      "policy": "Translate each Lean statement with an LLM that has no paper context and require it to preserve every visible binder, hypothesis, domain condition, named predicate/wrapper application, equivalence direction, conclusion, and visible input. Have an independent semantic LLM judge compare that TeX/prose translation with the original full paper statement, not just the theorem label or phrase. A `matches` verdict requires equivalence of hypotheses, subparts, quantifiers, domains, constants, normalizations, signs, inequality directions, conclusions, and the semantics of every Lean premise. If a Lean premise is a named predicate or wrapper, the judge must inspect what that predicate means in the paper model; source-looking names are not evidence. Extra replay, certificate, process, bridge, source-row, or broad package assumptions must be judged `mismatch` or `uncertain` unless explicitly source-backed or derived from source primitives. Record the model/agent validator metadata and iterate on PaperInterface.lean until the full statement matches. If the dashboard has more than 30 rows, run a no-paper-context LLM audit that checks whether every row is paper-facing; at 120 or more rows, curate the surface before broad human review."
+    },
+    "llm_paper_coverage_review": {
+      "paper_coverage_audit_file": "papers/TEMPLATE/audit/paper_coverage_llm.json",
+      "policy": "Maintain a paper_statement_map.json inventory of source definitions, formulas, and named statements, then use a separate source-grounded LLM pass to judge whether each source item is semantically covered by one or more dashboard rows. Source-to-dashboard links do not count unless the linked rows also have current row-local statement-match judgments."
+    },
+    "llm_assumption_review": {
+      "assumption_judgment_file": "papers/TEMPLATE/audit/assumption_match_llm.json",
+      "policy": "Every paper-facing theorem premise not derived from prior Lean declarations must be declared in Assumptions.lean, listed in assumption_names, and judged by an independent LLM as a true paper/source model assumption rather than a proof assumption."
+    },
+    "source_proof_fidelity_review": {
+      "ledger_file": "papers/TEMPLATE/audit/source_proof_fidelity.json",
+      "policy": "Audit source proof steps by source locator and mathematical claim, not by Lean declaration name. Completed papers use ledger schema 2. Every defect records status_impact as formalized_note, formalized_with_caveat, or partially_formalized plus a semantic rationale. Minor repairs with an unchanged substantive endpoint are notes; formalized with caveat is reserved for a substantial central source-paper error with a fully proved corrected endpoint; weaker Lean targets and added non-source assumptions are partial."
+    },
+    "assumption_policy": "strict",
+    "assumption_names": [],
+    "include_names": [],
+    "slices": [
+      {
+        "id": "all",
+        "title": "All source-facing review rows",
+        "names": []
+      }
+    ],
+    "auxiliary_names": []
+  }
+}

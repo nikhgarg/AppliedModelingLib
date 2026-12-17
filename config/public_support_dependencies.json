@@ -1,0 +1,31 @@
+{
+  "FalahatgarEtAl2017MaxingRanking": {
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/AdaptiveBatchQuartileRounds.lean": "f1a273f372a15cef882300f510a803c61f5e07eb7e5195f48302dc4fdc6be542",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/BestArmDeterministic.lean": "0786e5431b28c5ccd1b4bf96ab7151b27213707ec33cb37c84c8d2017fdb0f8e",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/CanonicalFreshQuartileRounds.lean": "7eb47982d9940266ece300881cb7b97e57dae0f637de381d64793b3990a3a071",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/CoreDefinitions.lean": "78dfc83151d5f538e8bc9b3acbf6042b9f17ea77e8172e207a6e8aa0f611a25d",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/FixedBernoulliPolicy.lean": "60da1bf87823df293de5cd2e0149593d978822ee7c8236d7eb4db87372e6b591",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/FreshQuartileRounds.lean": "718193112092cc99a36ff543256500f62a3c0a46c6f24f0471800c9706f855ca",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/PaperInterface.lean": "57e4de39ed8a1270f074e9949101ddc2770c96c535a11e40091479691471f1ec",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileAccuracyBudget.lean": "a3947d055b8869ab8016281a34b92514e3eddfdfb70d33fafe6e72f137c84b1f",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileAllocation.lean": "21ac34fd42fc3d1a415000231ebbd756ebfb9e6001969c9f20858699af1da0c2",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileBatch.lean": "db966615b88b6f8b63d5e4c4d24d0bcb196f95a1e449ef01a1f5ac4f17a91502",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileBatchPolicy.lean": "f46efb0451506a81155bfb3be603f6c1f7a629f12c28ac8a82e713eb457b838a",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileBudgetRounds.lean": "4a663a416886162481904f368ba5ae45e15a24678b87bc9c1467a5d10f066612",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileDirectBudget.lean": "b5fec0bea56a10c2b5280e4e65c428afc10c95a6050da61311e6944047e8d60c",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileElimination.lean": "ccc6d20cdf11c18545a31b653f0cb56de43a4fc07b872fcb59f781434f1a29cd",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileFinalComposition.lean": "fe560b0ad99477c2ab0c867f99bbd915315f57d6183c9f8384fe03bd70165c0d",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileSequentialPolicy.lean": "ba6ce68d35a55ee58c90313ff197099345a40fed6f628ae1534d5ffac422a03c",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileSequentialSlots.lean": "e045e6b9505b7b4b6aeaab0efde24c0651ec756ea17e6025a134c468352a51b8",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileSequentialUniformFinal.lean": "725967c636016a924c2998375aa6109856262080ab2556ab4211441d55bf97be",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileSourceSchedule.lean": "d1ab95a380c33d25b9f6d03cc1dd43afd3fd122d0b92b5d51a3af8c36496f32c",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileSourceUniformFinal.lean": "46b4180995c08536c637a031e34a79e57a0a7a9fed3e15ed6116e2cfd9c1832b",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileTailSimplification.lean": "3ef237644dda0b42e8aa136675084aacb075972bf7caabe52cd4ada05294eb72",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileTermination.lean": "b9a1cf9ced004d207bb6f1025e14cd9e7b46dd76b01d5fa3a691a129f377183f",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileUniformFinal.lean": "82d95608def0f4acee487115a15bdda3877046797a16ef4d13c143502ba96bdb",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/UniformBatch.lean": "f7f7dab7c746f82cd5d1a8b399437c17e2c24ae8b829dcd389578aedf7855b65",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/UniformBatchPolicy.lean": "a331f51bb63cf78f565eef3c3b33efdd96e461d59344c9fcc57c5ee37092509d",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/UniformBudget.lean": "43e3b6dca8a1aa03b828b58a1aff63a03f8472ec813772bc882fac07f0add72a",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/UniformConcentration.lean": "29a3669db2c0ddf48e4b6a726adafc8ff38d440252582a72393e003af59043c6"
+  }
+}

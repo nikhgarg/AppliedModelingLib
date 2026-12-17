@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "GolzHaghtalabYang2025Distortion",
+  "title": "Distortion of AI Alignment: Does Preference Optimization Optimize for Preferences?",
+  "authors": "Paul Gölz, Nika Haghtalab, and Kunhe Yang",
+  "publication": "NeurIPS, 2025",
+  "publication_year": 2025,
+  "source_url": "https://arxiv.org/abs/2505.23749",
+  "human_review": "0/16",
+  "status": "formalized",
+  "results": "Theorems 2–3, 5–7, 9 and 12, Lemmas 1, 10–11 and 15, Corollaries 4 and 8, and Propositions 13–14.",
+  "lean_sha256": "c30785a72d7decac7b59bd8551901865c2c17d00e7c0d32e733428f8dba92d37"
+}

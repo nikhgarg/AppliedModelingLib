@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "FalahatgarEtAl2017MaxingRanking",
+  "title": "Maxing and Ranking with Few Assumptions",
+  "authors": "Moein Falahatgar, Yi Hao, Alon Orlitsky, Venkatadheeraj Pichapati, and Vaishakh Ravindrakumar",
+  "publication": "NeurIPS, 2017",
+  "publication_year": 2017,
+  "source_url": "https://proceedings.neurips.cc/paper/2017/hash/db98dc0dbafde48e8f74c0de001d35e4-Abstract.html",
+  "human_review": "0/23",
+  "status": "formalized",
+  "results": "Theorems 2 and 6–9, Lemmas 1, 3 and 5, and Remark 4. Supplementary Lemmas 10–21 and Theorem 22.",
+  "lean_sha256": "652fd518cbbf57616f8128201bf4191326ad658a9d26562aa9b8d4583ebaad3e"
+}

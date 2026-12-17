@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "GHW01DigitalGoods",
+  "title": "Competitive Auctions and Digital Goods",
+  "authors": "Andrew V. Goldberg, Jason D. Hartline, and Andrew Wright",
+  "publication": "SODA, 2001",
+  "publication_year": 2001,
+  "source_url": "https://www.cs.miami.edu/home/burt/learning/Csc597.052/docs/goldberg.pdf",
+  "human_review": "0/12",
+  "status": "formalized",
+  "results": "Theorems 4.1, 6.2, 7.1–7.2, 8.2, 9.1 and 9.3, Lemmas 6.1, 8.1 and 9.2, and Corollary 4.2.",
+  "lean_sha256": "b6424a53cfe35973b88de8c3e4144d58eda693d8c42945137d9780f0feba8214"
+}

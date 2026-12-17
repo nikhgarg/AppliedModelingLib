@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "KR21Monoculture",
+  "title": "Algorithmic Monoculture and Social Welfare",
+  "authors": "Jon Kleinberg and Manish Raghavan",
+  "publication": "PNAS, 2021",
+  "publication_year": 2021,
+  "source_url": "https://www.pnas.org/doi/10.1073/pnas.2018340118",
+  "human_review": "0/49",
+  "status": "formalized",
+  "results": "Theorems 1–9 and Lemmas 1–8.",
+  "lean_sha256": "60fef60eaf96f3f8d715c6463c23f61aeea70457f306cbd173aa8fb6f8be6b81"
+}

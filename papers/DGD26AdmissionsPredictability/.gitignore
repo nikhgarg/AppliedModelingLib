@@ -1,0 +1,12 @@
+*.pdf
+!docs/DependencyDAG.pdf
+!docs/HUMAN_REVIEW_PACKET.pdf
+!docs/LAP_VARIABILITY_CLEAN_PROOF.pdf
+source.pdf
+source.txt
+source_tex/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz

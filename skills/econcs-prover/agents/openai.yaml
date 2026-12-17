@@ -1,0 +1,4 @@
+interface:
+  display_name: "AppliedModelingLib Prover"
+  short_description: "Lean proof repair for AppliedModelingLib papers"
+  default_prompt: "Use $econcs-prover to repair this failing AppliedModelingLib theorem proof."

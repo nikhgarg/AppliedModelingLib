@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "EOS07GSP",
+  "title": "Internet Advertising and the Generalized Second-Price Auction",
+  "authors": "Benjamin Edelman, Michael Ostrovsky, and Michael Schwarz",
+  "publication": "American Economic Review, 2007",
+  "publication_year": 2007,
+  "source_url": "https://www.nber.org/papers/w11765",
+  "human_review": "0/13",
+  "status": "formalized",
+  "results": "Theorem 7, parts of Theorem 8, Lemmas 5–6 and Remarks 1–3 (NBER working paper numbering).",
+  "lean_sha256": "62a0d0198b9c4f5f0f4ac37306c96cd59d34e287731d0b0822f77fc4fc2de15b"
+}

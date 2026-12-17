@@ -1,0 +1,188 @@
+{
+  "artifacts": {
+    "assumptions": "papers/DSWG24DiscretizationBias/Assumptions.lean",
+    "dependency_dag_pdf": "papers/DSWG24DiscretizationBias/docs/DependencyDAG.pdf",
+    "dependency_dag_render_status": "DependencyDAG.tex and DependencyDAG.pdf were rebuilt and visually inspected on 2026-07-18 after the exact-endpoint closure.",
+    "dependency_dag_tex": "papers/DSWG24DiscretizationBias/docs/DependencyDAG.tex",
+    "final_validation_report": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+    "human_review_packet_pdf": "papers/DSWG24DiscretizationBias/docs/HUMAN_REVIEW_PACKET.pdf",
+    "human_review_packet_tex": "papers/DSWG24DiscretizationBias/docs/HUMAN_REVIEW_PACKET.tex",
+    "paper_interface": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+    "readme": "papers/DSWG24DiscretizationBias/README.md",
+    "source_text": "cited publication"
+  },
+  "authors": "Evan Dong, Aaron Schein, Yixin Wang, and Nikhil Garg",
+  "build_target": "lake build DSWG24DiscretizationBias",
+  "formalization_boundaries": [],
+  "human_review": {
+    "mismatch_rows": 0,
+    "reviewed_rows": 0,
+    "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
+    "stale_rows": 0,
+    "total_rows": 9,
+    "uncertain_rows": 0
+  },
+  "human_summary": "",
+  "id": "DSWG24DiscretizationBias",
+  "main_caveat": "The generic Pareto vocabulary route is excluded from selected theorem credit; the checked Theorem 2(iii) conclusions do not depend on that wrapper.",
+  "paper_interface": {
+    "declaration_rows": 64,
+    "line_count": 341,
+    "maintainability_issue": "The source-first interface now includes exact support-sensitive and dataset-dependent closeout endpoints in addition to the older continuous proof-support surface. A later refactor may split auxiliary proof support without changing the reviewed interface.",
+    "oversized": true,
+    "path": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+    "review_rows": 9
+  },
+  "repository_visibility": "public",
+  "review_entrypoint": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+  "review_surface": {
+    "assumption_names": [
+      "assumption_theorem1_no_information_case",
+      "assumption_theorem1_plurality_argmax_class",
+      "assumption_theorem1_perfect_classifier",
+      "assumption_theorem1_argmax_rule_measurable",
+      "assumption_theorem1_calibrated_classifier",
+      "assumption_theorem2_at_least_two_classes",
+      "assumption_theorem2_more_rows_than_classes",
+      "assumption_theorem2_positive_sample_count",
+      "assumption_theorem2_reference_nonnegative"
+    ],
+    "assumption_policy": "strict",
+    "assumption_source_file": "papers/DSWG24DiscretizationBias/Assumptions.lean",
+    "auxiliary_names": [
+      "isFirstArgmax",
+      "isTieBrokenArgmaxRule",
+      "isThompsonSamplingRule",
+      "isIndependentRule",
+      "isIndependentRandomizedRule",
+      "maximizesEquation1",
+      "posteriorSimplex",
+      "isArgmaxRule",
+      "tieBrokenArgmaxRule_isArgmaxRule",
+      "bayesOptimal",
+      "perfectClassifierOnSupport",
+      "calibrated",
+      "paretoOptimal",
+      "referenceSimplexAt",
+      "isAggregateFirstArgmax",
+      "sourcePNq",
+      "sourceSa",
+      "sourceSb",
+      "sourceSc",
+      "sourceSd",
+      "sourceSe",
+      "isFirstArgmax_unique",
+      "isFirstArgmax_aggregatePosterior_of_forall",
+      "theorem1ii_perfect_classifier_zero_bias_on_support",
+      "theorem1ii_perfect_classifier_zero_bias",
+      "theorem2iii_source_exists_positive_mass_policy_improvement",
+      "theorem2iii_source_non_argmax_not_expected_pareto",
+      "theorem2iii_source_pareto_optimal_agrees_argmax",
+      "theorem2iii_source_non_argmax_not_expected_weightedObjective_maximizer",
+      "theorem2iii_source_weighted_objective_maximizer_agrees_argmax",
+      "theorem2iii_source_randomized_augmented_endpoints",
+      "theorem2iii_source_dataset_reference_bridge",
+      "theorem2iii_source_dataset_weighted_bridge",
+      "theorem2iii_non_argmax_not_pareto",
+      "theorem2iii_weighted_objective_maximizer_agrees_argmax",
+      "theorem2iii_strict_disagreement_not_weighted_objective_maximizer"
+    ],
+    "include_names": [
+      "theorem1ii_perfect_classifier_zero_biasSpec",
+      "theorem2iii_randomized_non_argmax_not_paretoSpec",
+      "theorem2iii_randomized_weighted_objective_maximizer_agrees_argmaxSpec",
+      "nontrivial_reference_family_definitionSpec",
+      "theorem1i_no_information_biasSpec",
+      "theorem1iii_argmax_bias_le_maeSpec",
+      "theorem1iii_tight_binary_exampleSpec",
+      "theorem2i_joint_rule_existsSpec",
+      "theorem2ii_argmax_accuracy_maximizingSpec"
+    ],
+    "llm_assumption_review": {
+      "assumption_judgment_file": "papers/DSWG24DiscretizationBias/audit/assumption_match_llm.json"
+    },
+    "llm_paper_coverage_review": {
+      "defect_support_judgment_file": "papers/DSWG24DiscretizationBias/audit/defect_support_match_llm.json",
+      "paper_coverage_audit_file": "papers/DSWG24DiscretizationBias/audit/paper_coverage_llm.json",
+      "policy": "Inventory the source's continuous-classifier and discretization definitions, bias/fidelity/accuracy objectives, Theorem 1(i)-(iii), and Theorem 2(i)-(iii), including their displayed conditions and appendical repeated presentations. Formula fragments and proof partitions are reviewed only as support for the selected source surface, not counted as independent paper conclusions."
+    },
+    "llm_source_record_review": {
+      "policy": "Recursively inspect every source-facing classifier, decision rule, probability law, support premise, objective, and theorem endpoint. A supplied posterior, calibration, rule law, optimization certificate, or theorem-level input is conclusion-bearing proof debt unless Lean derives it from the source-shaped premises.",
+      "source_record_audit_file": "papers/DSWG24DiscretizationBias/audit/source_record_audit.json",
+      "source_record_judgment_file": "papers/DSWG24DiscretizationBias/audit/source_record_match_llm.json"
+    },
+    "llm_statement_review": {
+      "assumption_judgment_file": "papers/DSWG24DiscretizationBias/audit/assumption_match_llm.json",
+      "defect_support_judgment_file": "papers/DSWG24DiscretizationBias/audit/defect_support_match_llm.json",
+      "lean_to_tex_file": "papers/DSWG24DiscretizationBias/audit/lean_to_tex_llm.json",
+      "match_judgment_file": "papers/DSWG24DiscretizationBias/audit/statement_match_llm.json",
+      "paper_coverage_audit_file": "papers/DSWG24DiscretizationBias/audit/paper_coverage_llm.json",
+      "policy": "For every selected source claim, compare only its exact byte-pinned raw source-anchor bundle and Lean's expanded transparent `...Spec : Prop` target. The paired proof endpoint receives separate Lean-Meta proof credit; a name, paraphrase, wrapper, or prior aggregate receipt is not a semantic match. Review every retained paper-local prerequisite and every material library prerequisite before the dependent claim.",
+      "require_explicit_source_routes": true,
+      "required_prompt_version": "statement-match-v11-verbatim-source-anchor-lean-expanded-spec-claim-atoms-supporting-declarations-v4",
+      "review_surface_audit_file": "papers/DSWG24DiscretizationBias/audit/review_surface_llm.json",
+      "surface_audit_threshold": 30,
+      "surface_warning_threshold": 120
+    },
+    "proposition_spec_proofs": {
+      "nontrivial_reference_family_definitionSpec": "nontrivial_reference_family_definition",
+      "theorem1i_no_information_biasSpec": "theorem1i_no_information_bias",
+      "theorem1ii_perfect_classifier_zero_biasSpec": "theorem1ii_perfect_classifier_zero_bias",
+      "theorem1iii_argmax_bias_le_maeSpec": "theorem1iii_argmax_bias_le_mae",
+      "theorem1iii_tight_binary_exampleSpec": "theorem1iii_tight_binary_example",
+      "theorem2i_joint_rule_existsSpec": "theorem2i_joint_rule_exists",
+      "theorem2ii_argmax_accuracy_maximizingSpec": "theorem2ii_argmax_accuracy_maximizing",
+      "theorem2iii_randomized_non_argmax_not_paretoSpec": "theorem2iii_randomized_non_argmax_not_pareto",
+      "theorem2iii_randomized_weighted_objective_maximizer_agrees_argmaxSpec": "theorem2iii_randomized_weighted_objective_maximizer_agrees_argmax"
+    },
+    "require_source_spec_correspondence": true,
+    "require_v11_raw_source_spec_screening": true,
+    "semantic_model_review": {
+      "policy": "Review the finite and continuous classifier models against the pinned source. Record not-applicable only after inspecting feature and label carriers, joint/sample laws, support and conditioning conventions, posterior/calibration equations, expectation and normalization semantics, tie handling, and the exact theorem conclusions.",
+      "required_dimensions": [
+        "expanded_binders_and_domain",
+        "carrier_and_domain",
+        "probability_support_endpoints",
+        "joint_law_and_state_evolution",
+        "conditioning_and_calibration_semantics",
+        "expectation_definedness",
+        "null_cell_totalization_and_partition_scope",
+        "extended_rate_codomain"
+      ],
+      "schema": 2
+    },
+    "slices": [
+      {
+        "id": "additional_source_results",
+        "names": [
+          "theorem1ii_perfect_classifier_zero_biasSpec",
+          "theorem2iii_randomized_non_argmax_not_paretoSpec",
+          "theorem2iii_randomized_weighted_objective_maximizer_agrees_argmaxSpec",
+          "nontrivial_reference_family_definitionSpec",
+          "theorem1i_no_information_biasSpec",
+          "theorem1iii_argmax_bias_le_maeSpec",
+          "theorem1iii_tight_binary_exampleSpec"
+        ],
+        "title": "Additional source results"
+      },
+      {
+        "id": "additional_source_results",
+        "names": [
+          "theorem2i_joint_rule_existsSpec",
+          "theorem2ii_argmax_accuracy_maximizingSpec"
+        ],
+        "title": "Additional source results"
+      }
+    ],
+    "source_definition_names": [],
+    "source_file": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+    "source_proof_fidelity_review": {
+      "ledger_file": "papers/DSWG24DiscretizationBias/audit/source_proof_fidelity.json",
+      "policy": "No source-paper error or caveat is asserted. The former incomplete Lean endpoints are repaired in Lean with exact source-shaped specifications and semantic contracts. Stronger-premise fixed-reference or all-product-pair wrappers remain support only."
+    }
+  },
+  "schema": 1,
+  "source_version": "cited publication source record",
+  "status": "partially formalized",
+  "title": "Addressing Discretization-Induced Bias in Demographic Prediction"
+}

@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "description": "Display metadata consumed by scripts/sync_paper_status.py. Paper-local status.json files remain the source of truth for proof status, review counts, and human summaries.",
+  "publication_overrides": {
+    "DSWG24DiscretizationBias": {
+      "publication": "PNAS Nexus, 2025",
+      "year": 2025
+    },
+    "DGD26AdmissionsPredictability": {
+      "publication": "AAAI-26 published version, DOI 10.1609/aaai.v40i45.41179",
+      "year": 2026
+    },
+    "EOS07GSP": {
+      "publication": "American Economic Review, 2007",
+      "year": 2007
+    },
+    "GCG24UserItemFairness": {
+      "publication": "NeurIPS, 2024",
+      "year": 2024
+    },
+    "GGRS26CombattingGerrymanderingRCV": {
+      "publication": "Operations Research, 2026, DOI 10.1287/opre.2024.1167",
+      "year": 2026
+    },
+    "GGSG19TopThree": {
+      "publication": "HCOMP, 2019",
+      "year": 2019
+    },
+    "GHW01DigitalGoods": {
+      "publication": "SODA, 2001",
+      "year": 2001
+    },
+    "GJ18InformativeRatingSystems": {
+      "publication": "Manufacturing & Service Operations Management 23(3), 2020",
+      "year": 2020
+    },
+    "GJ19OptimalBinaryRatingSystems": {
+      "publication": "AISTATS / PMLR 89, 2019",
+      "year": 2019
+    },
+    "GKGMM19IterativeLocalVoting": {
+      "publication": "JAIR 64, 2019",
+      "year": 2019
+    },
+    "GN21DriverSurgePricing": {
+      "publication": "Management Science, 2022",
+      "year": 2022
+    },
+    "GS62CollegeAdmissions": {
+      "publication": "American Mathematical Monthly, 1962",
+      "year": 1962
+    },
+    "JGS23SupplySideRecommenderSystems": {
+      "publication": "NeurIPS, 2023",
+      "year": 2023
+    },
+    "KR21Monoculture": {
+      "publication": "PNAS, 2021",
+      "year": 2021
+    },
+    "LG21TestOptionalPolicies": {
+      "publication": "EAAMO, 2021",
+      "year": 2021
+    },
+    "LBG24SpatialUnderreporting": {
+      "publication": "Nature Computational Science, 2024",
+      "year": 2024
+    },
+    "LMMS04FairDivision": {
+      "publication": "ACM EC, 2004",
+      "year": 2004
+    },
+    "LOS02CombinatorialAuctions": {
+      "publication": "Journal of the ACM, 2002",
+      "year": 2002
+    },
+    "MBJG25ProducerFairness": {
+      "publication": "ICWSM, 2025",
+      "year": 2025
+    },
+    "MSVV07AdWords": {
+      "publication": "Journal of the ACM, 2007",
+      "year": 2007
+    },
+    "PKG25NoFreeLunch": {
+      "publication": "AAAI, 2025",
+      "year": 2025
+    },
+    "PRPKG24AccuracyDiversity": {
+      "publication": "The ACM Web Conference, 2024",
+      "year": 2024
+    },
+    "Roth82StableMatching": {
+      "publication": "Mathematics of Operations Research, 1982",
+      "year": 1982
+    },
+    "FreundSchapire1997Hedge": {
+      "publication": "Journal of Computer and System Sciences 55(1):119–139, 1997",
+      "year": 1997
+    },
+    "GHKR22BiasBounties": {
+      "publication": "ACM FAccT, 2022",
+      "year": 2022
+    },
+    "GeEtAl2024AlignmentAxioms": {
+      "publication": "NeurIPS, 2024",
+      "year": 2024
+    },
+    "NoothigattuEtAl2020PairwiseComparisons": {
+      "publication": "NeurIPS, 2020",
+      "year": 2020
+    },
+    "HT26EFXChores": {
+      "publication": "arXiv:2606.08872v2, 2026",
+      "year": 2026
+    },
+    "SeshadriUgander2020IIATesting": {
+      "publication": "ACM EC 2019; arXiv version (2020)",
+      "year": 2019
+    },
+    "FalahatgarEtAl2017MaxingRanking": {
+      "publication": "NeurIPS, 2017",
+      "year": 2017
+    },
+    "PG23MonocultureMatching": {
+      "publication": "NeurIPS, 2024",
+      "year": 2024
+    },
+    "MendelsonWhang1990PriorityPricing": {
+      "publication": "Operations Research 38(5), 1990",
+      "year": 1990
+    },
+    "PZMH20PerformativePrediction": {
+      "publication": "ICML, 2020",
+      "year": 2020
+    },
+    "LG24ServiceLevelAgreements": {
+      "publication": "ACM EC, 2024",
+      "year": 2024
+    },
+    "Naor1969QueueTolls": {
+      "publication": "Econometrica 37(1), 1969",
+      "year": 1969
+    },
+    "PG24NoisyMatchingMarkets": {
+      "publication": "ACM EC, 2024",
+      "year": 2024
+    },
+    "CGGG20SelectiveInformationAcquisition": {
+      "publication": "AAAI/ACM AIES, 2020",
+      "year": 2020
+    },
+    "GKP26LinearRepresentationHypothesis": {
+      "publication": "arXiv:2602.11246v1, 2026",
+      "year": 2026
+    },
+    "LBG22StrategicRanking": {
+      "publication": "AISTATS / PMLR 151, 2022",
+      "year": 2022
+    },
+    "GolzHaghtalabYang2025Distortion": {
+      "publication": "NeurIPS, 2025",
+      "year": 2025
+    }
+  },
+  "source_url_overrides": {
+    "DSWG24DiscretizationBias": "https://arxiv.org/pdf/2405.16762",
+    "DGD26AdmissionsPredictability": "https://arxiv.org/abs/2601.11513",
+    "EOS07GSP": "https://www.nber.org/papers/w11765",
+    "GCG24UserItemFairness": "https://openreview.net/pdf?id=ZOZjMs3JTs",
+    "GGRS26CombattingGerrymanderingRCV": "https://doi.org/10.1287/opre.2024.1167",
+    "GGSG19TopThree": "https://arxiv.org/pdf/1906.08160",
+    "GHW01DigitalGoods": "https://www.cs.miami.edu/home/burt/learning/Csc597.052/docs/goldberg.pdf",
+    "GJ18InformativeRatingSystems": "https://doi.org/10.1287/msom.2020.0921",
+    "GJ19OptimalBinaryRatingSystems": "https://proceedings.mlr.press/v89/garg19a/garg19a.pdf",
+    "GKGMM19IterativeLocalVoting": "https://www.jair.org/index.php/jair/article/view/11358",
+    "GN21DriverSurgePricing": "https://arxiv.org/pdf/1905.07544",
+    "GS62CollegeAdmissions": "https://www.jstor.org/stable/2312726",
+    "JGS23SupplySideRecommenderSystems": "https://arxiv.org/abs/2206.13489v3",
+    "KR21Monoculture": "https://www.pnas.org/doi/10.1073/pnas.2018340118",
+    "LG21TestOptionalPolicies": "https://arxiv.org/pdf/2107.08922",
+    "LBG24SpatialUnderreporting": "https://www.nature.com/articles/s43588-023-00572-6",
+    "LMMS04FairDivision": "https://www.cs.cmu.edu/~arielpro/15896s15/docs/paper12a.pdf",
+    "LOS02CombinatorialAuctions": "https://jmvidal.cse.sc.edu/library/lehmann02a.pdf",
+    "MBJG25ProducerFairness": "https://arxiv.org/pdf/2207.04369",
+    "MSVV07AdWords": "https://people.eecs.berkeley.edu/~vazirani/pubs/adwords.pdf",
+    "PKG25NoFreeLunch": "https://ojs.aaai.org/index.php/AAAI/article/view/33574",
+    "PRPKG24AccuracyDiversity": "https://arxiv.org/abs/2307.15142",
+    "Roth82StableMatching": "https://pubsonline.informs.org/doi/epdf/10.1287/moor.7.4.617",
+    "FreundSchapire1997Hedge": "https://doi.org/10.1006/jcss.1997.1504",
+    "GHKR22BiasBounties": "https://arxiv.org/abs/2201.10408v4",
+    "GeEtAl2024AlignmentAxioms": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/9328208f88ec69420031647e6ff97727-Abstract-Conference.html",
+    "NoothigattuEtAl2020PairwiseComparisons": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/cdaa9b682e10c291d3bbadca4c96f5de-Abstract.html",
+    "HT26EFXChores": "https://arxiv.org/abs/2606.08872v2",
+    "SeshadriUgander2020IIATesting": "https://arxiv.org/abs/2001.07042v1",
+    "FalahatgarEtAl2017MaxingRanking": "https://proceedings.neurips.cc/paper/2017/hash/db98dc0dbafde48e8f74c0de001d35e4-Abstract.html",
+    "PG23MonocultureMatching": "https://papers.nips.cc/paper_files/paper/2024/hash/95249d42f559a0cfaf282fdf26fe2e69-Abstract-Conference.html",
+    "MendelsonWhang1990PriorityPricing": "https://pubsonline.informs.org/doi/10.1287/opre.38.5.870",
+    "PZMH20PerformativePrediction": "https://proceedings.mlr.press/v119/perdomo20a.html",
+    "LG24ServiceLevelAgreements": "https://arxiv.org/abs/2410.14825",
+    "Naor1969QueueTolls": "https://www.jstor.org/stable/1909200",
+    "PG24NoisyMatchingMarkets": "https://arxiv.org/abs/2402.16771",
+    "CGGG20SelectiveInformationAcquisition": "https://arxiv.org/abs/1911.02715v3",
+    "GKP26LinearRepresentationHypothesis": "https://arxiv.org/abs/2602.11246v1",
+    "LBG22StrategicRanking": "https://proceedings.mlr.press/v151/liu22b.html",
+    "GolzHaghtalabYang2025Distortion": "https://arxiv.org/abs/2505.23749"
+  },
+  "readme_title_overrides": {
+    "MSVV07AdWords": "MSVV07 AdWords"
+  },
+  "library_components": [
+    {
+      "title": "Foundations: mathematics and discrete structures",
+      "paths": [
+        "AppliedModelingLib/Foundations/Math.lean",
+        "AppliedModelingLib/Foundations/Math",
+        "AppliedModelingLib/Foundations/Graph.lean",
+        "AppliedModelingLib/Foundations/Graph",
+        "AppliedModelingLib/Foundations/Combinatorics.lean",
+        "AppliedModelingLib/Foundations/Combinatorics",
+        "AppliedModelingLib/Foundations/Computation.lean",
+        "AppliedModelingLib/Foundations/Computation"
+      ],
+      "examples": "Fixed-point theorems; convexity and finite-dimensional geometry; graphs, combinatorics, and counting; asymptotic analysis; Boolean circuits.",
+      "papers": [
+        "DSWG24DiscretizationBias",
+        "LMMS04FairDivision",
+        "GN21DriverSurgePricing",
+        "LG21TestOptionalPolicies",
+        "GKGMM19IterativeLocalVoting",
+        "KR21Monoculture"
+      ]
+    },
+    {
+      "title": "Foundations: probability and stochastic processes",
+      "paths": [
+        "AppliedModelingLib/Foundations/Probability.lean",
+        "AppliedModelingLib/Foundations/Probability"
+      ],
+      "examples": "Concentration and large deviations; coupling and Wasserstein distance; conditional laws and Bayesian updating; order statistics; Markov chains, martingales, Poisson and renewal processes.",
+      "papers": [
+        "DSWG24DiscretizationBias",
+        "MBJG25ProducerFairness",
+        "LMMS04FairDivision",
+        "GN21DriverSurgePricing",
+        "LG21TestOptionalPolicies",
+        "LBG24SpatialUnderreporting",
+        "GGSG19TopThree",
+        "GJ18InformativeRatingSystems",
+        "GJ19OptimalBinaryRatingSystems",
+        "GKGMM19IterativeLocalVoting",
+        "KR21Monoculture"
+      ]
+    },
+    {
+      "title": "Foundations: optimization",
+      "paths": [
+        "AppliedModelingLib/Foundations/Optimization.lean",
+        "AppliedModelingLib/Foundations/Optimization"
+      ],
+      "examples": "Convex optimization and duality; gradient, subgradient, and mirror descent; stochastic optimization; proximal maps and projections; argmax stability and envelope theorems.",
+      "papers": [
+        "DSWG24DiscretizationBias",
+        "MSVV07AdWords",
+        "GN21DriverSurgePricing",
+        "LG21TestOptionalPolicies",
+        "LMMS04FairDivision",
+        "GKGMM19IterativeLocalVoting",
+        "KR21Monoculture",
+        "LOS02CombinatorialAuctions"
+      ]
+    },
+    {
+      "title": "AI and applications",
+      "paths": [
+        "AppliedModelingLib/Applications.lean",
+        "AppliedModelingLib/Applications",
+        "AppliedModelingLib/Privacy.lean",
+        "AppliedModelingLib/Privacy",
+        "AppliedModelingLib/Alignment.lean",
+        "AppliedModelingLib/Alignment"
+      ],
+      "examples": "Alignment axioms and welfare; differential privacy and composition; algorithmic fairness; admissions policies; rating systems; recommender systems and producer/user fairness.",
+      "papers": [
+        "MBJG25ProducerFairness",
+        "GJ18InformativeRatingSystems",
+        "GJ19OptimalBinaryRatingSystems",
+        "GCG24UserItemFairness"
+      ]
+    },
+    {
+      "title": "Learning and statistics",
+      "paths": [
+        "AppliedModelingLib/Learning.lean",
+        "AppliedModelingLib/Learning"
+      ],
+      "examples": "Generalization and sample complexity; calibration, multiaccuracy, and omniprediction; online learning and regret; bandits; reinforcement learning; preference learning and human feedback."
+    },
+    {
+      "title": "Algorithms and complexity",
+      "paths": [
+        "AppliedModelingLib/Algorithms.lean",
+        "AppliedModelingLib/Algorithms"
+      ],
+      "examples": "Online allocation and advertising; competitive analysis and regret reductions; primal-dual approximation arguments; computational complexity, reductions, and neural-network verification.",
+      "papers": [
+        "MSVV07AdWords",
+        "MBJG25ProducerFairness"
+      ]
+    },
+    {
+      "title": "Game theory",
+      "paths": [
+        "AppliedModelingLib/GameTheory.lean",
+        "AppliedModelingLib/GameTheory"
+      ],
+      "examples": "Best responses and Nash equilibrium; preference games; threshold strategies; multitask incentives; performative prediction and strategic responses."
+    },
+    {
+      "title": "Markets and matching",
+      "paths": [
+        "AppliedModelingLib/Markets.lean",
+        "AppliedModelingLib/Markets"
+      ],
+      "examples": "Stable and many-to-one matching; deferred acceptance and proposer optimality; continuum markets and admission cutoffs; manipulation and blocking; public decisions.",
+      "papers": [
+        "GS62CollegeAdmissions",
+        "Roth82StableMatching",
+        "DGD26AdmissionsPredictability",
+        "LG21TestOptionalPolicies"
+      ]
+    },
+    {
+      "title": "Mechanism design and auctions",
+      "paths": [
+        "AppliedModelingLib/MechanismDesign.lean",
+        "AppliedModelingLib/MechanismDesign"
+      ],
+      "examples": "Incentive compatibility, truthfulness, and payments; VCG and generalized second-price auctions; position, digital-goods, and combinatorial auctions; welfare and revenue.",
+      "papers": [
+        "GHW01DigitalGoods",
+        "LOS02CombinatorialAuctions"
+      ]
+    },
+    {
+      "title": "Social choice and fair division",
+      "paths": [
+        "AppliedModelingLib/SocialChoice.lean",
+        "AppliedModelingLib/SocialChoice"
+      ],
+      "examples": "Preference rankings and aggregation; ranked-choice voting and proportionality; indivisible goods and chores; bounded envy and envy freeness up to any item (EFX); Pareto efficiency.",
+      "papers": [
+        "LMMS04FairDivision",
+        "GGSG19TopThree",
+        "GKGMM19IterativeLocalVoting",
+        "KR21Monoculture"
+      ]
+    },
+    {
+      "title": "Queueing",
+      "paths": [
+        "AppliedModelingLib/Queueing.lean",
+        "AppliedModelingLib/Queueing"
+      ],
+      "examples": "Single-server and many-server queues; priority service and processor sharing; waiting times, workloads, and stationary distributions; heavy-traffic limits; congestion externalities and pricing."
+    }
+  ],
+  "preserve_partial_status": [
+    "GKP26LinearRepresentationHypothesis",
+    "LMMS04FairDivision",
+    "LOS02CombinatorialAuctions"
+  ],
+  "public_summary_overrides": {
+    "GJ19OptimalBinaryRatingSystems": "",
+    "GKGMM19IterativeLocalVoting": "Theorem 3 is proved as a constrained alternative in general and as the original statement under the explicit full-space condition.",
+    "GGSG19TopThree": "",
+    "GJ18InformativeRatingSystems": "",
+    "LG21TestOptionalPolicies": "Formalization gap: Theorem 3.1 assumes stability against profitable group entry; voluntary Lemma 4.1 assumes maximal participation. Deriving these refinements from the paper’s equilibrium definition remains unproved.",
+    "GN21DriverSurgePricing": "",
+    "PG23MonocultureMatching": "",
+    "LBG24SpatialUnderreporting": "",
+    "PRPKG24AccuracyDiversity": "",
+    "LG24ServiceLevelAgreements": "",
+    "GCG24UserItemFairness": "",
+    "PKG25NoFreeLunch": "",
+    "DSWG24DiscretizationBias": "",
+    "MBJG25ProducerFairness": "",
+    "DGD26AdmissionsPredictability": "",
+    "GGRS26CombattingGerrymanderingRCV": "",
+    "PG24NoisyMatchingMarkets": "Appendix polynomial-rate results use the documented lower-tail correction and finite-second-moment condition.",
+    "CGGG20SelectiveInformationAcquisition": "",
+    "GKP26LinearRepresentationHypothesis": "Theorem 3, Corollary 8, Theorem 12, and Corollary 13 use the cited Alon rank theorem as an external assumption.",
+    "LBG22StrategicRanking": "Proposition 3.1’s cutoff monotonicity and Proposition B.2’s optimum use the additional regularity conditions stated in the report."
+  }
+}

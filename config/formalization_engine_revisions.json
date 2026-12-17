@@ -1,0 +1,1133 @@
+{
+  "boundary": "tracked-formalization-engine-production-sources-v1",
+  "independent_registration_start_sequence": 56,
+  "revisions": [
+    {
+      "engine_tree_sha256": "eab10d81bc3749ad3f9d75a2f896bf7a7eb5c1d43828b22c71646279bbd81a6f",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Prospective engine-revision guard adoption; existing paper evidence is not rewritten or reopened.",
+      "relation_to_previous": "bootstrap",
+      "sequence": 1,
+      "verification": [
+        "exact candidate production-source inventory (77 files)",
+        "canonical structured review-protocol projection parity"
+      ]
+    },
+    {
+      "engine_tree_sha256": "d25298450b230694e45f7648d417aa3f5aba1b078f6a24a64718d6ffdad36af9",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "eab10d81bc3749ad3f9d75a2f896bf7a7eb5c1d43828b22c71646279bbd81a6f",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Add a trusted, paper-scoped contributor workflow without reopening existing paper evidence.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 2,
+      "verification": [
+        "focused contributor, CI, target-registration, aggregate-projection, and engine-guard suites",
+        "Ruff, Python compile, YAML parse, exact diff checks, and Lean import-graph smokes"
+      ]
+    },
+    {
+      "engine_tree_sha256": "8cac092ae0158a7a152c679a9aa781aa7a6a2be8349de8d65e84e6c9c1846219",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "d25298450b230694e45f7648d417aa3f5aba1b078f6a24a64718d6ffdad36af9",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Register review-compatible closeout reuse, Lean-graph dependency handling, and evidence-integrity repairs without changing the formalization review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 3,
+      "verification": [
+        "2,486-test integration run completed with no production assertion failures; the five test-only stale API calls it identified were repaired and pass focused reruns.",
+        "Focused evidence, conclusion-provenance, semantic-rebind, auxiliary-routing, source-digest, selected-revalidation, and manifest-recovery regression suites pass.",
+        "Ruff, Python byte-compilation, exact diff checks, LG24 paper build, Probability root build, and canonical LG24 evidence-integrity checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "3e4ea55572dc3305e54cbb720fb03fffee96553dc8b19f9ff5df67c1d4da89df",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "8cac092ae0158a7a152c679a9aa781aa7a6a2be8349de8d65e84e6c9c1846219",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Register review-compatible public-release preflight, complete-tree artifact hygiene, and trusted tooling pinning without changing formalization review obligations or reopening paper evidence.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 4,
+      "verification": [
+        "103 focused public-release guard, artifact-policy, and isolated-contributor tests pass.",
+        "Ruff, Python byte-compilation, and exact diff checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "295ef7ba5d5687673d0de50b130e7a9dbcc06daaa9d4ae8fd2bacf3bd91a47ea",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "3e4ea55572dc3305e54cbb720fb03fffee96553dc8b19f9ff5df67c1d4da89df",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Make source-record identity failures actionable and stage fresh Lean overlays in the ignored worktree build area with hard-linked unchanged artifacts to avoid shared tmpfs quota failures and repeated staging cost.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 5,
+      "verification": [
+        "Focused identity-only, source-record fingerprint, and worktree-local staging-root/hardlink regression tests pass; Ruff and Python compilation pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "267090d1a2bc9950e0e43ddcebee20fe7c448805472d6ea332a028065307f5f6",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "295ef7ba5d5687673d0de50b130e7a9dbcc06daaa9d4ae8fd2bacf3bd91a47ea",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Register review-compatible closeout ordering, structural evidence replay, current semantic rebind, and contributor-entrypoint repairs without changing source-fidelity review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 6,
+      "verification": [
+        "337 focused engine, closeout planner, source-record, semantic-rebind, contributor, runner, protocol, and scaffold regressions pass.",
+        "Python byte-compilation and exact diff checks pass; no paper audit or Lean build is claimed by this engine transition."
+      ]
+    },
+    {
+      "engine_tree_sha256": "dea4f337dc21f8c0d81acf77a1b082ec8c675bc9c33c8b74ac6c52912d1b21a3",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "267090d1a2bc9950e0e43ddcebee20fe7c448805472d6ea332a028065307f5f6",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Expose stale raw identity, align replay preflight with evidence gate, and make raw-reissue recovery lock-aware without changing semantic obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 7,
+      "verification": [
+        "Focused source-record identity, planner replay, raw lock recovery, and full closeout-planner regression tests passed."
+      ]
+    },
+    {
+      "engine_tree_sha256": "89e860a395bad216f3260256fffa4668ad3e27e6e6e49dc45cacad1be4059ed3",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "dea4f337dc21f8c0d81acf77a1b082ec8c675bc9c33c8b74ac6c52912d1b21a3",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Serialize closeout raw-reissue recovery and defer busy authenticated overlays without changing formalization review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 8,
+      "verification": [
+        "141 focused closeout-reuse, semantic-rebind, authenticated-overlay, and manual-complement regression tests pass.",
+        "Python byte-compilation, targeted Ruff checks, and exact diff checks pass; no paper audit or Lean build is claimed by this engine transition."
+      ]
+    },
+    {
+      "engine_tree_sha256": "1d462c0f9cdbe0ffa1ad1096da2264499425c2079c786d93a6bbd39fd695e6af",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "89e860a395bad216f3260256fffa4668ad3e27e6e6e49dc45cacad1be4059ed3",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Align deterministic closeout preflight with strict document and evidence gates, classify receipt-publication recovery structurally, and normalize ignored resume-cache coordinates without changing formalization review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 9,
+      "verification": [
+        "171 focused closeout document, planner, raw identity, manifest-resume, contribution, strict closeout, and corrected-scope regressions pass.",
+        "Ruff, Python byte-compilation, exact diff checks, and a live PRPKG24 semantic-only raw-preflight route pass; fresh-raw producer identity is unchanged."
+      ]
+    },
+    {
+      "engine_tree_sha256": "ef3333bd15f6edee9a397e9e32d686b0d5bc66865298148aab0f6df2902e8785",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "1d462c0f9cdbe0ffa1ad1096da2264499425c2079c786d93a6bbd39fd695e6af",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Separate optional v11 migration scheduling from legacy-v10 semantic evidence, share only exact in-process successful compact revalidation receipts, and expose source-record scan phase diagnostics.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 10,
+      "verification": [
+        "Focused protocol, transition, trust-ledger, engine-revision, manifest-revalidation, and source-record-lock tests pass.",
+        "Ruff, Python compilation, protocol validation, and diff checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "5de5d2e77b65a3db118a6ec23854d7a8c794e0014320b0701f9a7507b8d7b84b",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "ef3333bd15f6edee9a397e9e32d686b0d5bc66865298148aab0f6df2902e8785",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Expose exact persisted-root revalidation batch progress through the existing source-record lease without changing audit evidence or source obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 11,
+      "verification": [
+        "Focused prior-manifest-reuse and source-record-lock tests pass; Ruff, Python compilation, and diff checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "64ebad5266ab3b99b69bfec5d9edf13b3b331da63ded180a0f7fc2f8af949543",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "5de5d2e77b65a3db118a6ec23854d7a8c794e0014320b0701f9a7507b8d7b84b",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Enforce a registered engine wave and lease-bound durable raw-reissue operations without changing semantic audit obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 12,
+      "verification": [
+        "Focused closeout planner, engine-wave, source-record-lock, and receipt-neutrality regression suites pass.",
+        "Ruff, Python byte-compilation, exact diff checks, and raw-producer identity comparison pass; no paper audit or Lean build is claimed."
+      ]
+    },
+    {
+      "engine_tree_sha256": "512ef524fef6b275e53770533aacd48712a7248f8c6bd7a2858df621417ad066",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "64ebad5266ab3b99b69bfec5d9edf13b3b331da63ded180a0f7fc2f8af949543",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Harden raw-reissue recovery, lease-time input checks, and exact wave identity without changing semantic audit obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 13,
+      "verification": [
+        "Focused closeout planner, engine-wave, source-record-audit, and receipt-neutrality regression suites pass.",
+        "Ruff, Python byte-compilation, exact diff checks, and raw-producer identity comparison pass; no paper audit or Lean build is claimed."
+      ]
+    },
+    {
+      "engine_tree_sha256": "758087fb392ddd79e2dc5564c1dc19d6c7405b26777902ec17c3cc503a9b4ac8",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "512ef524fef6b275e53770533aacd48712a7248f8c6bd7a2858df621417ad066",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Repair transparent-Spec source-position comparison with Lean-owned definition-value telescopes while retaining the paired theorem terminal conclusion, full manifest, and proof closure as the semantic authority.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 14,
+      "verification": [
+        "Focused transparent-Spec parser, positional-route, result-path terminal, producer-identity, and Lean manifest regressions pass.",
+        "PRPKG24 PaperInterface compile, Python byte-compilation, and exact diff checks pass; non-opt-in producer identities remain byte-compatible only for the audited predecessor pair."
+      ]
+    },
+    {
+      "engine_tree_sha256": "bb11272b5aa22a6ec75ba866bbeed260c910572de07ff7833ae967df8b7b2360",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "758087fb392ddd79e2dc5564c1dc19d6c7405b26777902ec17c3cc503a9b4ac8",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Classify byte-pinned Lean import-closure source drift as a structured stale source identity so the closeout planner can require one fresh raw receipt.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 15,
+      "verification": [
+        "Focused fast source-record identity and closeout-planner stale-routing regressions pass.",
+        "Ruff, Python byte-compilation, and exact diff checks pass; this transition changes no paper evidence or source-model obligation."
+      ]
+    },
+    {
+      "engine_tree_sha256": "cfa504fd80a4535e12b09f7ffdaba4fd8b7f4d9bf5c6f3189673c587cf80a2da",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "bb11272b5aa22a6ec75ba866bbeed260c910572de07ff7833ae967df8b7b2360",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Register fail-closed standard-term provenance and exact raw-to-dashboard manifest reuse without changing existing formalization review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 16,
+      "verification": [
+        "Focused source-coverage, standard-term, raw manifest resume, source-record, closeout planner, contribution, and receipt-neutrality regression suites pass.",
+        "Ruff, Python byte-compilation, and exact diff checks pass; the standard-term route is opt-in and existing paper evidence is not rewritten or reopened."
+      ]
+    },
+    {
+      "engine_tree_sha256": "6f3de81c771ce9874e31111a5ded0aa4745c7c10f1eb2e09c44b88f368bcd7ef",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "cfa504fd80a4535e12b09f7ffdaba4fd8b7f4d9bf5c6f3189673c587cf80a2da",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Repair source-vocabulary direct-route provenance with separately authenticated broad-binding and one-route selectors, preserve historic non-feature raw reuse, report semantic rebind debt accurately, and remove duplicate closeout cache and failure-path work without changing review obligations.",
+      "raw_producer_compatibility": {
+        "invariant": "same-nonproducer-source-record-fingerprint-v1",
+        "predecessor_raw_producer_code_identity_sets": [
+          [
+            {
+              "path": "scripts/lean_signature_manifest_helper.lean",
+              "sha256": "0798da76480e5103dcadecf84bf0e61a7ee1f6e51977314b417f5a966e0c8c1f",
+              "status": "present"
+            },
+            {
+              "path": "skills/econcs-formalizer/scripts/source_record_audit.py#fresh-raw-generation",
+              "sha256": "9996f93ee6b954f1bdf3446a35f219ab6a034aa5295475e3e37451b93411afca",
+              "status": "present"
+            }
+          ],
+          [
+            {
+              "path": "scripts/lean_signature_manifest_helper.lean",
+              "sha256": "08e88deac62b6b3f2f240290693e288515a9119ea2632efe326a1d25daa11dbb",
+              "status": "present"
+            },
+            {
+              "path": "skills/econcs-formalizer/scripts/source_record_audit.py#fresh-raw-generation",
+              "sha256": "398d6f98764733ef54dd5c7494af956634480bfc74367031ce955c5219148179",
+              "status": "present"
+            }
+          ]
+        ],
+        "schema": 1,
+        "successor_raw_producer_code_identities": [
+          {
+            "path": "scripts/lean_signature_manifest_helper.lean",
+            "sha256": "08e88deac62b6b3f2f240290693e288515a9119ea2632efe326a1d25daa11dbb",
+            "status": "present"
+          },
+          {
+            "path": "skills/econcs-formalizer/scripts/source_record_audit.py#fresh-raw-generation",
+            "sha256": "2e02be9615ffc72352f593f653af46d93d0fc60988d023c5e385b30ac26244d0",
+            "status": "present"
+          }
+        ]
+      },
+      "relation_to_previous": "review_compatible",
+      "sequence": 17,
+      "verification": [
+        "Focused source-record association, vocabulary-selection, target-disposition, semantic-rebind, planner-cache, and closeout-worker regressions pass.",
+        "Ruff, Python byte-compilation, exact diff checks, and raw-producer feature-identity compatibility checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "04cebfb5da3586bd4a777b120e0563aab33ea03c5b3ea2dfb8500359e3fec508",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "6f3de81c771ce9874e31111a5ded0aa4745c7c10f1eb2e09c44b88f368bcd7ef",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Harden strict source-record evidence runtimes: factory-issued opaque identity contexts, transaction-bound manual-complement materialization, and fail-closed canonical direct/package/top-level module identity.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 18,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_direct_cli_module_identity scripts.tests.test_audit_evidence_identity_runtime scripts.tests.test_audit_evidence_run_context scripts.tests.test_source_record_authenticated_overlay_union scripts.tests.test_source_record_semantic_rebind scripts.tests.test_source_record_component_projection scripts.tests.test_source_record_manual_complement (143 passed)",
+        "ruff check and python3 -m py_compile on changed production audit scripts and focused tests",
+        "GCG24UserItemFairness evidence-integrity gate: 0 errors; governance warnings only"
+      ]
+    },
+    {
+      "engine_tree_sha256": "459db9812eb7ed2df0dca6778ed1cc5963d274e775b4e1145342f4ee28cfad1d",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "04cebfb5da3586bd4a777b120e0563aab33ea03c5b3ea2dfb8500359e3fec508",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Register the historical manifest recovery and validated manifest-store payload bridge so the current closeout runtime remains explicitly attested without reopening paper evidence.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 19,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_authenticated_manifest_store scripts.tests.test_historical_manifest_store_recovery",
+        "python3 -m py_compile scripts/authenticated_manifest_store.py scripts/historical_manifest_store_recovery.py"
+      ]
+    },
+    {
+      "engine_tree_sha256": "871b698b7114b3eea6c8a80421af0f25f64a844c28703f08ed79531008e14394",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "459db9812eb7ed2df0dca6778ed1cc5963d274e775b4e1145342f4ee28cfad1d",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "The dashboard declaration parser now distinguishes declaration assignments from inner Lean let bindings and binds resume records to exact source-file bytes; this is a fail-closed cache-correctness repair with no change to the review protocol.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 20,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_manifest_resume_cache scripts.tests.test_review_dashboard_surface_selection",
+        "python3 -m py_compile scripts/review_dashboard.py"
+      ]
+    },
+    {
+      "engine_tree_sha256": "bf243aca2ebf1e28f1024b82402c3d775d7bc965ee18be3ae32c38558fce33dc",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "871b698b7114b3eea6c8a80421af0f25f64a844c28703f08ed79531008e14394",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Restore declared Python 3.10 support for TOML-reading release, status, contribution, target-registration, and audit entrypoints without changing formalization review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 21,
+      "verification": [
+        "203 focused contribution, public-release guard, status projection, CI workflow, target-registration, TOML compatibility, and project-config tests pass.",
+        "Actionlint, Python byte-compilation, exact diff checks, the live contribution doctor, the isolated missing-parser diagnostic, and the live aggregate-only status check pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "89958827bf67075bd08949c10112b2b8d259ad0bc27486ac9ea89a15e442f43f",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "bf243aca2ebf1e28f1024b82402c3d775d7bc965ee18be3ae32c38558fce33dc",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Restore Python 3.10 parsing for elaborated Type-witness judgment keys while preserving their null-delimited identities and all formalization review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 22,
+      "verification": [
+        "Python 3.10 grammar and null-delimited elaborated-witness identity regressions pass.",
+        "Python 3.10 byte-compilation, source-record CLI startup, GS62 identity-only execution, and focused Type-valued certificate result regressions pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "1198a3b56e9108db9a4255c29541a7783f6885486be5f79c7505816a5fa4d37c",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "89958827bf67075bd08949c10112b2b8d259ad0bc27486ac9ea89a15e442f43f",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Permit retained partial papers to keep their legacy AuditInterface review routes while preserving canonical PaperInterface enforcement for every closeout status.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 23,
+      "verification": [
+        "Partial-route positive and formalized-route negative regressions pass.",
+        "The complete sync-paper-status test module and live aggregate status check pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "66ae682c292f60ced0eb22ac96f1dc4d98bf26584fe0945d36659fbfb6df7ce0",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "1198a3b56e9108db9a4255c29541a7783f6885486be5f79c7505816a5fa4d37c",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Preserve explicit AuditInterface navigation for grandfathered partial-paper routes while keeping every closeout-status review surface canonical.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 24,
+      "verification": [
+        "Partial-paper README routing and formalized-route rejection regressions pass.",
+        "The complete sync-paper-status test module and live aggregate status check pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "aa0a421e3d0d75fc3ceea91a76c307d01be94ae558bec32a4e7e1bf20b1a3ea0",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "66ae682c292f60ced0eb22ac96f1dc4d98bf26584fe0945d36659fbfb6df7ce0",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Preserve public structural source-byte omission and optional review destinations without weakening provenance validation.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 25,
+      "verification": [
+        "focused public-release guard regressions",
+        "source-atom structural-checkout regressions",
+        "Python 3.10 CLI smoke"
+      ]
+    },
+    {
+      "engine_tree_sha256": "20a463fb474bdd06bbdb490e4aa0e43a0b4da40bf667f4b0036099bb66a0b724",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "aa0a421e3d0d75fc3ceea91a76c307d01be94ae558bec32a4e7e1bf20b1a3ea0",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Keep public structural audits non-certifying when pinned source bytes are omitted, including scope-exclusion evidence, without weakening strict source review.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 26,
+      "verification": [
+        "60 focused Python 3.10 structural-source and quote-binding regressions pass",
+        "KR21 public-candidate structural smoke removes only 11 missing-byte errors",
+        "strict-mode missing-source failures and malformed-evidence regressions pass"
+      ]
+    },
+    {
+      "engine_tree_sha256": "b0b537d9ef44f54ca312964cf72544b7b9239323c6b974033ebfc18cbb2019f2",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "20a463fb474bdd06bbdb490e4aa0e43a0b4da40bf667f4b0036099bb66a0b724",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Keep trusted public status regeneration isolated while making private sibling imports explicit and candidate-shadow resistant.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 27,
+      "verification": [
+        "45 Python 3.10 public-release guard regressions pass",
+        "exact synthetic public candidate preflight reaches only the eight known artifact-policy blockers"
+      ]
+    },
+    {
+      "engine_tree_sha256": "b878cada93be667eb1925d91d0d331f2c9871cf36c315ae4ab5d09d9d3b2dbd7",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "b0b537d9ef44f54ca312964cf72544b7b9239323c6b974033ebfc18cbb2019f2",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Added canonical final-closure receipts, archive-derived private source surfaces, direct source-row review compatibility, and structural public-source validation that cannot stale private evidence.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 28,
+      "verification": [
+        "Focused audit, receipt, archive-surface, release-guard, status-sync, and structural-missing-source regression tests passed."
+      ]
+    },
+    {
+      "engine_tree_sha256": "8f427630d94925d96660dfe32653c3d20cfd1f50ed5d5382e5086b5eda0111c4",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "b878cada93be667eb1925d91d0d331f2c9871cf36c315ae4ab5d09d9d3b2dbd7",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Recognize only Lean-generated leading implicit Type/Sort parameters omitted from a declaration-local source presentation, while preserving fail-closed checks for every instance, assumption, and implicit value parameter.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 29,
+      "verification": [
+        "Focused source-record parser, result-path, and binder-sort regression covers a leading autoImplicit carrier prefix.",
+        "The DSWG24 exact Lean signature smoke binds its seven written inputs to manifest atoms b/2 through b/8."
+      ]
+    },
+    {
+      "engine_tree_sha256": "71f9559f41ccc8b6bb451b57ef678c9c227eef4a2b2a3d71db41dfe3dda9be81",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "8f427630d94925d96660dfe32653c3d20cfd1f50ed5d5382e5086b5eda0111c4",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Parse bracketed stored instance fields at their true constructor-slot ordinal.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 30,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_source_record_audit.ConclusionProvenanceTests.test_bracketed_instance_record_field_keeps_later_slot_ordinals"
+      ]
+    },
+    {
+      "engine_tree_sha256": "3392a467e70f03794c70e3ad80d17ac62855bfdb01e73ca8dd05365cce65c33d",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "71f9559f41ccc8b6bb451b57ef678c9c227eef4a2b2a3d71db41dfe3dda9be81",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Render the website Human review column from the saved independent review count and align the validation-report date rule with the human-facing template.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 31,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_sync_paper_status scripts.tests.test_final_validation_report_template"
+      ]
+    },
+    {
+      "engine_tree_sha256": "7bb75e13465674e641b66298dfce6468bd92b9dc1c3302c351d50e2126463051",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "3392a467e70f03794c70e3ad80d17ac62855bfdb01e73ca8dd05365cce65c33d",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Allow public candidate artifact policy to recognize a direct-review ledger only when the canonical final closure receipt binds it, avoiding duplicate evidence surfaces without changing source-fidelity review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 32,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_public_release_candidate_guard scripts.tests.test_final_closure_receipt (50 passed)"
+      ]
+    },
+    {
+      "engine_tree_sha256": "7f8b372faf14c90888e634ea06ed06948a23190f4c45d353571aa32a54fdf85e",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "7bb75e13465674e641b66298dfce6468bd92b9dc1c3302c351d50e2126463051",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Increase the isolated Lean semantic-closure capacity from 2 GiB/8 GiB address space to 6 GiB/12 GiB after HT26 source-facing closures exhausted the former bound; preserve one worker and all other traversal limits.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 33,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_lean_signature_manifest.LeanSignatureManifestTests.test_semantic_contract_closure_runner_uses_finite_budgets",
+        "HT26 main theorem closure extraction under the new bounded cap"
+      ]
+    },
+    {
+      "engine_tree_sha256": "36a45c3ea15c9b2cdc157c6d156c1055f8054ceae14c87c34b8967576fee062f",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "7f8b372faf14c90888e634ea06ed06948a23190f4c45d353571aa32a54fdf85e",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Honor explicitly atomized source definitions in strict v11 source-to-Spec routing without broadening ordinary theorem-like atom obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 34,
+      "verification": [
+        "Focused source-claim-atom regression suite passes.",
+        "Python compilation and exact diff checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "ff2cc06f4d5a97769537b8a1146f6fb9fe4f40bf38dc626b4f28c4a6598a423b",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "36a45c3ea15c9b2cdc157c6d156c1055f8054ceae14c87c34b8967576fee062f",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Retire duplicate legacy v10 semantic coverage when an exact strict-v11 occurrence contract is active.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 35,
+      "verification": [
+        "Focused strict-v11 versus v10 semantic-lane regression passes.",
+        "Recursive-field ancestry and source-claim-atom regressions pass; Python compilation and diff checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "66ffd6b0a5193541d8c0efd3bb0065524de5c11aa6587cb68bb523e364322eac",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "ff2cc06f4d5a97769537b8a1146f6fb9fe4f40bf38dc626b4f28c4a6598a423b",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Accept canonical applied record heads in exact recursive-field source-route validation.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 36,
+      "verification": [
+        "Focused recursive-field ancestry regression passes.",
+        "Python compilation passes."
+      ]
+    },
+    {
+      "engine_tree_sha256": "77d79dc6232911a6fbe39fd80684133d133a795ecfa03fe9f9888ef928a9d5b7",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "66ffd6b0a5193541d8c0efd3bb0065524de5c11aa6587cb68bb523e364322eac",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Permit exact source-to-Spec direct-evidence parents to close explicitly generated recursive record-field occurrences.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 37,
+      "verification": [
+        "Focused semantic-model record-binding regression suite passes (45 tests).",
+        "Python compilation and exact diff checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "23e3ed9fb88d4c0a3bb6e283226898449a1a832a7d47e3b1ceeb7d50e9c6c870",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "77d79dc6232911a6fbe39fd80684133d133a795ecfa03fe9f9888ef928a9d5b7",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Let an exact runtime strict source-to-Spec receipt discharge its own semantic-model parent when minting scoped recursive-field component receipts.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 38,
+      "verification": [
+        "Focused paper-closeout consolidation regression suite passes (25 tests).",
+        "Python compilation and exact diff checks pass."
+      ]
+    },
+    {
+      "engine_tree_sha256": "73da7d93d57453d0fd46ccc2e2c5e9a5628c19682b863726313f9c362e30be9d",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "23e3ed9fb88d4c0a3bb6e283226898449a1a832a7d47e3b1ceeb7d50e9c6c870",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "The downstream manual-complement integrity reader now recognizes the exact in-memory primary closeout receipt after it has validated canonical sidecar provenance, preventing duplicate serialization of runtime-only strict full-Spec semantic-model coverage.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 39,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_source_record_canonical_sidecar_coverage scripts.tests.test_paper_closeout_consolidation"
+      ]
+    },
+    {
+      "engine_tree_sha256": "d54070ee06f2a15f98c3401e13681fc1fff96986da1356d526d8c23cedaa7ccd",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "73da7d93d57453d0fd46ccc2e2c5e9a5628c19682b863726313f9c362e30be9d",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Permit current source-claim-atom routes to parent explicitly scoped recursive record-field reviews, while retaining exact atom, source-item, signature, convention, and structural-path pins.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 40,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_recursive_field_ancestry_association scripts.tests.test_source_record_differential_revalidation scripts.tests.test_paper_closeout_consolidation scripts.tests.test_source_record_raw_producer_compatibility (102 passed)",
+        "python3 -m py_compile skills/econcs-formalizer/scripts/source_record_audit.py scripts/source_record_target_disposition.py scripts/audit_repository.py scripts/source_record_differential_revalidation.py"
+      ]
+    },
+    {
+      "engine_tree_sha256": "e04df7976198be2fb19514190e9d9fad5b4228978ce0485fca03a1f902b87058",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "d54070ee06f2a15f98c3401e13681fc1fff96986da1356d526d8c23cedaa7ccd",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Recognize filter quantifier notation as terminal proposition syntax rather than Lean outer binders, preserving exact conclusion review without false telescope arity failures.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 41,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_source_record_audit.ConclusionProvenanceTests (194 passed)",
+        "python3 -m py_compile skills/econcs-formalizer/scripts/source_record_audit.py"
+      ]
+    },
+    {
+      "engine_tree_sha256": "5f8515027e0f702725f75ac97c1c960a631c4c07ac034df6666cd14b4d396262",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "e04df7976198be2fb19514190e9d9fad5b4228978ce0485fca03a1f902b87058",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Accept current raw-receipt policy placement in configured regularity validation without changing source-to-Lean review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 42,
+      "verification": [
+        "Focused configured-assumption regularity regression suite passes, including a current top-level raw-policy receipt fixture.",
+        "Python byte-compilation passes for the validator and focused regression suite; Ruff is unavailable in this checkout."
+      ]
+    },
+    {
+      "engine_tree_sha256": "0e4600a28605af55b0840eaecd4c2e36ee496b7c0f50f371eb426c720e99f85e",
+      "formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "previous_engine_tree_sha256": "5f8515027e0f702725f75ac97c1c960a631c4c07ac034df6666cd14b4d396262",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Treat complementary full-contract and source-claim-atom receipts on one semantic parent as one deterministic recursive-field parent route.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 43,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_recursive_field_ancestry_association (17 passed)",
+        "python3 -m py_compile skills/econcs-formalizer/scripts/source_record_audit.py"
+      ]
+    },
+    {
+      "engine_tree_sha256": "425dd2b1579493dba289b562a3a1a83195091e024deba81d1fb8e0ffaae2869e",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "0e4600a28605af55b0840eaecd4c2e36ee496b7c0f50f371eb426c720e99f85e",
+      "previous_formalization_review_protocol_sha256": "e94b775a4b0bfdebe915ac7d0c13c414fad98036906876fb9239a7086c3cd805",
+      "rationale": "Adopt v11 raw-source-to-expanded-Spec review: one transparent PaperInterface Spec per source claim; dependency-first paper/library screening; and linked, human-reviewable packet and dashboard surfaces.",
+      "relation_to_previous": "review_semantics_changed",
+      "sequence": 44,
+      "verification": [
+        "python3 -m py_compile scripts/activate_v11_review_surface.py scripts/audit_evidence_integrity.py scripts/audit_repository.py scripts/final_closure_receipt.py scripts/formalization_protocol.py scripts/internal_derivational_auxiliary.py scripts/issue_source_spec_correspondence.py scripts/lean_signature_manifest.py scripts/migrate_legacy_paperinterface_v11.py scripts/prepare_v11_source_map.py scripts/reissue_library_semantic_review.py scripts/reissue_paper_semantic_prerequisites.py scripts/reissue_v11_raw_source_spec_screening.py scripts/review_dashboard.py scripts/review_dashboard_packet.py scripts/sync_paper_status.py",
+        "python3 -m unittest scripts.tests.test_v11_semantic_review_gates scripts.tests.test_activate_v11_review_surface scripts.tests.test_issue_source_spec_correspondence scripts.tests.test_migrate_legacy_paperinterface_v11 scripts.tests.test_prepare_v11_source_map scripts.tests.test_review_dashboard_surface_selection scripts.tests.test_review_dashboard_packet scripts.tests.test_sync_paper_status (116 passed)"
+      ]
+    },
+    {
+      "engine_tree_sha256": "eb26c7f1da841d47afb75db2e494e6f34b0e3f156a8106af1d506570995955e7",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "425dd2b1579493dba289b562a3a1a83195091e024deba81d1fb8e0ffaae2869e",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Allow the canonical final closure receipt to reuse a separately recorded focused build only when its source, statement map, PaperInterface, protocol, and issuing commit are exactly current; the final receipt remains the sole closeout authority.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 45,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_final_closure_receipt (6 passed)",
+        "python3 -m py_compile scripts/final_closure_receipt.py"
+      ]
+    },
+    {
+      "engine_tree_sha256": "b14dc8140b76c28d2cd4391d7e91d1d0e624c49c8b5febaaaddae5a984c53ddd",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "eb26c7f1da841d47afb75db2e494e6f34b0e3f156a8106af1d506570995955e7",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Exclude byte-pinned canonical paper source directories from contributor whitespace linting so the CLI preserves publisher-supplied source bytes while continuing to check formalization and generated release artifacts.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 46,
+      "verification": [
+        "python3 scripts/paper_contribution.py check HT26EFXChores --fast",
+        "python3 -m py_compile scripts/paper_contribution.py"
+      ]
+    },
+    {
+      "engine_tree_sha256": "c731a014354dc32ebe378d64035f6f642031627064fd3847057d3917add00032",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "b14dc8140b76c28d2cd4391d7e91d1d0e624c49c8b5febaaaddae5a984c53ddd",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Reuse a builder-issued frozen source-record identity only after rechecking canonical bytes, map, source/producer watch inputs, and transaction mutations; keep human packet completion visible but nonblocking for public release.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 47,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_audit_evidence_identity_runtime scripts.tests.test_audit_evidence_run_context scripts.tests.test_final_closure_receipt",
+        "python3 scripts/audit_evidence_integrity.py --paper HT26EFXChores --release"
+      ]
+    },
+    {
+      "engine_tree_sha256": "02db6aa3fd3c5ead43f0885d696fa82d55d4d2c609261b7a1c37a114f277afe7",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "c731a014354dc32ebe378d64035f6f642031627064fd3847057d3917add00032",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Make audit acceptance location-independent for explicitly Spec-paired proof endpoints and require a source-first v11 coverage relation, so contextual excerpts cannot cover unpaired source items.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 48,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_review_dashboard_surface_selection scripts.tests.test_source_record_audit scripts.tests.test_v11_semantic_review_gates"
+      ]
+    },
+    {
+      "engine_tree_sha256": "ea9f45853013447eb220d949731ba39eb92354a949697848424ada9975d5f950",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "02db6aa3fd3c5ead43f0885d696fa82d55d4d2c609261b7a1c37a114f277afe7",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Enforce a source-first one-source-item-to-one-Spec coverage relation alongside explicitly configured proof endpoint routes, preventing contextual source bundles or implementation placement from masking an uncovered source claim.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 49,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_semantic_contract_closeout_bridge scripts.tests.test_review_dashboard_surface_selection scripts.tests.test_v11_semantic_review_gates"
+      ]
+    },
+    {
+      "engine_tree_sha256": "2f0995751771d9f0760b0704ef1d8dbfb608092ad4ed65853a9eed504302ccca",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "ea9f45853013447eb220d949731ba39eb92354a949697848424ada9975d5f950",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Retain every byte-pinned user-approved source exclusion as a visible non-proof disposition even when it lies outside the ordinary selected proof surface, while preserving source-first one-item-to-one-Spec coverage.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 50,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_semantic_contract_closeout_bridge scripts.tests.test_review_dashboard_surface_selection scripts.tests.test_v11_semantic_review_gates scripts.tests.test_source_record_audit"
+      ]
+    },
+    {
+      "engine_tree_sha256": "3daa1634d26a9b2f963f8aaf0c8194eb8b6f7a662059b71d2f06d55223aee8f3",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "2f0995751771d9f0760b0704ef1d8dbfb608092ad4ed65853a9eed504302ccca",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Validate saved source-record closures against the configured proof endpoint whenever explicitly paired theorem routes are audited, so fast source identity checks use the same Lean entrypoint as fresh raw scans.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 51,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_source_record_audit scripts.tests.test_semantic_contract_closeout_bridge scripts.tests.test_review_dashboard_surface_selection scripts.tests.test_v11_semantic_review_gates"
+      ]
+    },
+    {
+      "engine_tree_sha256": "b2fbd6328f52fa2f57add23057ea733c53ea1ee7037ef74fd1f3bc73a502e56b",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "3daa1634d26a9b2f963f8aaf0c8194eb8b6f7a662059b71d2f06d55223aee8f3",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Let closeout planning recognize a current v11 raw-source-to-expanded-Spec lane as the replacement for an older source-record judgment sidecar, preventing legacy paraphrase-era rebind requests when the direct semantic ledger is current.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 52,
+      "verification": [
+        "python3 -m unittest scripts.tests.test_closeout_reuse_plan scripts.tests.test_source_record_audit scripts.tests.test_semantic_contract_closeout_bridge scripts.tests.test_v11_semantic_review_gates"
+      ]
+    },
+    {
+      "engine_tree_sha256": "1b32b63e295c3df06d7ec5a54abf2666984a7350de72d20679430e19cfc55815",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "b2fbd6328f52fa2f57add23057ea733c53ea1ee7037ef74fd1f3bc73a502e56b",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Register v11 source-contract generation, exact source-to-Spec anchoring, packet selection, and release-safety refinements without changing the canonical formalization review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 53,
+      "verification": [
+        "Focused v11 source-map, review-surface, packet, and dashboard regressions pass (54 tests).",
+        "Focused v11 semantic-gate, source-correspondence, manifest, public-release, and status regressions pass; changed production scripts compile."
+      ]
+    },
+    {
+      "engine_tree_sha256": "35f38a6b5cc48ff237439709de015b89813c4b9fe34763f308c0eb5cf784a0cc",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "1b32b63e295c3df06d7ec5a54abf2666984a7350de72d20679430e19cfc55815",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Preserve exact archive-source offsets, durable definition reconciliation, source-inventory support routing, and namespace-safe v11 contract generation without changing the canonical review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 54,
+      "verification": [
+        "Focused source-map, source-archive, source-contract, prose-definition, and source-inventory dashboard regressions pass.",
+        "Focused PG23 and PG24 PaperInterface builds pass before semantic receipt reissue."
+      ]
+    },
+    {
+      "engine_tree_sha256": "7609da0aefb86a04287d0f7b1a9ad25242272109c92d77a46952a46419f07b5b",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "previous_engine_tree_sha256": "35f38a6b5cc48ff237439709de015b89813c4b9fe34763f308c0eb5cf784a0cc",
+      "previous_formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Register the merged review-packet whitespace normalization in the audit engine without changing source-to-Spec review obligations.",
+      "relation_to_previous": "review_compatible",
+      "sequence": 55,
+      "verification": [
+        "The merged packet normalization is content-preserving apart from generated whitespace; focused v11 source-map and paper-interface regressions are rerun on the merged tree."
+      ]
+    },
+    {
+      "engine_tree_sha256": "02543b4e5e90a5f1869189a9c8a4a319bf6fca6acff78e75d023237070f34962",
+      "formalization_review_protocol_sha256": "345e2b1c89c9ca81d8d51463fa57ad502450652e438ef4561cf76f9c5ca1fe09",
+      "rationale": "Upgrade the public engine authority to independent registrations while preserving the immutable schema-1 history and canonical review protocol.",
+      "sequence": 56,
+      "verification": [
+        "The schema-1 public history remains an exact prefix and the independent-registration boundary starts at sequence 56.",
+        "Focused engine-revision regression tests and trusted-base negative checks pass.",
+        "The legacy raw-producer ledger reader is retained with its exact prior body so existing public audit commands remain importable during the transition."
+      ]
+    },
+    {
+      "engine_tree_sha256": "9630b09ad677510a383f3eb3cf52e254bb1d3b5ced1abe7b3501206eb871eee4",
+      "formalization_review_protocol_sha256": "b47e29ccae81c8f9e5f9639d1ad956c260665c1ab5a9426c941039260d45a8ae",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 57,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "5f2e1d039b443c6630d8faf0c16ab5bdcee3c373b9f1b21e54157dce0e8dae7b",
+      "formalization_review_protocol_sha256": "b47e29ccae81c8f9e5f9639d1ad956c260665c1ab5a9426c941039260d45a8ae",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 58,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "6799a87d89abff402d6fe23ad21ad5880449b5f4c98bb19169a2bc210ec055c5",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 59,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "20030a33f34f052bcd19814def9966fd641aa1b524dc6ee392394210b4231b32",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 60,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "7e827f7e26ab9744289b9b412344103785e14c622977b82e2faf272705d5505c",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 61,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "2a1b9464ce3451cc907af182874fc4a11713153a33bc216aacd15e9e9fcdf57d",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 62,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "ad65688b58ee955d780fe0c0a6b4c18212bd234b11dd0bcdbd14393897eb5655",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 63,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "e558b7f4ecaaf718a170605c8c3aa148195e0a982ff8dfc343ded7298ea7cb12",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 64,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "9ff062d2ab38529311348993fb0e1020a7e8c4a356626c8b0a4068e1eb5094aa",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 65,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "fa3cf465fbd250bfbc32c26db3e24a416e20031793e3beb03f4e4a8701dda49c",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 66,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "7e7a52d1d6b59bf5339f2b0853765f2afc74125b01a7713e8b9850963f51c48b",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 67,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "e7b138943c05108b8aa8159e88894799b220b37bfec67d0acc44aa18d74ecc93",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 68,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "367ecbb7dfefeb8134df4dfcc0c6624757a4d739e8f1701f138afe75d29804b0",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 69,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "d6cfd3e59f3591cc4fe2fc371623de2ef660ca760e37504e377c9bfb268f24f8",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 70,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "1911da7050340f6e08f155e02fedeeeb556aae67d55c7e99adb8a4eea2bf6e8b",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 71,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "1ca24c6093c65e41f29c617437141f6bfe3738fce35f8246800946d4b1cc32bb",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 72,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "d75227a9b5a61fbbd23d0128e0fc8adb194a2e2d0a65024f6ed52a8d7bab4943",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Retain the registered validation authority named by a selected public accepted graph.",
+      "sequence": 73,
+      "verification": [
+        "The engine and protocol identities match the selected graph strict closeout authority, validated before export."
+      ]
+    },
+    {
+      "engine_tree_sha256": "fe22c1994f6ab702eb6a9b55fcae5c1bdbf267c48cdc7a92a7c687a3f6a49517",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the reviewed public audit implementation, including consistent validation of subsumed source presentations.",
+      "sequence": 74,
+      "verification": [
+        "103 focused source-correspondence, integrity-scope, publication-projection, and dependency-boundary regression tests passed."
+      ]
+    },
+    {
+      "engine_tree_sha256": "a9ced0288ffc640f0fe3a4c7fbc5c1e16fd8cede1e6ff02f6b166d633eae3ca7",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the reviewed public source-free evidence readers and current audit tooling.",
+      "sequence": 75,
+      "verification": [
+        "302 focused regression tests passed for credential reading, review packets, status synchronization, and release packaging."
+      ]
+    },
+    {
+      "engine_tree_sha256": "c1b1c310e0876fd442ed2be661c49f67a658082686886e9aafcf8af727d341a5",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register an audited engine authority referenced by the selected public paper closeouts.",
+      "sequence": 76,
+      "verification": [
+        "Engine and review-protocol identities match the recorded authority for the selected accepted graphs."
+      ]
+    },
+    {
+      "engine_tree_sha256": "76e19a5efb6c5fbd2e8042dcde5a4be43439617cb3d9d96e1723a587bf14f7a8",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register an audited engine authority referenced by the selected public paper closeouts.",
+      "sequence": 77,
+      "verification": [
+        "Engine and review-protocol identities match the recorded authority for the selected accepted graphs."
+      ]
+    },
+    {
+      "engine_tree_sha256": "63d91eacceb07fdc2eb705ff3ae41cdfaf4e0758a15ef08e8773caac96c819d3",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register an audited engine authority referenced by the selected public paper closeouts.",
+      "sequence": 78,
+      "verification": [
+        "Engine and review-protocol identities match the recorded authority for the selected accepted graphs."
+      ]
+    },
+    {
+      "engine_tree_sha256": "78a96aedb4a58905b261ae3df87893f6586fc8eb4484304ac60f36f027e94019",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Repair trusted CI configuration loading and artifact-history classification; select changed papers and reverse import dependents while retaining source and evidence checks; recognize the renamed repository.",
+      "sequence": 79,
+      "verification": [
+        "77 contribution, changed-scope, and trusted-archive tests passed; 97 scope and public-release-guard tests passed; the original large release is no longer blocked by the artifact-history classifier."
+      ]
+    },
+    {
+      "engine_tree_sha256": "fd46df7f1cdad2b5bfc2433559a1992c6045cb41654cbdeccbf23f68b1f3e893",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Validate public recorded graphs and current Lean inputs, reusing the Lean identity verifier after shared-source byte changes.",
+      "sequence": 80,
+      "verification": [
+        "131 closure, receipt, and terminal Lean semantic revalidation tests passed; PRPKG public evidence validates without issuing acceptance."
+      ]
+    },
+    {
+      "engine_tree_sha256": "d83dbc65ae1f7362441404b87b610a1116b85f614503d03f032794052eb57c30",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Public Lean recovery checks recorded source clauses without replaying withheld approval material.",
+      "sequence": 81,
+      "verification": [
+        "132 closure and terminal Lean identity tests pass; strict private checks are unchanged."
+      ]
+    },
+    {
+      "engine_tree_sha256": "5e3a2644f318dd813e112b7535e2e58587f7e5f60beac32e530281d9f4916660",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Carry unvalidated main changes into subsequent CI runs and preserve running main builds.",
+      "sequence": 82,
+      "verification": [
+        "27 focused CI scope and workflow tests pass, including canceled proof changes followed by documentation."
+      ]
+    },
+    {
+      "engine_tree_sha256": "31d87678dd350d0b474d04ebc137df73f7e87975a960e46e31cdda7baa451c53",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Authenticate exact public source-role projections using accepted private role bindings and canonical public main release metadata.",
+      "sequence": 83,
+      "verification": [
+        "59 focused terminal and source-role projection tests pass; deterministic metadata generated for the same 36 public papers without modifying accepted graphs or claims."
+      ]
+    },
+    {
+      "engine_tree_sha256": "10bb1970338f03cdd944339977c79ce1e3375cec32389dda505c8783b4dca038",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Use the complete accepted credential identity when authenticating public source-role projection metadata.",
+      "sequence": 84,
+      "verification": [
+        "59 focused tests pass; actual accepted-credential regression distinguishes its semantic graph from its accepting graph."
+      ]
+    },
+    {
+      "engine_tree_sha256": "106e2c1b34dfd43140eaae71fc64ac31972491f637aff0ab682aa354baa789d0",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Repair direct audit startup and current graph CI dispatch; distinguish Lean commands and isolate regression fixtures; keep presentation findings visible with strict-style escalation",
+      "sequence": 85,
+      "verification": [
+        "84 CI dispatch regressions and 51 native fixture tests pass; focused conclusion and reusable-library audits pass"
+      ]
+    },
+    {
+      "engine_tree_sha256": "cd231067d4fdb4fc7f88b5569172dcc2ce4c2ab0d9e6114ad82f4414eeeab10f",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Align CI with registered papers, configured proof and review surfaces, and current reader documentation",
+      "sequence": 86,
+      "verification": [
+        "94 focused regressions pass; public file, launcher, heading, and diagnostic checks pass; no mathematical Lean changes"
+      ]
+    },
+    {
+      "engine_tree_sha256": "93c9256fcee9e597437ed064ec7a555054d579ba7ff4b4315854a0c200e827a9",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Ordinary CI uses canonical accepted-graph validation before legacy consumers; public checks retain report and packet requirements without withheld private inputs",
+      "sequence": 87,
+      "verification": [
+        "234 graph-dispatch, source-route, document, and strict-closeout regressions pass; defaults preserve private source requirements and unfinished-paper checks",
+        "Full isolated regression suite: 4,333 tests across 225 modules, zero failed modules"
+      ]
+    },
+    {
+      "engine_tree_sha256": "61d4ef0fa424ea0b7b5f5175e43b19ef76e7c31e3456dcf1e4c17094014de3a9",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the issuing verifier for selected public paper closure graphs.",
+      "sequence": 88,
+      "verification": [
+        "Canonical public graph transport and source-role projection checks."
+      ]
+    },
+    {
+      "engine_tree_sha256": "918e7ae1810b57f73b93361f5f9150390bb2c0c8fa1ff2a98c57542ac8b0b66d",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the issuing verifier for selected public paper closure graphs.",
+      "sequence": 89,
+      "verification": [
+        "Canonical public graph transport and source-role projection checks."
+      ]
+    },
+    {
+      "engine_tree_sha256": "e6c8990b5d168f0964dfdea6cb09485f9e6b1149e9615d576f79bd9a9eb268d7",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the issuing verifier for selected public paper closure graphs.",
+      "sequence": 90,
+      "verification": [
+        "Canonical public graph transport and source-role projection checks."
+      ]
+    },
+    {
+      "engine_tree_sha256": "8d0cb764f772f1d1ea86cac41b7a55829c8e6b49ee07d61b7b51967697f51ec0",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register public reader-template and source-map tooling updates with the selected paper release.",
+      "sequence": 91,
+      "verification": [
+        "84 focused report-template and source-map tests pass; public transport guard validates the exact candidate separately."
+      ]
+    },
+    {
+      "engine_tree_sha256": "7a753ff828eaa2c61a9857e2b5fcc5c3fb18a07b6276537f3ad9860b577948ab",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Authenticate approved source-role envelopes before release, preserve exact shared-source review cards, and reproduce accepted legacy citation-header hashes.",
+      "sequence": 92,
+      "verification": [
+        "111 focused tests and source-only preflight for all 39 selected public papers passed; PR 58 approved the exact pending source-role hashes on canonical public main."
+      ]
+    },
+    {
+      "engine_tree_sha256": "14365d908b10b1f6e5d84974d98c6254b1d0594aac3bcb175fd2242fde8d43b0",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the issuing verifier for the selected public paper closure graph.",
+      "sequence": 93,
+      "verification": [
+        "Canonical selected-graph transport and source-role projection validation."
+      ]
+    },
+    {
+      "engine_tree_sha256": "5bb50a654e6d5dec82a769ac9de8362e2b65123adccedda6bb7e91d444e83a5a",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the issuing verifier for the selected public paper closure graph.",
+      "sequence": 94,
+      "verification": [
+        "Canonical selected-graph transport and source-role projection validation."
+      ]
+    },
+    {
+      "engine_tree_sha256": "fcac1d922a5b34649f1f8f317fc44562e28f654373d61cffd394c7f2e8acbe85",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the issuing verifier for the selected public paper closure graph.",
+      "sequence": 95,
+      "verification": [
+        "Canonical selected-graph transport and source-role projection validation."
+      ]
+    },
+    {
+      "engine_tree_sha256": "547eec4fbff97e0c15b11ad7714451ce730f28968e717d743bb651eddb145c24",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Preserve preference glyphs in public review packets and register the selected paper graph issuers.",
+      "sequence": 96,
+      "verification": [
+        "MSVV accepted source-present receipt passes; existing export and packet regression checks passed."
+      ]
+    },
+    {
+      "engine_tree_sha256": "93b242d929db908b1362ff46e4f62defb80294c543248cc1f48b1d276abcfbe5",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Generate result lists from separate public scope records. Full evidence and proof acceptance rules are unchanged.",
+      "sequence": 97,
+      "verification": [
+        "Status sync, release documentation and site rendering tests, full and aggregate-only status checks, Lean import closure"
+      ]
+    }
+  ],
+  "schema": 2
+}

@@ -1,0 +1,208 @@
+\documentclass[tikz,border=10pt]{standalone}
+\input{../../../docs/tikz/dag_preamble.tex}
+
+\begin{document}
+
+% Visual validation loop:
+% 1. Compile this file after every substantive DAG edit.
+% 2. Inspect the rendered PDF/PNG, not just the TeX source.
+% 3. Increase spacing or reroute arrows until no box, legend, edge, or label overlaps.
+%
+% This DAG is paper-facing: nodes are source examples, problems, lemmas,
+% propositions, and theorems. Implementation helpers and selected-BFS variants
+% are tracked in the README rather than as graph nodes.
+
+\begin{tikzpicture}[
+  x=1cm,
+  y=1cm,
+  every node/.append style={font=\sffamily\small, outer sep=4pt}
+]
+
+% --- Legend: README status vocabulary plus formalized node-type styles. ---
+  \dagPaperMetadata{User-item fairness tradeoffs in recommendations}{Sophie Greenwood, Sudalakshmee Chiniah, and Nikhil Garg}{NeurIPS 2024}{2024}{https://openreview.net/pdf?id=ZOZjMs3JTs}
+\dagPaperLegendRightOfMetadata{
+\node[dag_result, dag_template_legend] (legRes) at (0,0) {formalized\\result};
+\node[dag_lemma, dag_template_legend] (legLem) at (4.2,0) {formalized\\lemma};
+\node[dag_model, dag_template_legend] (legDef) at (8.4,0) {formalized\\definition};
+\node[dag_partial, dag_template_legend] (legPart) at (0,-2.6) {partially\\formalized};
+\node[dag_conditional, dag_template_legend] (legCond) at (4.2,-2.6) {conditional};
+\node[dag_scaffold, dag_template_legend] (legScaf) at (8.4,-2.6) {scaffold};
+\node[dag_unformalized, dag_template_legend] (legNot) at (12.6,-2.6) {not started /\\not formalized};
+
+
+}
+\daglegend{(legRes)(legLem)(legDef)(legPart)(legCond)(legScaf)(legNot)}{Legend}
+
+\begin{scope}[xshift=8.2cm]
+
+% --- Core model and reduction framework. ---
+\node[dag_model] (Problem1) at (0,-6.4) {
+  \textbf{Problem 1 (Sec. 3)} \\
+  user-item fairness tradeoff \\
+  model formalized
+};
+\node[dag_unformalized] (Example1) at (-5.6,-10.1) {
+  \textbf{Example 1 (Sec. 4)} \\
+  two-item intuition \\
+  unformalized illustration
+};
+\node[dag_lemma] (Lemma1) at (0,-13.8) {
+  \textbf{Lemma 1 (App. C)} \\
+  $I^*_{\min} > 0$ \\
+  formalized
+};
+\node[dag_lemma] (Lemma2) at (0,-17.5) {
+  \textbf{Lemma 2 (App. C)} \\
+  LP value reduction \\
+  formalized
+};
+\node[dag_result] (Prop1) at (0,-21.2) {
+  \textbf{Proposition 1 (Sec. 3)} \\
+  LP-reduction framework \\
+  formalized
+};
+\node[dag_result] (Prop2) at (0,-25.1) {
+  \textbf{Proposition 2 (Sec. 3)} \\
+  symmetric sparse optimum \\
+  formalized
+};
+\node[dag_lemma] (Lemma3) at (0,-29.2) {
+  \textbf{Lemma 3 (App. D)} \\
+  unconstrained baseline \\
+  formalized
+};
+
+% --- Theorem 3: two opposing types. ---
+\node[dag_model] (Problem6) at (7.4,-8.3) {
+  \textbf{Problem 6 (App. D)} \\
+  opposing-type LP \\
+  formalized
+};
+\node[dag_lemma] (Lemma4) at (7.4,-12.2) {
+  \textbf{Lemma 4 (App. D)} \\
+  unique sparse solution \\
+  formalized
+};
+\node[dag_lemma] (Lemma5) at (7.4,-16.1) {
+  \textbf{Lemma 5 (App. D)} \\
+  closed-form policy \\
+  formalized
+};
+\node[dag_lemma] (Lemma6) at (7.4,-20.0) {
+  \textbf{Lemma 6 (App. D)} \\
+  first-half type fairness \\
+  formalized
+};
+\node[dag_lemma] (Lemma7) at (7.4,-23.9) {
+  \textbf{Lemma 7 (App. D)} \\
+  pivot monotonicity \\
+  formalized
+};
+\node[dag_lemma] (Lemma8) at (7.4,-27.8) {
+  \textbf{Lemma 8 (App. D)} \\
+  interval stitching \\
+  formalized
+};
+\node[dag_result] (Theorem3) at (7.4,-31.7) {
+  \textbf{Theorem 3 (Sec. 4)} \\
+  two-sided price monotonicity \\
+  source wrappers closed
+};
+
+% --- Shared scalar and midpoint algebra. ---
+\node[dag_lemma] (Lemma9) at (14.8,-12.2) {
+  \textbf{Lemma 9 (App. D)} \\
+  $q_j(\alpha)$ monotonicity \\
+  formalized
+};
+\node[dag_lemma] (Lemma10) at (14.8,-20.0) {
+  \textbf{Lemma 10 (App. D)} \\
+  midpoint pivot bound \\
+  formalized
+};
+\node[dag_lemma] (Lemma11) at (14.8,-23.9) {
+  \textbf{Lemma 11 (App. D)} \\
+  selected-pivot interval monotonicity \\
+  formalized
+};
+\node[dag_lemma] (Lemma16) at (14.8,-27.8) {
+  \textbf{Lemma 16 (App. E)} \\
+  midpoint $q_j$ algebra \\
+  formalized
+};
+
+% --- Theorem 4: misestimation construction. ---
+\node[dag_model] (Problem11) at (22.2,-8.3) {
+  \textbf{Problem 11 (App. E)} \\
+  three-type fairness LP \\
+  model formalized
+};
+\node[dag_lemma] (Lemma12) at (22.2,-12.2) {
+  \textbf{Lemma 12 (App. E)} \\
+  symmetric reduction to $S'$ \\
+  formalized
+};
+\node[dag_lemma] (Lemma17) at (22.2,-16.1) {
+  \textbf{Lemma 17 (App. E)} \\
+  right-half zero mass \\
+  formalized
+};
+\node[dag_lemma] (Lemma13) at (22.2,-20.0) {
+  \textbf{Lemma 13 (App. E)} \\
+  pivot support \\
+  formalized
+};
+\node[dag_model] (Problem12) at (22.2,-23.9) {
+  \textbf{Problem 12 (App. E)} \\
+  truncated LP \\
+  model formalized
+};
+\node[dag_lemma] (Lemma14) at (22.2,-27.8) {
+  \textbf{Lemma 14 (App. E)} \\
+  unique optimum \\
+  formalized
+};
+\node[dag_lemma] (Lemma15) at (22.2,-31.7) {
+\textbf{Lemma 15 (App. E)} \\
+closed coordinates \\
+formalized center-coordinate formula
+};
+\node[dag_result] (Theorem4) at (22.2,-35.6) {
+  \textbf{Theorem 4 (Sec. 5/App. E)} \\
+  misestimation tradeoff \\
+  source wrappers closed
+};
+
+% --- Framework edges. ---
+\draw[dag_arrow] (Problem1) -- (Lemma1);
+\draw[dag_arrow] (Lemma1) -- (Lemma2);
+\draw[dag_arrow] (Lemma2) -- (Prop1);
+\draw[dag_arrow] (Prop1) -- (Prop2);
+\draw[dag_arrow] (Prop2) -- (Lemma3);
+
+% --- Theorem 3 proof-roadmap edges. ---
+\draw[dag_arrow] (Prop2.east) -- ++(1.2,0) |- (Problem6.west);
+\draw[dag_arrow] (Problem6) -- (Lemma4);
+\draw[dag_arrow] (Lemma4) -- (Lemma5);
+\draw[dag_arrow] (Lemma5) -- (Lemma6);
+\draw[dag_arrow] (Lemma6) -- (Lemma7);
+\draw[dag_arrow] (Lemma7) -- (Lemma8);
+\draw[dag_arrow] (Lemma8) -- (Theorem3);
+\draw[dag_arrow] (Lemma3.east) -- ++(1.2,0) |- (Theorem3.west);
+\draw[dag_arrow] (Lemma9.west) -- (Lemma5.east);
+\draw[dag_arrow] (Lemma9) -- (Lemma10);
+\draw[dag_arrow] (Lemma10) -- (Lemma11);
+\draw[dag_arrow] (Lemma11.west) -- (Lemma8.east);
+
+% --- Theorem 4 proof-roadmap edges. ---
+\draw[dag_arrow] (Problem11) -- (Lemma12);
+\draw[dag_arrow] (Lemma12) -- (Lemma17);
+\draw[dag_arrow] (Lemma17) -- (Lemma13);
+\draw[dag_arrow] (Lemma13) -- (Problem12);
+\draw[dag_arrow] (Problem12) -- (Lemma14);
+\draw[dag_arrow] (Lemma14) -- (Lemma15);
+\draw[dag_arrow] (Lemma15) -- (Theorem4);
+\draw[dag_arrow] (Lemma16.east) -- ++(1.2,0) |- (Lemma15.west);
+\end{scope}
+\end{tikzpicture}
+\end{document}

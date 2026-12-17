@@ -1,0 +1,257 @@
+{
+  "artifacts": {
+    "assumptions": "papers/GJ18InformativeRatingSystems/Assumptions.lean",
+    "audit_interface": "papers/GJ18InformativeRatingSystems/AuditInterface.lean",
+    "clarified_source_model": "papers/GJ18InformativeRatingSystems/ClarifiedSourceModel.lean",
+    "corrected_model_semantic_contract": "papers/GJ18InformativeRatingSystems/audit/corrected_model_semantic_contract.json",
+    "dependency_dag_pdf": "papers/GJ18InformativeRatingSystems/docs/DependencyDAG.pdf",
+    "dependency_dag_tex": "papers/GJ18InformativeRatingSystems/docs/DependencyDAG.tex",
+    "final_validation_report": "papers/GJ18InformativeRatingSystems/FINAL_VALIDATION_REPORT.md",
+    "governing_corrected_model": "papers/GJ18InformativeRatingSystems/docs/GOVERNING_CORRECTED_MODEL_2026-07-24.md",
+    "human_review_packet_pdf": "papers/GJ18InformativeRatingSystems/docs/HUMAN_REVIEW_PACKET.pdf",
+    "human_review_packet_tex": "papers/GJ18InformativeRatingSystems/docs/HUMAN_REVIEW_PACKET.tex",
+    "paper_interface": "papers/GJ18InformativeRatingSystems/PaperInterface.lean",
+    "readme": "papers/GJ18InformativeRatingSystems/README.md",
+    "source_archive": "cited publication",
+    "source_clarifications": "papers/GJ18InformativeRatingSystems/docs/GOVERNING_MODEL_CLARIFICATION.md",
+    "source_model_bridge": "papers/GJ18InformativeRatingSystems/SourceModelBridge.lean",
+    "source_proof_fidelity": "papers/GJ18InformativeRatingSystems/audit/source_proof_fidelity.json",
+    "source_rate_positivity": "papers/GJ18InformativeRatingSystems/SourceRatePositivity.lean",
+    "source_state_completion": "papers/GJ18InformativeRatingSystems/SourceStateCompletion.lean",
+    "source_text": "papers/GJ18InformativeRatingSystems/cited publication"
+  },
+  "authors": "Nikhil Garg, Ramesh Johari",
+  "build_target": "lake build GJ18InformativeRatingSystems",
+  "formalization_scope": {
+    "approval": {
+      "artifact_path": "docs/GOVERNING_CORRECTED_MODEL_2026-07-24.md",
+      "artifact_sha256": "d54f259b5fc723cf2e2884c3784dea29226af1dd8166c8e9998d096c7af356e9",
+      "kind": "repository-user-author-approval",
+      "recorded_at": "2026-07-24",
+      "statement": "Treat the explicit corrected finite-chain iid model and support-safe extended-rate theorem as the governing GJ18 formalization target; record all added conditions and archival deltas in the report."
+    },
+    "archival_equivalence_claimed": false,
+    "base_archive": {
+      "path": "cited publication",
+      "sha256": "b5378ae6f1ada1674d9f07dd4c1405655a9109e89a9977debab1b89d599f19de"
+    },
+    "correction_ids": [
+      "GJ18-CORR-SELLER-CARRIER-2026-07-24",
+      "GJ18-CORR-MATCH-RATES-2026-07-24",
+      "GJ18-CORR-AGGREGATE-INDEX-2026-07-24",
+      "GJ18-CORR-RATING-CARRIER-2026-07-24",
+      "GJ18-CORR-IID-STATE-LAW-2026-07-24",
+      "GJ18-CORR-ADJACENT-INDEX-2026-07-24",
+      "GJ18-CORR-EXTENDED-RATE-2026-07-24",
+      "GJ18-CORR-APPENDIX-DISCRETE-PROOF-2026-07-24"
+    ],
+    "kind": "author_approved_corrected_model",
+    "model_spec_declaration": "GJ18InformativeRatingSystems.ClarifiedSourceModel",
+    "scope_id": "GJ18-corrected-model-2026-07-24",
+    "scope_role": "whole_paper_closeout",
+    "semantic_contract": {
+      "path": "audit/corrected_model_semantic_contract.json",
+      "sha256": "625879cb5f36d43e4aca27dc0a857025eae8927de8971ec8498e3b092a2358dd"
+    },
+    "target_result_declarations": [
+      "GJ18InformativeRatingSystems.PaperInterface.author_confirmed_clarified_model_theorem1_state_rate",
+      "GJ18InformativeRatingSystems.PaperInterface.author_approved_corrected_model_theorem1_finite_real_rate"
+    ],
+    "whole_paper_closeout_claimed": true
+  },
+  "governing_corrections": [
+    {
+      "clause": "The finite ordered seller carrier has M >= 2 types and an explicit uniform prior.",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-SELLER-CARRIER-2026-07-24",
+      "model_evidence": "ClarifiedSourceModel.at_least_two_seller_types; ClarifiedSourceModel.type_prior_uniform",
+      "relation": "Makes the denominator and adjacent-pair domain explicit.",
+      "source_anchor": "cited publication:22-24,85-90,111-125"
+    },
+    {
+      "clause": "For every seller type theta, 0 < g(theta) <= 1 and n_k(theta)=floor(k g(theta)).",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-MATCH-RATES-2026-07-24",
+      "model_evidence": "ClarifiedSourceModel.match_rate_bounds",
+      "relation": "Makes the diverging-sample and at-most-one-match conditions explicit.",
+      "source_anchor": "cited publication:26-29"
+    },
+    {
+      "clause": "The aggregate averages exactly n_k(theta) rating observations.",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-AGGREGATE-INDEX-2026-07-24",
+      "model_evidence": "PaperInterface.source_definition_aggregate_score_formula",
+      "relation": "Corrects the displayed off-by-one sum endpoint.",
+      "source_anchor": "cited publication:54-59"
+    },
+    {
+      "clause": "There are at least two rating levels; cross-type strict upper tails apply only above the bottom cutoff; no terminal full-support condition is imposed.",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-RATING-CARRIER-2026-07-24",
+      "model_evidence": "ClarifiedSourceModel.nontrivial_rating_scale; FiniteOrdinalSourceModel.quality_tails_strictly_increase_above_bottom",
+      "relation": "Repairs vacuous and impossible endpoint cases without weakening the ranking conclusion.",
+      "source_anchor": "cited publication:32-51"
+    },
+    {
+      "clause": "Ratings are conditionally iid by seller type and independent across seller histories; the horizon state is the induced finite product law.",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-IID-STATE-LAW-2026-07-24",
+      "model_evidence": "ClarifiedSourceModel.conditional_iid_ratings_and_independent_seller_histories",
+      "relation": "Replaces the archive recurrence as the governing state-evolution clause.",
+      "source_anchor": "cited publication:40,67-73"
+    },
+    {
+      "clause": "The adjacent-pair minimum ranges over 0 <= i <= M-2.",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-ADJACENT-INDEX-2026-07-24",
+      "model_evidence": "finiteChainAdjacentIndex; ClarifiedSourceModel.correctedTheorem1Rate",
+      "relation": "Corrects an endpoint that can name theta_M.",
+      "source_anchor": "cited publication:111-125; cited publication:77-95"
+    },
+    {
+      "clause": "The Legendre and threshold infimum use extended-real arithmetic; the final rate is separately proved finite.",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-EXTENDED-RATE-2026-07-24",
+      "model_evidence": "PaperInterface.source_definition_extended_rate_function_formula; PaperInterface.author_approved_corrected_model_theorem1_finite_real_rate",
+      "relation": "Corrects the rate codomain for infeasible thresholds.",
+      "source_anchor": "cited publication:111-125; cited publication:7-8,44-53"
+    },
+    {
+      "clause": "The weak-inversion and 1-P_k rates are proved directly for finite iid product laws with the required fixed-constant comparison.",
+      "does_not_claim_archive_derivation": true,
+      "id": "GJ18-CORR-APPENDIX-DISCRETE-PROOF-2026-07-24",
+      "model_evidence": "PaperInterface.source_appendix_problessthan_score_gap_rate_iid_completion; PaperInterface.source_appendix_pk_ld_complement_rate_iid_completion",
+      "relation": "Replaces the unsupported continuum-integral transfer.",
+      "source_anchor": "cited publication:7-69"
+    }
+  ],
+  "human_review": {
+    "mismatch_rows": 0,
+    "reviewed_rows": 0,
+    "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
+    "stale_rows": 0,
+    "total_rows": 3,
+    "uncertain_rows": 0
+  },
+  "human_summary": "",
+  "id": "GJ18InformativeRatingSystems",
+  "main_caveat": "Formalized for the author-approved corrected finite-chain model, not asserted identical to the pinned archival TeX. The corrected model makes the type-count, positive match-rate, iid state-law, endpoint-tail, and extended-rate clauses explicit; the report records each archival delta.",
+  "paper_interface": {
+    "declaration_rows": 24,
+    "line_count": 216,
+    "maintainability_issue": null,
+    "oversized": false,
+    "path": "papers/GJ18InformativeRatingSystems/PaperInterface.lean",
+    "review_rows": 3
+  },
+  "repository_visibility": "public",
+  "review_entrypoint": "papers/GJ18InformativeRatingSystems/FINAL_VALIDATION_REPORT.md",
+  "review_surface": {
+    "assumption_names": [
+      "source_match_schedule_coherence",
+      "source_rating_scores_in_unit_interval",
+      "source_strictly_increasing_rating_scores",
+      "source_strict_ordinal_cumulative_tail_decrease_at_displayed_cutoffs",
+      "source_strict_ordinal_quality_tail_increase_above_bottom",
+      "assumption_positive_match_rates"
+    ],
+    "assumption_policy": "strict",
+    "assumption_source_file": "papers/GJ18InformativeRatingSystems/Assumptions.lean",
+    "auxiliary_names": [
+      "sourceOrdinalUpperTail",
+      "source_at_most_one_match_per_period",
+      "source_monotone_match_rates",
+      "source_nonnegative_match_rates",
+      "sourcePaperLogMGF",
+      "sourcePaperRateFunction",
+      "sourcePaperRateFunctionTop"
+    ],
+    "include_names": [
+      "source_appendix_problessthan_score_gap_rate_iid_completionSpec",
+      "source_appendix_pk_ld_complement_rate_iid_completionSpec",
+      "author_approved_corrected_model_theorem1_finite_real_rateSpec"
+    ],
+    "llm_assumption_review": {
+      "assumption_judgment_file": "papers/GJ18InformativeRatingSystems/audit/assumption_match_llm.json",
+      "policy": "Every visible theorem premise represented in Assumptions.lean must be judged as an exact archival or author-approved corrected-model condition rather than proof debt; premise rows do not receive independent source-theorem credit."
+    },
+    "llm_paper_coverage_review": {
+      "defect_support_judgment_file": "papers/GJ18InformativeRatingSystems/audit/defect_support_match_llm.json",
+      "paper_coverage_audit_file": "papers/GJ18InformativeRatingSystems/audit/paper_coverage_llm.json",
+      "policy": "Use the source-presentation-first normal inventory: only the three active named mathematical results in the pinned TeX receive ordinary coverage credit. Corrected targets retain the archival delta and approval record; formulas, diagnostics, and unnumbered convergence prose remain support or deep-audit material.",
+      "required_prompt_version": "paper-coverage-v5-semantic-proof-row-signature-pins"
+    },
+    "llm_source_record_review": {
+      "policy": "Classify every boundary-shaped input and recursive record field by expanded semantic content. Bare carrier or model data are witness data; proposition-valued fields need exact archival or correction evidence or a Lean derivation. Do not infer a source model from record, field, theorem, or function names.",
+      "required_prompt_version": "source-record-v10-semantic-conclusion-boundary-contract",
+      "source_record_audit_file": "papers/GJ18InformativeRatingSystems/audit/source_record_audit.json",
+      "source_record_judgment_file": "papers/GJ18InformativeRatingSystems/audit/source_record_match_llm.json"
+    },
+    "llm_statement_review": {
+      "assumption_judgment_file": "papers/GJ18InformativeRatingSystems/audit/assumption_match_llm.json",
+      "defect_support_judgment_file": "papers/GJ18InformativeRatingSystems/audit/defect_support_match_llm.json",
+      "lean_to_tex_file": "papers/GJ18InformativeRatingSystems/audit/lean_to_tex_llm.json",
+      "match_judgment_file": "papers/GJ18InformativeRatingSystems/audit/statement_match_llm.json",
+      "paper_coverage_audit_file": "papers/GJ18InformativeRatingSystems/audit/paper_coverage_llm.json",
+      "policy": "For every selected source claim, compare only its exact byte-pinned raw source-anchor bundle and Lean's expanded transparent `...Spec : Prop` target. The paired proof endpoint receives separate Lean-Meta proof credit; a name, paraphrase, wrapper, or prior aggregate receipt is not a semantic match. Review every retained paper-local prerequisite and every material library prerequisite before the dependent claim.",
+      "require_explicit_source_routes": true,
+      "required_prompt_version": "statement-match-v11-verbatim-source-anchor-lean-expanded-spec-claim-atoms-supporting-declarations-v4",
+      "review_surface_audit_file": "papers/GJ18InformativeRatingSystems/audit/review_surface_llm.json",
+      "surface_audit_threshold": 30,
+      "surface_warning_threshold": 120
+    },
+    "paper_coverage_required": true,
+    "proposition_spec_proofs": {
+      "author_approved_corrected_model_theorem1_finite_real_rateSpec": "author_approved_corrected_model_theorem1_finite_real_rate",
+      "source_appendix_pk_ld_complement_rate_iid_completionSpec": "source_appendix_pk_ld_complement_rate_iid_completion",
+      "source_appendix_problessthan_score_gap_rate_iid_completionSpec": "source_appendix_problessthan_score_gap_rate_iid_completion"
+    },
+    "require_source_spec_correspondence": true,
+    "require_v11_raw_source_spec_screening": true,
+    "semantic_model_review": {
+      "policy": "Review every expanded paper-facing model surface semantically against the pinned TeX and author-approved correction. Record not-applicable only after inspecting the carrier, probability, conditioning, expectation, partition, and rate semantics; names are routing only. Detected endpoint, state-law, conditioning, and extended-rate shapes require a checked bridge.",
+      "required_dimensions": [
+        "expanded_binders_and_domain",
+        "carrier_and_domain",
+        "probability_support_endpoints",
+        "joint_law_and_state_evolution",
+        "conditioning_and_calibration_semantics",
+        "expectation_definedness",
+        "null_cell_totalization_and_partition_scope",
+        "extended_rate_codomain"
+      ],
+      "schema": 2
+    },
+    "slices": [
+      {
+        "id": "additional_source_results",
+        "names": [
+          "source_appendix_problessthan_score_gap_rate_iid_completionSpec",
+          "source_appendix_pk_ld_complement_rate_iid_completionSpec",
+          "author_approved_corrected_model_theorem1_finite_real_rateSpec"
+        ],
+        "title": "Additional source results"
+      }
+    ],
+    "source_file": "papers/GJ18InformativeRatingSystems/PaperInterface.lean",
+    "source_proof_fidelity_review": {
+      "ledger_file": "papers/GJ18InformativeRatingSystems/audit/source_proof_fidelity.json",
+      "policy": "Use schema 2. The author-approved corrected model is the target; the archival recurrence and unrestricted Real display remain recorded deltas, never derivations of the corrected iid or extended-rate result. Deep observations receive no normal proof credit, and a weaker Lean conclusion or caller-supplied premise is never exact named-result evidence."
+    }
+  },
+  "schema": 1,
+  "source_inventory": {
+    "deep_audit_items": 0,
+    "item_count": 21,
+    "map_sha256": "c907143fb63f5a4f02b20ebd36b70abea97b6c44f3d8b5d508aa89c30fd91e13",
+    "normal_definition_items": 0,
+    "normal_named_result_items": 3,
+    "normal_named_theory_items": 3,
+    "path": "papers/GJ18InformativeRatingSystems/audit/paper_statement_map.json",
+    "source_artifact_sha256": "5b813bc9f600735f17fd6061c9d9ce0814b47c07f22f12273e7b21d22d547da5",
+    "support_only_items": 18
+  },
+  "source_version": "Author-approved corrected finite-chain model recorded 2026-07-24; archival baseline: arXiv 1810.13028 TeX/PDF cache; publication citation: Manufacturing & Service Operations Management 23(3):589-605, published online 2020 (issue 2021)",
+  "status": "formalized",
+  "title": "Designing Informative Rating Systems: Evidence from an Online Labor Market"
+}

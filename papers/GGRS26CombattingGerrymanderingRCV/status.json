@@ -1,0 +1,163 @@
+{
+  "artifacts": {
+    "assumptions": "papers/GGRS26CombattingGerrymanderingRCV/Assumptions.lean",
+    "dependency_dag_pdf": "papers/GGRS26CombattingGerrymanderingRCV/docs/DependencyDAG.pdf",
+    "dependency_dag_tex": "papers/GGRS26CombattingGerrymanderingRCV/docs/DependencyDAG.tex",
+    "final_validation_report": "papers/GGRS26CombattingGerrymanderingRCV/FINAL_VALIDATION_REPORT.md",
+    "human_review_packet": "papers/GGRS26CombattingGerrymanderingRCV/docs/HUMAN_REVIEW_PACKET.pdf",
+    "human_review_packet_pdf": "papers/GGRS26CombattingGerrymanderingRCV/docs/HUMAN_REVIEW_PACKET.pdf",
+    "human_review_packet_tex": "papers/GGRS26CombattingGerrymanderingRCV/docs/HUMAN_REVIEW_PACKET.tex",
+    "paper_interface": "papers/GGRS26CombattingGerrymanderingRCV/PaperInterface.lean",
+    "proof_interface": "papers/GGRS26CombattingGerrymanderingRCV/ProofInterface.lean",
+    "readme": "papers/GGRS26CombattingGerrymanderingRCV/README.md"
+  },
+  "authors": "Nikhil Garg; Wes Gurnee; David Rothschild; David Shmoys",
+  "build_target": "lake build GGRS26CombattingGerrymanderingRCV",
+  "human_review": {
+    "mismatch_rows": 0,
+    "reviewed_rows": 0,
+    "source": "The human denominator contains the two selected named results, Lemma C.1 and Proposition 1. Material PAV, STV, voter-model, and selector declarations appear as prerequisite cards, not additional paper-result rows; Section 2.1 redistricting and population-tolerance prose is deep-audit context only.",
+    "stale_rows": 0,
+    "surface": "selected_named_results_v1",
+    "total_rows": 2
+  },
+  "human_summary": "Reviewer-ready repair surface for the paper's two selected named results: Lemma C.1's harmonic PAV seat selector and Proposition 1's rounded two-party STV/PAV seat formula. The STV theorem covers every admitted surplus-preserving transfer policy and every outcome in the support of the source's random within-party tie rule, without claiming a probability distribution.",
+  "human_summary_review": {
+    "note": "Set to human_approved only after a human has written or explicitly approved this summary; do not rewrite a human_approved summary without explicit human instruction.",
+    "status": "draft"
+  },
+  "id": "GGRS26CombattingGerrymanderingRCV",
+  "main_caveat": "",
+  "open_source_boundaries": [],
+  "paper_interface": {
+    "declaration_rows": 45,
+    "line_count": 1706,
+    "maintainability_issue": null,
+    "oversized": false,
+    "path": "papers/GGRS26CombattingGerrymanderingRCV/PaperInterface.lean",
+    "review_rows": 2
+  },
+  "repository_visibility": "public",
+  "review_entrypoint": "papers/GGRS26CombattingGerrymanderingRCV/FINAL_VALIDATION_REPORT.md",
+  "review_surface": {
+    "assumption_names": [],
+    "assumption_policy": "strict",
+    "assumption_source_file": "papers/GGRS26CombattingGerrymanderingRCV/Assumptions.lean",
+    "auxiliary_names": [
+      "paper_pav_score",
+      "paper_pav_seat_score",
+      "paper_pav_min_argmax",
+      "paper_pav_selected_seat_count",
+      "paper_pav_integer_interval",
+      "paper_pav_marginal_conditions",
+      "paper_pav_seat_interval",
+      "paper_pav_min_argmax_seat_interval",
+      "paper_seat_share_rounded",
+      "paper_stv_solid_coalition_party_trace_isolation",
+      "paper_stv_solid_coalition_quota_witness_bounds",
+      "paper_stv_solid_coalition_lower_bounds",
+      "paper_stv_seat_share_bounds",
+      "paper_source_stv_terminal_iff",
+      "paper_source_stv_batched_transition_iff",
+      "paper_source_d_favoring_elimination_tie_iff",
+      "paper_stv_solid_coalition_ballots_party_trace_isolation",
+      "paper_stv_quota_floors_fit",
+      "paper_stv_solid_coalition_quota_witness_bounds_lower_bounds",
+      "paper_stv_solid_coalition_lower_bounds_seat_share_bounds",
+      "paper_pav_interval_seat_share_rounded",
+      "paper_pav_marginal_conditions_seat_share_rounded",
+      "paper_pav_min_argmax_seat_share_rounded",
+      "paper_fractional_stv_republican_seat_count",
+      "paper_fractional_stv_quota_first_round_refines_source_batched_algorithm",
+      "paper_fractional_stv_filled_run_reaches_source_stopping_condition",
+      "paper_proposition1_from_generated_filled_seat_run_fractional_stv_trace_global_weight_terminal_and_pav_min_argmax",
+      "paper_proposition1_fractional_stv_complete_rankings_and_selected_pav",
+      "paper_vote_share_only_selector_refinement_and_cost",
+      "paper_complete_party_ranking_ballots",
+      "paper_complete_party_ranking_ballots_solid_coalition",
+      "paper_proposition1_from_unit_weight_complete_rankings_generated_filled_seat_run_fractional_stv_trace_terminal_and_pav_min_argmax",
+      "paper_ballot_routed_stv_has_terminal_execution",
+      "paper_proposition1_ballot_routed_stv_initial_state",
+      "paper_proposition1_ballot_routed_stv_initial_state_unit_weight",
+      "paper_proposition1_ballot_routed_stv_initial_state_exists",
+      "paper_proposition1_ballot_routed_stv_outcome_domain_nonempty",
+      "paper_unit_weight_initial_state",
+      "paper_source_stv_terminal",
+      "paper_source_stv_batched_transition",
+      "paper_source_d_favoring_elimination_tie"
+    ],
+    "include_names": [
+      "paper_lemma_c1_pav_selector_eq_unique_integer_intervalSpec",
+      "paper_proposition1_source_selected_stv_and_pavSpec"
+    ],
+    "llm_statement_review": {
+      "lean_to_tex_file": "papers/GGRS26CombattingGerrymanderingRCV/audit/lean_to_tex_llm.json",
+      "library_semantic_review_file": "papers/GGRS26CombattingGerrymanderingRCV/audit/library_semantic_review.json",
+      "paper_semantic_prerequisites_file": "papers/GGRS26CombattingGerrymanderingRCV/audit/paper_semantic_prerequisites.json",
+      "policy": "Compare raw byte-pinned source-anchor bundles only with Lean-produced paper-local semantic targets. The paired ProofInterface endpoint is proof evidence, not a duplicate source judgment. Every library definition left in a target receives a source-linked library card with its Lean target and exact declaration code; those cards and paper-local state cards do not add normal source-claim denominator rows.",
+      "require_explicit_source_routes": true,
+      "require_source_claim_atoms": true,
+      "required_prompt_version": "statement-match-v11-verbatim-source-anchor-lean-expanded-spec-claim-atoms-supporting-declarations-v4",
+      "surface_audit_threshold": 30,
+      "surface_warning_threshold": 120,
+      "v11_screening_file": "papers/GGRS26CombattingGerrymanderingRCV/audit/v11_raw_source_spec_screening.json"
+    },
+    "paper_coverage_required": true,
+    "proof_file": "papers/GGRS26CombattingGerrymanderingRCV/ProofInterface.lean",
+    "proof_module": "GGRS26CombattingGerrymanderingRCV.ProofInterface",
+    "proposition_spec_proofs": {
+      "paper_lemma_c1_pav_selector_eq_unique_integer_intervalSpec": "paper_lemma_c1_pav_selector_eq_unique_integer_interval",
+      "paper_proposition1_source_selected_stv_and_pavSpec": "paper_proposition1_source_selected_stv_and_pav"
+    },
+    "quarantined_auxiliary_names": [
+      "paper_unit_weight_initial_state",
+      "paper_proposition1_ballot_routed_stv_initial_state_unit_weight"
+    ],
+    "quarantined_auxiliary_source_reasons": {
+      "GGRS26CombattingGerrymanderingRCV.paper_proposition1_ballot_routed_stv_initial_state_unit_weight": "Derived proof that the explicitly source-routed constructed initial count has unit voter weight on the finite electorate. It is implementation support for the construction, not a standalone source result or additional source premise.",
+      "GGRS26CombattingGerrymanderingRCV.paper_unit_weight_initial_state": "Transparent operational representation of the source's unit-weight initial count on its finite electorate. Values of the total Lean weight function outside that electorate are representation-only. This is a Proposition 1 state-model premise, not an independently named source result and receives no source-claim credit."
+    },
+    "require_v11_raw_source_spec_screening": true,
+    "slices": [
+      {
+        "id": "main_text",
+        "names": [
+          "paper_lemma_c1_pav_selector_eq_unique_integer_intervalSpec",
+          "paper_proposition1_source_selected_stv_and_pavSpec"
+        ],
+        "title": "Main-text source claims"
+      }
+    ],
+    "source_condition_items": [],
+    "source_definition_names": [],
+    "source_file": "papers/GGRS26CombattingGerrymanderingRCV/PaperInterface.lean",
+    "source_proof_fidelity_review": {
+      "ledger_file": "papers/GGRS26CombattingGerrymanderingRCV/audit/source_proof_fidelity.json",
+      "policy": "Audit source proof steps, algorithm semantics, transfer-rule quantifiers, and computational claims by exact source locator. A proof omission repaired in Lean is a formalized note; an unproved source claim is a partial-formalization boundary, not a paper caveat."
+    }
+  },
+  "schema": 1,
+  "source_inventory": {
+    "deep_audit_items": 5,
+    "item_count": 12,
+    "map_sha256": "0f0d15490d03b70c5fc0c80a16a29880ab581a7b64abb514a3f3f0e1678f60d8",
+    "normal_definition_items": 4,
+    "normal_named_result_items": 2,
+    "normal_named_theory_items": 6,
+    "path": "papers/GGRS26CombattingGerrymanderingRCV/audit/paper_statement_map.json",
+    "source_artifact_sha256": "57762234dc7b4a41d10b7f05110551853ab717136eca7b9216da9425cfb8bce5",
+    "support_only_items": 1
+  },
+  "source_version": "arXiv:2107.07083; Operations Research 2026, DOI 10.1287/opre.2024.1167",
+  "status": "formalized",
+  "title": "Combatting Gerrymandering with Ranked Choice Voting: an Experimental Analysis of Multi-member Districts in the United States",
+  "v10_audit_state": {
+    "assumption_prompt_version": "assumption-provenance-v3-semantic-exact-premise-source",
+    "paper_coverage_prompt_version": "paper-coverage-v5-semantic-proof-row-signature-pins",
+    "reason": "Historical v10 statement, coverage, source-record, and assumption files are quarantined provenance only. They are not configured current evidence and cannot support the reopened v12 graph-native review. The current reviewer-ready surface is the two selected result Specs plus their graph-discovered prerequisite cards.",
+    "semantic_model_schema": 2,
+    "source_record_prompt_version": "source-record-v10-semantic-conclusion-boundary-contract",
+    "statement_prompt_version": "statement-match-v10-semantic-fidelity-seat-stopping",
+    "status": "historical_superseded"
+  }
+}

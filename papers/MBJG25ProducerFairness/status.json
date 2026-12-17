@@ -1,0 +1,86 @@
+{
+  "artifacts": {
+    "assumptions": "papers/MBJG25ProducerFairness/Assumptions.lean",
+    "dependency_dag_pdf": "papers/MBJG25ProducerFairness/docs/DependencyDAG.pdf",
+    "dependency_dag_tex": "papers/MBJG25ProducerFairness/docs/DependencyDAG.tex",
+    "final_validation_report": "papers/MBJG25ProducerFairness/FINAL_VALIDATION_REPORT.md",
+    "human_review_packet_pdf": "papers/MBJG25ProducerFairness/docs/HUMAN_REVIEW_PACKET.pdf",
+    "human_review_packet_tex": "papers/MBJG25ProducerFairness/docs/HUMAN_REVIEW_PACKET.tex",
+    "paper_interface": "papers/MBJG25ProducerFairness/PaperInterface.lean",
+    "proof_interface": "papers/MBJG25ProducerFairness/ProofInterface.lean",
+    "readme": "papers/MBJG25ProducerFairness/README.md",
+    "source_text": "cited publication"
+  },
+  "authors": "Thomas Ma, Michael S. Bernstein, Ramesh Johari, and Nikhil Garg",
+  "build_target": "lake build MBJG25ProducerFairness",
+  "human_review": {
+    "mismatch_rows": 0,
+    "reviewed_rows": 0,
+    "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
+    "stale_rows": 0,
+    "total_rows": 2,
+    "uncertain_rows": 0
+  },
+  "human_summary": "",
+  "human_summary_review": {
+    "note": "The maintainer requested removal of the website note on 2026-09-05.",
+    "status": "human_approved"
+  },
+  "id": "MBJG25ProducerFairness",
+  "main_caveat": "",
+  "paper_interface": {
+    "declaration_rows": 39,
+    "line_count": 135,
+    "maintainability_issue": null,
+    "oversized": false,
+    "path": "papers/MBJG25ProducerFairness/PaperInterface.lean",
+    "proof_interface_line_count": 37,
+    "proof_interface_path": "papers/MBJG25ProducerFairness/ProofInterface.lean",
+    "review_rows": 2
+  },
+  "repository_visibility": "public",
+  "review_entrypoint": "papers/MBJG25ProducerFairness/FINAL_VALIDATION_REPORT.md",
+  "review_surface": {
+    "assumption_names": [],
+    "assumption_policy": "strict",
+    "assumption_source_file": "papers/MBJG25ProducerFairness/Assumptions.lean",
+    "include_names": [
+      "paper_theorem3_1Spec",
+      "paper_theorem3_2Spec"
+    ],
+    "llm_assumption_review": {
+      "assumption_judgment_file": "papers/MBJG25ProducerFairness/audit/assumption_match_llm.json",
+      "policy": "Every paper-facing theorem premise not derived from prior Lean declarations must be declared in Assumptions.lean, listed in assumption_names, and judged by an independent LLM as a paper/source model assumption, paper-statement condition, or documented caveat rather than a proof assumption."
+    },
+    "llm_statement_review": {
+      "policy": "For every selected source claim, compare only its exact byte-pinned raw source-anchor bundle and Lean's expanded transparent `...Spec : Prop` target. The paired proof endpoint receives separate Lean-Meta proof credit; a name, paraphrase, wrapper, or prior aggregate receipt is not a semantic match. Review every retained paper-local prerequisite and every material library prerequisite before the dependent claim.",
+      "required_prompt_version": "statement-match-v11-verbatim-source-anchor-lean-expanded-spec-claim-atoms-supporting-declarations-v4"
+    },
+    "proposition_spec_proofs": {
+      "paper_theorem3_1Spec": "paper_theorem3_1_proof",
+      "paper_theorem3_2Spec": "paper_theorem3_2_proof"
+    },
+    "require_source_spec_correspondence": true,
+    "require_v11_raw_source_spec_screening": true,
+    "slices": [
+      {
+        "id": "additional_source_results",
+        "names": [
+          "paper_theorem3_1Spec",
+          "paper_theorem3_2Spec"
+        ],
+        "title": "Additional source results"
+      }
+    ],
+    "source_definition_names": [],
+    "source_file": "papers/MBJG25ProducerFairness/PaperInterface.lean",
+    "source_proof_fidelity_review": {
+      "ledger_file": "papers/MBJG25ProducerFairness/audit/source_proof_fidelity.json",
+      "policy": "Minor printed formula/domain slips are formalized notes only when surrounding source semantics uniquely determine the correction and Lean checks the repaired target plus comparison evidence. Here Lean checks the strict-variance closed/interior split with both endpoint counterexamples, Equation 20 with the uniquely implied Beta(C,1-C) shape, and corrected Equation 21 with its printed zero-prior special case. A weaker unresolved target or a non-source theorem premise would instead require partial status."
+    }
+  },
+  "schema": 1,
+  "source_version": "ICWSM 2025 / arXiv:2207.04369",
+  "status": "formalized",
+  "title": "Balancing Producer Fairness and Efficiency via Prior-Weighted Rating System Design"
+}

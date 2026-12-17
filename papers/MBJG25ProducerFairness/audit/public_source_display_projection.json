@@ -1,0 +1,68 @@
+{
+  "generator": "python3 scripts/public_source_display_projection.py",
+  "paper_id": "MBJG25ProducerFairness",
+  "private_source_map_sha256": "59bdf1ddf140ad3b7c6a9708ff6e1caca0f3a696b05240b1af195d77d1a71b83",
+  "public_manifest_path": "papers/MBJG25ProducerFairness/audit/public_source_display_projection.json",
+  "public_source_map_sha256": "42aff698fceb40d5163bcd6d5bb39733a3418dfb95d4f120b8296ddbf658bc8f",
+  "raw_source_artifact_included": false,
+  "raw_source_display_material": "selected_byte_pinned_source_anchor_quotes",
+  "schema": 1,
+  "selected_source_item_ids": [
+    "mbjg25_appendix_d_beta_shape",
+    "mbjg25_appendix_e_ordinal_prior",
+    "mbjg25_theorem3_1",
+    "mbjg25_theorem3_2"
+  ],
+  "selected_source_items": {
+    "mbjg25_appendix_d_beta_shape": {
+      "source_anchors": [
+        {
+          "line_end": 1287,
+          "line_start": 1271,
+          "publication_locator": "cited publication",
+          "quoted_text": "bias-variance breakdown:                                                       ings, k of which are positive, a population average rating of\n                                                                               C, and an integer-valued threshold m, the Bayesian rating q\n                                                                               of a product is calculated to be\n  E[(q̂ηα̃,ηβ̃ (v, N (qv , η)) − qv )2 |qv ]\n                                                 !2 \n                        η α̃ −  η α̃q   − η β̃q                                                     n    k  m\n             = E\n                                      v         v\n                                                     qv                                      q=        · +   ·C\n                       η α̃ + η β̃ + N (qv , η)                                                   n+m n n+m\n                                                                                                  k + mC\n                           \"                                 #                                  =        ,\n                               N (qv , η)qv (1 − qv )                                              n+m\n                     +E                                   qv     (22)\n                             (η α̃ + η β̃ + N (qv , η))2                         which is equivalent to a prior-weighted rating system\n                                                                               with prior strength m and baseline prior distribution of\n                                                                               Beta(C, 1).",
+          "quoted_text_sha256": "ae48d15869cf403bce1864f949c2e10dc611add627a44f38614f904af1b45958"
+        }
+      ],
+      "source_kind": "formula"
+    },
+    "mbjg25_appendix_e_ordinal_prior": {
+      "source_anchors": [
+        {
+          "line_end": 1322,
+          "line_start": 1305,
+          "publication_locator": "cited publication",
+          "quoted_text": "Fantasy & Paranormal              Goodreads    258.6k    3.4mil              To estimate the quality of a product at time T , we define\nHistory & Biography               Goodreads    302.9k    2.1mil           S(v, k, T ) to be the set of k-star reviews for product v at\nMystery, Crime, Thriller          Goodreads    219.2k    1.8mil           time T , and N (v, k, t) := |S(v, k, T )|. The prior parame-\nPoetry                            Goodreads    36.5k     154.6k           ters, instead of being for a Beta distribution, are now for a\nRomance                           Goodreads    335.4k    3.6mil           Dirichlet distribution; they are given by α̂ = {α̂j }j∈K . Due\nYoung Adult                       Goodreads    93.4k     2.4mil           to the conjugacy of the Dirichlet distribution and the cate-\nAll Beauty                        Amazon       112.6k    701.5k           gorical distribution, we can define the estimated quality for\nBeauty & Personal Care            Amazon       94.3k     2.1mil           v at time t as\nClothing, Shoes, Jewelry          Amazon       7.2mil    66.0mil\nHealth & Personal Care            Amazon       60.3k     494.1k                                                                       P\nIndustrial & Scientific           Amazon       427.5k    5.2mil                                                                     j∈K         N (v, j, t) · j\nMagazine Subscriptions            Amazon       3.4k      71.5k                                                        q̂α̂ (v, t) = P                                              (23)\n                                                                                                                                            j∈K N (v, j, t)\nPatio, Lawn, Garden               Amazon       851.7k    16.5mil\nSports & Outdoor                  Amazon       1.6mil    19.6mil             Our notions of prior strength and shape remain the same\nTools, Home Improvement           Amazon       1.5mil    27.0mil          as before; that is, if we fix a prior shape α̃ = {α̃j }j∈K ,\nVideo Games                       Amazon       137.2k    4.6mil           our choice of strength η ≥ 0 changes the Dirichlet prior\n                                                                          by setting α̂ = {η α̃j }j∈K . The rest of our also model def-",
+          "quoted_text_sha256": "f36ab60be100006369ef93e63bc97f482122e1dd175712cba739a20f589169e8"
+        }
+      ],
+      "source_kind": "formula"
+    },
+    "mbjg25_theorem3_1": {
+      "source_anchors": [
+        {
+          "line_end": 334,
+          "line_start": 313,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.1. Suppose we have a prior-weighted rating sys-                      iments, is attached in the submission.\ntem in the fixed setting with prior parameters (η α̃, η β̃). Fix                  Model calibration. To pick a prior shape (α̃, β̃), we make\nproduct v with true quality qv and consider quality estima-                    use of the empirical Bayes (EB) method (Robbins 1964),\ntion after t timesteps.                                                        which provides an approach for computing an estimate of\n   Then, as η             ≥ 0 increases, (1) squared bias                      prior parameters across a population. We perform a 60-40\n\u0010                              \u00112                                              train-test split on the products in the our dataset. We use all\n  E[q̂ηα̃,ηβ̃ (v, t)|qv ] − qv     is nondecreasing; (2) vari-                 available ratings data for products in the training set to cali-\nance Var[q̂ηα̃,ηβ̃ (v, t)|qv ] is strictly decreasing in η.                    brate (α̃, β̃) using EB. The remaining 1,331 products (in the\n                                                                               test set) are the universe of products V on which the simu-\n   Theorem 3.1 establishes the trade-off between fairness                      lation is run. We are interested in investigating how ratings\nand efficiency. As the prior strength of a prior-weighted rat-                 in the marketplace change over time, so our marketplace is\ning system increases, it is less likely for two identical prod-                simulated over time; we fix a finite time horizon T , and at\nucts to be rated differently, reducing variance while increas-                 each timestep t, either draw one review for all v ∈ V in the\ning estimation bias.                                                           fixed model, or draw one review for the specific v ∈ V cho-\n   The above theorem characterizes error for a given quality                   sen by the consumer at timestep t in the responsive model.\nlevel qv as prior strength changes. We are also interested in                     Fixed model parameters. We set a time horizon of T =\nhow the true quality of the product influences the efficiency                  50, and run our simulations for four different values of\nand fairness metric, i.e., how the platform estimates quality                  η ∈ {0, 1, 10, 1000}. The first two η values correspond to\nfor different true quality levels. An ideal statistical estimator              prior-weighted rating systems under the sample mean esti-\nfor quality should have low MSE across all quality levels.                     mator and the baseline empirical Bayes (EB) estimator re-\nOur next theorem characterizes how efficiency and unfair-                      spectively. η = 10 corresponds to a setting where the prior\nness vary with true product quality:                                           is difficult to overcome in early timesteps, but eventually is",
+          "quoted_text_sha256": "9a0bab537f3bc36c6e6065d4a92eefcd7643ee3235f92def0bd499f9db274eb6"
+        }
+      ],
+      "source_kind": "theorem"
+    },
+    "mbjg25_theorem3_2": {
+      "source_anchors": [
+        {
+          "line_end": 344,
+          "line_start": 335,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.2. Suppose we have a prior-weighted rating sys-                      shifted significantly by ratings data. η = 1000 corresponds\ntem in the fixed setting with prior parameters (η α̃, η β̃). Con-              to a setting where the posterior is essentially equal to the\nsider quality estimation after t timesteps.                                    prior throughout the entire simulation, i.e., ratings data is\n   Then, as a function of true product quality, squared bias                   ignored. We ran all of our experiments (for both the fixed\n\u0010                              \u00112                                              and responsive models) on an internally-provided comput-\n  E[q̂ηα̃,ηβ̃ (v, t)|qv ] − qv    is convex with a global mini-                ing cluster, where the compute power required for our simu-\nmum at α̃+α̃\n                , while variance Var[q̂ηα̃,ηβ̃ (v, t)|qv ] is concave          lations was negligible.\n             β̃\nwith a global maximum at 1/2.",
+          "quoted_text_sha256": "2e7eab0056f59c299df35b6aa477f51fe4b44bc0eb3019dab5ccfcf3ef0d7a9a"
+        }
+      ],
+      "source_kind": "theorem"
+    }
+  },
+  "source_artifact_sha256": "c5ae8e229ea8033e636af335e5d63f5dd27e098492c9fb013f333e71edd5c1f9",
+  "source_coverage_mode": "named_theoretical_statements"
+}

@@ -1,0 +1,11 @@
+*.pdf
+!docs/DependencyDAG.pdf
+!docs/HUMAN_REVIEW_PACKET.pdf
+*.tar.gz
+source.txt
+source_tex/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz

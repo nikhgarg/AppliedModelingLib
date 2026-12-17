@@ -1,0 +1,29 @@
+{
+  "defects": [],
+  "paper": "GGSG19TopThree",
+  "review_status": "reviewed_no_defects",
+  "reviewed_proof_scopes": [
+    {
+      "outcome": "no_defect",
+      "semantic_scope": "The finite-ranking model, three formal definitions, Propositions 1 through 4, their displayed pairwise and aggregate rate formulas, finite-sample bounds, and the appendix derivations by prefix summation, the Proposition 1 strict-reverse and exact-equality cases with independent uniform tie breaking, finite-support large deviations, ternary score gaps, and finite log-sum aggregation.",
+      "source_locator": "cited publication:289-552; cited publication:1188-1373"
+    },
+    {
+      "outcome": "no_defect",
+      "semantic_scope": "The randomized-mechanism model, arbitrary-goal scoring non-improvement theorem, fixed-pair randomized K-approval theorem, Mallows no-randomization corollary, and the convexity and pivotal-pair proof routes.",
+      "source_locator": "cited publication:665-747; cited publication:1397-1534"
+    },
+    {
+      "outcome": "no_defect",
+      "semantic_scope": "The two existence results showing that randomized approval can improve W-selection and that W-approval need not be Mallows-rate-optimal, including the fixed examples, probability/rate calculations, design-invariance construction, and parameter feasibility argument.",
+      "source_locator": "cited publication:740-760; cited publication:1537-1862"
+    },
+    {
+      "outcome": "no_defect",
+      "semantic_scope": "The advertised efficient dynamic program for exact joint locations of an arbitrary pair of candidates under Mallows repeated insertion, including the operational materialized-table runner, recurrence and PMF refinement semantics, normalization, exact scalar-operation accounting, and the polynomial bound.",
+      "source_locator": "cited publication:762; cited publication:1545-1549"
+    }
+  ],
+  "schema": 2,
+  "source_artifact_sha256": "667a8fb232a00e9161afc05cc6b68b3d8d950372531400e779388941fa68d41a"
+}

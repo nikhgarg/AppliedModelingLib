@@ -1,0 +1,1 @@
+import DGD26AdmissionsPredictability.ProofInterface

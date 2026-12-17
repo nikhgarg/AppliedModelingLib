@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "Naor1969QueueTolls",
+  "title": "The Regulation of Queue Size by Levying Tolls",
+  "authors": "P. Naor",
+  "publication": "Econometrica 37(1), 1969",
+  "publication_year": 1969,
+  "source_url": "https://www.jstor.org/stable/1909200",
+  "human_review": "0/6",
+  "status": "formalized",
+  "results": "Equations (3)–(31).",
+  "lean_sha256": "1cbd87bb81a5491b8fe8b087ef7772d5a09f85aaaac15799e16f1106200dd2fb"
+}

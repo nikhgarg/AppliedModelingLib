@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "GS62CollegeAdmissions",
+  "title": "College Admissions and the Stability of Marriage",
+  "authors": "D. Gale and L. S. Shapley",
+  "publication": "American Mathematical Monthly, 1962",
+  "publication_year": 1962,
+  "source_url": "https://www.jstor.org/stable/2312726",
+  "human_review": "0/6",
+  "status": "formalized",
+  "results": "Theorems 1–2.",
+  "lean_sha256": "9c4c5bcc08ad36e4bb59be59eb1678c956c464c07ddeee3dde0b31c30da72d74"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "HT26EFXChores",
+  "title": "EFX for Additive Chores: Nonexistence, Pareto Incompatibility, and Bi-Valued Existence",
+  "authors": "Wentao He and Biaoshuai Tao",
+  "publication": "arXiv:2606.08872v2, 2026",
+  "publication_year": 2026,
+  "source_url": "https://arxiv.org/abs/2606.08872v2",
+  "human_review": "3/18",
+  "status": "formalized",
+  "results": "Theorems 1–3, Propositions 1–6, Lemmas 1–7 and Remark 3.",
+  "lean_sha256": "91e441a5ec41317a58e279c36242dae099458888fef488b88049dbfc1201e4d6"
+}

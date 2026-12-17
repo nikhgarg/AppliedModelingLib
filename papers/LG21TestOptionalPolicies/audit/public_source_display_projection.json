@@ -1,0 +1,503 @@
+{
+  "generator": "python3 scripts/public_source_display_projection.py",
+  "paper_id": "LG21TestOptionalPolicies",
+  "private_source_map_sha256": "9780e24dcb4da51c3f8015d96213f112947365ef10f16904ddf222ea6fe2b983",
+  "public_manifest_path": "papers/LG21TestOptionalPolicies/audit/public_source_display_projection.json",
+  "public_source_map_sha256": "fa02972f5708ddff672b96c9cd78bbf51c1eafab69a5c3d1bb6ef22a233fa0a1",
+  "raw_source_artifact_included": false,
+  "raw_source_display_material": "selected_byte_pinned_source_anchor_quotes",
+  "schema": 1,
+  "selected_source_item_ids": [
+    "lg21_definition1_best_response",
+    "lg21_definition1_estimation_consistency",
+    "lg21_definition1_feasibility",
+    "lg21_definition1_hidden_access_optional_protocol",
+    "lg21_definition2_latent_skill_fair",
+    "lg21_definition3_observable_fair",
+    "lg21_definition4_demographic_fair",
+    "lg21_definition5_test_blank",
+    "lg21_definition6_access_estimator",
+    "lg21_distributional_equality_notation",
+    "lg21_fairness_implication_chain",
+    "lg21_ignoring_test_scores_achieves_fairness",
+    "lg21_known_parameters_cutoff_model",
+    "lg21_lemma41_strategy_proofness",
+    "lg21_proposition42_not_latent_skill_fair",
+    "lg21_proposition43_not_observable_or_demographic_fair",
+    "lg21_report_decision_skill_independence",
+    "lg21_reporting_conditioned_generalization",
+    "lg21_test_taking_probability_preference",
+    "lg21_theorem31_all_fairness_fail",
+    "lg21_theorem31_optional_reporting",
+    "lg21_theorem31_report_required",
+    "lg21_theorem32_fairness_impossibility",
+    "lg21_theorem32_observable_summary",
+    "lg21_theorem32_report_required_proof_conclusion",
+    "lg21_theorem32_report_required_source_statement",
+    "lg21_theorem44_resampling_fairness",
+    "lg21_thompson_acceptance_interpretation"
+  ],
+  "selected_source_items": {
+    "lg21_definition1_best_response": {
+      "source_anchors": [
+        {
+          "line_end": 335,
+          "line_start": 256,
+          "publication_locator": "cited publication",
+          "quoted_text": "\fDefinition 1 (Equilibrium). Let T = {(Y, X) : Y ≥ X, (Y,X) obeys feature requirement policy} denote the action space of students with test access. Then, given estimation policy P and a requirement\npolicy, student decision functions X(·), Y (·) and estimation function fp constitute an equilibrium if:\n• All decisions are feasible:\n\n\u0010\n\n\u0011\nK , P ) ∈ T , for all {θ }K−1 , q.\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\nk k=1\nk k=1\nk=1\n\n• Given a school’s estimation function, each individual weakly prefers to follow their given action\nover other feasible actions: for all {θk }K−1\nk=1 , q,\n\u0010\n\u0011\nK\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\n,\nP\n)\n∈ arg max(y,x)∈T E[q̃|Y = y, X = x]\nk\nk=1\nk=1\n\nWhere the expectation is performed over the (potentially random) school estimation function\nfP , and, for Y , the randomness in the student’s test score.\n\n• Estimation function fP follows its definition given the decision functions X(·), Y (·). For\nexample, suppose the school knows Z and is using Bayesian optimal policy PBO . Then, for\nstudents with access who do not report a score:\nK−1\n, X = 0, Z = 1) , EX(·) [q|{θk }K−1\nfPBO ({θk }k=1\nk=1 , X = 0, Z = 1]\n\u0011\u0011\n\u0010\n\u0010\nR\nK ] Pr θ |{θ }K−1\ndθK\nE[q|{θ\n}\nK\nK\nk\nk\nk=1\nk=1\nθK :X({θk }k=1 ,P )=0\n\u0011\n\u0010\n=\nK−1\nPr {θK : X({θk }K\nk=1 , P ) = 0}|{θk }k=1\n\nWhat does test-optional mean?\nThe focus of this work is to understand how schools can meet their test-optional pledge. However, a prerequisite challenge is to formalize what “test-optional” even means, as it is left undeﬁned by schools beyond the idea to “not penalize students for the absence of a standardized test\nscore” [NACAC, 2020]. Here, we deﬁne several potential notions, on the distribution of resulting\nskill estimates for students with and without test access. (Recall that, by assumption, neither true\nskill distribution q nor feature distributions θk |q diﬀer by test access).\nD\n\nOur notions rely on “distributional equality,” denoted (==), because of the randomness in the\nprocess, both in the sampling of test scores given q and in the estimation function fP . Let q̃|D, P\ndenote the distribution of q̃ given the information D using policy P .",
+          "quoted_text_sha256": "ddad487f94a30a6be39f6fad7febf09f7726d4a4eb619c48a9fb08ab86daf9fb"
+        }
+      ],
+      "source_kind": "formula"
+    },
+    "lg21_definition1_estimation_consistency": {
+      "source_anchors": [
+        {
+          "line_end": 335,
+          "line_start": 256,
+          "publication_locator": "cited publication",
+          "quoted_text": "\fDefinition 1 (Equilibrium). Let T = {(Y, X) : Y ≥ X, (Y,X) obeys feature requirement policy} denote the action space of students with test access. Then, given estimation policy P and a requirement\npolicy, student decision functions X(·), Y (·) and estimation function fp constitute an equilibrium if:\n• All decisions are feasible:\n\n\u0010\n\n\u0011\nK , P ) ∈ T , for all {θ }K−1 , q.\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\nk k=1\nk k=1\nk=1\n\n• Given a school’s estimation function, each individual weakly prefers to follow their given action\nover other feasible actions: for all {θk }K−1\nk=1 , q,\n\u0010\n\u0011\nK\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\n,\nP\n)\n∈ arg max(y,x)∈T E[q̃|Y = y, X = x]\nk\nk=1\nk=1\n\nWhere the expectation is performed over the (potentially random) school estimation function\nfP , and, for Y , the randomness in the student’s test score.\n\n• Estimation function fP follows its definition given the decision functions X(·), Y (·). For\nexample, suppose the school knows Z and is using Bayesian optimal policy PBO . Then, for\nstudents with access who do not report a score:\nK−1\n, X = 0, Z = 1) , EX(·) [q|{θk }K−1\nfPBO ({θk }k=1\nk=1 , X = 0, Z = 1]\n\u0011\u0011\n\u0010\n\u0010\nR\nK ] Pr θ |{θ }K−1\ndθK\nE[q|{θ\n}\nK\nK\nk\nk\nk=1\nk=1\nθK :X({θk }k=1 ,P )=0\n\u0011\n\u0010\n=\nK−1\nPr {θK : X({θk }K\nk=1 , P ) = 0}|{θk }k=1\n\nWhat does test-optional mean?\nThe focus of this work is to understand how schools can meet their test-optional pledge. However, a prerequisite challenge is to formalize what “test-optional” even means, as it is left undeﬁned by schools beyond the idea to “not penalize students for the absence of a standardized test\nscore” [NACAC, 2020]. Here, we deﬁne several potential notions, on the distribution of resulting\nskill estimates for students with and without test access. (Recall that, by assumption, neither true\nskill distribution q nor feature distributions θk |q diﬀer by test access).\nD\n\nOur notions rely on “distributional equality,” denoted (==), because of the randomness in the\nprocess, both in the sampling of test scores given q and in the estimation function fP . Let q̃|D, P\ndenote the distribution of q̃ given the information D using policy P .",
+          "quoted_text_sha256": "ddad487f94a30a6be39f6fad7febf09f7726d4a4eb619c48a9fb08ab86daf9fb"
+        }
+      ],
+      "source_kind": "formula"
+    },
+    "lg21_definition1_feasibility": {
+      "source_anchors": [
+        {
+          "line_end": 335,
+          "line_start": 256,
+          "publication_locator": "cited publication",
+          "quoted_text": "\fDefinition 1 (Equilibrium). Let T = {(Y, X) : Y ≥ X, (Y,X) obeys feature requirement policy} denote the action space of students with test access. Then, given estimation policy P and a requirement\npolicy, student decision functions X(·), Y (·) and estimation function fp constitute an equilibrium if:\n• All decisions are feasible:\n\n\u0010\n\n\u0011\nK , P ) ∈ T , for all {θ }K−1 , q.\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\nk k=1\nk k=1\nk=1\n\n• Given a school’s estimation function, each individual weakly prefers to follow their given action\nover other feasible actions: for all {θk }K−1\nk=1 , q,\n\u0010\n\u0011\nK\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\n,\nP\n)\n∈ arg max(y,x)∈T E[q̃|Y = y, X = x]\nk\nk=1\nk=1\n\nWhere the expectation is performed over the (potentially random) school estimation function\nfP , and, for Y , the randomness in the student’s test score.\n\n• Estimation function fP follows its definition given the decision functions X(·), Y (·). For\nexample, suppose the school knows Z and is using Bayesian optimal policy PBO . Then, for\nstudents with access who do not report a score:\nK−1\n, X = 0, Z = 1) , EX(·) [q|{θk }K−1\nfPBO ({θk }k=1\nk=1 , X = 0, Z = 1]\n\u0011\u0011\n\u0010\n\u0010\nR\nK ] Pr θ |{θ }K−1\ndθK\nE[q|{θ\n}\nK\nK\nk\nk\nk=1\nk=1\nθK :X({θk }k=1 ,P )=0\n\u0011\n\u0010\n=\nK−1\nPr {θK : X({θk }K\nk=1 , P ) = 0}|{θk }k=1\n\nWhat does test-optional mean?\nThe focus of this work is to understand how schools can meet their test-optional pledge. However, a prerequisite challenge is to formalize what “test-optional” even means, as it is left undeﬁned by schools beyond the idea to “not penalize students for the absence of a standardized test\nscore” [NACAC, 2020]. Here, we deﬁne several potential notions, on the distribution of resulting\nskill estimates for students with and without test access. (Recall that, by assumption, neither true\nskill distribution q nor feature distributions θk |q diﬀer by test access).\nD\n\nOur notions rely on “distributional equality,” denoted (==), because of the randomness in the\nprocess, both in the sampling of test scores given q and in the estimation function fP . Let q̃|D, P\ndenote the distribution of q̃ given the information D using policy P .",
+          "quoted_text_sha256": "ddad487f94a30a6be39f6fad7febf09f7726d4a4eb619c48a9fb08ab86daf9fb"
+        }
+      ],
+      "source_kind": "formula"
+    },
+    "lg21_definition1_hidden_access_optional_protocol": {
+      "source_anchors": [
+        {
+          "line_end": 335,
+          "line_start": 256,
+          "publication_locator": "cited publication",
+          "quoted_text": "\fDefinition 1 (Equilibrium). Let T = {(Y, X) : Y ≥ X, (Y,X) obeys feature requirement policy} denote the action space of students with test access. Then, given estimation policy P and a requirement\npolicy, student decision functions X(·), Y (·) and estimation function fp constitute an equilibrium if:\n• All decisions are feasible:\n\n\u0010\n\n\u0011\nK , P ) ∈ T , for all {θ }K−1 , q.\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\nk k=1\nk k=1\nk=1\n\n• Given a school’s estimation function, each individual weakly prefers to follow their given action\nover other feasible actions: for all {θk }K−1\nk=1 , q,\n\u0010\n\u0011\nK\nY (q, {θk }K−1\n,\nP\n),\nX({θ\n}\n,\nP\n)\n∈ arg max(y,x)∈T E[q̃|Y = y, X = x]\nk\nk=1\nk=1\n\nWhere the expectation is performed over the (potentially random) school estimation function\nfP , and, for Y , the randomness in the student’s test score.\n\n• Estimation function fP follows its definition given the decision functions X(·), Y (·). For\nexample, suppose the school knows Z and is using Bayesian optimal policy PBO . Then, for\nstudents with access who do not report a score:\nK−1\n, X = 0, Z = 1) , EX(·) [q|{θk }K−1\nfPBO ({θk }k=1\nk=1 , X = 0, Z = 1]\n\u0011\u0011\n\u0010\n\u0010\nR\nK ] Pr θ |{θ }K−1\ndθK\nE[q|{θ\n}\nK\nK\nk\nk\nk=1\nk=1\nθK :X({θk }k=1 ,P )=0\n\u0011\n\u0010\n=\nK−1\nPr {θK : X({θk }K\nk=1 , P ) = 0}|{θk }k=1\n\nWhat does test-optional mean?\nThe focus of this work is to understand how schools can meet their test-optional pledge. However, a prerequisite challenge is to formalize what “test-optional” even means, as it is left undeﬁned by schools beyond the idea to “not penalize students for the absence of a standardized test\nscore” [NACAC, 2020]. Here, we deﬁne several potential notions, on the distribution of resulting\nskill estimates for students with and without test access. (Recall that, by assumption, neither true\nskill distribution q nor feature distributions θk |q diﬀer by test access).\nD\n\nOur notions rely on “distributional equality,” denoted (==), because of the randomness in the\nprocess, both in the sampling of test scores given q and in the estimation function fP . Let q̃|D, P\ndenote the distribution of q̃ given the information D using policy P .",
+          "quoted_text_sha256": "ddad487f94a30a6be39f6fad7febf09f7726d4a4eb619c48a9fb08ab86daf9fb"
+        }
+      ],
+      "source_kind": "definition"
+    },
+    "lg21_definition2_latent_skill_fair": {
+      "source_anchors": [
+        {
+          "line_end": 345,
+          "line_start": 336,
+          "publication_locator": "cited publication",
+          "quoted_text": "Definition 2. Policy P is latent skill fair if in every equilibrium, for all q,\nD\n\nK−1\nq̃|Z = 1, {θk }K−1\nk=1 , q, P == q̃|Z = 0, {θk }k=1 , q, P,\n\ni.e., if the distribution of skill estimates for students – that share (latent) skill q and (observable)\nother features {θk }K−1\nk=1 – with and without access are equal.",
+          "quoted_text_sha256": "6fc60e0cba2d89f380380aab850fb5b2ff26b0819a201f31212243b05b6ad592"
+        }
+      ],
+      "source_kind": "definition"
+    },
+    "lg21_definition3_observable_fair": {
+      "source_anchors": [
+        {
+          "line_end": 358,
+          "line_start": 346,
+          "publication_locator": "cited publication",
+          "quoted_text": "Definition 3. Policy P is observably fair if in every equilibrium, for all {θk }K−1\nk=1 ,\nD\n\nK−1\nq̃|Z = 1, {θk }K−1\nk=1 , P == q̃|Z = 0, {θk }k=1 , P,\n\ni.e., if the distribution of skill estimates for students – that share (observable) other features {θk }K−1\nk=1\n– with and without access are equal.\n\n6",
+          "quoted_text_sha256": "aad6aaa1c7b41dd2049d7a0070ccf974b12d4a71dcdf3996d1a949c8ab8c378e"
+        }
+      ],
+      "source_kind": "definition"
+    },
+    "lg21_definition4_demographic_fair": {
+      "source_anchors": [
+        {
+          "line_end": 364,
+          "line_start": 360,
+          "publication_locator": "cited publication",
+          "quoted_text": "\fDefinition 4. Policy P is demographically fair if in every equilibrium,\nD\n\nq̃|Z = 1, P == q̃|Z = 0, P,\ni.e., if the distribution of skill estimates for students with and without access are equal.",
+          "quoted_text_sha256": "f7c51e718f2351dc15ed3f1dd85b7a3eea3c249164a32ca4b77c9153b428451f"
+        }
+      ],
+      "source_kind": "definition"
+    },
+    "lg21_definition5_test_blank": {
+      "source_anchors": [
+        {
+          "line_end": 387,
+          "line_start": 370,
+          "publication_locator": "cited publication",
+          "quoted_text": "Definition 5. Policy P is test-blank, i.e., test scores play no role, if in every equilibrium,\nD\n\nK−1\nq̃|{θk }K−1\nk=1 , P == q̃|{θk }k=1 , θK , P\n\n∀ {θk }K\nk=1\n\nOf course, test-blank policies defeat the purpose of going test-optional. In this work, we thus\nask whether it is possible to meet the fairness notions without being test-blank.\nNote that these deﬁnitions all concern the estimates of the policy P in equilibrium. For example,\nthere are two ways for a policy to be test-blank: either the estimation function fP ignores the test\nscore (and whether the student reports it, X), or in equilibrium no student reports a test score. In\neither case, the deﬁnition is met, and test scores play no role in student estimates. Note also that\nfor notational ease we suppress the requirement policy in the statement of each deﬁnition, as our\nresults do not depend on which requirement policy is chosen.",
+          "quoted_text_sha256": "90b6067a9425b38fd557206ebd2343d4dc1a4fca10936c397e6400ffc13157e0"
+        }
+      ],
+      "source_kind": "definition"
+    },
+    "lg21_definition6_access_estimator": {
+      "source_anchors": [
+        {
+          "line_end": 609,
+          "line_start": 591,
+          "publication_locator": "cited publication",
+          "quoted_text": "Definition 6 (Re-sampling policy). The sampling estimation policy, PS , is as follows.\nFor students with access to tests, the school uses the Bayesian optimal method to estimate the\nstudent’s true skill level; i.e., for I , (Z = 1, {θk }K−1\nk=1 , X, θK 1X ):\nfPS (I) = E[q|I].\nFor students without access to tests, the school uses the first K − 1 features {θk }K\nk=1 to generate\nthe distribution of the test score θK , and then randomly draws a score for each student to add to the\nstudent’s profile. Finally, the school estimates the student’s true skill level based on the submitted\nfeatures and the randomly drawn test score; i.e., for I , (Z = 0, {θk }K−1\nk=1 ):\nK−1\nfPS (Z = 0, {θk }K−1\nk=1 ) = E[q|{θk }k=1 , θ̃K ]\n\nwhere\nθ̃K ∼ θK |{θk }K−1\nk=1 .\nThen, we have the following.",
+          "quoted_text_sha256": "452d4d5757b7aaaa65fa4c4ddf6e4008b6bcc60b3bcf619ba0a4f39caa017cb2"
+        }
+      ],
+      "source_kind": "definition"
+    },
+    "lg21_distributional_equality_notation": {
+      "source_anchors": [
+        {
+          "line_end": 335,
+          "line_start": 326,
+          "publication_locator": "cited publication",
+          "quoted_text": "What does test-optional mean?\nThe focus of this work is to understand how schools can meet their test-optional pledge. However, a prerequisite challenge is to formalize what “test-optional” even means, as it is left undeﬁned by schools beyond the idea to “not penalize students for the absence of a standardized test\nscore” [NACAC, 2020]. Here, we deﬁne several potential notions, on the distribution of resulting\nskill estimates for students with and without test access. (Recall that, by assumption, neither true\nskill distribution q nor feature distributions θk |q diﬀer by test access).\nD\n\nOur notions rely on “distributional equality,” denoted (==), because of the randomness in the\nprocess, both in the sampling of test scores given q and in the estimation function fP . Let q̃|D, P\ndenote the distribution of q̃ given the information D using policy P .",
+          "quoted_text_sha256": "915861e205c0db78bdf32d7d8c8f96bb6b73ac41656466d5a5b0b67359890468"
+        }
+      ],
+      "source_kind": "predicate_vocabulary"
+    },
+    "lg21_fairness_implication_chain": {
+      "source_anchors": [
+        {
+          "line_end": 365,
+          "line_start": 365,
+          "publication_locator": "cited publication",
+          "quoted_text": "Each deﬁnition is less stringent than the previous, i.e., latent skill fairness =⇒ observable fairness =⇒ demographic fairness. The notions connect naturally to those common in the literature.",
+          "quoted_text_sha256": "57d9d6381f921f957f0699b2d0978de9ef8f325369bc25ddfb237c446038781c"
+        }
+      ],
+      "source_kind": "claim"
+    },
+    "lg21_ignoring_test_scores_achieves_fairness": {
+      "source_anchors": [
+        {
+          "line_end": 369,
+          "line_start": 369,
+          "publication_locator": "cited publication",
+          "quoted_text": "A school can trivially achieve these notions if test scores are ignored altogether.",
+          "quoted_text_sha256": "cec0c1e08339cc6671f11f85cfd9823f8f4fb5f8c3b08abb7c02787e0a6ffe43"
+        }
+      ],
+      "source_kind": "claim"
+    },
+    "lg21_known_parameters_cutoff_model": {
+      "source_anchors": [
+        {
+          "line_end": 2261,
+          "line_start": 2255,
+          "publication_locator": "cited publication",
+          "quoted_text": "2 are known, and so the only unknown\nNote that we assume that the parameters σ 2 and σ12 , ..., σK\n\nwhere µ̂ =\n\nis q̄. Thus, after observing the test scores,the school should be able to accurately estimate q̄ based\non the observed distribution.",
+          "quoted_text_sha256": "0a96fa9a4474c46b5b57cee99f054ccf375506c7d752369aaa98086b60550508"
+        }
+      ],
+      "source_kind": "model"
+    },
+    "lg21_lemma41_strategy_proofness": {
+      "source_anchors": [
+        {
+          "line_end": 539,
+          "line_start": 492,
+          "publication_locator": "cited publication",
+          "quoted_text": "Lemma 4.1 (Strategy-proofness). Suppose the school observes access Z for each student and uses\na policy P that performs Bayesian optimal estimation on students with access; i.e., when Z = 1,\nfP (I) = E[q|I].\nThen, the unique equilibrium is that all students with access take the test and report their scores:\nK−1\nY (q, {θk }k=1\n, P ) = X({θk }K\nk=1 , P ) = 1.\n\n∀q, {θk }K\nk=1\n\nThe proof proceeds as follows: the unraveling occurs in the opposite direction as in the case\nwhere access is not known. If some students with access do not report their score (or do not take the\ntest), then for any ﬁxed feature set {θk }K−1\nk=1 there must exist a threshold θ̄K such that applicants do\nnot submit a score if and only if θK < θ̄K (or a true skill threshold q̄ if students can strategize taking\nthe test). However, under such threshold, there are always some students who have access and are\ncurrently not reporting (or taking the test) who can improve their estimated skill by reporting (or\ntaking the test and then reporting). Thus any fraction of the students with access not reporting (or\ntaking) is unstable, and so in equilibrium all students with access take the test.\nThe result establishes that the school can induce all students with access to take the test and\nsubmit their scores, without having to mandate submission – simply by following a Bayesian optimal\nestimation policy. In other words, by simply following the policy that best makes use of given\ninformation, the school simultaneously induces students to report all available information. This\n6\n\nWhile a school may never have true knowledge of Z in practice, it may be able to approximate it by, for example,\nusing submission information from others in the same socio-economic contexts. It may also ask students to credibly\nattest to a lack of access, or pursue other verification techniques. Our work provides an upper bound for how beneficial\nsuch knowledge may be.\n\n9\n\n\fresult is the opposite of Theorem 3.1, where the school did not know who had access and so such\nstudents could strategically withhold their scores.\nWhat is diﬀerent between the two settings? When the school does not know who has access,\nstudents with access but a low test score can disguise themselves as (potentially high true skill)\nstudents without test access. When the school does know, on the other hand, they cannot do so;\nif any fraction of students do not report their score, the school pools such students together and\nestimates the test scores for this pool – and so there are always students who do not wish to pool\nwith others who have also strategically with-held their scores.\nRecall that in the proof of Theorem 3.1, we established that if any students can strategically\nwithhold their test score to improve their estimate, fairness is not possible. Lemma 4.1 thus enables\nus to ﬁnd fair policies by establishing that in the case where the school knows test access, Bayesian\noptimal estimation for applicants with access removes strategic incentives. Thus, for the rest of the\nsection, we will assume that the school follows such a policy for applicants with test access, and\nfocus on estimation for students without test access.",
+          "quoted_text_sha256": "4b483896c76e418a574d730c360e0ac65996090ed60a42f17e0e244f6c5f7ec1"
+        }
+      ],
+      "source_kind": "lemma"
+    },
+    "lg21_proposition42_not_latent_skill_fair": {
+      "source_anchors": [
+        {
+          "line_end": 551,
+          "line_start": 550,
+          "publication_locator": "cited publication",
+          "quoted_text": "Proposition 4.2. Suppose the school observes access Z. Consider any policy P that performs\nBayesian optimal estimation on students with access. Then, P is not latent skill fair.",
+          "quoted_text_sha256": "46c02688cef94fa483ba246f88878e3868f617fafb01b61e90f42c5cc324f459"
+        }
+      ],
+      "source_kind": "proposition"
+    },
+    "lg21_proposition43_not_observable_or_demographic_fair": {
+      "semantic_context": [
+        {
+          "semantic_role": "model",
+          "source_anchors": [
+            {
+              "line_end": 204,
+              "line_start": 199,
+              "publication_locator": "cited publication",
+              "quoted_text": "\fStudents. There is a unit mass of students. Each student has a latent skill level q, normally\ndistributed as N (µ, σ 2 ), as well as a set of observed features Θ. All students have the ﬁrst K − 1\nfeatures {1, . . . , K − 1}; only a subset apply with the last feature K. For each student, θk is a noisy\nfunction of q, i.e., θk = q +ǫk , for k = 1, . . . , K, with Gaussian noise ǫk ∼ N (0, σk2 ). The distribution\nof noise ǫk is feature dependent, but independent across features and students. Throughout our\nexposition, we refer to feature K as the “test score.”",
+              "quoted_text_sha256": "2b750de7c67e6d0ccc3e6aaaf67c03fa0f78acafb4f25e4bf24e8698b1e42bdb"
+            }
+          ]
+        },
+        {
+          "semantic_role": "definition",
+          "source_anchors": [
+            {
+              "line_end": 218,
+              "line_start": 213,
+              "publication_locator": "cited publication",
+              "quoted_text": "score); if X = 1, it further includes θK . As in Garg et al. [2020], we study the Bayesian optimal\nestimation policy PBO , in which the student skill estimate is the posterior mean using all the\ninformation available:\nq̃ = fPBO (I) , E[q|I].\nWe further consider non-Bayesian optimal estimation policies P , implemented by (potentially\nrandomized) functions fP .",
+              "quoted_text_sha256": "a6eff3a0ee14b98557e32831d7abf4bc014c0574fedfadc79665234d9fc0324b"
+            }
+          ]
+        },
+        {
+          "semantic_role": "definition",
+          "source_anchors": [
+            {
+              "line_end": 364,
+              "line_start": 333,
+              "publication_locator": "cited publication",
+              "quoted_text": "Our notions rely on “distributional equality,” denoted (==), because of the randomness in the\nprocess, both in the sampling of test scores given q and in the estimation function fP . Let q̃|D, P\ndenote the distribution of q̃ given the information D using policy P .\nDefinition 2. Policy P is latent skill fair if in every equilibrium, for all q,\nD\n\nK−1\nq̃|Z = 1, {θk }K−1\nk=1 , q, P == q̃|Z = 0, {θk }k=1 , q, P,\n\ni.e., if the distribution of skill estimates for students – that share (latent) skill q and (observable)\nother features {θk }K−1\nk=1 – with and without access are equal.\nDefinition 3. Policy P is observably fair if in every equilibrium, for all {θk }K−1\nk=1 ,\nD\n\nK−1\nq̃|Z = 1, {θk }K−1\nk=1 , P == q̃|Z = 0, {θk }k=1 , P,\n\ni.e., if the distribution of skill estimates for students – that share (observable) other features {θk }K−1\nk=1\n– with and without access are equal.\n\n6\n\n\fDefinition 4. Policy P is demographically fair if in every equilibrium,\nD\n\nq̃|Z = 1, P == q̃|Z = 0, P,\ni.e., if the distribution of skill estimates for students with and without access are equal.",
+              "quoted_text_sha256": "7517a04b655d0676d4d316679c6868b15acefa35a71f006471480693910f53d6"
+            }
+          ]
+        },
+        {
+          "semantic_role": "scope",
+          "source_anchors": [
+            {
+              "line_end": 228,
+              "line_start": 223,
+              "publication_locator": "cited publication",
+              "quoted_text": "What can the school require? We consider three requirement policies: no requirements (students\nare free to take and report the test unconstrained, Z ≥ Y ≥ X); reporting required conditional\ntaking the test (if a student takes the test, then they must report their score, Z ≥ Y = X);3 or, in\nthe case where the school knows Z, reporting required given access (Z = Y = X). We ﬁnd that\nsuch requirements do not make a diﬀerence: the same results hold for all our settings, and so we do\nnot include the requirement policy when denoting the school’s policy P .",
+              "quoted_text_sha256": "dd798678140f83f8ef2640a450b5f5ddac4214d4234dcaaef190a3e1d14aa904"
+            }
+          ]
+        },
+        {
+          "semantic_role": "stated_antecedent",
+          "source_anchors": [
+            {
+              "line_end": 1136,
+              "line_start": 1134,
+              "publication_locator": "cited publication",
+              "quoted_text": "generality, that within this set of students with ﬁxed {θk }K\nk=1 , the fraction of students who have\naccess to tests is C ∈ (0, 1). Then we have that of this fraction of students with access, a further",
+              "quoted_text_sha256": "0387682379e7b259c573b4c6bce1acc9f08d7f791a1543c37ad0559d2cbbe272"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        {
+          "line_end": 562,
+          "line_start": 561,
+          "publication_locator": "cited publication",
+          "quoted_text": "Proposition 4.3. Suppose the school observes access status Z. Then, PBO – the policy that uses\nBayesian optimal estimation for all students – is not observably or demographically fair.",
+          "quoted_text_sha256": "67d30b17300d2c33de124dc7ef8879eb3e43f57aa6f9d23c99e6d8e296acd75e"
+        }
+      ],
+      "source_kind": "proposition"
+    },
+    "lg21_report_decision_skill_independence": {
+      "source_anchors": [
+        {
+          "line_end": 250,
+          "line_start": 249,
+          "publication_locator": "cited publication",
+          "quoted_text": "It is simple to see that X should not depend on q, given θK . Once the test score is sampled from the student’s\nskill level, the student’s admission probability does not depend on q.",
+          "quoted_text_sha256": "2f2d98c7c337eb0a5323f40006fda0ef27213424be3c8a2b3aa1e0aa8877b92f"
+        }
+      ],
+      "source_kind": "claim"
+    },
+    "lg21_reporting_conditioned_generalization": {
+      "source_anchors": [
+        {
+          "line_end": 395,
+          "line_start": 391,
+          "publication_locator": "cited publication",
+          "quoted_text": "First, note that our stated fairness deﬁnitions all condition on access Z, as opposed to reporting\nX. However, all of our results, for each deﬁnition, also hold for the corresponding deﬁnition for\nwhich access Z is replaced by reporting X; in fact, the corresponding results are easier to prove,\nas X is always observed but Z is potentially unobserved. In each proof, we explain the requisite\nchanges needed for such a result. Our exposition centers Z normatively, with the idea that schools",
+          "quoted_text_sha256": "6a4ae0b40d0dec2bfd379669026a5bb2818d85041a75ab86f18149cc8108e21d"
+        }
+      ],
+      "source_kind": "claim"
+    },
+    "lg21_test_taking_probability_preference": {
+      "source_anchors": [
+        {
+          "line_end": 2174,
+          "line_start": 2173,
+          "publication_locator": "cited publication",
+          "quoted_text": "to be maximize the estimated skill level. Here we further interpret this to be that a student will\nchoose to take the test if this has a higher probability of leading to a better result than a worse one.",
+          "quoted_text_sha256": "39d88efaf90359101477c03dc7a676c3372f3073a1cc0d6800dd533771eb8cde"
+        }
+      ],
+      "source_kind": "condition"
+    },
+    "lg21_theorem31_all_fairness_fail": {
+      "semantic_context": [
+        {
+          "semantic_role": "scope",
+          "source_anchors": [
+            {
+              "line_end": 1045,
+              "line_start": 1044,
+              "publication_locator": "cited publication",
+              "quoted_text": "who would be better oﬀ if they chose to report. So no one reports is also not stable. Thus we know\nthat if an equilibrium exists, it must be that a fraction of the students report.",
+              "quoted_text_sha256": "867c2b385d070a09a69bdfdc17ffedc6a0461f280cb9781914bea19a5fe81b8f"
+            }
+          ]
+        },
+        {
+          "semantic_role": "scope",
+          "source_anchors": [
+            {
+              "line_end": 1581,
+              "line_start": 1577,
+              "publication_locator": "cited publication",
+              "quoted_text": "We can then show that neither everyone takes the test and reports nor no one takes the test\nand reports are stable, so if an equilibrium exists, it must be that a fraction of students report.\nUnder such situation, the function Y ({θk }K−1\nk=1 , q, PBO ) would be increasing with respect to q, so\nthat there is a threshold of q for test-taking. We can then ﬁnish by showing that there exists",
+              "quoted_text_sha256": "9e097cb220563ffa6a0806805de433318d6fdcabd3f440beae8ac1b074edd1fa"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        {
+          "line_end": 450,
+          "line_start": 424,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.1 (Strategic withholding). Suppose the school does not know access status and uses\nBayesian optimal estimation PBO for all students. Then, some students with access do not report\ntest scores. In particular, in every equilibrium:\n• If the school does not require reporting conditional on taking the test, then Y (·) = 1. For each\n{θk }K−1\nk=1 , there exists a finite test score threshold θ̄K such that an applicant reports their score,\nX({θk }K−1\nk=1 , θK ) = 1, if and only if θK ≥ θ̄K .\n• If the school requires reporting conditional on taking the test (Y = X), then for each {θk }K−1\nk=1 ,\nthere exists a finite skill threshold q̄ such that an applicant takes the test and reports their\nscore, Y ({θk }K−1\nk=1 , q) = 1, if and only if q ≥ q̄.\nFurthermore, PBO satisfies none of the fairness definitions.\nTo prove this theorem, we ﬁrst argue that neither everyone report or no one report is equilibrium.\nWe then show that if a fraction of the student reports their score (or takes the test), there should\nbe a threshold for the test score (or the skill level) for reporting (or test-taking), and then we\nconclude by showing there exists such a threshold such that the equilibrium conditions hold. For\nthe unfairness argument, we note that in this situation the estimated skill of a portion of students\nwith access are guaranteed to strictly dominate those of their peers who do not have access, with\nothers guaranteed to weakly dominate, so any fairness conditional on test access cannot be met.\nThe theorem establishes that the naive school strategy – to optimally use whatever information\nis provided by the student – induces students to strategically respond; as a result, the school\nsatisﬁes none of our fairness criteria. More generally, the proof for unfairness is independent of the\nassumption that school does not know access status and the policy it uses. Instead, as long as the\nstrategic eﬀect exists, meeting fairness is impossible – some of the students who have access are\nbound to beneﬁt from their strategic advantage.",
+          "quoted_text_sha256": "1abce46d91b0f920a9c615d08ef4b95e2b6394539f5f292f9bab8c254dd6d166"
+        },
+        {
+          "line_end": 1612,
+          "line_start": 1599,
+          "publication_locator": "cited publication",
+          "quoted_text": "Finally, to conclude that it is unfair according to all definitions, we note that in this regime,\nevery student who has access to test can act strategically, so that he has an estimated skill that\nweakly dominates another student who is completely the same otherwise, but does not have access\nto test. Furthermore, there always exist some students who have access that strictly dominate\ntheir counterparts, otherwise the situation where no one report the score (or take the test) should\nK−1\nbe stable. Thus, q̃|Z = 1, {θk }K−1\nk=1 strictly stochastically dominates q̃|Z = 0, {θk }k=1 for every\nK−1\n{θk }k=1 . This means any equality in distribution that is conditional on Z cannot hold, hence all\nthree fairness criteria fail. As a side remark, if we were considering fairness conditioned on X, the\nsame argument still follows: all students with X = 1 weakly beneﬁt from this decision (and some\nstrictly beneﬁt), while a portion of the students with X = 0, namely those without access, does not\nbeneﬁt at all.",
+          "quoted_text_sha256": "1f9c39bbb652cd73aea9e18f9a5f29a3f60eee0bb71f0f9a23e918dfceb809e9"
+        }
+      ],
+      "source_kind": "theorem"
+    },
+    "lg21_theorem31_optional_reporting": {
+      "semantic_context": [
+        {
+          "semantic_role": "scope",
+          "source_anchors": [
+            {
+              "line_end": 1045,
+              "line_start": 1044,
+              "publication_locator": "cited publication",
+              "quoted_text": "who would be better oﬀ if they chose to report. So no one reports is also not stable. Thus we know\nthat if an equilibrium exists, it must be that a fraction of the students report.",
+              "quoted_text_sha256": "867c2b385d070a09a69bdfdc17ffedc6a0461f280cb9781914bea19a5fe81b8f"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        {
+          "line_end": 438,
+          "line_start": 424,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.1 (Strategic withholding). Suppose the school does not know access status and uses\nBayesian optimal estimation PBO for all students. Then, some students with access do not report\ntest scores. In particular, in every equilibrium:\n• If the school does not require reporting conditional on taking the test, then Y (·) = 1. For each\n{θk }K−1\nk=1 , there exists a finite test score threshold θ̄K such that an applicant reports their score,\nX({θk }K−1\nk=1 , θK ) = 1, if and only if θK ≥ θ̄K .\n• If the school requires reporting conditional on taking the test (Y = X), then for each {θk }K−1\nk=1 ,\nthere exists a finite skill threshold q̄ such that an applicant takes the test and reports their\nscore, Y ({θk }K−1\nk=1 , q) = 1, if and only if q ≥ q̄.\nFurthermore, PBO satisfies none of the fairness definitions.\nTo prove this theorem, we ﬁrst argue that neither everyone report or no one report is equilibrium.",
+          "quoted_text_sha256": "799a8d39a61135708397be0015737370cf8bef279f137b9a92e39428fdf7bfcf"
+        }
+      ],
+      "source_kind": "theorem"
+    },
+    "lg21_theorem31_report_required": {
+      "semantic_context": [
+        {
+          "semantic_role": "scope",
+          "source_anchors": [
+            {
+              "line_end": 1581,
+              "line_start": 1577,
+              "publication_locator": "cited publication",
+              "quoted_text": "We can then show that neither everyone takes the test and reports nor no one takes the test\nand reports are stable, so if an equilibrium exists, it must be that a fraction of students report.\nUnder such situation, the function Y ({θk }K−1\nk=1 , q, PBO ) would be increasing with respect to q, so\nthat there is a threshold of q for test-taking. We can then ﬁnish by showing that there exists",
+              "quoted_text_sha256": "9e097cb220563ffa6a0806805de433318d6fdcabd3f440beae8ac1b074edd1fa"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        {
+          "line_end": 438,
+          "line_start": 424,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.1 (Strategic withholding). Suppose the school does not know access status and uses\nBayesian optimal estimation PBO for all students. Then, some students with access do not report\ntest scores. In particular, in every equilibrium:\n• If the school does not require reporting conditional on taking the test, then Y (·) = 1. For each\n{θk }K−1\nk=1 , there exists a finite test score threshold θ̄K such that an applicant reports their score,\nX({θk }K−1\nk=1 , θK ) = 1, if and only if θK ≥ θ̄K .\n• If the school requires reporting conditional on taking the test (Y = X), then for each {θk }K−1\nk=1 ,\nthere exists a finite skill threshold q̄ such that an applicant takes the test and reports their\nscore, Y ({θk }K−1\nk=1 , q) = 1, if and only if q ≥ q̄.\nFurthermore, PBO satisfies none of the fairness definitions.\nTo prove this theorem, we ﬁrst argue that neither everyone report or no one report is equilibrium.",
+          "quoted_text_sha256": "799a8d39a61135708397be0015737370cf8bef279f137b9a92e39428fdf7bfcf"
+        }
+      ],
+      "source_kind": "theorem"
+    },
+    "lg21_theorem32_fairness_impossibility": {
+      "source_anchors": [
+        {
+          "line_end": 461,
+          "line_start": 455,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.2 (Fairness impossibility). Suppose the school does not know access status and uses an\nestimation policy P that satisfies either latent skill or observable fairness. Then, P is test-blank.\nThe proof proceeds via an unraveling argument. To satisfy those fairness notions and to avoid\nbeing test-blank, for any X(·) the policy P must randomize skill estimates to equalize the estimate distributions. However, then, some students with X({θk }K−1\nk=1 , θK ) = 1 can strictly improve\ntheir estimates by no longer reporting their score. Reporting unravels until no student reports in\nequilibrium, which itself leads to the policy being test-blank.",
+          "quoted_text_sha256": "5426b4a7799246b9fa6d2169bf8a794ff3543c814f0652794a9cb9a5f018bd74"
+        }
+      ],
+      "source_kind": "theorem"
+    },
+    "lg21_theorem32_observable_summary": {
+      "source_anchors": [
+        {
+          "line_end": 1780,
+          "line_start": 1779,
+          "publication_locator": "cited publication",
+          "quoted_text": "To sum up, any policy that satisﬁes demographic fairness will be either test-blank, or lead to no\none reporting in equilibrium.",
+          "quoted_text_sha256": "854dd77a4c103c00eb47092e0a9878f5723a907afe7e119bb242888cfa7f2463"
+        }
+      ],
+      "source_kind": "claim"
+    },
+    "lg21_theorem32_report_required_proof_conclusion": {
+      "source_anchors": [
+        {
+          "line_end": 1778,
+          "line_start": 1776,
+          "publication_locator": "cited publication",
+          "quoted_text": "To migrate the above proof to the case where reporting is required conditional on testing, simply\nreplace the integral over θK by a double integral over θK |q and q, the other arguments are the same,\nand the result is that the unique equilibrium is no one takes the test and reports the score.",
+          "quoted_text_sha256": "718d71f25dc7ccf52b02f8e3225620e5d419c296b12815181ff247dc857aadfe"
+        }
+      ],
+      "source_kind": "claim"
+    },
+    "lg21_theorem32_report_required_source_statement": {
+      "source_anchors": [
+        {
+          "line_end": 461,
+          "line_start": 455,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.2 (Fairness impossibility). Suppose the school does not know access status and uses an\nestimation policy P that satisfies either latent skill or observable fairness. Then, P is test-blank.\nThe proof proceeds via an unraveling argument. To satisfy those fairness notions and to avoid\nbeing test-blank, for any X(·) the policy P must randomize skill estimates to equalize the estimate distributions. However, then, some students with X({θk }K−1\nk=1 , θK ) = 1 can strictly improve\ntheir estimates by no longer reporting their score. Reporting unravels until no student reports in\nequilibrium, which itself leads to the policy being test-blank.",
+          "quoted_text_sha256": "5426b4a7799246b9fa6d2169bf8a794ff3543c814f0652794a9cb9a5f018bd74"
+        }
+      ],
+      "source_kind": "theorem"
+    },
+    "lg21_theorem44_resampling_fairness": {
+      "source_anchors": [
+        {
+          "line_end": 611,
+          "line_start": 610,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 4.4. Suppose the school observes access status Z. Then, the re-sampling policy PS is\nobservably and demographically fair.",
+          "quoted_text_sha256": "e1057c214ccf554831049b5f71710808e8e761b7abf880fd4776de6c4b922907"
+        }
+      ],
+      "source_kind": "theorem"
+    },
+    "lg21_thompson_acceptance_interpretation": {
+      "source_anchors": [
+        {
+          "line_end": 622,
+          "line_start": 617,
+          "publication_locator": "cited publication",
+          "quoted_text": "This procedure is akin to Thompson sampling for bandits, in which an action is played according\nto the probability that it maximizes the reward. Here, if a school accepts all students with skill\nestimates above some threshold q̄, then each student without access is accepted with probability\nequal to the probability they would receive a high enough score to be accepted had they taken the\ntest; this probability is conditioned on everything the school knows about the student, {θk }K−1\nk=1 .",
+          "quoted_text_sha256": "0424f3a2172a5cf9a9c9a6833c398d5ef3199f9660753ab6505046a642b2d082"
+        }
+      ],
+      "source_kind": "claim"
+    }
+  },
+  "source_artifact_sha256": "11fb7a52959948847ce19d85adf97256a30c3f1575941ff6efec0e33bf908e1c",
+  "source_coverage_mode": "named_theoretical_statements"
+}

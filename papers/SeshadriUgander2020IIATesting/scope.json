@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "SeshadriUgander2020IIATesting",
+  "title": "Fundamental Limits of Testing the Independence of Irrelevant Alternatives in Discrete Choice",
+  "authors": "Arjun Seshadri and Johan Ugander",
+  "publication": "ACM EC 2019; arXiv version (2020)",
+  "publication_year": 2019,
+  "source_url": "https://arxiv.org/abs/2001.07042v1",
+  "human_review": "0/11",
+  "status": "formalized",
+  "results": "Theorem 1, Lemmas 2–4 and Corollary 1. Appendix Lemmas 6 and 9–10, Facts 5 and 7, and Corollary 2.",
+  "lean_sha256": "65d0fb5fc7f94ef43a0fc40891cb6cd1406c62ac008d07be52e9cdd2e04e69c1"
+}

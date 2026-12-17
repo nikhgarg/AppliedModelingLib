@@ -1,0 +1,404 @@
+{
+  "defects": [
+    {
+      "acceptance_condition": "A paper-facing theorem derives non-zero instability from feasibility, q-acceptance, q>0, and q<|U|.",
+      "affected_source_locators": [
+        "cited publication:281-285",
+        "cited publication:241-244"
+      ],
+      "defect_kind": "domain_or_endpoint",
+      "id": "DGD26-NOZERO-NONTRIVIAL-01",
+      "repair_obligation": "State and prove the no-zero endpoint with positive capacity and an input pool strictly larger than capacity.",
+      "resolution": "corrected_source_statement",
+      "resolution_evidence": "paper_no_zero_instability_under_capacity_statement exposes exactly the corrected domain and conclusion.",
+      "source_claim": "The printed no-zero-instability clause omits q>0 and a nontrivial universe with more than q applicants.",
+      "source_locator": "cited publication:281-285; cited publication:241-244",
+      "statement_impact": "source_statement",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "These are minor implicit nondegeneracy conditions; Lean proves the advertised capacity phenomenon on its mathematically meaningful domain."
+    },
+    {
+      "acceptance_condition": "The contradiction follows under exactly q≥1 and q<|U|.",
+      "affected_source_locators": [
+        "cited publication:54-66"
+      ],
+      "defect_kind": "logical_dependency",
+      "id": "DGD26-INCOMPATIBILITY-DISJOINT-SETS-01",
+      "repair_obligation": "Prove monotonicity/q-acceptance incompatibility from one q-set plus one additional applicant, without a 2q-cardinality premise.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_monotonicity_q_acceptance_incompatible_statement proves the endpoint under the original theorem conditions.",
+      "source_claim": "The proof assumes two disjoint q-element sets although |U|>q alone does not imply |U|≥2q.",
+      "source_locator": "cited publication:62-66",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The theorem endpoint is correct and Lean proves it by a one-extra-applicant argument, so the flaw is confined to the printed proof route."
+    },
+    {
+      "acceptance_condition": "The corrected cross-pool equality is a theorem after deriving substitutability from q-acceptance and 1-instability.",
+      "affected_source_locators": [
+        "cited publication:422-433"
+      ],
+      "defect_kind": "other",
+      "id": "DGD26-REMOVABLE-SELF-EQUALITY-01",
+      "repair_obligation": "Replace the second X₁ by X₂ and prove the intended equality from equal chosen sets.",
+      "resolution": "corrected_source_statement",
+      "resolution_evidence": "paper_corrected_consistency_of_removable_sets_statement proves the intended equality.",
+      "source_claim": "The lemma conclusion prints V_C(X₁)=V_C(X₁), while the proof and use require V_C(X₁)=V_C(X₂).",
+      "source_locator": "cited publication:422-425",
+      "statement_impact": "source_statement",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "This is an obvious self-equality typo; Lean proves the intended cross-pool equality and no substantive claim changes."
+    },
+    {
+      "acceptance_condition": "Lean proves every positive even 2k bound improves to 2k-1 under consistency.",
+      "affected_source_locators": [
+        "cited publication:333-338"
+      ],
+      "defect_kind": "index_or_integrality",
+      "id": "DGD26-TIGHT-DK-TYPO-01",
+      "repair_obligation": "Read the corollary as excluding tightly d-unstable rules for positive even d.",
+      "resolution": "corrected_source_statement",
+      "resolution_evidence": "paper_no_consistent_tightly_even_instability_statement proves the corrected parametric claim.",
+      "source_claim": "The corollary says tightly dk-unstable although d is the even instability parameter and k is not part of the statement.",
+      "source_locator": "cited publication:333-336",
+      "statement_impact": "source_statement",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The typo does not alter the corollary's intended no-positive-even-tightness endpoint, which Lean proves parametrically."
+    },
+    {
+      "acceptance_condition": "Both at-most and exact insertion/removal variability predicates are proved equivalent.",
+      "affected_source_locators": [
+        "cited publication:397-416"
+      ],
+      "defect_kind": "other",
+      "id": "DGD26-APPEND-REMOVE-SLASH-01",
+      "repair_obligation": "Use X=⋃_i X'_i=X₀∪{x'_1,…,x'_m} in the second direction.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "The two append/remove equivalence rows expose the corrected endpoint.",
+      "source_claim": "The union expression contains the stray token /X'_i instead of X'_i.",
+      "source_locator": "cited publication:410",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "This is a typesetting token in an intermediate construction; the maximum-equality endpoint is represented by checked equivalence theorems."
+    },
+    {
+      "acceptance_condition": "The formal statement uses insert/remove pools with the intended identity.",
+      "affected_source_locators": [
+        "cited publication:435-442"
+      ],
+      "defect_kind": "other",
+      "id": "DGD26-RANKING-M-PAREN-01",
+      "repair_obligation": "Read the identity as X'\\{x'}=X.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "The ranking-m paper-facing rows use X and insert x X consistently.",
+      "source_claim": "The proof prints X'\\{x'})=X with an unmatched closing parenthesis.",
+      "source_locator": "cited publication:441",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The unmatched parenthesis is typographical and does not itself change the intended set identity."
+    },
+    {
+      "acceptance_condition": "The selector-level instability proof derives the capacity contradiction without a self-comparison.",
+      "affected_source_locators": [
+        "cited publication:634-646"
+      ],
+      "defect_kind": "other",
+      "id": "DGD26-LAP-SELF-CARDINALITY-01",
+      "repair_obligation": "Use q-acceptance to compare C(X') with C(X), not with itself.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_lap_assignment_one_instability_statement",
+      "source_claim": "The LAP instability proof ends with |C(X')|>|C(X')|, an impossible self-comparison; the intended comparison is |C(X')|>|C(X)|=q.",
+      "source_locator": "cited publication:644-646",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The self-comparison is a local proof typo; the real-weight canonical LAP instability theorem proves the intended endpoint."
+    },
+    {
+      "acceptance_condition": "Lean derives fresh-applicant nonselection from positive even distance and concludes inconsistency.",
+      "affected_source_locators": [
+        "cited publication:314-331"
+      ],
+      "defect_kind": "other",
+      "id": "DGD26-EVEN-MEMBERSHIP-TYPO-01",
+      "repair_obligation": "Replace object/set inequality by nonmembership and connect it to the indicator parity.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_even_distance_iff_inconsistent_statement",
+      "source_claim": "The proof writes x'≠C(X') where the required assertion is x'∉C(X').",
+      "source_locator": "cited publication:327-330",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "This is a set-membership typo in the parity argument and does not change the theorem's intended endpoint."
+    },
+    {
+      "acceptance_condition": "The formal class-count argument distinguishes the two assigned applicants.",
+      "affected_source_locators": [
+        "cited publication:656-666"
+      ],
+      "defect_kind": "index_or_integrality",
+      "id": "DGD26-LAP-REPEATED-INDEX-01",
+      "repair_obligation": "Compare x_{s_i} and x_{s_j} under their shared order and exclude the nonminimal one.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_lap_assigned_strictly_outranks_rejected_statement and the canonical distinct-order variability theorem",
+      "source_claim": "The proof says one of x_{s_j} or x_{s_j} is excluded; the first occurrence should be x_{s_i}.",
+      "source_locator": "cited publication:664",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The repeated index is a minor local typo; it does not change the distinct-slot-order variability claim."
+    },
+    {
+      "acceptance_condition": "The q-representative model is built over an asymmetric, transitive, distinct-pair total relation.",
+      "affected_source_locators": [
+        "cited publication:192-200"
+      ],
+      "defect_kind": "domain_or_endpoint",
+      "id": "DGD26-TOTAL-ORDER-DISTINCT-01",
+      "repair_obligation": "Restrict strict-order completeness to x₁≠x₂.",
+      "resolution": "corrected_source_statement",
+      "resolution_evidence": "paper_definition_total_order uses the coherent strict-total-order predicate.",
+      "source_claim": "Completeness is printed for all x₁,x₂, which conflicts with asymmetry when x₁=x₂; the standard strict-order condition compares distinct pairs.",
+      "source_locator": "cited publication:192-194",
+      "statement_impact": "source_statement",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The standard distinct-pair repair is minor and is exactly the semantics used throughout the paper and Lean."
+    },
+    {
+      "acceptance_condition": "Lean constructs the score/threshold rule and derives independence and zero instability without assuming independence.",
+      "affected_source_locators": [
+        "cited publication:161-169",
+        "cited publication:247-264",
+        "cited publication:681-685"
+      ],
+      "defect_kind": "logical_dependency",
+      "id": "DGD26-ML-FIXED-THRESHOLD-ROUTE-01",
+      "repair_obligation": "Define the fixed-threshold predictor and representation relation, then prove that representing C forces pool-independent labels.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_ml_fixed_threshold_representation_zero_unstable_statement",
+      "source_claim": "The paper's fixed-score formula is asserted to induce independence and therefore zero instability, but Lean starts from abstract independence.",
+      "source_locator": "cited publication:161-169; cited publication:681-685",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The missing route is fully proved. Any added positivity, nontriviality, tie-free, or well-posedness condition is the explicit mathematical reading of the source model rather than a caveat-worthy paper error."
+    },
+    {
+      "acceptance_condition": "Lean proves both the representability construction and the impossibility of representing instability/variability above one from the displayed model.",
+      "affected_source_locators": [
+        "cited publication:247-268",
+        "cited publication:681-685"
+      ],
+      "defect_kind": "logical_dependency",
+      "id": "DGD26-ML-RANK-EMBEDDING-ROUTE-01",
+      "repair_obligation": "Define t_q(X), construct scores for the relevant total order, and prove equivalence between rank-threshold decisions and top-q choice.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_rank_threshold_formula_statement, paper_ml_rank_threshold_representation_bounds_statement, and paper_ml_rank_threshold_can_represent_exact_one_statement",
+      "source_claim": "The rank-threshold formula and real-score embedding are not constructed; Lean starts from q-representativeness.",
+      "source_locator": "cited publication:247-268; cited publication:681-685",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The missing route is fully proved. Any added positivity, nontriviality, tie-free, or well-posedness condition is the explicit mathematical reading of the source model rather than a caveat-worthy paper error."
+    },
+    {
+      "acceptance_condition": "The forward q-representative theorem proves exact variability one on the source domain without an unexplained Lean premise.",
+      "affected_source_locators": [
+        "cited publication:447-460"
+      ],
+      "defect_kind": "domain_or_endpoint",
+      "id": "DGD26-QREP-DISPLACEMENT-01",
+      "repair_obligation": "Either derive HasDisplacement from explicit source domain conditions or state and analyze the degenerate case.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_q_representative_forward_exact_statement derives displacement from positive nontrivial capacity",
+      "source_claim": "Exact variability one for a q-representative rule requires a nondegenerate displacement witness in Lean, while the source theorem omits that condition.",
+      "source_locator": "cited publication:447-460",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The missing route is fully proved. Any added positivity, nontriviality, tie-free, or well-posedness condition is the explicit mathematical reading of the source model rather than a caveat-worthy paper error."
+    },
+    {
+      "acceptance_condition": "A paper-facing theorem states and proves all quantifiers in 1≤m≤n and the intended single-order/minimal-representation clause.",
+      "affected_source_locators": [
+        "cited publication:314-322",
+        "cited publication:669-674"
+      ],
+      "defect_kind": "quantifier_or_uniformity",
+      "id": "DGD26-THEOREM2-LOWER-QUEUE-01",
+      "repair_obligation": "Specify whether n is a minimal queue count and prove the lower bound plus the exact m=1 equivalence under those conditions.",
+      "resolution": "corrected_source_statement",
+      "resolution_evidence": "paper_sequential_q_representative_variability_range_statement and paper_variability_one_iff_single_order_statement",
+      "source_claim": "Theorem 2 states 1≤m≤n and identifies m=1 with n=1, but the lower bound and n=1 language require a nondegenerate/minimal queue representation that is not specified.",
+      "source_locator": "cited publication:314-322; cited publication:669-674",
+      "statement_impact": "source_statement",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The missing route is fully proved. Any added positivity, nontriviality, tie-free, or well-posedness condition is the explicit mathematical reading of the source model rather than a caveat-worthy paper error."
+    },
+    {
+      "acceptance_condition": "The equality V_C(X)=A_C(X∪{x'}) is proved under exactly the source assumptions.",
+      "affected_source_locators": [
+        "cited publication:435-442"
+      ],
+      "defect_kind": "domain_or_endpoint",
+      "id": "DGD26-RANKING-M-CARDINALITY-01",
+      "repair_obligation": "Prove the lemma for undersized X as well, or establish that the source context entails q≤|X|.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_acceptant_one_instability_variability_borderline_eq_waitlisted_after_changing_insert_statement has no cardinality premise",
+      "source_claim": "The Lean ranking-m routes require q≤|X|, an extra condition absent from the source lemma.",
+      "source_locator": "cited publication:435-442",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The missing route is fully proved. Any added positivity, nontriviality, tie-free, or well-posedness condition is the explicit mathematical reading of the source model rather than a caveat-worthy paper error."
+    },
+    {
+      "acceptance_condition": "The forward theorem starts from even positive distance and concludes inconsistency without hxNotChosen as an input.",
+      "affected_source_locators": [
+        "cited publication:314-331"
+      ],
+      "defect_kind": "logical_dependency",
+      "id": "DGD26-EVEN-PARITY-BRIDGE-01",
+      "repair_obligation": "Use the calculating-instability formula to derive nonselection from positive even distance under q-acceptance.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_even_distance_iff_inconsistent_statement derives nonselection from parity",
+      "source_claim": "The forward Lean row assumes the inserted applicant is not chosen instead of deriving that fact from positive even choice distance.",
+      "source_locator": "cited publication:314-331",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The missing route is fully proved. Any added positivity, nontriviality, tie-free, or well-posedness condition is the explicit mathematical reading of the source model rather than a caveat-worthy paper error."
+    },
+    {
+      "acceptance_condition": "The direct LAP model and local ordering interfaces expose real weights, feasibility against every feasible matching, exact slot-order equality, and the fixed generic tie-break required for a single-valued choice rule.",
+      "affected_source_locators": [
+        "cited publication:610-666"
+      ],
+      "defect_kind": "domain_or_endpoint",
+      "id": "DGD26-LAP-SEMANTIC-WORLD-01",
+      "repair_obligation": "Formalize the source real-weight assignment model, derive local ordering from objective optimality, and count exact induced-order classes without an integer-weight or one-way-classifier substitution.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "paper_lap_model_definition_statement, paper_lap_slot_below_definition_statement, paper_lap_same_slot_order_definition_statement, and the local LAP ordering rows",
+      "source_claim": "The source LAP uses real weights, per-slot no ties, objective-optimal assignments, and exact equality of induced orders; earlier Lean routes did not expose that real-weight all-feasible model or exact slot-order quotient directly.",
+      "source_locator": "cited publication:610-666",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The direct LAP definition and local ordering results now use the source real-weight all-feasible model and exact slot-order relation. The single-valued choice rule is completed by the explicit fixed generic tie-break recorded as DGD26-LAP-DETERMINATE-TIEFREE-01."
+    }
+  ],
+  "model_conventions": [
+    {
+      "checked_scope": "`paper_ml_representation_definition_statementSpec`, the fixed- and rank-threshold predictor interfaces, and the ML representation results in `PaperInterface.lean`.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "For representation of a cohort-dependent choice function, the predictor is evaluated on an offered applicant together with its applicant pool, as `PaperPoolPredictor α := Finset α → α → Prop`. The source's displayed `f(x_i)` is read in the ambient pool `X`; the fixed-threshold subclass remains pool-independent because it ignores that argument.",
+      "id": "DGD26-ML-POOL-CONTEXT-01",
+      "source_locator": "cited publication:247-257",
+      "why_needed": "The source writes applicant-only notation in its general representation sentence and explicitly writes `f(x; X)` for the immediately following cohort-dependent rank model. A single all-pools representation relation is needed to state both source formulas without treating the rank model as an exception."
+    },
+    {
+      "checked_scope": "`paper_fixed_threshold_formula_statementSpec`, `paper_rank_threshold_formula_statementSpec`, and the source-facing ML threshold results.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "Scores are represented as real-valued functions `α → ℝ`. The fixed-threshold source-facing contract explicitly requires every score to lie in `[0,1]`; rank-threshold results depend only on the induced real order, so the source normalization is an order-preserving coordinate convention rather than a further rank-model premise.",
+      "id": "DGD26-ML-REAL-SCORE-NORMALIZATION-01",
+      "source_locator": "cited publication:161-168; cited publication:253-257",
+      "why_needed": "The source presents the usual normalized score range `[0,1]`, whereas the reusable Lean threshold and order-statistic constructions operate over `ℝ`."
+    },
+    {
+      "checked_scope": "`paperRankThresholdPredictor_order_statistic_formula` and `paper_rank_threshold_formula_statementSpec`, plus the rank-threshold representation results that consume this formula.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "The displayed cohort threshold `t_q(X)` is used only on pools with positive capacity `0 < q` and `q ≤ |X|`. Equal raw scores are resolved by a fixed generic ex-ante order; Lean's injective `operationalScore` represents that refinement, so exactly `q` offered applicants weakly exceed the q-th operational score.",
+      "id": "DGD26-RANK-ORDER-STATISTIC-01",
+      "source_locator": "cited publication:253-257",
+      "why_needed": "A q-th ranked applicant is not defined for zero capacity or for a pool with fewer than q applicants, and the source's weak threshold display does not specify what happens at an equal-score boundary. The fixed order makes the displayed rank rule single-valued without treating raw-score injectivity as an economic premise."
+    },
+    {
+      "checked_scope": "`paper_lap_model_definition_statementSpec`, `paper_lap_slot_below_definition_statementSpec`, `paper_lap_same_slot_order_definition_statementSpec`, the local fixed-slot LAP ordering contracts, `paper_lap_assignment_one_instability_statementSpec`, and `paper_lap_assignment_slot_order_class_variability_of_unique_global_optima_statementSpec`.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "The source LAP model is a feasible maximum-real-weight matching, with its objective compared against every feasible matching, and its slot orders are real-weight orders with no within-slot ties. Its q-acceptant assignment convention selects every offered applicant below slot capacity and one applicant per slot at or above capacity; Lean's `CapacityFilling` states exactly those two cases. The displayed choice rule uses a fixed generic objective refinement for primary-score ties. Lean's `operationalWeight` is that refined score, and its unique globally optimal chosen set is asserted only for that operational objective—not for the unrepresented raw-primary optimum correspondence.",
+      "id": "DGD26-LAP-DETERMINATE-TIEFREE-01",
+      "source_locator": "cited publication:610-646; cited publication:648-666",
+      "why_needed": "The source defines matching by at-most-one incidence and maximum weight, describes the assignment as one applicant per available slot, and separately assumes that each slot's weights have no ties. The fixed generic refinement is the technical completion needed to make the displayed choice rule single-valued; it preserves feasibility, the q-acceptant capacity convention, and strict primary-score comparisons, and does not impose raw-primary uniqueness or any economic restriction."
+    },
+    {
+      "checked_scope": "`paper_q_representative_forward_exact_statementSpec` and `paper_q_representative_converse_exact_statementSpec`; the already documented Theorem 2 corrected targets use the same nondegenerate queue domain.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "The exact-variability-one q-representative equivalence is scoped to positive, nontrivial capacity: `0 < q` and `q < Fintype.card α`. The zero-capacity and capacity-at-least-universe cases are excluded because no displacement witness exists there.",
+      "id": "DGD26-QREP-NONDEGENERATE-DOMAIN-01",
+      "source_locator": "cited publication:447-540",
+      "why_needed": "The source proof of exact variability one reasons through candidates displaced by a fresh applicant, which is impossible on the degenerate domains. The maintainer delegated this choice and selected exclusion of the degenerate cases."
+    },
+    {
+      "checked_scope": "`paper_tight_d_instability_definition_statementSpec` and all paper results whose source premises explicitly require positive d.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "The phrase 'not (d-1)-unstable' is interpreted only for positive integer d. The source-facing tight-instability contract therefore states the defining equivalence under `0 < d`; the reusable predicate remains available at zero but is not asserted to be the paper's tightly-zero notion.",
+      "id": "DGD26-TIGHT-POSITIVE-DOMAIN-01",
+      "source_locator": "cited publication:104-110",
+      "why_needed": "At d=0 the displayed predecessor expression is outside the nonnegative-index convention and does not determine a substantive tightness condition. Every source theorem that uses tight instability has a positive d premise."
+    },
+    {
+      "checked_scope": "`paper_definition_sequential_compositionSpec` and the sequential-composition, sequential-substitutability, additive-variability, and queue-range result contracts.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "`sequentialCompositionSource` is the source's recursive residual-pool rule: the empty list chooses nothing, and a head stage chooses `C X` then the tail is evaluated on `X \\ C X`, with all stage choices unioned. `paper_definition_sequential_composition` is proved extensionally equal to that recursion.",
+      "id": "DGD26-SEQUENTIAL-RECURSIVE-MODEL-01",
+      "source_locator": "cited publication:187-197; cited publication:550-563",
+      "why_needed": "The source writes a finite displayed union together with recursively defined residual pools, while Lean represents arbitrary-length sequences with one structural recursion. The source-facing target must bind that recursion explicitly rather than treating the helper name as an unconstrained implementation detail."
+    },
+    {
+      "checked_scope": "The five Proposition 2 Specs and their proof endpoints. Empirical implementation and program-by-program replication are outside this mathematical procedure model.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "`ProgramClasses.choice n` is the abstract finite `n`-queue priority procedure used for the source classes. Each queue has fixed capacity one and a strict queue-specific priority; at its reference pool, inserting the queue's designated priority applicant displaces that queue's designated reference applicant. The source class results instantiate this procedure at n=1 (Screened/Open), n=2 (Screened/Open with DIA), n=3 (Educational Option), and n=6 (Educational Option with DIA).",
+      "id": "DGD26-PROGRAM-QUEUE-PROCEDURES-01",
+      "source_locator": "audit/cited publication:337-358; audit/cited publication:1150-1158",
+      "why_needed": "The source proof establishes tightness by these queue-specific displacement constructions. Formalizing the abstract procedure and its witnesses proves the stated mathematical queue claims without asserting anything about a real-program roster, a simulator, or unpublished empirical inputs."
+    },
+    {
+      "checked_scope": "`paper_definition_borderline_setSpec`, `paper_definition_waitlisted_setSpec`, `paper_variability_exactly_definition_statementSpec`, and `paper_general_variability_exactly_definition_statementSpec`.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "The applicant universe `\\calX` is finite whenever a source definition takes a union or maximum over all applicant pools. Lean therefore uses `[Fintype α]` for borderline sets, waitlisted sets, and the exact variability definitions, while pointwise choice-function properties remain available over arbitrary applicant types.",
+      "id": "DGD26-FINITE-UNIVERSE-01",
+      "source_locator": "cited publication:179-183; cited publication:233-244; cited publication:356-371",
+      "why_needed": "The source says it considers finite applicant sets, and its global variability displays range over all subsets of `\\calX`; a finite universe makes those displayed maxima and all-pool unions literal finite objects."
+    },
+    {
+      "checked_scope": "`paper_substitutability_one_instability_equivalence_statementSpec` and the separately labelled `paper_qacceptant_substitutable_iff_one_statementSpec`.",
+      "classification": "source_text_model_convention",
+      "formal_meaning": "Theorem 1's phrase 'exactly 1-unstable' is stated on positive, nontrivial capacity: `0 < q` and some offered pool has cardinality greater than `q`. Its direct target is the conjunction of the one-step `1` bound and non-zero instability, so the source's separate no-zero bullet supplies the exactness component.",
+      "id": "DGD26-THEOREM1-NONDEGENERATE-EXACT-01",
+      "source_locator": "cited publication:280-289; cited publication:241-244",
+      "why_needed": "The printed theorem omits the same nondegeneracy conditions already necessary for its no-zero bullet; at zero or saturated capacity, a 1-bound alone does not establish exact instability."
+    }
+  ],
+  "paper": "DGD26AdmissionsPredictability",
+  "review_status": "defects_recorded",
+  "reviewed_proof_scopes": [
+    {
+      "outcome": "defect_recorded",
+      "semantic_scope": "Machine-learning score formulas, finite choice functions, labels, q-acceptance, strict total orders, and top-q queues.",
+      "source_locator": "cited publication:152-200"
+    },
+    {
+      "outcome": "defect_recorded",
+      "semantic_scope": "Choice distance, instability, variability, ML representation, substitutability, and all three clauses of Theorem 1.",
+      "source_locator": "cited publication:203-288"
+    },
+    {
+      "outcome": "defect_recorded",
+      "semantic_scope": "Sequential composition and the upper, lower, and single-order clauses of Theorem 2.",
+      "source_locator": "cited publication:301-322"
+    },
+    {
+      "outcome": "defect_recorded",
+      "semantic_scope": "The four concrete NYC program classes and Proposition 2 exact variability claims.",
+      "source_locator": "cited publication:337-357"
+    },
+    {
+      "outcome": "defect_recorded",
+      "semantic_scope": "Choice-property lemmas, distance algebra, zero instability, independence, one-instability, parity, and tight-instability constructions.",
+      "source_locator": "cited publication:12-354"
+    },
+    {
+      "outcome": "defect_recorded",
+      "semantic_scope": "General variability, append/remove equivalence, ranking-m, q-representative equivalence, sequential substitutability, and additive variability.",
+      "source_locator": "cited publication:356-540"
+    },
+    {
+      "outcome": "defect_recorded",
+      "semantic_scope": "Linear-assignment model and proofs, ML representation proof, and the concrete program-witness proof sketch.",
+      "source_locator": "cited publication:610-695"
+    }
+  ],
+  "schema": 2,
+  "source_artifact_sha256": "0d57324d02fc64c4c6b627c71c71cbbf93610b7f0b4b2138da1b436bb9234434"
+}

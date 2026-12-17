@@ -1,0 +1,182 @@
+\documentclass[tikz,border=10pt]{standalone}
+\input{../../../docs/tikz/dag_preamble.tex}
+
+\begin{document}
+
+% Visual validation loop:
+% 1. Compile this file after every substantive DAG edit.
+% 2. Inspect the rendered PDF/PNG, not just the TeX source.
+% 3. Increase spacing or reroute arrows until no box, legend, edge, or label overlaps.
+%
+% This DAG is paper-facing: primary nodes are source definitions, examples,
+% lemmas, propositions, theorems, and corollaries. Implementation interfaces and
+% certificate seams are tracked in the README rather than as graph nodes.
+
+\begin{tikzpicture}[
+  x=1cm,
+  y=1cm,
+  every node/.append style={font=\sffamily\small, outer sep=3pt}
+]
+
+% --- Legend: source-item types used in this graph. ---
+  \dagPaperMetadata{Reconciling the accuracy-diversity trade-off in recommendations}{Kenny Peng, Manish Raghavan, Emma Pierson, Jon Kleinberg, and Nikhil Garg}{The ACM Web Conference 2024; arXiv:2307.15142v1}{2024}{https://arxiv.org/pdf/2307.15142}
+\dagPaperLegendRightOfMetadata{
+\node[dag_result, dag_template_legend] (legRes) at (0,0) {formalized\\result};
+\node[dag_lemma, dag_template_legend] (legLem) at (4.2,0) {formalized\\lemma};
+\node[dag_model, dag_template_legend] (legDef) at (8.4,0) {formalized\\definition};
+\node[dag_unformalized, dag_template_legend] (legExtra) at (12.6,0) {supplemental\\illustration};
+}
+\daglegend{(legRes)(legLem)(legDef)(legExtra)}{Legend}
+
+\begin{dagPaperBody}
+% Grid: source definitions, appendix machinery, main results, and corollaries.
+% Arrows show paper-level dependencies among the displayed source items.
+
+% --- Source definitions and example. ---
+\node[dag_model] (Def1) at (0,0) {
+  \textbf{Definition 1} \\
+  $\gamma$-homogeneity \\
+  equation (5) and \\
+  $\gamma=\infty$ argmax case
+};
+\node[dag_model] (Def2) at (6.8,0) {
+  \textbf{Definition 2} \\
+  sequence homogeneity \\
+  equation (6) limit shares
+};
+\node[dag_unformalized] (Ex1) at (0,-3.8) {
+  \textbf{Example 1} \\
+  supplemental illustration \\
+  continuous relaxation only \\
+  outside selected result scope
+};
+\node[dag_model] (Def3) at (0,-8.4) {
+  \textbf{Definition 3} \\
+  order-statistic means \\
+  $\mu_D(i,a)$ top-$k$ oracle
+};
+
+% --- Appendix / proof machinery. ---
+\node[dag_lemma] (Prop5) at (6.8,-8.4) {
+  \textbf{Proposition 5} \\
+  top-$k$ order-statistic \\
+  identity
+};
+\node[dag_lemma] (DensityBridge) at (0,-12.8) {
+  \textbf{Lemma 1 density condition} \\
+  reflected pdf ratio \\
+  plus tail integral \\
+  gives upper-tail mass
+};
+\node[dag_lemma] (LemmaD2) at (6.8,-12.8) {
+  \textbf{Lemma D.2} \\
+  density/tail integral \\
+  kernel asymptotic
+};
+\node[dag_lemma] (Lemma1) at (13.2,-8.4) {
+  \textbf{Lemma 1} \\
+  bounded top-$k$ loss \\
+  reflected-CDF and \\
+  upper-tail formulations
+};
+\node[dag_lemma] (LemmaD3) at (13.2,-12.8) {
+  \textbf{Lemma D.3} \\
+  exponential order statistics \\
+  harmonic/top-$k$ oracle
+};
+\node[dag_lemma] (LemmaD4) at (13.2,-17.2) {
+  \textbf{Lemma D.4} \\
+  Pareto order statistics \\
+  iid gamma-ratio asymptotics
+};
+\node[dag_lemma] (LemmaD5) at (13.2,-22.6) {
+  \textbf{Lemma D.5} \\
+  strict concavity; \\
+  derivative-free secant and \\
+  exchange proof gives exact \\
+  floor/cardinality window
+};
+\node[dag_lemma] (LemmaD1) at (26.4,-14.4) {
+  \textbf{Lemma D.1} \\
+  optimizer-limit bridge \\
+  scaled-count and FOC \\
+  endpoints
+};
+
+% --- Main source results. ---
+\node[dag_result] (Thm1) at (19.6,-8.4) {
+  \textbf{Theorem 1} \\
+  corrected all-coordinate route: \\
+  positive type masses, $k>0$, \\
+  selected optimizers; i.i.d. values \\
+  finite top-split, bounded, \\
+  exponential, Pareto, and \\
+  common-mean regimes
+};
+\node[dag_result] (Cor1) at (26.4,-8.4) {
+  \textbf{Corollary 1} \\
+  every $\gamma \ge 0$ attainable \\
+  on the positive-support \\
+  selected-optimizer route \\
+  concrete model witnesses
+};
+\node[dag_result] (Prop2) at (19.6,-17.2) {
+  \textbf{Proposition 2} \\
+  uniform $[0,1]$ \\
+  $(2m+1)/N$ \\
+  finite bound implies \\
+  $1/2$ homogeneity
+};
+\node[dag_result] (Thm3) at (19.6,-22.6) {
+  \textbf{Theorem 3} \\
+  varying success rates \\
+  log-share limit and \\
+  all-consumed argmax
+};
+\node[dag_result] (Cor3) at (26.4,-22.6) {
+  \textbf{Corollary 3} \\
+  i.i.d. Bernoulli \\
+  $0$-homogeneity
+};
+\node[dag_result] (Thm2) at (32.4,-22.8) {
+  \textbf{Theorem 2} \\
+  decaying Bernoulli \\
+  top-one parts (i)--(iii) \\
+  and all-consumed part (iv) \\
+  homogeneity regimes
+};
+\node[dag_result] (Prop4) at (22.0,-28.8) {
+  \textbf{Proposition 4} \\
+  concrete continuous \\
+  sphere endpoint \\
+  Laplace-defined \\
+  objective route
+};
+
+% --- Definition and source-identity edges. ---
+\draw[dag_arrow] (Def1.east) -- (Def2.west);
+\draw[dag_dashed_arrow] (Def1.south) -- (Ex1.north);
+\draw[dag_arrow] (Def3.east) -- (Prop5.west);
+
+% --- Theorem 1 paper route. ---
+\draw[dag_arrow] (DensityBridge.east) -- (LemmaD2.west);
+\draw[dag_arrow] (Prop5.east) -- (Lemma1.west);
+\draw[dag_arrow] (LemmaD2.east) -- ++(0.9,0) |- (Lemma1.south west);
+\draw[dag_arrow] (LemmaD3.east) -- ++(0.9,0) |- (Thm1.205);
+\draw[dag_arrow] (LemmaD4.east) -- ++(0.9,0) |- (Thm1.225);
+\draw[dag_arrow] (Lemma1.east) -- (Thm1.west);
+\draw[dag_arrow] (LemmaD1.west) -- ++(-1.0,0) |- (Thm1.south east);
+\draw[dag_arrow] (Thm1.east) -- (Cor1.west);
+
+% --- Uniform finite result and Bernoulli results. ---
+\draw[dag_arrow]
+  (Prop5.south) -- ++(0,-1.3) -- ++(10.0,0) |- (Prop2.west);
+\draw[dag_dashed_arrow] (LemmaD5.east) -- ++(0.8,0) |- (Prop2.south west);
+\draw[dag_dashed_arrow] (LemmaD5.east) -- (Thm3.west);
+\draw[dag_arrow] (Thm3.east) -- (Cor3.west);
+\draw[dag_arrow] (Cor3.east) -- (Thm2.west);
+\draw[dag_arrow] (LemmaD1.east) -- ++(0.7,0) |- (Thm2.north west);
+
+\end{dagPaperBody}
+\end{tikzpicture}
+\end{document}

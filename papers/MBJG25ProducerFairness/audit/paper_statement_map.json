@@ -1,0 +1,351 @@
+{
+  "approved_review_context_schema": 1,
+  "items": {
+    "mbjg25_appendix_d_beta_shape": {
+      "claim_bearing": false,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "cited publication:1271-1287",
+        "archival_source_quote_sha256": "ae48d15869cf403bce1864f949c2e10dc611add627a44f38614f904af1b45958",
+        "corrected_target_review_sha256": "44355207571aba74ccecfbbc5dd31710f5137b20d67237041fdbed8840ee2e67",
+        "corrected_target_sha256": "3f217a47c2779d5bc16d821715cb194cc53a0c347a54a70995823f7d8f573844",
+        "governing_defect_ids": [
+          "MBJG25-EQ20-BETA-SHAPE-01"
+        ],
+        "schema": 1,
+        "statement": "Corrected Appendix D formula: a Bayesian weighted average with population baseline C and strength m has Beta pseudo-counts m C and m (1-C), equivalently a baseline Beta(C, 1-C); its posterior rating is (k + m C) / (n + m)."
+      },
+      "coverage_status": "corrected_source_statement",
+      "inventory_role": "corrected_source_target",
+      "lean_declarations": [
+        "MBJG25ProducerFairness.paper_eq20_bayesian_rating_equivalence"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 1287,
+          "line_start": 1271,
+          "publication_locator": "cited publication",
+          "quoted_text": "bias-variance breakdown:                                                       ings, k of which are positive, a population average rating of\n                                                                               C, and an integer-valued threshold m, the Bayesian rating q\n                                                                               of a product is calculated to be\n  E[(q̂ηα̃,ηβ̃ (v, N (qv , η)) − qv )2 |qv ]\n                                                 !2 \n                        η α̃ −  η α̃q   − η β̃q                                                     n    k  m\n             = E\n                                      v         v\n                                                     qv                                      q=        · +   ·C\n                       η α̃ + η β̃ + N (qv , η)                                                   n+m n n+m\n                                                                                                  k + mC\n                           \"                                 #                                  =        ,\n                               N (qv , η)qv (1 − qv )                                              n+m\n                     +E                                   qv     (22)\n                             (η α̃ + η β̃ + N (qv , η))2                         which is equivalent to a prior-weighted rating system\n                                                                               with prior strength m and baseline prior distribution of\n                                                                               Beta(C, 1).",
+          "quoted_text_sha256": "ae48d15869cf403bce1864f949c2e10dc611add627a44f38614f904af1b45958"
+        }
+      ],
+      "source_defect_ids": [
+        "MBJG25-EQ20-BETA-SHAPE-01"
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:1271-1287",
+      "source_note": "Documented local source correction. The displayed weighted-average estimator is preserved; only the incompatible printed Beta-shape label is corrected, with no additional named theorem claim.",
+      "source_status": "corrected",
+      "statement": "Appendix D says that its Bayesian weighted-average display with population baseline C and threshold m is equivalent to a prior-weighted binary rating with baseline Beta(C,1)."
+    },
+    "mbjg25_appendix_e_ordinal_prior": {
+      "claim_bearing": false,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "cited publication:1305-1322",
+        "archival_source_quote_sha256": "f36ab60be100006369ef93e63bc97f482122e1dd175712cba739a20f589169e8",
+        "corrected_target_review_sha256": "4ac2062d2bc6651c4405107cf198cea36637d8c4c000c70aea47d26ba2804216",
+        "corrected_target_sha256": "2f9d02232041e5c3c8610a240190c551613bbaac5b2c5bc7610e7d116111f71d",
+        "governing_defect_ids": [
+          "MBJG25-EQ21-PRIOR-OMISSION-01"
+        ],
+        "schema": 1,
+        "statement": "Corrected Appendix E formula: the ordinal Dirichlet posterior expected rating weights every rating j by alphaHat_j + N(v,j,t) and divides by the sum of alphaHat_j + N(v,j,t); the printed observed-count-only display is the zero-prior special case."
+      },
+      "coverage_status": "corrected_source_statement",
+      "inventory_role": "corrected_source_target",
+      "lean_declarations": [
+        "MBJG25ProducerFairness.paper_eq21_ordinal_posterior_formula"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 1322,
+          "line_start": 1305,
+          "publication_locator": "cited publication",
+          "quoted_text": "Fantasy & Paranormal              Goodreads    258.6k    3.4mil              To estimate the quality of a product at time T , we define\nHistory & Biography               Goodreads    302.9k    2.1mil           S(v, k, T ) to be the set of k-star reviews for product v at\nMystery, Crime, Thriller          Goodreads    219.2k    1.8mil           time T , and N (v, k, t) := |S(v, k, T )|. The prior parame-\nPoetry                            Goodreads    36.5k     154.6k           ters, instead of being for a Beta distribution, are now for a\nRomance                           Goodreads    335.4k    3.6mil           Dirichlet distribution; they are given by α̂ = {α̂j }j∈K . Due\nYoung Adult                       Goodreads    93.4k     2.4mil           to the conjugacy of the Dirichlet distribution and the cate-\nAll Beauty                        Amazon       112.6k    701.5k           gorical distribution, we can define the estimated quality for\nBeauty & Personal Care            Amazon       94.3k     2.1mil           v at time t as\nClothing, Shoes, Jewelry          Amazon       7.2mil    66.0mil\nHealth & Personal Care            Amazon       60.3k     494.1k                                                                       P\nIndustrial & Scientific           Amazon       427.5k    5.2mil                                                                     j∈K         N (v, j, t) · j\nMagazine Subscriptions            Amazon       3.4k      71.5k                                                        q̂α̂ (v, t) = P                                              (23)\n                                                                                                                                            j∈K N (v, j, t)\nPatio, Lawn, Garden               Amazon       851.7k    16.5mil\nSports & Outdoor                  Amazon       1.6mil    19.6mil             Our notions of prior strength and shape remain the same\nTools, Home Improvement           Amazon       1.5mil    27.0mil          as before; that is, if we fix a prior shape α̃ = {α̃j }j∈K ,\nVideo Games                       Amazon       137.2k    4.6mil           our choice of strength η ≥ 0 changes the Dirichlet prior\n                                                                          by setting α̂ = {η α̃j }j∈K . The rest of our also model def-",
+          "quoted_text_sha256": "f36ab60be100006369ef93e63bc97f482122e1dd175712cba739a20f589169e8"
+        }
+      ],
+      "source_defect_ids": [
+        "MBJG25-EQ21-PRIOR-OMISSION-01"
+      ],
+      "source_kind": "formula",
+      "source_location": "cited publication:1305-1322",
+      "source_note": "Documented local source correction. The corrected Dirichlet posterior formula is distinguished from the printed zero-prior display, with no additional named theorem claim.",
+      "source_status": "corrected",
+      "statement": "Appendix E's displayed ordinal posterior average sums observed rating counts while the surrounding text introduces Dirichlet prior pseudo-counts alphaHat_j."
+    },
+    "mbjg25_fixed_binary_model": {
+      "aliases": [
+        "paper_posterior_mean",
+        "paper_bias",
+        "paper_variance",
+        "paper_squared_bias"
+      ],
+      "approved_review_context_schema": 1,
+      "approved_review_contexts": [
+        {
+          "checked_scope": "This convention is used only by the fixed-model formula specification and Theorems 3.1--3.2. It does not alter the reusable real-analytic lemmas that prove the displayed formulas after the natural review count is cast to `Real`.",
+          "classification": "source_supported_model_interpretation",
+          "formal_meaning": "The fixed-model theorems range over a positive natural number of accumulated binary reviews. Lean therefore uses `t : Nat` with `0 < t`, and casts that count into the displayed rational formulas; `t` is not silently generalized to an arbitrary positive real.",
+          "id": "MBJG25-DISCRETE-NONDEGENERATE-OBSERVATION-01",
+          "kind": "source_model_convention",
+          "protocol": "approved-source-review-context-v1",
+          "record_sha256": "a270e9041374154167d28a064fa5db4043d2622207ab6afd64506d478fabb80e",
+          "source_locator": "cited publication:164-180; cited publication:195-219; cited publication:1069-1104",
+          "why_needed": "The source says ratings arrive in discrete time periods and that the fixed model accumulates one rating at each timestep. The sample-average interpretation at zero prior strength is undefined with no reviews, so the source-facing conditional formulas require a nondegenerate observation count."
+        }
+      ],
+      "claim_bearing": false,
+      "inventory_role": "source_semantic_declaration",
+      "lean_declarations": [
+        "MBJG25ProducerFairness.paper_fixed_binary_model_formulaSpec"
+      ],
+      "model_convention_ids": [
+        "MBJG25-DISCRETE-NONDEGENERATE-OBSERVATION-01"
+      ],
+      "source_anchor_evidence": [
+        {
+          "line_end": 219,
+          "line_start": 159,
+          "publication_locator": "cited publication",
+          "quoted_text": "with binary reviews, our model extends readily to ordinal                       is the number of negative ratings). We can compute the pos-\nreviews as well (see Appendix E).                                               terior mean estimated quality for product v at timestep t as:\n                                                                                                                    α̂ + R(v, t)\n2.1    Model Primitives                                                                       q̂α̂,β̂ (v, t) =                         .   (1)\nOur modeling framework is as follows.                                                                            α̂ + β̂ + |S(v, t)|\n   Products. There is a universe of products V . Product v ∈                       The platform impacts the operation of a prior-weighted\nV has unobserved true quality qv , where 0 ≤ qv ≤ 1.                            rating system only through the prior choice, determined here\n   Binary ratings that accumulate over time. Products ac-                       by α̂ and β̂. There are two aspects of this choice: the shape\ncumulate ratings over time, as users interact with and rate                     of the prior, and its strength relative to observed ratings in\nproducts. To capture this phenomenon, we assume the mar-                        determining the posterior. In our analysis, we fix the prior\nket operates over discrete time periods t, and products can                     shape by relying on market-level data, in a manner inspired\nreceive ratings at each time period. We assume these ratings                    by empirical Bayesian statistical methods (Robbins 1964).\nare binary, i.e., 0 or 1.                                                       Our analysis shows that the strength of the prior then medi-\n   Crucially, the true quality of a product should impact the                   ates the tradeoff between efficiency and producer fairness.\nrating received; we suppose that a rating for product v is                         Formally, to reason about a prior’s strength, we fix a prior\nBernoulli(qv ), independent of all other randomness in the\n                                                                                shape (α̃, β̃), then set (α̂, β̂) = (η α̃, η β̃) for some prior\nsystem. Since ratings accumulate, we use S(v, T ) to denote\n                                                                                strength η ≥ 0, providing us with a single-parameter lever\nthe set of binary ratings that product v ∈ V has received\n                                                                                to adjust the strength of the prior. We elaborate on how we\nafter T timesteps have elapsed.\n                                                                                calibrate the prior shape in Section 3.2. Note in particular\n   We assume binary ratings as a simplification for ease of\n                                                                                that if η = 0, then the platform simply implements sample\nexposition; our results qualitatively extend to other settings,\n                                                                                averaging to compute the estimated quality of an item.\nas we demonstrate in Appendix E. We note that this choice\ncaptures how many platforms elicit ratings (e.g., in any plat-                  2.2   Fixed and Responsive Models\nform that uses a thumbs-up/thumbs-down system); in other\nplatforms with more than two options, ratings often follow a                    We study two models for how customers may interact with\n“J-curve” where users mostly only use the extreme options                       items, and items accumulate ratings over time. We begin\n(Hu, Zhang, and Pavlou 2009). In Appendix G, we demon-                          with a fixed model in which the products receive ratings at\nstrate that our results hold even when we assume users’ dis-                    the same rate, regardless of their past ratings. We then study\ntribution over ratings is centered or even right-skewed.                        a (more realistic) responsive model in which products with\n   Prior-Weighted Rating System. In a prior-weighted rat-                       higher estimated ratings receive ratings more often.\ning system, the prior distribution is a design choice of the                       Fixed model. In the fixed setting, all products stay in the\nplatform. The system operates by estimating a posterior dis-                    market for the entire time horizon, and each product v ∈ V\ntribution of the estimated true quality for each product, given                 accumulates one rating at each timestep t. In this model, the\nthe prior and the received ratings on that product.                             platform eventually accurately learns the true quality of all\n   We primarily consider rating systems where the prior rep-                    products, but has noisy estimates for each finite time t.\nresents a Beta distribution.1 Then, in this setting, the plat-                     Responsive model. The responsive model differs from\nform chooses the prior Beta distribution parameters (α̂, β̂).2                  the fixed model in two ways: (1) items enter and exit the\n                                                                                marketplace over time; (2) items are more likely to receive\nWe will refer to α̂ + β̂ as the prior strength, as it indicates                 ratings if they have a higher estimated quality in the rating\nhow strongly the prior is concentrated around its mean (and                     system. These changes in the responsive model capture se-\nhow many ratings will be needed to “overwhelm”) the prior.                      lection effects (Acemoglu et al. 2022), in which consumers\n   After a product receives a rating, the platform updates its                  may react to previous ratings, more often choosing to inter-\nestimation posterior distribution for its true quality. In our                  act with (and thus rate) items with more positive ratings in\n    1\n      This choice is natural, given that ratings are assumed to be\n                                                                                the past; these effects are not present in the fixed model.\nBernoulli. The Beta distribution is the conjugate prior for Bernoulli              At each timestep t, only a subset M (t) ⊆ V of the prod-\ndata, i.e., with this choice of prior, the posterior distribution re-           ucts is available for purchase. A single consumer chooses\nmains a Beta distribution but with different parameters.                        a single product v(t) to purchase and provides a rating on\n    2\n      In a Beta(α, β) distribution, the mean is α+βα\n                                                     ; the higher that          that product, and at the end of the timestep, each product\nα + β are, the more concentrated the distribution around the mean.              v ∈ M (t) exits the marketplace with some uniform, ex-\nA common interpretation of the parameters is that α+β is the num-               ogenous probability and is replaced by another product not\nber of trials (coin flips), and α represents the number of successes.           currently in the market. The customer choice will depend",
+          "quoted_text_sha256": "0c19b25009be276256075a5a44887efc863a532bb0ffaea8e4fa97db6f951a16"
+        },
+        {
+          "line_end": 1104,
+          "line_start": 1069,
+          "publication_locator": "cited publication",
+          "quoted_text": "   compromising anonymity...                                                       Bias2 = (E[q̂ηα̃,ηβ̃ (v, t)|qv ] − qv )2                        (6)\n                                                                                                \"                     #     !2\n (a) If your work uses existing assets, did you cite the cre-                                     η α̃ + R(v, t)\n      ators? Yes; we cite the datasets used (Gao et al. 2022;                            = E                        qv − qv                        (7)\n                                                                                                  η α̃ + η β̃ + t\n      Wan et al. 2019; Wan and McAuley 2018; Hou et al.\n                                                                                                                      !2\n      2024).                                                                                 η α̃ − η α̃qv − η β̃qv\n (b) Did you mention the license of the assets? Yes, when                                =                                .                        (8)\n      we first perform in-depth analysis for each dataset.                                        η α̃ + η β̃ + t\n (c) Did you include any new assets in the supplemental                     Variance can also be broken down accordingly:\n      material or as a URL? No, because we did not develop\n      any new datasets or assets outside of our simulation\n      experiments.                                                          Variance = Var[q̂ηα̃,ηβ̃ (v, t)|qv ]                    (9)\n (d) Did you discuss whether and how consent was ob-                                     \"\n                                                                                           \u0010                                   \u00112\n                                                                                                                                   #\n      tained from people whose data you’re using/curating?                           = E q̂ηα̃,ηβ̃ (v, t) − E[q̂ηα̃,ηβ̃ (v, t)] qv\n      No, because the license for the dataset permits sharing\n      and adaptation of the content so long as it is properly                                                                                 (10)\n      attributed.                                                                                                           2\n                                                                                        E[(R(v, t) − E[R(v, t)]) |qv ]\n (e) Did you discuss whether the data you are using/cu-                               =                                                       (11)\n      rating contains personally identifiable information or                                    (η α̃ + η β̃ + t)2\n      offensive content? No, because the original authors of                            Var[R(v, t)|qv ]\n                                                                                      =                                                       (12)\n      the dataset fully anonymized it.                                                  (η α̃ + η β̃ + t)2\n  (f) If you are curating or releasing new datasets, did you                              tqv (1 − qv )\n      discuss how you intend to make your datasets FAIR?                              =                    .                                  (13)\n      N/A                                                                               (η α̃ + η β̃ + t)2\n (g) If you are curating or releasing new datasets, did you                 The expected MSE can be written as follows:\n      create a Datasheet for the Dataset? N/A\n6. Additionally, if you used crowdsourcing or conducted                                                            !2\n   research with human subjects, without compromising                                   η α̃ − η α̃qv − η β̃qv                tqv (1 − qv )\n                                                                             MSE =                                      +                      .\n   anonymity...                                                                              η α̃ + η β̃ + t                (η α̃ + η β̃ + t)2",
+          "quoted_text_sha256": "5cb207addebac7d8a3fb14b6678a89c98b3d603e88a3b1c9f3be196213eb8bd8"
+        }
+      ],
+      "source_kind": "model",
+      "source_location": "cited publication:159-219; cited publication:1069-1104",
+      "source_note": "This source-model declaration packages the discrete nondegenerate-domain conditional formulas used by the two named fixed-model theorems; it is not an additional theorem-result row.",
+      "statement": "In the fixed Beta-Bernoulli model, after a positive discrete review count t and prior parameters (eta alpha, eta beta), the conditional expected posterior mean, bias, variance, and squared bias are the displayed rational formulas used in Appendix A and Theorems 3.1-3.2."
+    },
+    "mbjg25_theorem3_1": {
+      "approved_review_context_schema": 1,
+      "approved_review_contexts": [
+        {
+          "checked_scope": "This convention is used only by the fixed-model formula specification and Theorems 3.1--3.2. It does not alter the reusable real-analytic lemmas that prove the displayed formulas after the natural review count is cast to `Real`.",
+          "classification": "source_supported_model_interpretation",
+          "formal_meaning": "The fixed-model theorems range over a positive natural number of accumulated binary reviews. Lean therefore uses `t : Nat` with `0 < t`, and casts that count into the displayed rational formulas; `t` is not silently generalized to an arbitrary positive real.",
+          "id": "MBJG25-DISCRETE-NONDEGENERATE-OBSERVATION-01",
+          "kind": "source_model_convention",
+          "protocol": "approved-source-review-context-v1",
+          "record_sha256": "a270e9041374154167d28a064fa5db4043d2622207ab6afd64506d478fabb80e",
+          "source_locator": "cited publication:164-180; cited publication:195-219; cited publication:1069-1104",
+          "why_needed": "The source says ratings arrive in discrete time periods and that the fixed model accumulates one rating at each timestep. The sample-average interpretation at zero prior strength is undefined with no reviews, so the source-facing conditional formulas require a nondegenerate observation count."
+        }
+      ],
+      "claim_bearing": true,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "cited publication:313-320",
+        "archival_source_quote_sha256": "905d0153047b2ce7eb683d4edaa2493c19becbb168bbed56f4cc32700db014b8",
+        "corrected_target_review_sha256": "0ad224cf727a3070ec692b9759c745620db3cbca9fca3849454c199c5ab430b3",
+        "corrected_target_sha256": "5aabbe931bb7d941e80855384d3b1f0438cd472cf54c215a0637883cf8b847a5",
+        "governing_defect_ids": [
+          "MBJG25-THEOREM3-1-STRICT-ENDPOINT-01"
+        ],
+        "schema": 1,
+        "statement": "Corrected Theorem 3.1: in the fixed Beta-Bernoulli model, after a positive discrete review count and for nonnegative prior strengths with etaLow <= etaHigh, squared conditional bias is nondecreasing; conditional variance weakly decreases for every true quality q in [0,1], and strictly decreases when 0 < q < 1 and etaLow < etaHigh."
+      },
+      "coverage_status": "corrected_source_statement",
+      "lean_declarations": [
+        "MBJG25ProducerFairness.paper_theorem3_1_proof"
+      ],
+      "model_convention_ids": [
+        "MBJG25-DISCRETE-NONDEGENERATE-OBSERVATION-01"
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "MBJG25ProducerFairness.paper_theorem3_1_proof",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "MBJG25ProducerFairness.paper_theorem3_1Spec"
+      },
+      "source_anchor_evidence": [
+        {
+          "line_end": 334,
+          "line_start": 313,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.1. Suppose we have a prior-weighted rating sys-                      iments, is attached in the submission.\ntem in the fixed setting with prior parameters (η α̃, η β̃). Fix                  Model calibration. To pick a prior shape (α̃, β̃), we make\nproduct v with true quality qv and consider quality estima-                    use of the empirical Bayes (EB) method (Robbins 1964),\ntion after t timesteps.                                                        which provides an approach for computing an estimate of\n   Then, as η             ≥ 0 increases, (1) squared bias                      prior parameters across a population. We perform a 60-40\n\u0010                              \u00112                                              train-test split on the products in the our dataset. We use all\n  E[q̂ηα̃,ηβ̃ (v, t)|qv ] − qv     is nondecreasing; (2) vari-                 available ratings data for products in the training set to cali-\nance Var[q̂ηα̃,ηβ̃ (v, t)|qv ] is strictly decreasing in η.                    brate (α̃, β̃) using EB. The remaining 1,331 products (in the\n                                                                               test set) are the universe of products V on which the simu-\n   Theorem 3.1 establishes the trade-off between fairness                      lation is run. We are interested in investigating how ratings\nand efficiency. As the prior strength of a prior-weighted rat-                 in the marketplace change over time, so our marketplace is\ning system increases, it is less likely for two identical prod-                simulated over time; we fix a finite time horizon T , and at\nucts to be rated differently, reducing variance while increas-                 each timestep t, either draw one review for all v ∈ V in the\ning estimation bias.                                                           fixed model, or draw one review for the specific v ∈ V cho-\n   The above theorem characterizes error for a given quality                   sen by the consumer at timestep t in the responsive model.\nlevel qv as prior strength changes. We are also interested in                     Fixed model parameters. We set a time horizon of T =\nhow the true quality of the product influences the efficiency                  50, and run our simulations for four different values of\nand fairness metric, i.e., how the platform estimates quality                  η ∈ {0, 1, 10, 1000}. The first two η values correspond to\nfor different true quality levels. An ideal statistical estimator              prior-weighted rating systems under the sample mean esti-\nfor quality should have low MSE across all quality levels.                     mator and the baseline empirical Bayes (EB) estimator re-\nOur next theorem characterizes how efficiency and unfair-                      spectively. η = 10 corresponds to a setting where the prior\nness vary with true product quality:                                           is difficult to overcome in early timesteps, but eventually is",
+          "quoted_text_sha256": "9a0bab537f3bc36c6e6065d4a92eefcd7643ee3235f92def0bd499f9db274eb6"
+        }
+      ],
+      "source_claim_atoms": [
+        {
+          "id": "mbjg25.theorem3.1",
+          "identity_schema": 2,
+          "reviewed_lean_route": "MBJG25ProducerFairness.paper_theorem3_1_proof",
+          "semantic_claim": "Theorem 3.1 states that, in the fixed prior-weighted binary-rating model, as nonnegative prior strength eta increases, squared conditional bias is nondecreasing and conditional variance is strictly decreasing.",
+          "source_locator": "cited publication:313-334",
+          "source_quote_sha256": "9a0bab537f3bc36c6e6065d4a92eefcd7643ee3235f92def0bd499f9db274eb6"
+        }
+      ],
+      "source_defect_ids": [
+        "MBJG25-THEOREM3-1-STRICT-ENDPOINT-01"
+      ],
+      "source_kind": "theorem",
+      "source_location": "cited publication:313-334",
+      "source_note": "Owner-authorized localized correction. The archival universal strict-decrease clause is retained with its exact endpoint counterexamples; this target is not claimed to be an archival equivalence.",
+      "source_status": "corrected",
+      "statement": "Theorem 3.1 states that, in the fixed prior-weighted binary-rating model, as nonnegative prior strength eta increases, squared conditional bias is nondecreasing and conditional variance is strictly decreasing.",
+      "support_lean_declarations": [
+        "MBJG25ProducerFairness.paper_theorem3_1Spec"
+      ]
+    },
+    "mbjg25_theorem3_1_appendix_presentation": {
+      "claim_bearing": false,
+      "inventory_role": "source_presentation_alias",
+      "source_anchor_evidence": [
+        {
+          "line_end": 1129,
+          "line_start": 1120,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.1. Suppose we have a prior-weighted rating sys-                    Similarly, we differentiate the variance term with respect\ntem in the fixed setting with prior parameters (η α̃, η β̃). Fix          to η:\nproduct v with true quality qv and consider quality estima-\ntion after t timesteps.                                                           ∂ tqv (1 − qv )          ∂          1\n   Then, as η             ≥ 0 increases, (1) squared bias                                                ∝                                    (16)\n\u0010                              \u00112                                                 ∂η (η α̃ + η β̃ + t) 2   ∂η (η α̃ + η β̃ + t)2\n  E[q̂ηα̃,ηβ̃ (v, t)|qv ] − qv     is nondecreasing; (2) vari-\n                                                                                                                  −2(α̃ + β̃)\nance Var[q̂ηα̃,ηβ̃ (v, t)|qv ] is strictly decreasing in η.                                                =                      .           (17)\n                                                                                                               (η α̃ + η β̃ + t)3",
+          "quoted_text_sha256": "131d00b9198d8a1ae9cc259636243adb892a1a47cabde573ad11e82d1902e6c7"
+        }
+      ],
+      "source_kind": "theorem",
+      "source_location": "cited publication:1120-1129",
+      "source_note": "This is the same visible theorem label and statement as the main-text presentation, retained only for source inventory traceability.",
+      "source_presentation_alias": {
+        "canonical_source_item": "mbjg25_theorem3_1",
+        "relation": "repeated_source_presentation",
+        "schema": 1,
+        "semantic_basis": "The Appendix A presentation has the same visible theorem label and repeats the same two monotonicity clauses as the Section 3.1 presentation; it introduces no independent theorem claim.",
+        "validated_at": "2026-08-18T00:00:00Z",
+        "validator": "v11 source-first review-surface preparation"
+      },
+      "statement": "Appendix A repeats the visibly labelled Theorem 3.1 statement before its proof."
+    },
+    "mbjg25_theorem3_2": {
+      "aliases": [
+        "paper_theorem3_2_proof"
+      ],
+      "approved_review_context_schema": 1,
+      "approved_review_contexts": [
+        {
+          "checked_scope": "This convention is used only by the fixed-model formula specification and Theorems 3.1--3.2. It does not alter the reusable real-analytic lemmas that prove the displayed formulas after the natural review count is cast to `Real`.",
+          "classification": "source_supported_model_interpretation",
+          "formal_meaning": "The fixed-model theorems range over a positive natural number of accumulated binary reviews. Lean therefore uses `t : Nat` with `0 < t`, and casts that count into the displayed rational formulas; `t` is not silently generalized to an arbitrary positive real.",
+          "id": "MBJG25-DISCRETE-NONDEGENERATE-OBSERVATION-01",
+          "kind": "source_model_convention",
+          "protocol": "approved-source-review-context-v1",
+          "record_sha256": "a270e9041374154167d28a064fa5db4043d2622207ab6afd64506d478fabb80e",
+          "source_locator": "cited publication:164-180; cited publication:195-219; cited publication:1069-1104",
+          "why_needed": "The source says ratings arrive in discrete time periods and that the fixed model accumulates one rating at each timestep. The sample-average interpretation at zero prior strength is undefined with no reviews, so the source-facing conditional formulas require a nondegenerate observation count."
+        }
+      ],
+      "claim_bearing": true,
+      "lean_declarations": [
+        "MBJG25ProducerFairness.paper_theorem3_2_proof"
+      ],
+      "model_convention_ids": [
+        "MBJG25-DISCRETE-NONDEGENERATE-OBSERVATION-01"
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "MBJG25ProducerFairness.paper_theorem3_2_proof",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "MBJG25ProducerFairness.paper_theorem3_2Spec"
+      },
+      "source_anchor_evidence": [
+        {
+          "line_end": 344,
+          "line_start": 335,
+          "publication_locator": "cited publication",
+          "quoted_text": "Theorem 3.2. Suppose we have a prior-weighted rating sys-                      shifted significantly by ratings data. η = 1000 corresponds\ntem in the fixed setting with prior parameters (η α̃, η β̃). Con-              to a setting where the posterior is essentially equal to the\nsider quality estimation after t timesteps.                                    prior throughout the entire simulation, i.e., ratings data is\n   Then, as a function of true product quality, squared bias                   ignored. We ran all of our experiments (for both the fixed\n\u0010                              \u00112                                              and responsive models) on an internally-provided comput-\n  E[q̂ηα̃,ηβ̃ (v, t)|qv ] − qv    is convex with a global mini-                ing cluster, where the compute power required for our simu-\nmum at α̃+α̃\n                , while variance Var[q̂ηα̃,ηβ̃ (v, t)|qv ] is concave          lations was negligible.\n             β̃\nwith a global maximum at 1/2.",
+          "quoted_text_sha256": "2e7eab0056f59c299df35b6aa477f51fe4b44bc0eb3019dab5ccfcf3ef0d7a9a"
+        }
+      ],
+      "source_claim_atoms": [
+        {
+          "id": "mbjg25.theorem3.2",
+          "identity_schema": 2,
+          "reviewed_lean_route": "MBJG25ProducerFairness.paper_theorem3_2_proof",
+          "semantic_claim": "Theorem 3.2 states that in the fixed prior-weighted binary-rating model, squared conditional bias as a function of true quality is convex with global minimum at the prior mean, while conditional variance is concave with global maximum at one half.",
+          "source_locator": "cited publication:335-344",
+          "source_quote_sha256": "2e7eab0056f59c299df35b6aa477f51fe4b44bc0eb3019dab5ccfcf3ef0d7a9a"
+        }
+      ],
+      "source_kind": "theorem",
+      "source_location": "cited publication:335-344",
+      "source_note": "The direct target keeps the source model's true-quality interval visible for every convexity, concavity, minimizer, and maximizer clause.",
+      "statement": "Theorem 3.2 states that in the fixed prior-weighted binary-rating model, squared conditional bias as a function of true quality is convex with global minimum at the prior mean, while conditional variance is concave with global maximum at one half.",
+      "support_lean_declarations": [
+        "MBJG25ProducerFairness.paper_theorem3_2Spec"
+      ]
+    },
+    "mbjg25_theorem3_2_appendix_presentation": {
+      "claim_bearing": false,
+      "inventory_role": "source_presentation_alias",
+      "source_anchor_evidence": [
+        {
+          "line_end": 1145,
+          "line_start": 1137,
+          "publication_locator": "cited publication",
+          "quoted_text": "\fTheorem 3.2. Suppose we have a prior-weighted rating sys-\ntem in the fixed setting with prior parameters (η α̃, η β̃). Con-                                      0.14                                        η\nsider quality estimation after t timesteps.                                                                                                            0\n   Then, as a function of true product quality, squared bias                                           0.12\n\u0010                              \u00112                                                                                                                      1\n  E[q̂ηα̃,ηβ̃ (v, t)|qv ] − qv    is convex with a global mini-                                        0.10                                            10\n          α̃\n                                                                                                                                                       1000\nmum at α̃+      , while variance Var[q̂ηα̃,ηβ̃ (v, t)|qv ] is concave",
+          "quoted_text_sha256": "68e8372d0f26ab5be9c56b322442ab4e5845c4d8a3e13123f2419b9b2b0246ac"
+        }
+      ],
+      "source_kind": "theorem",
+      "source_location": "cited publication:1137-1145",
+      "source_note": "This is the same visible theorem label and statement as the main-text presentation, retained only for source inventory traceability.",
+      "source_presentation_alias": {
+        "canonical_source_item": "mbjg25_theorem3_2",
+        "relation": "repeated_source_presentation",
+        "schema": 1,
+        "semantic_basis": "The Appendix A presentation has the same visible theorem label and repeats the same four shape clauses as the Section 3.1 presentation; it introduces no independent theorem claim.",
+        "validated_at": "2026-08-18T00:00:00Z",
+        "validator": "v11 source-first review-surface preparation"
+      },
+      "statement": "Appendix A repeats the visibly labelled Theorem 3.2 statement before its proof."
+    }
+  },
+  "paper": "MBJG25ProducerFairness",
+  "paper_interface_namespace": "MBJG25ProducerFairness",
+  "paper_semantic_prerequisite_sources": {
+    "MBJG25ProducerFairness.paper_fixed_binary_model_formulaSpec": "mbjg25_fixed_binary_model"
+  },
+  "publication_corrected_target_projection": {
+    "approval_material_included": false,
+    "schema": 1
+  },
+  "publication_source_display_projection": {
+    "manifest": "audit/public_source_display_projection.json",
+    "raw_source_bytes_included": false,
+    "schema": 1
+  },
+  "schema": 1,
+  "semantic_contract_schema": 1,
+  "semantic_preflight_import_module": "MBJG25ProducerFairness.ProofInterface",
+  "semantic_route_schema": 2,
+  "source_anchor_evidence_required": true,
+  "source_artifact_sha256": "c5ae8e229ea8033e636af335e5d63f5dd27e098492c9fb013f333e71edd5c1f9",
+  "source_claim_atoms_schema": 1,
+  "source_coverage_mode": "named_theoretical_statements",
+  "source_curated": true,
+  "source_inventory_kind": "source_curated",
+  "source_inventory_policy": "The ordinary current-protocol surface contains the two named theoretical results in Section 3.1 and their repeated Appendix A presentations. The fixed Beta-Bernoulli formulas are retained as source-semantic prerequisites. Standalone responsive-market simulations and appendix algorithms are not ordinary named-theory claims. Canonical v11 review binds one transparent PaperInterface Spec to each selected source claim; retained source claims without a current Spec route remain explicit audit work rather than disappearing from the inventory.",
+  "source_named_result_inventory_review": {
+    "candidate_presentations": [],
+    "complete": true,
+    "discovered_candidate_presentation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "discovered_named_result_sha256": "7514c8f724d318bbf3c43cd24f8db4f8e6fefa1b039c695e37aa4d4ebf95e787",
+    "discovered_prose_definition_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "method": "Read the pinned ICWSM 2025 extraction source-first, identify every visible named theoretical presentation, and reconcile the two Section 3.1 theorems and their Appendix A repetitions against byte-pinned source-map anchors. The responsive-market material and appendices contain no additional named theoretical result presentation.",
+    "prose_definition_presentations": [],
+    "schema": 1,
+    "source_artifact_sha256": "c5ae8e229ea8033e636af335e5d63f5dd27e098492c9fb013f333e71edd5c1f9",
+    "validated_at": "2026-09-04T20:06:35-04:00",
+    "validator": "MBJG25 source-only current-protocol inventory pass"
+  },
+  "source_spec_correspondence_schema": 1,
+  "source_url": "https://ojs.aaai.org/index.php/ICWSM/article/view/35865",
+  "source_version": "ICWSM 2025, 19(1), 1139-1157",
+  "title": "Balancing Producer Fairness and Efficiency via Prior-Weighted Rating System Design"
+}

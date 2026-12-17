@@ -1,0 +1,6 @@
+import NoothigattuEtAl2020PairwiseComparisons.MainTheorems
+
+
+namespace NoothigattuEtAl2020PairwiseComparisons
+
+end NoothigattuEtAl2020PairwiseComparisons

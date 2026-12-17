@@ -1,0 +1,318 @@
+{
+  "artifacts": {
+    "assumptions": "papers/GKGMM19IterativeLocalVoting/Assumptions.lean",
+    "dependency_dag_pdf": "papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.pdf",
+    "dependency_dag_tex": "papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.tex",
+    "final_validation_report": "papers/GKGMM19IterativeLocalVoting/FINAL_VALIDATION_REPORT.md",
+    "human_review_packet_pdf": "papers/GKGMM19IterativeLocalVoting/docs/HUMAN_REVIEW_PACKET.pdf",
+    "human_review_packet_tex": "papers/GKGMM19IterativeLocalVoting/docs/HUMAN_REVIEW_PACKET.tex",
+    "paper_interface": "papers/GKGMM19IterativeLocalVoting/PaperInterface.lean",
+    "paper_statement_map": "papers/GKGMM19IterativeLocalVoting/audit/paper_statement_map.json",
+    "proof_interface": "papers/GKGMM19IterativeLocalVoting/ProofInterface.lean",
+    "readme": "papers/GKGMM19IterativeLocalVoting/README.md",
+    "review_status_export": "papers/GKGMM19IterativeLocalVoting/audit/review_status_export.json",
+    "audit_interface": "papers/GKGMM19IterativeLocalVoting/AuditInterface.lean"
+  },
+  "authors": "Nikhil Garg; Vijay Kamble; Ashish Goel; David Marn; Kamesh Munagala",
+  "build_target": "lake build GKGMM19IterativeLocalVoting",
+  "human_review": {
+    "reviewed_rows": 0,
+    "total_rows": 12,
+    "stale_rows": 0,
+    "mismatch_rows": 0,
+    "uncertain_rows": 0,
+    "source": "v11 PaperInterface claim surface; human entries are recorded after direct review"
+  },
+  "human_summary": "Formalized: all finite-coordinate Theorem 1 cases, finite-exponent Model B Theorem 2, both Proposition 1 response models, Proposition 2 under its coordinatewise-boundary Model B reading, and Theorem 3's constrained and full-space endpoints are Lean-checked.",
+  "human_summary_review": {
+    "note": "Human-authorized formalized-status summary updated on 2026-08-28; preserve verbatim unless a human explicitly asks for a change.",
+    "status": "human_written"
+  },
+  "id": "GKGMM19IterativeLocalVoting",
+  "repository_visibility": "public",
+  "main_caveat": "The Proposition 2 C1 repair proves convergence of the paper proof's coordinate-sign processes to feasible expected-L1 minimizers; its printed ambient coordinate-median target is false on coupled convex domains. Appendix Theorem 5's adapted random-bias statement is proved with explicit probability-space regularity. Proposition 2's coordinatewise Model B reading and Theorem 3's projected/full-space distinction remain recorded source clarifications.",
+  "paper_interface": {
+    "declaration_rows": 189,
+    "line_count": 5647,
+    "maintainability_issue": "PaperInterface.lean is intentionally large; human review is restricted to the 11 source-claim Spec rows.",
+    "oversized": true,
+    "path": "papers/GKGMM19IterativeLocalVoting/PaperInterface.lean",
+    "review_rows": 11
+  },
+  "review_entrypoint": "papers/GKGMM19IterativeLocalVoting/FINAL_VALIDATION_REPORT.md",
+  "review_surface": {
+    "assumption_names": [],
+    "assumption_policy": "source-plus-proof-boundary",
+    "assumption_source_file": "papers/GKGMM19IterativeLocalVoting/Assumptions.lean",
+    "assumption_validator_summary": {
+      "accepted_conditional_premise_count": 0,
+      "hidden_premise_count": 0,
+      "hidden_premise_samples": [],
+      "missing_rows_count": 0,
+      "paper_condition_count": 1,
+      "partial_boundary_count": 0,
+      "partial_boundary_premises": [],
+      "row_count": 1,
+      "stale_judgment_count": 0
+    },
+    "auxiliary_names": [
+      "AppendixTheorem5AdaptedBiasHypotheses",
+      "AppendixTheorem5AdaptedBiasRegularity",
+      "AppendixTheorem5ExecutionRegularity",
+      "AppendixTheorem5ExecutionRegularity.ae_tendsto",
+      "AppendixTheorem5ExecutionRegularity.toProjectedSSGMExecution",
+      "AppendixTheorem5Hypotheses",
+      "AppendixTheorem5Hypotheses.compact_solutionSpace",
+      "AppendixTheorem5Hypotheses.euclideanProjectionSourceGeometry",
+      "AppendixTheorem5Hypotheses.project_nonexpansive",
+      "AppendixTheorem5MinimizerSetHypotheses",
+      "AppendixTheorem5MinimizerSetRegularity",
+      "AppendixTheorem5MinimizerSetRegularity.outcomeIndexed_convergesToSet",
+      "AppendixTheorem5MinimizerSetRegularity.toProjectedSSGMExecution",
+      "AppendixTheorem5MinimizerSetStatement",
+      "AppendixTheorem5Statement",
+      "ExpectedSubgradientTheoremStatement",
+      "FiniteSubgradientWithinAt",
+      "assumption_expected_subgradient_theorem",
+      "assumption_ssgm_convergence_theorem",
+      "c1_convex_solution_space_source_formula",
+      "decomposable_linf_coordinate_replacement_formula",
+      "decomposable_linf_local_response_bridge_formula",
+      "decomposable_median_carrier_formula",
+      "decomposable_median_set_source_formula",
+      "finite_coordinate_c3_carrier_formula",
+      "finite_coordinate_convergence_source_formula",
+      "finite_coordinate_ideal_distribution_data_formula",
+      "finite_coordinate_linf_coordinate_replacement_source_formula",
+      "finite_coordinate_norm_distance_source_formula",
+      "finite_coordinate_product_box_solution_space_source_formula",
+      "finite_coordinate_source_semantics_ssgm_consequences",
+      "modelB_finite_algorithm1_trace_source_formula",
+      "modelB_finite_trace_selected_voter_cost_formula",
+      "modelB_finite_trace_source_formula",
+      "proposition1_source_semantics_finite_bridge_formula",
+      "proposition1_concrete_component_source_semantics_formula",
+      "proposition1_source_semantics_formula",
+      "proposition1_source_semantics_social_objective_minimizer_formula",
+      "proposition1_source_semantics_step_size_conditions",
+      "proposition1_source_semantics_trajectory_feasible",
+      "proposition2_source_semantics_case_certificate_formula",
+      "proposition2_source_semantics_formula",
+      "theorem1_visible_hypotheses_case_certificate_formula",
+      "theorem2_finite_ssgm_bridge_selected_voter_cost_formula",
+      "theorem2_source_semantics_finite_bridge_formula",
+      "theorem2_source_semantics_formula",
+      "theorem2_source_semantics_selected_voter_cost_formula",
+      "theorem2_source_semantics_step_size_conditions",
+      "theorem2_source_semantics_trajectory_feasible",
+      "theorem3_convergent_l2_modelB_is_directional_equilibrium_global_ae_trace",
+      "theorem3_convergent_l2_modelB_is_directional_equilibrium_global_projected_trace",
+      "theorem3_expected_finiteDot_modelB_response_increment_formula",
+      "theorem3_expected_finiteDot_modelB_response_increment_sum_formula",
+      "theorem3_feasible_direction_at_formula",
+      "theorem3_field_coordinate_continuity_source_formula",
+      "theorem3_finite_directional_field_model_formula",
+      "theorem3_global_projected_algorithm1_update_source_formula",
+      "theorem3_global_projected_algorithm1_trace_source_formula",
+      "theorem3_global_projected_trace_ae_skeleton_formula",
+      "theorem3_global_projected_trace_deterministic_skeleton_formula",
+      "theorem3_global_projected_trace_deterministic_trace_core_formula",
+      "theorem3_global_projected_trace_deterministic_trace_source_formula",
+      "theorem3_iid_weighted_voter_global_concentration_formula",
+      "theorem3_l2_projection_normal_cone_formula",
+      "theorem3_projection_residual_nonpos_formula",
+      "theorem3_projection_step_progress_formula",
+      "ssgm_convergence_theorem_consequences",
+      "weighted_euclidean_l2_concrete_component_trace_source_formula",
+      "weighted_euclidean_l2_ssgm_source_formula",
+      "weighted_euclidean_l2_ssgm_source_trajectory_feasible",
+      "weighted_euclidean_l2_ssgm_trace_source_formula",
+      "weighted_euclidean_l2_ssgm_trace_source_trajectory_feasible",
+      "weighted_euclidean_social_objective_formula_source_formula",
+      "weighted_euclidean_social_objective_source_formula",
+      "theorem3_aggregate_feasible_direction_formula",
+      "finite_coordinate_full_sampled_projected_source_semantics_formula",
+      "theorem3_zero_or_no_aggregate_feasible_direction_formula",
+      "finite_coordinate_full_sampled_projected_paper_consequences_with_ssgm",
+      "finite_coordinate_full_sampled_projected_paper_consequences",
+      "proposition2_finite_coordinate_source_semantics_formula",
+      "proposition2_finite_coordinate_decomposable_linf_medians"
+    ],
+    "include_names": [
+      "lemma3_finite_holder_dual_gradient_candidate_norm_formulaSpec",
+      "proposition1_weighted_euclidean_joint_c3Spec",
+      "proposition2_convex_domain_constrained_l1Spec",
+      "appendix_lemma1_uniform_direction_errorSpec",
+      "appendix_lemma2_bad_event_linear_rateSpec",
+      "appendix_lemma4_weighted_bad_event_linear_rateSpec",
+      "appendix_theorem4_expected_subgradient_boundarySpec",
+      "appendix_theorem5_adapted_biasSpec",
+      "theorem1_finite_c3_six_casesSpec",
+      "theorem2_modelB_finite_holder_dual_c3Spec",
+      "theorem3_population_fullspaceSpec"
+    ],
+    "presentation_sections": [
+      {
+        "title": "Main-text source claims",
+        "names": [
+          "theorem1_finite_c3_six_casesSpec",
+          "theorem2_modelB_finite_holder_dual_c3Spec",
+          "proposition1_weighted_euclidean_joint_c3Spec",
+          "proposition2_convex_domain_constrained_l1Spec",
+          "theorem3_population_fullspaceSpec"
+        ]
+      },
+      {
+        "title": "Appendix and supplement source claims",
+        "names": [
+          "lemma3_finite_holder_dual_gradient_candidate_norm_formulaSpec",
+          "appendix_lemma1_uniform_direction_errorSpec",
+          "appendix_lemma2_bad_event_linear_rateSpec",
+          "appendix_lemma4_weighted_bad_event_linear_rateSpec",
+          "appendix_theorem4_expected_subgradient_boundarySpec",
+          "appendix_theorem5_adapted_biasSpec"
+        ]
+      }
+    ],
+    "llm_assumption_review": {
+      "assumption_judgment_file": "papers/GKGMM19IterativeLocalVoting/audit/assumption_match_llm.json",
+      "policy": "Every paper-facing theorem premise not derived from prior Lean declarations must be declared in Assumptions.lean and listed either as a source assumption or as an explicit proof-boundary assumption. Source assumptions must be judged by an independent LLM as true paper/source model assumptions; proof-boundary assumptions must be judged and documented as partial-formalization boundaries."
+    },
+    "llm_statement_review": {
+      "assumption_judgment_file": "papers/GKGMM19IterativeLocalVoting/audit/assumption_match_llm.json",
+      "lean_to_tex_file": "papers/GKGMM19IterativeLocalVoting/audit/lean_to_tex_llm.json",
+      "match_judgment_file": "papers/GKGMM19IterativeLocalVoting/audit/statement_match_llm.json",
+      "paper_coverage_audit_file": "papers/GKGMM19IterativeLocalVoting/audit/paper_coverage_llm.json",
+      "require_explicit_source_routes": true,
+      "require_source_claim_atoms": true,
+      "policy": "For every selected source claim, compare only its exact byte-pinned raw source-anchor bundle and Lean's expanded transparent `...Spec : Prop` target. The paired proof endpoint receives separate Lean-Meta proof credit; a name, paraphrase, wrapper, or prior aggregate receipt is not a semantic match. Review every retained paper-local prerequisite and every material library prerequisite before the dependent claim.",
+      "review_surface_audit_file": "papers/GKGMM19IterativeLocalVoting/audit/review_surface_llm.json",
+      "surface_audit_threshold": 30,
+      "surface_warning_threshold": 120,
+      "required_prompt_version": "statement-match-v11-verbatim-source-anchor-lean-expanded-spec-claim-atoms-supporting-declarations-v4"
+    },
+    "llm_paper_coverage_review": {
+      "paper_coverage_audit_file": "papers/GKGMM19IterativeLocalVoting/audit/paper_coverage_llm.json",
+      "defect_support_judgment_file": "papers/GKGMM19IterativeLocalVoting/audit/defect_support_match_llm.json",
+      "policy": "Review the complete byte-pinned source-first inventory. Direct source claims must route to one current expanded Spec and a checked proof endpoint; implementation bridges remain dependency-graph proof support rather than becoming duplicate paper claims. Corrected source statements preserve the archival text and bind the approved non-equivalent target explicitly."
+    },
+    "llm_source_record_review": {
+      "source_record_audit_file": "papers/GKGMM19IterativeLocalVoting/audit/source_record_audit.json",
+      "source_record_judgment_file": "papers/GKGMM19IterativeLocalVoting/audit/source_record_match_llm.json",
+      "policy": "Classify every boundary-shaped input and recursive field from expanded semantic content. Bare carrier data are witness data; proposition-valued fields require exact source evidence, a checked Lean derivation, or an approved external theorem boundary. Declaration names are routing only."
+    },
+    "source_proof_fidelity_review": {
+      "ledger_file": "papers/GKGMM19IterativeLocalVoting/audit/source_proof_fidelity.json",
+      "policy": "Record source-proof defects and model conventions by exact source locator and mathematical obligation. Proposition 2 is checked under the coordinatewise-boundary Model B reading stated in its proof, while the memo separately explains how that reading differs from the general normalized-gradient-ray display."
+    },
+    "semantic_model_review": {
+      "schema": 2,
+      "required_dimensions": [
+        "expanded_binders_and_domain",
+        "carrier_and_domain",
+        "probability_support_endpoints",
+        "joint_law_and_state_evolution",
+        "conditioning_and_calibration_semantics",
+        "expectation_definedness",
+        "null_cell_totalization_and_partition_scope",
+        "extended_rate_codomain"
+      ],
+      "policy": "Review every expanded paper-facing continuous-space model, response rule, stochastic-process construction, and convergence endpoint against the pinned source. Inspect carrier and norm domains, radius and stopping conventions, joint ideal-point laws and sampling timing, almost-everywhere and expectation semantics, projection and feasible-direction scope, and the exact assumptions used by each convergence claim. Record a dimension as not applicable only after inspecting its expanded semantics; declaration names are routing only."
+    },
+    "proof_boundary_names": [],
+    "slices": [
+      {
+        "id": "main_text_source_claims",
+        "title": "Main-text source claims",
+        "names": [
+          "theorem1_finite_c3_six_casesSpec",
+          "theorem2_modelB_finite_holder_dual_c3Spec",
+          "proposition1_weighted_euclidean_joint_c3Spec",
+          "proposition2_convex_domain_constrained_l1Spec"
+        ]
+      },
+      {
+        "id": "appendix_source_claims",
+        "title": "Appendix and supplement source claims",
+        "names": [
+          "lemma3_finite_holder_dual_gradient_candidate_norm_formulaSpec",
+          "appendix_lemma1_uniform_direction_errorSpec",
+          "appendix_lemma2_bad_event_linear_rateSpec",
+          "appendix_lemma4_weighted_bad_event_linear_rateSpec",
+          "appendix_theorem4_expected_subgradient_boundarySpec",
+          "appendix_theorem5_adapted_biasSpec"
+        ]
+      },
+      {
+        "id": "additional_source_results",
+        "title": "Additional source results",
+        "names": [
+          "theorem3_population_fullspaceSpec"
+        ]
+      }
+    ],
+    "source_assumption_names": [],
+    "source_condition_items": [
+      "conditions_c123_formula"
+    ],
+    "source_file": "papers/GKGMM19IterativeLocalVoting/PaperInterface.lean",
+    "statement_validator_summary": {
+      "conditional_boundary": [
+        "theorem1_lp_normed_dual_cases",
+        "theorem2_modelB_holder_dual_norms",
+        "proposition1_weighted_euclidean_l2",
+        "proposition2_decomposable_linf_medians",
+        "theorem3_statement_of_full_sampled_projected_source_semantics_univ"
+      ],
+      "conditional_boundary_count": 5,
+      "draft_count": 40,
+      "judgment_count": 40,
+      "matches": 35,
+      "mismatch": [
+        "theorem1_lp_normed_dual_cases",
+        "theorem2_modelB_holder_dual_norms",
+        "proposition1_weighted_euclidean_l2",
+        "proposition2_decomposable_linf_medians",
+        "theorem3_statement_of_full_sampled_projected_source_semantics_univ"
+      ],
+      "mismatch_count": 5,
+      "missing_draft_count": 0,
+      "missing_judgment_count": 0,
+      "row_count": 40,
+      "stale_draft_count": 0,
+      "stale_judgment_count": 0,
+      "uncertain": [],
+      "uncertain_count": 0,
+      "unknown": [],
+      "unknown_count": 0,
+      "unresolved_mismatch": [],
+      "unresolved_mismatch_count": 0
+    },
+    "surface_validator_summary": {
+      "judgment": "passes",
+      "oversize": false,
+      "review_surface_sha256": "689b71e6dd74970555d5e33c4c5c0f4a9bab47978e9c1e1d52387e2d7b50488a",
+      "row_count": 42,
+      "stale": false
+    },
+    "proposition_spec_proofs": {
+      "lemma3_finite_holder_dual_gradient_candidate_norm_formulaSpec": "lemma3_finite_holder_dual_gradient_candidate_norm_formula",
+      "proposition1_weighted_euclidean_joint_c3Spec": "proposition1_weighted_euclidean_joint_c3",
+      "proposition2_convex_domain_constrained_l1Spec": "proposition2_convex_domain_constrained_l1",
+      "appendix_lemma1_uniform_direction_errorSpec": "appendix_lemma1_uniform_direction_error",
+      "appendix_lemma2_bad_event_linear_rateSpec": "appendix_lemma2_bad_event_linear_rate",
+      "appendix_lemma4_weighted_bad_event_linear_rateSpec": "appendix_lemma4_weighted_bad_event_linear_rate",
+      "appendix_theorem4_expected_subgradient_boundarySpec": "appendix_theorem4_expected_subgradient_boundary",
+      "appendix_theorem5_adapted_biasSpec": "appendix_theorem5_adapted_bias",
+      "theorem1_finite_c3_six_casesSpec": "theorem1_finite_c3_six_cases",
+      "theorem2_modelB_finite_holder_dual_c3Spec": "theorem2_modelB_finite_holder_dual_c3",
+      "theorem3_population_fullspaceSpec": "theorem3_population_fullspace"
+    },
+    "require_v11_raw_source_spec_screening": true,
+    "require_source_spec_correspondence": true
+  },
+  "schema": 1,
+  "source_version": "JAIR 64 (2019), 315-355; published 2019-02-18",
+  "status": "partially formalized",
+  "title": "Iterative Local Voting for Collective Decision-making in Continuous Spaces"
+}

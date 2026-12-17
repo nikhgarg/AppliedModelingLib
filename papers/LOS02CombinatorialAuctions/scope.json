@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository_visibility": "public",
+  "public_documentation": "scope_only",
+  "id": "LOS02CombinatorialAuctions",
+  "title": "Truth Revelation in Approximately Efficient Combinatorial Auctions",
+  "authors": "Daniel Lehmann, Liadan Ita O'Callaghan, and Yoav Shoham",
+  "publication": "Journal of the ACM, 2002",
+  "publication_year": 2002,
+  "source_url": "https://jmvidal.cse.sc.edu/library/lehmann02a.pdf",
+  "human_review": "0/12",
+  "status": "partially formalized",
+  "results": "Theorems 4.1, 7.2, 9.6 and 10.2, Proposition 4.2, Lemmas 9.1–9.5 and selected results in Sections 8 and 12.",
+  "lean_sha256": "e4ad9b381dd78106230345a72a2ea74609493148bb48f62db81ffa7e176af3f1"
+}

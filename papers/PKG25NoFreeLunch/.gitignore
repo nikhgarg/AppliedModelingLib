@@ -1,0 +1,12 @@
+*.pdf
+!docs/DependencyDAG.pdf
+!docs/HUMAN_REVIEW_PACKET.pdf
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Byte-pinned private source archive required by the canonical source-surface
+# audit and strict closeout validator.
+!source_arxiv.tar
+source_tex/

@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Applied Modeling Lib</title>
+    <meta
+      name="description"
+      content="Applied Modeling Lib is a Lean 4 library and workflow for formalizing applied mathematical research papers with language-model assistance."
+    >
+    <link rel="icon" href="assets/appliedmodelinglib-favicon.svg?v=2" type="image/svg+xml">
+    <link rel="stylesheet" href="styles/site.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href=".">
+          <span class="brand-name">Applied Modeling Lib:</span>
+          <span class="brand-subtitle">AI-Assisted Lean Formalization for Applied Mathematical Research</span>
+        </a>
+        <div class="section-links">
+          <a href="#library">Library</a>
+          <a href="#status">Papers</a>
+          <a href="#contribute">Contribute</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <h1>A Lean library and workflow for formalizing applied mathematical research papers.</h1>
+        <p class="lede">
+          Applied Modeling Lib is an experimental workflow for formalizing research
+          papers in the Lean 4 proof assistant. A large language model writes
+          definitions and proofs, Lean checks them, and the project produces
+          paper-to-Lean mappings for human review.
+        </p>
+        <p class="project-vision">
+          Our vision is to enable researchers who don't know Lean to formalize
+          their own research papers, using commercially available LLMs on
+          their laptops.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/nikhgarg/EconCSLib">Repository</a>
+          <a class="button" href="https://arxiv.org/abs/2606.13306">Paper</a>
+          <a class="button" href="https://github.com/nikhgarg/AppliedModelingLib/blob/main/docs/RELEASE_LOG.md">Release log</a>
+        </div>
+        <ul class="project-summary" id="paper">
+          <li><strong>Reusable library.</strong> Lean infrastructure for mathematical
+            and probabilistic foundations, optimization, learning, algorithms,
+            markets, social choice, queueing, privacy, and alignment, with models
+            for admissions, ratings, recommendations, and algorithmic fairness.</li>
+          <li><strong>Paper layer.</strong> One folder per source paper preserves
+            notation, theorem numbering, formal statements, proof code, and
+            validation artifacts.</li>
+          <li><strong>Formalization workflow layer.</strong> A key component of the project is <a href="https://github.com/nikhgarg/EconCSLib/blob/main/skills/econcs-formalizer/SKILL.md">scaffolding and workflow tooling</a>
+            to audit whether a paper has been truly formalized and to develop
+            human-friendly documentation.</li>
+        </ul>
+        <!-- BEGIN GENERATED PROJECT STATS -->
+        <p class="project-stats">
+          Currently, the project contains 37 formalized papers and 3 partially formalized papers, with 2,325,382 total lines of Lean code.
+        </p>
+        <!-- END GENERATED PROJECT STATS -->
+      </section>
+    </header>
+
+    <main>
+      <section class="band" id="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <p class="eyebrow">Library</p>
+          <h2 id="library-title">Reusable components</h2>
+          <p>
+            The shared library separates mathematical foundations, research-area
+            tools, and application-specific models. The table summarizes the main
+            concepts covered; each area links to its Lean entry point.
+          </p>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Library component table" tabindex="0">
+          <table class="status-table library-table">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Content</th>
+                <th>Lines of code</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- BEGIN GENERATED LIBRARY COMPONENT ROWS -->
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Foundations/Math.lean">Foundations: mathematics and discrete structures</a></td>
+                <td>Fixed-point theorems; convexity and finite-dimensional geometry; graphs, combinatorics, and counting; asymptotic analysis; Boolean circuits.</td>
+                <td>54,675</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Foundations/Probability.lean">Foundations: probability and stochastic processes</a></td>
+                <td>Concentration and large deviations; coupling and Wasserstein distance; conditional laws and Bayesian updating; order statistics; Markov chains, martingales, Poisson and renewal processes.</td>
+                <td>197,122</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Foundations/Optimization.lean">Foundations: optimization</a></td>
+                <td>Convex optimization and duality; gradient, subgradient, and mirror descent; stochastic optimization; proximal maps and projections; argmax stability and envelope theorems.</td>
+                <td>20,569</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Applications.lean">AI and applications</a></td>
+                <td>Alignment axioms and welfare; differential privacy and composition; algorithmic fairness; admissions policies; rating systems; recommender systems and producer/user fairness.</td>
+                <td>26,487</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Learning.lean">Learning and statistics</a></td>
+                <td>Generalization and sample complexity; calibration, multiaccuracy, and omniprediction; online learning and regret; bandits; reinforcement learning; preference learning and human feedback.</td>
+                <td>61,555</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Algorithms.lean">Algorithms and complexity</a></td>
+                <td>Online allocation and advertising; competitive analysis and regret reductions; primal-dual approximation arguments; computational complexity, reductions, and neural-network verification.</td>
+                <td>6,928</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/GameTheory.lean">Game theory</a></td>
+                <td>Best responses and Nash equilibrium; preference games; threshold strategies; multitask incentives; performative prediction and strategic responses.</td>
+                <td>27,323</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Markets.lean">Markets and matching</a></td>
+                <td>Stable and many-to-one matching; deferred acceptance and proposer optimality; continuum markets and admission cutoffs; manipulation and blocking; public decisions.</td>
+                <td>10,958</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/MechanismDesign.lean">Mechanism design and auctions</a></td>
+                <td>Incentive compatibility, truthfulness, and payments; VCG and generalized second-price auctions; position, digital-goods, and combinatorial auctions; welfare and revenue.</td>
+                <td>12,942</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/SocialChoice.lean">Social choice and fair division</a></td>
+                <td>Preference rankings and aggregation; ranked-choice voting and proportionality; indivisible goods and chores; bounded envy and envy freeness up to any item (EFX); Pareto efficiency.</td>
+                <td>31,379</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/nikhgarg/EconCSLib/blob/main/AppliedModelingLib/Queueing.lean">Queueing</a></td>
+                <td>Single-server and many-server queues; priority service and processor sharing; waiting times, workloads, and stationary distributions; heavy-traffic limits; congestion externalities and pricing.</td>
+                <td>151,201</td>
+              </tr>
+              <!-- END GENERATED LIBRARY COMPONENT ROWS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="band" id="status" aria-labelledby="status-title">
+        <div class="section-heading">
+          <p class="eyebrow">Papers</p>
+          <h2 id="status-title">Current formalizations</h2>
+          <p>
+            <strong>Formalized</strong> means the selected Lean statements have
+            checked proofs. <strong>Partially formalized</strong> marks unfinished work.
+            The numbers identify results in the paper. Follow <strong>Lean statements</strong>
+            to see exactly what we proved. We publish detailed reports for papers
+            coauthored by Nikhil Garg.
+          </p>
+          <p>
+            <strong>Human review</strong> shows how many paper-to-Lean statement
+            comparisons a human has reviewed, out of the selected results.
+            Automated comparisons and independent agent audits provide additional
+            checks; they do not count as human review.
+          </p>
+        </div>
+
+        <div class="paper-search" hidden>
+          <label for="paper-search">Find a paper</label>
+          <p id="paper-search-count" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="search-controls">
+            <input id="paper-search" type="search" placeholder="Title, author, or year" aria-controls="paper-table" autocomplete="off">
+            <button id="paper-search-clear" class="button" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="table-wrap paper-table-wrap" role="region" aria-label="Paper status table" tabindex="0">
+          <table class="status-table paper-table" id="paper-table">
+            <colgroup>
+              <col class="paper-col">
+              <col class="status-col">
+              <col class="human-col">
+              <col class="loc-col">
+              <col class="note-col">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>Status</th>
+                <th>Human review</th>
+                <th>Lines of Code</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- BEGIN GENERATED PAPER STATUS ROWS -->
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.jstor.org/stable/2312726"><cite>College Admissions and the Stability of Marriage</cite></a> by
+                  D. Gale and L. S. Shapley; American Mathematical Monthly, 1962.
+                </td>
+                <td>Formalized</td>
+                <td>0/6</td>
+                <td>5,367</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GS62CollegeAdmissions/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GS62CollegeAdmissions/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GS62CollegeAdmissions">Repo</a></div><p class="paper-note">Theorems 1–2.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.jstor.org/stable/1909200"><cite>The Regulation of Queue Size by Levying Tolls</cite></a> by
+                  P. Naor; Econometrica 37(1), 1969.
+                </td>
+                <td>Formalized</td>
+                <td>0/6</td>
+                <td>834</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/Naor1969QueueTolls/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/Naor1969QueueTolls/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/Naor1969QueueTolls">Repo</a></div><p class="paper-note">Equations (3)–(31).</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://pubsonline.informs.org/doi/epdf/10.1287/moor.7.4.617"><cite>The Economics of Matching: Stability and Incentives</cite></a> by
+                  Alvin E. Roth; Mathematics of Operations Research, 1982.
+                </td>
+                <td>Formalized</td>
+                <td>0/10</td>
+                <td>11,288</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/Roth82StableMatching/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/Roth82StableMatching/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/Roth82StableMatching">Repo</a></div><p class="paper-note">Theorems 1–7, Lemmas 1–2 and Corollary 5.1.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://pubsonline.informs.org/doi/10.1287/opre.38.5.870"><cite>Optimal Incentive-Compatible Priority Pricing for the M/M/1 Queue</cite></a> by
+                  Haim Mendelson and Seungjin Whang; Operations Research 38(5), 1990.
+                </td>
+                <td>Formalized</td>
+                <td>0/5</td>
+                <td>3,492</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/MendelsonWhang1990PriorityPricing/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/MendelsonWhang1990PriorityPricing/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/MendelsonWhang1990PriorityPricing">Repo</a></div><p class="paper-note">Theorems 1–4 and Equation (A-1).</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://doi.org/10.1006/jcss.1997.1504"><cite>A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting</cite></a> by
+                  Yoav Freund and Robert E. Schapire; Journal of Computer and System Sciences 55(1):119–139, 1997.
+                </td>
+                <td>Formalized</td>
+                <td>0/14</td>
+                <td>1,104</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/FreundSchapire1997Hedge/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/FreundSchapire1997Hedge/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/FreundSchapire1997Hedge">Repo</a></div><p class="paper-note">Theorems 2–3, 5–6 and 8–12, Lemmas 1 and 4, and Equations (21)–(23).</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.cs.miami.edu/home/burt/learning/Csc597.052/docs/goldberg.pdf"><cite>Competitive Auctions and Digital Goods</cite></a> by
+                  Andrew V. Goldberg, Jason D. Hartline, and Andrew Wright; SODA, 2001.
+                </td>
+                <td>Formalized</td>
+                <td>0/12</td>
+                <td>25,192</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GHW01DigitalGoods/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GHW01DigitalGoods/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GHW01DigitalGoods">Repo</a></div><p class="paper-note">Theorems 4.1, 6.2, 7.1–7.2, 8.2, 9.1 and 9.3, Lemmas 6.1, 8.1 and 9.2, and Corollary 4.2.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://people.eecs.berkeley.edu/~vazirani/pubs/adwords.pdf"><cite>AdWords and Generalized Online Matching</cite></a> by
+                  Aranyak Mehta, Amin Saberi, Umesh Vazirani, and Vijay V. Vazirani; Journal of the ACM, 2007.
+                </td>
+                <td>Formalized</td>
+                <td>0/50</td>
+                <td>28,253</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/MSVV07AdWords/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/MSVV07AdWords/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/MSVV07AdWords">Repo</a></div><p class="paper-note">Theorems 8–9 and Lemmas 1–7.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.nber.org/papers/w11765"><cite>Internet Advertising and the Generalized Second-Price Auction</cite></a> by
+                  Benjamin Edelman, Michael Ostrovsky, and Michael Schwarz; American Economic Review, 2007.
+                </td>
+                <td>Formalized</td>
+                <td>0/13</td>
+                <td>142,118</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/EOS07GSP/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/EOS07GSP/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/EOS07GSP">Repo</a></div><p class="paper-note">Theorem 7, parts of Theorem 8, Lemmas 5–6 and Remarks 1–3 (NBER working paper numbering).</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://proceedings.neurips.cc/paper/2017/hash/db98dc0dbafde48e8f74c0de001d35e4-Abstract.html"><cite>Maxing and Ranking with Few Assumptions</cite></a> by
+                  Moein Falahatgar, Yi Hao, Alon Orlitsky, Venkatadheeraj Pichapati, and Vaishakh Ravindrakumar; NeurIPS, 2017.
+                </td>
+                <td>Formalized</td>
+                <td>0/23</td>
+                <td>33,587</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/FalahatgarEtAl2017MaxingRanking/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/FalahatgarEtAl2017MaxingRanking/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/FalahatgarEtAl2017MaxingRanking">Repo</a></div><p class="paper-note">Theorems 2 and 6–9, Lemmas 1, 3 and 5, and Remark 4. Supplementary Lemmas 10–21 and Theorem 22.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://proceedings.mlr.press/v89/garg19a/garg19a.pdf"><cite>Designing Optimal Binary Rating Systems</cite></a> by
+                  Nikhil Garg, Ramesh Johari; AISTATS / PMLR 89, 2019.
+                </td>
+                <td>Formalized</td>
+                <td>0/33</td>
+                <td>96,988</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ19OptimalBinaryRatingSystems/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GJ19OptimalBinaryRatingSystems/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ19OptimalBinaryRatingSystems/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GJ19OptimalBinaryRatingSystems/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ19OptimalBinaryRatingSystems/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GJ19OptimalBinaryRatingSystems/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ19OptimalBinaryRatingSystems/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GJ19OptimalBinaryRatingSystems/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GJ19OptimalBinaryRatingSystems">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2001.07042v1"><cite>Fundamental Limits of Testing the Independence of Irrelevant Alternatives in Discrete Choice</cite></a> by
+                  Arjun Seshadri and Johan Ugander; ACM EC 2019; arXiv version (2020).
+                </td>
+                <td>Formalized</td>
+                <td>0/11</td>
+                <td>10,925</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/SeshadriUgander2020IIATesting/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/SeshadriUgander2020IIATesting/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/SeshadriUgander2020IIATesting">Repo</a></div><p class="paper-note">Theorem 1, Lemmas 2–4 and Corollary 1. Appendix Lemmas 6 and 9–10, Facts 5 and 7, and Corollary 2.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.jair.org/index.php/jair/article/view/11358"><cite>Iterative Local Voting for Collective Decision-making in Continuous Spaces</cite></a> by
+                  Nikhil Garg; Vijay Kamble; Ashish Goel; David Marn; Kamesh Munagala; JAIR 64, 2019.
+                </td>
+                <td>Formalized</td>
+                <td>0/12</td>
+                <td>55,549</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKGMM19IterativeLocalVoting/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GKGMM19IterativeLocalVoting/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKGMM19IterativeLocalVoting/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GKGMM19IterativeLocalVoting/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKGMM19IterativeLocalVoting/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GKGMM19IterativeLocalVoting/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GKGMM19IterativeLocalVoting">Repo</a></div><p class="paper-note">Theorem 3 is proved as a constrained alternative in general and as the original statement under the explicit full-space condition.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/pdf/1906.08160"><cite>Who is in Your Top Three? Optimizing Learning in Elections with Many Candidates</cite></a> by
+                  Nikhil Garg; Lodewijk Gelauff; Sukolsak Sakshuwong; Ashish Goel; HCOMP, 2019.
+                </td>
+                <td>Formalized</td>
+                <td>0/15</td>
+                <td>38,678</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGSG19TopThree/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GGSG19TopThree/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGSG19TopThree/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GGSG19TopThree/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGSG19TopThree/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GGSG19TopThree/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGSG19TopThree/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GGSG19TopThree/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GGSG19TopThree">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://proceedings.neurips.cc/paper_files/paper/2020/hash/cdaa9b682e10c291d3bbadca4c96f5de-Abstract.html"><cite>Axioms for Learning from Pairwise Comparisons</cite></a> by
+                  Ritesh Noothigattu, Dominik Peters, and Ariel D. Procaccia; NeurIPS, 2020.
+                </td>
+                <td>Formalized</td>
+                <td>0/10</td>
+                <td>2,386</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/NoothigattuEtAl2020PairwiseComparisons/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/NoothigattuEtAl2020PairwiseComparisons/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/NoothigattuEtAl2020PairwiseComparisons">Repo</a></div><p class="paper-note">Theorems 3.2, 4.2, 5.3 and 6.3, Lemmas 2.1–2.4 and Claims A.1 and C.1.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://doi.org/10.1287/msom.2020.0921"><cite>Designing Informative Rating Systems: Evidence from an Online Labor Market</cite></a> by
+                  Nikhil Garg, Ramesh Johari; Manufacturing &amp; Service Operations Management 23(3), 2020.
+                </td>
+                <td>Formalized</td>
+                <td>0/3</td>
+                <td>9,718</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ18InformativeRatingSystems/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GJ18InformativeRatingSystems/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ18InformativeRatingSystems/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GJ18InformativeRatingSystems/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ18InformativeRatingSystems/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GJ18InformativeRatingSystems/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GJ18InformativeRatingSystems/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GJ18InformativeRatingSystems/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GJ18InformativeRatingSystems">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/1911.02715v3"><cite>Fair Allocation through Selective Information Acquisition</cite></a> by
+                  William Cai, Johann Gaebler, Nikhil Garg, Sharad Goel; AAAI/ACM AIES, 2020.
+                </td>
+                <td>Formalized</td>
+                <td>0/5</td>
+                <td>12,387</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/CGGG20SelectiveInformationAcquisition/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/CGGG20SelectiveInformationAcquisition/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/CGGG20SelectiveInformationAcquisition/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/CGGG20SelectiveInformationAcquisition/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/CGGG20SelectiveInformationAcquisition/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/CGGG20SelectiveInformationAcquisition/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/CGGG20SelectiveInformationAcquisition/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/CGGG20SelectiveInformationAcquisition/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/CGGG20SelectiveInformationAcquisition">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://proceedings.mlr.press/v119/perdomo20a.html"><cite>Performative Prediction</cite></a> by
+                  Juan C. Perdomo, Tijana Zrnic, Celestine Mendler-Dünner, and Moritz Hardt; ICML, 2020.
+                </td>
+                <td>Formalized</td>
+                <td>0/11</td>
+                <td>13,085</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PZMH20PerformativePrediction/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/PZMH20PerformativePrediction/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/PZMH20PerformativePrediction">Repo</a></div><p class="paper-note">Theorems 3.5, 3.8 and 4.3, parts of Theorem 3.10, Propositions 3.6 and 4.1–4.2, and Corollary 5.1.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.pnas.org/doi/10.1073/pnas.2018340118"><cite>Algorithmic Monoculture and Social Welfare</cite></a> by
+                  Jon Kleinberg and Manish Raghavan; PNAS, 2021.
+                </td>
+                <td>Formalized</td>
+                <td>0/49</td>
+                <td>114,817</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/KR21Monoculture/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/KR21Monoculture/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/KR21Monoculture">Repo</a></div><p class="paper-note">Theorems 1–9 and Lemmas 1–8.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/pdf/2107.08922"><cite>Test-optional Policies: Overcoming Strategic Behavior and Informational Gaps</cite></a> by
+                  Zhi Liu and Nikhil Garg; EAAMO, 2021.
+                </td>
+                <td>Formalized</td>
+                <td>0/15</td>
+                <td>210,358</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG21TestOptionalPolicies/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/LG21TestOptionalPolicies/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG21TestOptionalPolicies/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/LG21TestOptionalPolicies/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG21TestOptionalPolicies/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/LG21TestOptionalPolicies/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/LG21TestOptionalPolicies">Repo</a></div><p class="paper-note">Formalization gap: Theorem 3.1 assumes stability against profitable group entry; voluntary Lemma 4.1 assumes maximal participation. Deriving these refinements from the paper’s equilibrium definition remains unproved.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2201.10408v4"><cite>An Algorithmic Framework for Bias Bounties</cite></a> by
+                  Ira Globus-Harris, Michael Kearns, and Aaron Roth; ACM FAccT, 2022.
+                </td>
+                <td>Formalized</td>
+                <td>0/15</td>
+                <td>14,486</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GHKR22BiasBounties/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GHKR22BiasBounties/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GHKR22BiasBounties">Repo</a></div><p class="paper-note">Theorems 8–12, 14, 16, 20 and 23, Lemmas 15 and 21–22, Observation 4 and Remark 13.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/pdf/1905.07544"><cite>Driver Surge Pricing</cite></a> by
+                  Nikhil Garg and Hamid Nazerzadeh; Management Science, 2022.
+                </td>
+                <td>Formalized</td>
+                <td>0/16</td>
+                <td>203,502</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GN21DriverSurgePricing/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GN21DriverSurgePricing/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GN21DriverSurgePricing/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GN21DriverSurgePricing/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GN21DriverSurgePricing/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GN21DriverSurgePricing/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GN21DriverSurgePricing">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://proceedings.mlr.press/v151/liu22b.html"><cite>Strategic ranking</cite></a> by
+                  Lydia T. Liu, Nikhil Garg, Christian Borgs; AISTATS / PMLR 151, 2022.
+                </td>
+                <td>Formalized</td>
+                <td>0/18</td>
+                <td>51,185</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG22StrategicRanking/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/LBG22StrategicRanking/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG22StrategicRanking/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/LBG22StrategicRanking/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG22StrategicRanking/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/LBG22StrategicRanking/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG22StrategicRanking/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/LBG22StrategicRanking/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/LBG22StrategicRanking">Repo</a></div><p class="paper-note">Proposition 3.1’s cutoff monotonicity and Proposition B.2’s optimum use the additional regularity conditions stated in the report.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2206.13489v3"><cite>Supply-Side Equilibria in Recommender Systems</cite></a> by
+                  Meena Jagadeesan, Nikhil Garg, and Jacob Steinhardt; NeurIPS, 2023.
+                </td>
+                <td>Formalized</td>
+                <td>0/36</td>
+                <td>69,062</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/JGS23SupplySideRecommenderSystems/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/JGS23SupplySideRecommenderSystems/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/JGS23SupplySideRecommenderSystems/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/JGS23SupplySideRecommenderSystems/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/JGS23SupplySideRecommenderSystems">Repo</a></div><p class="paper-note">Selected theoretical surface formalized: Theorem 2 covers arbitrary finite-dimensional two-user geometry; Theorems 3–4 prove the corrected strictly acute canonical two-genre construction; Lemma 2 uses the tie-aware corrected characterization. See FINAL_VALIDATION_REPORT.md.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/9328208f88ec69420031647e6ff97727-Abstract-Conference.html"><cite>Axioms for AI Alignment from Human Feedback</cite></a> by
+                  Luise Ge, Daniel Halpern, Evi Micha, Ariel D. Procaccia, Itai Shapira, Yevgeniy Vorobeychik, and Junlin Wu; NeurIPS, 2024.
+                </td>
+                <td>Formalized</td>
+                <td>0/27</td>
+                <td>12,058</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GeEtAl2024AlignmentAxioms/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GeEtAl2024AlignmentAxioms/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GeEtAl2024AlignmentAxioms">Repo</a></div><p class="paper-note">Theorems 3.1, 3.6–3.7, 4.3 and C.2–C.6 and Lemmas 3.2–3.5.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://papers.nips.cc/paper_files/paper/2024/hash/95249d42f559a0cfaf282fdf26fe2e69-Abstract-Conference.html"><cite>Monoculture in Matching Markets</cite></a> by
+                  Kenny Peng, Nikhil Garg; NeurIPS, 2024.
+                </td>
+                <td>Formalized</td>
+                <td>0/13</td>
+                <td>27,861</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG23MonocultureMatching/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/PG23MonocultureMatching/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG23MonocultureMatching/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/PG23MonocultureMatching/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG23MonocultureMatching/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/PG23MonocultureMatching/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/PG23MonocultureMatching">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.nature.com/articles/s43588-023-00572-6"><cite>Quantifying Spatial Under-reporting Disparities in Resident Crowdsourcing</cite></a> by
+                  Zhi Liu, Uma Bhandaram, Nikhil Garg; Nature Computational Science, 2024.
+                </td>
+                <td>Formalized</td>
+                <td>0/19</td>
+                <td>30,658</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG24SpatialUnderreporting/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/LBG24SpatialUnderreporting/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG24SpatialUnderreporting/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/LBG24SpatialUnderreporting/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG24SpatialUnderreporting/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/LBG24SpatialUnderreporting/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LBG24SpatialUnderreporting/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/LBG24SpatialUnderreporting/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/LBG24SpatialUnderreporting">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2307.15142"><cite>Reconciling the Accuracy-Diversity Trade-off in Recommendations</cite></a> by
+                  Kenny Peng, Manish Raghavan, Emma Pierson, Jon Kleinberg, and Nikhil Garg; The ACM Web Conference, 2024.
+                </td>
+                <td>Formalized</td>
+                <td>0/25</td>
+                <td>64,182</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PRPKG24AccuracyDiversity/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/PRPKG24AccuracyDiversity/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PRPKG24AccuracyDiversity/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/PRPKG24AccuracyDiversity/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PRPKG24AccuracyDiversity/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/PRPKG24AccuracyDiversity/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/PRPKG24AccuracyDiversity">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2410.14825"><cite>Redesigning Service Level Agreements: Equity and Efficiency in City Government Operations</cite></a> by
+                  Zhi Liu and Nikhil Garg; ACM EC, 2024.
+                </td>
+                <td>Formalized</td>
+                <td>0/10</td>
+                <td>70,448</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG24ServiceLevelAgreements/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/LG24ServiceLevelAgreements/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG24ServiceLevelAgreements/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/LG24ServiceLevelAgreements/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG24ServiceLevelAgreements/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/LG24ServiceLevelAgreements/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LG24ServiceLevelAgreements/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/LG24ServiceLevelAgreements/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/LG24ServiceLevelAgreements">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://openreview.net/pdf?id=ZOZjMs3JTs"><cite>User-item fairness tradeoffs in recommendations</cite></a> by
+                  Sophie Greenwood, Sudalakshmee Chiniah, and Nikhil Garg; NeurIPS, 2024.
+                </td>
+                <td>Formalized</td>
+                <td>0/23</td>
+                <td>51,656</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GCG24UserItemFairness/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GCG24UserItemFairness/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GCG24UserItemFairness/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GCG24UserItemFairness/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GCG24UserItemFairness/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GCG24UserItemFairness/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GCG24UserItemFairness/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GCG24UserItemFairness/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GCG24UserItemFairness">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2402.16771"><cite>Wisdom and Foolishness of Noisy Matching Markets</cite></a> by
+                  Kenny Peng, Nikhil Garg; ACM EC, 2024.
+                </td>
+                <td>Formalized</td>
+                <td>0/19</td>
+                <td>75,243</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG24NoisyMatchingMarkets/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/PG24NoisyMatchingMarkets/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG24NoisyMatchingMarkets/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/PG24NoisyMatchingMarkets/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PG24NoisyMatchingMarkets/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/PG24NoisyMatchingMarkets/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/PG24NoisyMatchingMarkets">Repo</a></div><p class="paper-note">Appendix polynomial-rate results use the documented lower-tail correction and finite-second-moment condition.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://ojs.aaai.org/index.php/AAAI/article/view/33574"><cite>A No Free Lunch Theorem for Human-AI Collaboration</cite></a> by
+                  Kenny Peng, Nikhil Garg, Jon Kleinberg; AAAI, 2025.
+                </td>
+                <td>Formalized</td>
+                <td>0/5</td>
+                <td>8,372</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PKG25NoFreeLunch/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/PKG25NoFreeLunch/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PKG25NoFreeLunch/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/PKG25NoFreeLunch/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PKG25NoFreeLunch/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/PKG25NoFreeLunch/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/PKG25NoFreeLunch/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/PKG25NoFreeLunch/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/PKG25NoFreeLunch">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/pdf/2405.16762"><cite>Addressing Discretization-Induced Bias in Demographic Prediction</cite></a> by
+                  Evan Dong, Aaron Schein, Yixin Wang, and Nikhil Garg; PNAS Nexus, 2025.
+                </td>
+                <td>Formalized</td>
+                <td>0/9</td>
+                <td>27,842</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DSWG24DiscretizationBias/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/DSWG24DiscretizationBias/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DSWG24DiscretizationBias/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/DSWG24DiscretizationBias/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DSWG24DiscretizationBias/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/DSWG24DiscretizationBias/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/DSWG24DiscretizationBias">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/pdf/2207.04369"><cite>Balancing Producer Fairness and Efficiency via Prior-Weighted Rating System Design</cite></a> by
+                  Thomas Ma, Michael S. Bernstein, Ramesh Johari, and Nikhil Garg; ICWSM, 2025.
+                </td>
+                <td>Formalized</td>
+                <td>0/2</td>
+                <td>633</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/MBJG25ProducerFairness/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/MBJG25ProducerFairness/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/MBJG25ProducerFairness/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/MBJG25ProducerFairness/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/MBJG25ProducerFairness/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/MBJG25ProducerFairness/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/MBJG25ProducerFairness/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/MBJG25ProducerFairness/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/MBJG25ProducerFairness">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2505.23749"><cite>Distortion of AI Alignment: Does Preference Optimization Optimize for Preferences?</cite></a> by
+                  Paul Gölz, Nika Haghtalab, and Kunhe Yang; NeurIPS, 2025.
+                </td>
+                <td>Formalized</td>
+                <td>0/16</td>
+                <td>23,035</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GolzHaghtalabYang2025Distortion/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GolzHaghtalabYang2025Distortion/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GolzHaghtalabYang2025Distortion">Repo</a></div><p class="paper-note">Theorems 2–3, 5–7, 9 and 12, Lemmas 1, 10–11 and 15, Corollaries 4 and 8, and Propositions 13–14.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2601.11513"><cite>Capacity Constraints Make Admissions Processes Less Predictable</cite></a> by
+                  Evan Dong; Nikhil Garg; Sarah Dean; AAAI-26 published version, DOI 10.1609/aaai.v40i45.41179.
+                </td>
+                <td>Formalized</td>
+                <td>0/42</td>
+                <td>13,310</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DGD26AdmissionsPredictability/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/DGD26AdmissionsPredictability/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DGD26AdmissionsPredictability/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/DGD26AdmissionsPredictability/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DGD26AdmissionsPredictability/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/DGD26AdmissionsPredictability/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/DGD26AdmissionsPredictability/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/DGD26AdmissionsPredictability/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/DGD26AdmissionsPredictability">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://doi.org/10.1287/opre.2024.1167"><cite>Combatting Gerrymandering with Ranked Choice Voting: an Experimental Analysis of Multi-member Districts in the United States</cite></a> by
+                  Nikhil Garg; Wes Gurnee; David Rothschild; David Shmoys; Operations Research, 2026, DOI 10.1287/opre.2024.1167.
+                </td>
+                <td>Formalized</td>
+                <td>0/2</td>
+                <td>17,097</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGRS26CombattingGerrymanderingRCV/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GGRS26CombattingGerrymanderingRCV/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGRS26CombattingGerrymanderingRCV/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GGRS26CombattingGerrymanderingRCV/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGRS26CombattingGerrymanderingRCV/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GGRS26CombattingGerrymanderingRCV/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GGRS26CombattingGerrymanderingRCV/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GGRS26CombattingGerrymanderingRCV/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GGRS26CombattingGerrymanderingRCV">Repo</a></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2606.08872v2"><cite>EFX for Additive Chores: Nonexistence, Pareto Incompatibility, and Bi-Valued Existence</cite></a> by
+                  Wentao He and Biaoshuai Tao; arXiv:2606.08872v2, 2026.
+                </td>
+                <td>Formalized</td>
+                <td>3/18</td>
+                <td>40,397</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/HT26EFXChores/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/HT26EFXChores/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/HT26EFXChores">Repo</a></div><p class="paper-note">Theorems 1–3, Propositions 1–6, Lemmas 1–7 and Remark 3.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://jmvidal.cse.sc.edu/library/lehmann02a.pdf"><cite>Truth Revelation in Approximately Efficient Combinatorial Auctions</cite></a> by
+                  Daniel Lehmann, Liadan Ita O&#x27;Callaghan, and Yoav Shoham; Journal of the ACM, 2002.
+                </td>
+                <td>Partially formalized</td>
+                <td>0/12</td>
+                <td>12,152</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LOS02CombinatorialAuctions/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/LOS02CombinatorialAuctions/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/LOS02CombinatorialAuctions">Repo</a></div><p class="paper-note">Theorems 4.1, 7.2, 9.6 and 10.2, Proposition 4.2, Lemmas 9.1–9.5 and selected results in Sections 8 and 12.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://www.cs.cmu.edu/~arielpro/15896s15/docs/paper12a.pdf"><cite>On Approximately Fair Allocations of Indivisible Goods</cite></a> by
+                  Richard J. Lipton, Evangelos Markakis, Elchanan Mossel, and Amin Saberi; ACM EC, 2004.
+                </td>
+                <td>Partially formalized</td>
+                <td>0/6</td>
+                <td>80,651</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/LMMS04FairDivision/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/LMMS04FairDivision/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/LMMS04FairDivision">Repo</a></div><p class="paper-note">Theorem 4.1 and Lemma 2.2. Parts of Theorems 2.1, 2.3 and 4.2 and Lemma 2.4.</p></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="paper-source" href="https://arxiv.org/abs/2602.11246v1"><cite>How Many Features Can a Language Model Store Under the Linear Representation Hypothesis?</cite></a> by
+                  Nikhil Garg, Jon Kleinberg, Kenny Peng; arXiv:2602.11246v1, 2026.
+                </td>
+                <td>Partially formalized</td>
+                <td>0/11</td>
+                <td>11,528</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean" data-local-artifact-href="/artifacts/papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.pdf" data-local-artifact-href="/artifacts/papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.pdf">Dependency map</a> <a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.pdf" data-local-artifact-href="/artifacts/papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.pdf">Review packet</a> <a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/GKP26LinearRepresentationHypothesis">Repo</a></div><p class="paper-note">Theorem 3, Corollary 8, Theorem 12, and Corollary 13 use the cited Alon rank theorem as an external assumption.</p></td>
+              </tr>
+              <!-- END GENERATED PAPER STATUS ROWS -->
+              <!-- BEGIN EXTERNAL PAPER REFERENCE ROWS -->
+              <tr data-external-reference="PKG26AtomicFeaturesExternal">
+                <td>
+                  <a class="paper-source" href="https://github.com/nikhgarg/atomic-features-formalization"><cite>A Testable Theory of Atomic Features</cite></a> by
+                  Kenny Peng, Jon Kleinberg, and Nikhil Garg; Working paper, 2026.
+                </td>
+                <td>Formalized</td>
+                <td aria-label="Human review recorded in the external repository">—</td>
+                <td>39,335</td>
+                <td><div class="artifact-links"><a href="https://github.com/nikhgarg/atomic-features-formalization/blob/main/FINAL_VALIDATION_REPORT.md">Report</a> <a href="https://github.com/nikhgarg/atomic-features-formalization/blob/main/PKG26AtomicFeatures/PaperInterface.lean">Lean statements</a> <a href="https://github.com/nikhgarg/atomic-features-formalization/blob/main/docs/THEOREMS.md">Theorem index</a> <a href="https://github.com/nikhgarg/atomic-features-formalization">Repo</a> <a href="https://github.com/nikhgarg/AppliedModelingLib/blob/main/papers/PKG26AtomicFeaturesExternal/README.md" data-local-artifact-href="/artifacts/papers/PKG26AtomicFeaturesExternal/README.md">Reference folder</a></div><p class="paper-note">Maintained in a separate repository.</p></td>
+              </tr>
+              <!-- END EXTERNAL PAPER REFERENCE ROWS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="band contact" id="contribute" aria-labelledby="contribute-title">
+        <div class="section-heading">
+          <p class="eyebrow">Contribute</p>
+          <h2 id="contribute-title">Interested in contributing or formalizing your own paper?</h2>
+          <p>
+            To get started in formalizing your own paper, clone the repository
+            and open an LLM agent tool (I use Codex 5.5 or Codex 5.6 Terra,
+            with xhigh thinking). Give the agent the paper link and exact source version, and ask it to
+            follow the repository’s <a href="https://github.com/nikhgarg/EconCSLib/blob/main/skills/econcs-formalizer/SKILL.md">formalization and validation workflow</a>.
+            (Please let me know what your experience is like.)
+          </p>
+          <p>
+            Please develop new formalizations privately. When ready, propose
+            them for inclusion in the library through a pull request.
+            For questions or contributions, contact
+            <a href="mailto:ngarg@cornell.edu">ngarg@cornell.edu</a>.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>Applied Modeling Lib is maintained by <a href="https://gargnikhil.com">Nikhil Garg</a>.</p>
+      <p>
+        This project was previously called EconCSLib.
+        See also <a href="https://arxiv.org/abs/2606.16144">this paper</a>
+        and <a href="https://github.com/gametheoryinlean/EconCSLib">Lean project</a>,
+        called EconCSLib. The two projects are separate and independently
+        developed: this project focuses on AI-assisted formalization of research
+        papers with human-in-the-loop validation, while the other project
+        focuses on human curation, with LLM support, of an Economics and
+        Computation concept library.
+      </p>
+    </footer>
+    <script>
+      // Search the existing citation text; no separate index or network request.
+      // Without JavaScript the complete table remains visible.
+      (() => {
+        const controls = document.querySelector(".paper-search");
+        const input = document.getElementById("paper-search");
+        const count = document.getElementById("paper-search-count");
+        const table = document.querySelector(".paper-table-wrap");
+        const normalize = (value) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const rows = Array.from(document.querySelectorAll(".paper-table tbody tr"), (row) => ({
+          row,
+          text: normalize(row.cells[0].textContent),
+        }));
+        const update = () => {
+          const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+          let visible = 0;
+          for (const entry of rows) {
+            entry.row.hidden = !terms.every((term) => entry.text.includes(term));
+            if (!entry.row.hidden) visible += 1;
+          }
+          count.textContent = visible === 0
+            ? `No papers found. Clear the search to show all ${rows.length} papers.`
+            : `Showing ${visible} of ${rows.length} papers.`;
+          table.scrollTop = 0;
+        };
+        input.addEventListener("input", update);
+        document.getElementById("paper-search-clear").addEventListener("click", () => {
+          input.value = "";
+          update();
+          input.focus();
+        });
+        update();
+        controls.hidden = false;
+      })();
+    </script>
+    <script>
+      // Generated artifact links remain public by default. The localhost
+      // preview server exposes the current checkout through a neutral artifact
+      // route, so the deployed site continues to use its public links.
+      (async () => {
+        const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
+        if (!localHosts.has(window.location.hostname)) return;
+        try {
+          const response = await fetch("/.local-artifact-capability", {
+            method: "HEAD",
+            cache: "no-store",
+          });
+          if (!response.ok) return;
+        } catch (_error) {
+          return;
+        }
+        for (const link of document.querySelectorAll("a[data-local-artifact-href]")) {
+          link.href = link.dataset.localArtifactHref;
+        }
+      })();
+    </script>
+  </body>
+</html>

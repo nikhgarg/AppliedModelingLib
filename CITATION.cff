@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use AppliedModelingLib, please cite the repository and the relevant formalized paper(s)."
+title: "AppliedModelingLib: A Lean library and audit trail for applied mathematical modeling"
+type: software
+authors:
+  - family-names: Garg
+    given-names: Nikhil
+    email: ngarg@cornell.edu
+repository-code: "https://github.com/nikhgarg/EconCSLib"
+url: "https://gargnikhil.com/EconCSLib/"
+date-released: "2026-06-02"
+keywords:
+  - Lean
+  - formal verification
+  - economics and computation
+  - mechanism design
+  - algorithmic game theory
+license: "Apache-2.0"

@@ -39,9 +39,9 @@ review compares the raw source bundle only to that Spec.
 -/
 theorem selfOptimizingThreshold :
   selfOptimizingThresholdSpec := by
-  intro reward queueCost serviceRate hqueueCost_pos hserviceRate_pos hvalue_gt_one
+  intro reward queueCost serviceRate hqueueCost_pos hserviceRate_pos hvalue_one_le
   exact selfOptimizingThreshold_impl reward queueCost serviceRate hqueueCost_pos
-    hserviceRate_pos hvalue_gt_one.le
+    hserviceRate_pos hvalue_one_le
 
 /--
 Lean proof endpoint for `socialOptimalThresholdSpec`.
@@ -53,10 +53,10 @@ review compares the raw source bundle only to that Spec.
 theorem socialOptimalThreshold :
   socialOptimalThresholdSpec := by
   unfold socialOptimalThresholdSpec
-  intro rho reward queueCost serviceRate hrho_pos hqueueCost_pos hserviceRate_pos hvalue_gt_one
+  intro rho reward queueCost serviceRate hrho_pos hqueueCost_pos hserviceRate_pos hvalue_one_le
   obtain ⟨socialCapacity, hmax, hbound⟩ :=
     socialOptimalThreshold_exists_impl rho reward queueCost serviceRate hrho_pos.le
-      hqueueCost_pos hserviceRate_pos hvalue_gt_one.le
+      hqueueCost_pos hserviceRate_pos hvalue_one_le
   refine ⟨socialCapacity, ?_, ?_⟩
   · intro capacity
     simpa only [socialWelfare_eq_finiteCapacityLinearHoldingReward] using hmax capacity

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository_visibility": "public",
-  "public_documentation": "scope_only",
+  "public_documentation": "report",
   "id": "GS62CollegeAdmissions",
   "title": "College Admissions and the Stability of Marriage",
   "authors": "D. Gale and L. S. Shapley",
@@ -11,5 +11,10 @@
   "human_review": "0/6",
   "status": "formalized",
   "results": "Theorems 1–2.",
-  "lean_sha256": "9c4c5bcc08ad36e4bb59be59eb1678c956c464c07ddeee3dde0b31c30da72d74"
+  "lean_sha256": "9c4c5bcc08ad36e4bb59be59eb1678c956c464c07ddeee3dde0b31c30da72d74",
+  "report_files": {
+    "FINAL_VALIDATION_REPORT.md": "b76e4bdc64dc13b3e67d4122725e2e04cc57d82b53929386707a2a7c6a8c8a74",
+    "audit/result_classification.json": "52c57a742cef00b110d9e45e5ab40b4351133f3bdf17780c097c6aa514fc7e88",
+    "docs/SOURCE_CLARIFICATIONS.md": "16ebe839762f41d43236d5911ce4b95c56734fed7775af2793f6167df80972e5"
+  }
 }

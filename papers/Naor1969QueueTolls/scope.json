@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository_visibility": "public",
-  "public_documentation": "scope_only",
+  "public_documentation": "report",
   "id": "Naor1969QueueTolls",
   "title": "The Regulation of Queue Size by Levying Tolls",
   "authors": "P. Naor",
@@ -11,5 +11,9 @@
   "human_review": "0/6",
   "status": "formalized",
   "results": "Equations (3)–(31).",
-  "lean_sha256": "1cbd87bb81a5491b8fe8b087ef7772d5a09f85aaaac15799e16f1106200dd2fb"
+  "lean_sha256": "078a1eff4f0499fd9bdd2cf6248f683be30f79687dd3a064cb9c96143630112e",
+  "report_files": {
+    "FINAL_VALIDATION_REPORT.md": "0cd0144607f861236fe7c3036d50aca3c19152b89c03358f72081e4be6b402dc",
+    "audit/result_classification.json": "cd62f1f9d185a760aef4ac4bcd4fb6d6402b14f0c1b735bad5e4cccbfe33d9c4"
+  }
 }

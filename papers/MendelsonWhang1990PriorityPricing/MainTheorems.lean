@@ -3,22 +3,7 @@ import AppliedModelingLib.Queueing.NonpreemptivePriorityStationaryMeanWorkOccupa
 import AppliedModelingLib.Foundations.Math.FiniteRanking
 import Mathlib.Data.Fin.Tuple.Sort
 
-/-!
-# Paper-Facing Theorems: Optimal Incentive-Compatible Priority Pricing for the M/M/1 Queue
-
-This file is the implementation theorem layer for the source paper. Keep
-source-faithful definitions and theorem wrappers here, and expose only the
-compact human-review subset in `PaperInterface.lean`.
-
-During the statement-first phase, each exact paper-facing proposition lives in a
-transparent `<name>Spec : Prop` declaration in `PaperInterface.lean`; the paired
-theorem/lemma endpoint belongs in `ProofInterface.lean` and has exactly that
-type. Add proof implementations here only after those specifications pass v11
-raw-source-to-expanded-Spec review and recursive premise provenance audit. Before full closeout, the v11
-realization audit independently binds pinned source atoms to the elaborated Spec
-and accounts for the complete Lean closure; a proof hole or a declaration name
-is never evidence for that correspondence.
--/
+/-! Main results. -/
 
 namespace MendelsonWhang1990PriorityPricing
 
@@ -815,6 +800,79 @@ theorem priorityQueueFirstOrderPricing_of_globalMax
     simpa using hmax (Function.update arrivalRate i t) hupdate
   exact hcoordinateMax.isLocalMax (Ici_mem_nhds harrival_i)
 
+/-- At a positive coordinate of a strictly stable nonnegative flow, a maximum
+on the stationary feasible domain is an ordinary coordinate local maximum.
+The interval ends before the varied coordinate can exhaust the load slack. -/
+theorem coordinate_isLocalMax_of_isMaxOn_stablePriorityFlowDomain
+    {Class : Type*} [Fintype Class] [instClassDecEq : DecidableEq Class]
+    (objective : (Class → ℝ) → ℝ) (flow meanService : Class → ℝ) (i : Class)
+    (hflow : ∀ j, 0 ≤ flow j) (hmeanService : ∀ j, 0 < meanService j)
+    (htotalStable : ∑ j, flow j * meanService j < 1)
+    (hflow_i : 0 < flow i)
+    (hmax : IsMaxOn objective (stablePriorityFlowDomain meanService) flow) :
+    IsLocalMax (fun t => objective (Function.update flow i t)) (flow i) := by
+  let upper : ℝ :=
+    flow i + (1 - ∑ j, flow j * meanService j) / meanService i
+  have hupper : flow i < upper := by
+    dsimp [upper]
+    have hgap : 0 < 1 - ∑ j, flow j * meanService j := by
+      linarith
+    have hquotient : 0 <
+        (1 - ∑ j, flow j * meanService j) / meanService i :=
+      div_pos hgap (hmeanService i)
+    linarith
+  have hcoordinateMax : IsMaxOn
+      (fun t => objective (Function.update flow i t))
+      (Set.Ioo 0 upper) (flow i) := by
+    rw [isMaxOn_iff]
+    intro t ht
+    have hupdate_mem : Function.update flow i t ∈
+        stablePriorityFlowDomain meanService := by
+      constructor
+      · exact hmeanService
+      · constructor
+        · intro j
+          by_cases hji : j = i
+          · subst j
+            simpa using ht.1.le
+          · simpa [Function.update_of_ne hji] using hflow j
+        · have hupdate :
+              (fun j => Function.update flow i t j * meanService j) =
+                Function.update (fun j => flow j * meanService j) i
+                  (t * meanService i) := by
+              funext j
+              by_cases hji : j = i
+              · subst j
+                simp
+              · simp [Function.update_of_ne hji]
+          have hsum_update :
+              ∑ j, Function.update flow i t j * meanService j =
+                t * meanService i +
+                  ∑ j ∈ (Finset.univ : Finset (Class)) \ {i},
+                    flow j * meanService j := by
+            rw [hupdate, Finset.sum_update_of_mem (Finset.mem_univ i)]
+          have hsum_arrival :
+              ∑ j, flow j * meanService j =
+                flow i * meanService i +
+                  ∑ j ∈ (Finset.univ : Finset (Class)) \ {i},
+                    flow j * meanService j := by
+            rw [← Finset.add_sum_erase (Finset.univ : Finset (Class))
+              (fun j => flow j * meanService j) (Finset.mem_univ i)]
+            simp [Finset.sdiff_singleton_eq_erase]
+          have htload : t * meanService i < upper * meanService i :=
+            (mul_lt_mul_of_pos_right ht.2 (hmeanService i))
+          have hupper_eq : upper * meanService i =
+              flow i * meanService i +
+                (1 - ∑ j, flow j * meanService j) := by
+            dsimp [upper]
+            field_simp [ne_of_gt (hmeanService i)]
+          rw [hsum_update]
+          rw [hupper_eq] at htload
+          rw [hsum_arrival] at htotalStable
+          linarith
+    simpa using hmax hupdate_mem
+  exact hcoordinateMax.isLocalMax (Ioo_mem_nhds hflow_i hupper)
+
 /-- The source stationary welfare program's first-order pricing identity.
 Its maximum is taken only over nonnegative flows with total offered work below
 one, the domain on which the Appendix (A-1) sojourn-time expression is a
@@ -851,69 +909,11 @@ theorem priorityQueueFirstOrderPricing_of_globalMax_of_totalStable
     · exact ne_of_gt
         (AppliedModelingLib.Queueing.finitePriorityInclusiveSlack_pos_of_totalLoad_lt_one
           meanService arrivalRate hload_nonneg htotal k)
-  · let upper : ℝ :=
-      arrivalRate i + (1 - ∑ j, arrivalRate j * meanService j) / meanService i
-    have hupper : arrivalRate i < upper := by
-      dsimp [upper]
-      have hgap : 0 < 1 - ∑ j, arrivalRate j * meanService j := by
-        linarith
-      have hquotient : 0 <
-          (1 - ∑ j, arrivalRate j * meanService j) / meanService i :=
-        div_pos hgap (hmeanService i)
-      linarith
-    have hcoordinateMax : IsMaxOn
-        (fun t => netValue value delayCost
-          (fun k rates => prioritySojournTime rates meanService k)
-          (Function.update arrivalRate i t))
-        (Set.Ioo 0 upper) (arrivalRate i) := by
-      rw [isMaxOn_iff]
-      intro t ht
-      have hupdate_mem : Function.update arrivalRate i t ∈
-          stablePriorityFlowDomain meanService := by
-        constructor
-        · exact hmeanService
-        · constructor
-          · intro j
-            by_cases hji : j = i
-            · subst j
-              simpa using ht.1.le
-            · simpa [Function.update_of_ne hji] using harrival j
-          · have hupdate :
-                (fun j => Function.update arrivalRate i t j * meanService j) =
-                  Function.update (fun j => arrivalRate j * meanService j) i
-                    (t * meanService i) := by
-                funext j
-                by_cases hji : j = i
-                · subst j
-                  simp
-                · simp [Function.update_of_ne hji]
-            have hsum_update :
-                ∑ j, Function.update arrivalRate i t j * meanService j =
-                  t * meanService i +
-                    ∑ j ∈ (Finset.univ : Finset (Fin n)) \ {i},
-                      arrivalRate j * meanService j := by
-              rw [hupdate, Finset.sum_update_of_mem (Finset.mem_univ i)]
-            have hsum_arrival :
-                ∑ j, arrivalRate j * meanService j =
-                  arrivalRate i * meanService i +
-                    ∑ j ∈ (Finset.univ : Finset (Fin n)) \ {i},
-                      arrivalRate j * meanService j := by
-              rw [← Finset.add_sum_erase (Finset.univ : Finset (Fin n))
-                (fun j => arrivalRate j * meanService j) (Finset.mem_univ i)]
-              simp [Finset.sdiff_singleton_eq_erase]
-            have htload : t * meanService i < upper * meanService i :=
-              (mul_lt_mul_of_pos_right ht.2 (hmeanService i))
-            have hupper_eq : upper * meanService i =
-                arrivalRate i * meanService i +
-                  (1 - ∑ j, arrivalRate j * meanService j) := by
-              dsimp [upper]
-              field_simp [ne_of_gt (hmeanService i)]
-            rw [hsum_update]
-            rw [hupper_eq] at htload
-            rw [hsum_arrival] at htotalStable
-            linarith
-      simpa using hmax hupdate_mem
-    exact hcoordinateMax.isLocalMax (Ioo_mem_nhds harrival_i hupper)
+  · exact coordinate_isLocalMax_of_isMaxOn_stablePriorityFlowDomain
+      (instClassDecEq := instDecidableEqFin n)
+      (fun flow => netValue value delayCost
+        (fun k rates => prioritySojournTime rates meanService k) flow)
+      arrivalRate meanService i harrival hmeanService htotalStable harrival_i hmax
 
 /-- The closed-form expected PTD charge in Equations (19)--(21) is the
 marginal delay-externality price in Theorem 1.  This is the algebraic
@@ -2533,6 +2533,11 @@ theorem homogeneousPriority_assignedCost_lt_of_gt
       simpa [j] using hlocal
   simpa [cost] using hbackward k.2
 
+/-- Section 2's incentive-compatibility conclusion for the homogeneous-service
+priority price: every class weakly minimizes price plus its delay cost at its
+assigned priority.  The weak form is valid even when an adjacent class has
+zero equilibrium flow; strict selection requires the additional positivity
+conditions recorded in the paper notes. -/
 theorem homogeneousPriority_incentiveCompatible
     {n : ℕ} (arrivalRate delayCost : Fin n → ℝ)
     (harrivalRate : ∀ j, 0 ≤ arrivalRate j)

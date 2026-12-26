@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository_visibility": "public",
-  "public_documentation": "scope_only",
+  "public_documentation": "report",
   "id": "Roth82StableMatching",
   "title": "The Economics of Matching: Stability and Incentives",
   "authors": "Alvin E. Roth",
@@ -11,5 +11,9 @@
   "human_review": "0/10",
   "status": "formalized",
   "results": "Theorems 1–7, Lemmas 1–2 and Corollary 5.1.",
-  "lean_sha256": "581ca58a07c7abc287ec123bd03b52d96495d39c1e5e2de7a1ef5b3eaa27c841"
+  "lean_sha256": "581ca58a07c7abc287ec123bd03b52d96495d39c1e5e2de7a1ef5b3eaa27c841",
+  "report_files": {
+    "FINAL_VALIDATION_REPORT.md": "6c096f50d7f8ef72daf4c13228b3db46c45d281eed2e4526e73d88d3a44f3972",
+    "audit/result_classification.json": "f7dd0fbd766c4381c3e57cfd91b9e76c0ff627cd4dbe8801125080c9ad468eae"
+  }
 }

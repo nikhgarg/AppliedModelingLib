@@ -1,1 +1,2 @@
 import MendelsonWhang1990PriorityPricing.ProofInterface
+import MendelsonWhang1990PriorityPricing.StationaryPopulation

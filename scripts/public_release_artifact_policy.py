@@ -24,6 +24,7 @@ _CANONICAL_AUDIT_FILENAMES = frozenset(
         "public_source_display_projection.json",
         "public_source_role_projection.json",
         "review_surface_llm.json",
+        "result_classification.json",
         "source_proof_fidelity.json",
         "source_record_audit.json",
         "source_record_match_llm.json",

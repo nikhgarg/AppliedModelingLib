@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository_visibility": "public",
-  "public_documentation": "scope_only",
+  "public_documentation": "report",
   "id": "MendelsonWhang1990PriorityPricing",
   "title": "Optimal Incentive-Compatible Priority Pricing for the M/M/1 Queue",
   "authors": "Haim Mendelson and Seungjin Whang",
@@ -11,5 +11,10 @@
   "human_review": "0/5",
   "status": "formalized",
   "results": "Theorems 1–4 and Equation (A-1).",
-  "lean_sha256": "507ae9e4db2a30b8d29baa7bc62e0aef5232e1e1248c3d54342cdfed3b801548"
+  "lean_sha256": "5cb95593f3c2c481a263354455e25c8fffd22786cac1aa4696e4f80bb55df68e",
+  "report_files": {
+    "FINAL_VALIDATION_REPORT.md": "297138a363e3822426b6e024e103b98fb033dd607ed12ebaec0d7219fc108219",
+    "audit/result_classification.json": "c4b23d5f90e27ba1cc85760c91f9eda37bf9b321544da31fef5f41d000125738",
+    "docs/SOURCE_CLARIFICATIONS.md": "78f1ecb41800d194f8bd0486457685c990f0a4cba56b40cf27595b8b69a6bf6d"
+  }
 }

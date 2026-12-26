@@ -379,8 +379,8 @@ def public_dashboard_records(
 def aggregate_payload(records: list[tuple[Path, dict[str, Any]]]) -> dict[str, Any]:
     # Keep evidence consumers on the full records only. The compact index
     # below is the union of both projections.
-    papers = [row for _, row in records if row.get("public_documentation") != "scope_only"]
-    scopes = [row for _, row in records if row.get("public_documentation") == "scope_only"]
+    papers = [row for _, row in records if row.get("public_documentation") not in documentation.SCOPE_MODES]
+    scopes = [row for _, row in records if row.get("public_documentation") in documentation.SCOPE_MODES]
     return {
         "schema": 1,
         "description": (
@@ -2422,9 +2422,10 @@ def human_status_rows(
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for folder, payload in records:
-        if payload.get("public_documentation") == "scope_only":
+        if payload.get("public_documentation") in documentation.SCOPE_MODES:
             paper = payload["id"]
             prefix = f"papers/{paper}/"
+            report = payload["public_documentation"] == "report"
             rows.append({
                 **{key: payload[key] for key in (
                     "id", "title", "authors", "publication", "publication_year", "source_url",
@@ -2436,8 +2437,12 @@ def human_status_rows(
                 "llm_as_judge_translation": "—", "llm_as_judge_paper_coverage": "—",
                 "lean_loc": lean_loc_by_folder[folder] if lean_loc_by_folder else lean_loc(folder),
                 "main_note": payload["results"], "main_note_citation": None, "main_note_review": None,
-                "paper_folder": prefix.rstrip("/"), "review_entrypoint": prefix + "README.md",
-                "artifacts": {"paper_interface": prefix + "PaperInterface.lean", "readme": prefix + "README.md"},
+                "paper_folder": prefix.rstrip("/"), "review_entrypoint": prefix + (documentation.REPORT if report else "README.md"),
+                "artifacts": {
+                    "paper_interface": prefix + "PaperInterface.lean", "readme": prefix + "README.md",
+                    **({"report": prefix + documentation.REPORT,
+                        "result_classification": prefix + documentation.COMPARISON} if report else {}),
+                },
             })
             continue
         publication, year = publication_for(payload)
@@ -3142,9 +3147,11 @@ def html_note_with_citation(note: str, citation: dict[str, str] | None) -> str:
 def site_paper_artifact_links(row: dict[str, Any]) -> str:
     repository_url = GITHUB_MAIN_TREE + "papers/" + quote(row["id"], safe="")
     folder = ROOT / "papers" / row["id"]
-    if row.get("public_documentation") == "scope_only":
+    if row.get("public_documentation") in documentation.SCOPE_MODES:
         interface = artifact_anchor("Lean statements", row["artifacts"]["paper_interface"])
-        return f'<div class="artifact-links">{interface} <a href="{html_escape(repository_url)}">Repo</a></div>'
+        report = (artifact_anchor("Report", row["review_entrypoint"]) + " "
+                  if row["public_documentation"] == "report" else "")
+        return f'<div class="artifact-links">{report}{interface} <a href="{html_escape(repository_url)}">Repo</a></div>'
     links = [artifact_anchor("Report", row["review_entrypoint"])]
     artifacts = row.get("artifacts")
     if isinstance(artifacts, dict):
@@ -3577,7 +3584,7 @@ def main() -> int:
         SITE_INDEX: render_site_index(human),
     }
     for folder, payload in records:
-        if payload.get("public_documentation") == "scope_only":
+        if payload.get("public_documentation") in documentation.SCOPE_MODES:
             outputs[folder / "README.md"] = documentation.render_readme(payload)
             continue
         legacy_notes = render_legacy_readme_notes(folder)

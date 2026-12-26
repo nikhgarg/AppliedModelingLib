@@ -70,7 +70,7 @@ than inferred from identifiers.
 -/
 def selfOptimizingThresholdSpec : Prop :=
   ∀ (reward queueCost serviceRate : ℝ),
-    0 < queueCost → 0 < serviceRate → 1 < serviceValue reward queueCost serviceRate →
+    0 < queueCost → 0 < serviceRate → 1 ≤ serviceValue reward queueCost serviceRate →
       (∀ queueLength : ℕ,
         queueLength < Nat.floor (serviceValue reward queueCost serviceRate) →
           0 ≤ joiningGain reward queueCost serviceRate queueLength) ∧
@@ -93,7 +93,7 @@ Source location: pp. 19–20, section 4, equations (17)–(25)
 def socialOptimalThresholdSpec : Prop :=
   ∀ (rho reward queueCost serviceRate : ℝ),
     0 < rho → 0 < queueCost → 0 < serviceRate →
-      1 < serviceValue reward queueCost serviceRate →
+      1 ≤ serviceValue reward queueCost serviceRate →
       ∃ socialCapacity : ℕ,
         (∀ capacity : ℕ,
           socialWelfare (rho * serviceRate) reward queueCost rho capacity ≤
@@ -151,7 +151,7 @@ than inferred from identifiers.
 def socialTollImplementsOptimalThresholdSpec : Prop :=
   ∀ (rho reward queueCost serviceRate toll : ℝ) (socialCapacity : ℕ),
     0 < rho → 0 < queueCost → 0 < serviceRate →
-      1 < serviceValue reward queueCost serviceRate →
+      1 ≤ serviceValue reward queueCost serviceRate →
       (∀ capacity : ℕ,
         socialWelfare (rho * serviceRate) reward queueCost rho capacity ≤
           socialWelfare (rho * serviceRate) reward queueCost rho socialCapacity) →

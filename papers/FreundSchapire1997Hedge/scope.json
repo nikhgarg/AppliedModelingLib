@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository_visibility": "public",
-  "public_documentation": "scope_only",
+  "public_documentation": "report",
   "id": "FreundSchapire1997Hedge",
   "title": "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting",
   "authors": "Yoav Freund and Robert E. Schapire",
@@ -11,5 +11,10 @@
   "human_review": "0/14",
   "status": "formalized",
   "results": "Theorems 2–3, 5–6 and 8–12, Lemmas 1 and 4, and Equations (21)–(23).",
-  "lean_sha256": "12ed2c37a31f95b1673bda2a6aaf56fa7ab3625fab5738d623041f433bda80e8"
+  "lean_sha256": "12ed2c37a31f95b1673bda2a6aaf56fa7ab3625fab5738d623041f433bda80e8",
+  "report_files": {
+    "FINAL_VALIDATION_REPORT.md": "8b8645f843ec2a6f86c8d93e56aecb0a9c276ab64bd81a7ae9b6243974ec2988",
+    "audit/result_classification.json": "b0a99f0eb6c89d19c1272bd0d21f5f4cedfca4832a7cf68188e5a37984c077a4",
+    "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md": "cea314c53ef68519ff07cba7b5949e2d9aa41064aebfd77c3ca0b97120598c53"
+  }
 }

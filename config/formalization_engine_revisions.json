@@ -1136,6 +1136,16 @@
       "verification": [
         "Validated portable and feedback examples, pending intakes and site links. Ran focused projection, status, provenance and release tests."
       ]
+    },
+    {
+      "engine_tree_sha256": "347751df41334107e6efc12738e7b4d49ea0ba85a38eda2bd3c34d9a7371341a",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Support explicitly selected reports with pinned public comparisons, exact display rows and linked source notes. Preserve default result lists and existing audit requirements.",
+      "sequence": 99,
+      "verification": [
+        "scripts.tests.test_public_release_documentation verifies selection, hash pins, report table equality, visibility and file boundaries",
+        "Reviewed scope rendering in both aggregate and site generators"
+      ]
     }
   ],
   "schema": 2

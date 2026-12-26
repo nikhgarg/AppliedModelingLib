@@ -18,31 +18,32 @@ theorem appendixPriorityQueueingTime : appendixPriorityQueueingTimeSpec := by
   exact priorityPopulation_div_arrivalRate_eq_prioritySojournTime
     arrivalRate meanService i (harrivalRate i)
 
+/-- The stationary original-arrival class population and sojourn formula. -/
+theorem appendixStationaryPopulation : appendixStationaryPopulationSpec := by
+  intro n arrivalRate meanService harrivalRate hmeanService hstable i
+  rcases stationaryClassJobPopulation_finite_integrable_mean
+    arrivalRate meanService harrivalRate hmeanService hstable i with
+    ⟨hfinite, hintegrable, hmean⟩
+  exact ⟨stationaryPriorityClassTaggedExpectedResponse_eq_prioritySojournTime
+    arrivalRate meanService harrivalRate hmeanService hstable i,
+    hfinite, hintegrable, hmean,
+    stationaryClassJobPopulation_mean_div_rate_eq_sojourn
+      arrivalRate meanService harrivalRate hmeanService hstable i⟩
+
 /-- Theorem 1's proof endpoint. -/
 theorem theoremOneExternalityPricing : theoremOneExternalityPricingSpec := by
   classical
-  intro Class _ value delayCost flow price waitingTime i marginalValue
-    partialWaiting _hvalueConditions _hdelayCostConditions hflow hflow_i hmax
-    hdemand hwaiting
+  intro Class _ value delayCost flow price meanService waitingTime i marginalValue
+    partialWaiting _hvalueConditions _hdelayCostConditions hflow hflow_i
+    hmeanService htotalStable hmax hdemand hwaiting
   rcases hdemand with ⟨hvalue, hdemand⟩
-  have hcoordinateMax : IsMaxOn
-      (fun t => netValue value delayCost waitingTime
-        (Function.update flow i t))
-      (Set.Ici 0) (flow i) := by
-    rw [isMaxOn_iff]
-    intro t ht
-    have hupdate : Function.update flow i t ∈
-        Set.Ici (fun _ : Class => 0) := by
-      intro j
-      by_cases hji : j = i
-      · subst j
-        simpa using ht
-      · simpa [hji, Function.update_of_ne hji] using hflow j
-    rw [isMaxOn_iff] at hmax
-    simpa using hmax (Function.update flow i t) hupdate
+  have hcoordinateLocalMax :=
+    coordinate_isLocalMax_of_isMaxOn_stablePriorityFlowDomain
+      (netValue value delayCost waitingTime) flow meanService i
+      hflow hmeanService htotalStable hflow_i hmax
   have hfirstOrder := theoremOneExternalityPricing_impl value delayCost
     waitingTime flow i marginalValue partialWaiting hvalue hwaiting
-    (hcoordinateMax.isLocalMax (Ici_mem_nhds hflow_i))
+    hcoordinateLocalMax
   rw [hdemand] at hfirstOrder
   linarith
 
@@ -207,7 +208,7 @@ theorem theoremFourCheatingPenaltyMonotonicity :
   intro n arrivalRate delayCost meanService harrivalRate hmeanService htotalStable hpriority
   have hslack := priority_slacks_of_totalStable arrivalRate meanService
     harrivalRate hmeanService htotalStable
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro i
     simp [priorityCheatingPenalty]
   · intro i j k hij hjk
@@ -216,5 +217,9 @@ theorem theoremFourCheatingPenaltyMonotonicity :
   · intro i j k hki hjk
     exact heterogeneousPriority_cheatingPenalty_strictMono_above
       arrivalRate delayCost meanService harrivalRate hmeanService hslack hpriority hki hjk
+  · intro i selectedPriority hmisreport
+    exact heterogeneousPriority_incentiveCompatible_strict
+      arrivalRate delayCost meanService harrivalRate hmeanService hslack hpriority
+      i selectedPriority hmisreport
 
 end MendelsonWhang1990PriorityPricing

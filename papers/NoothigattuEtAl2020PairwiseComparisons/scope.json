@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository_visibility": "public",
-  "public_documentation": "scope_only",
+  "public_documentation": "report",
   "id": "NoothigattuEtAl2020PairwiseComparisons",
   "title": "Axioms for Learning from Pairwise Comparisons",
   "authors": "Ritesh Noothigattu, Dominik Peters, and Ariel D. Procaccia",
@@ -11,5 +11,10 @@
   "human_review": "0/10",
   "status": "formalized",
   "results": "Theorems 3.2, 4.2, 5.3 and 6.3, Lemmas 2.1–2.4 and Claims A.1 and C.1.",
-  "lean_sha256": "699c85070b0d4ceec6dc7c652ee4de37cc192960960a0717cc93f7d0fd73b9dc"
+  "lean_sha256": "699c85070b0d4ceec6dc7c652ee4de37cc192960960a0717cc93f7d0fd73b9dc",
+  "report_files": {
+    "FINAL_VALIDATION_REPORT.md": "30b2f8ea2b1164c220bd39432a6054e768f3801e1343b09bfca84cd79a7a9844",
+    "audit/result_classification.json": "c971bd2100fe1b2767a8a19431c8898db03bafe9c2511d592367b1ac44b66d68",
+    "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md": "cb6c83638d166758f1e6a7b875a6df05a1448b16945443e90de7992839f4b5ea"
+  }
 }

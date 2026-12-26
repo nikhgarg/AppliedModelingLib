@@ -88,7 +88,13 @@ Choose the public documentation mode separately from repository visibility.
 The public selection lives in `config/public_documentation.json`. New papers
 default to `scope_only`. Record approval for full reports before exporting
 them. Maintain the complete evidence, review packets and audit records in
-the source-present workspace in either mode.
+the source-present workspace in every mode.
+
+For a selected `report`, validate the accepted comparison against its retained
+source and proof basis. Check the 21 sections and the visible Section 4 table,
+then run the [dataframe join](CLASSIFICATION_RECORDS.md#join-the-reviewed-public-reports).
+Pin the projected comparison, report and referenced source notes in `scope.json`.
+Keep private judgments, source excerpts and review packets out of this export.
 
 For a results-only paper, check the following before publication.
 

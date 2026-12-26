@@ -1,0 +1,365 @@
+{
+  "annotations": {},
+  "components": {
+    "finiteCapacityStationaryLaw": {
+      "comparison_sha256": "bd7372607a14744fd864af338d8a39448daf6005a32c70d41b4a2edc29f59c52",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The formal statement uses the source-supported finite-sum interpretation at traffic intensity one, avoiding the removable singularity in the source's alternative rational display.",
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "naor.stationary.finite_capacity_geometric_law"
+      ],
+      "source_item_id": "finiteCapacityStationaryLaw"
+    },
+    "selfOptimizingThreshold": {
+      "comparison_sha256": "34be625d8fa13017f4585d5eb2b76dcf6610be02bf5d708acc15615d34b68e6e",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "naor.self_optimization.floor_threshold"
+      ],
+      "source_item_id": "selfOptimizingThreshold"
+    },
+    "socialAndRevenueThresholdOrder": {
+      "comparison_sha256": "ca4834dbcdd0c4650ae99e8c15ae4e509024ecfa5fe6d9355b8b1e070ae653d0",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The threshold-order result uses the source-supported finite-sum values at traffic intensity one, where the source's rational stationary formulas require their stated limiting interpretation.",
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "naor.revenue.optimal_toll_formula",
+        "naor.revenue.threshold.no_higher_than_social"
+      ],
+      "source_item_id": "socialAndRevenueThresholdOrder"
+    },
+    "socialOptimalThreshold": {
+      "comparison_sha256": "76124880a308f96d0d3fe1d1e7670bffab45dc719a4145d2a3031d396092059b",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "At traffic intensity ρ = 1, the formalization uses finite-sum stationary quantities to realize the finite limiting values that the source explicitly says exist; under that source-supported convention, the global social optimum and its self-interest bound match the source.",
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "naor.social.threshold.bounded_by_self",
+        "naor.social.threshold.global_optimum_and_self_bound"
+      ],
+      "source_item_id": "socialOptimalThreshold"
+    },
+    "socialTollImplementsOptimalThreshold": {
+      "comparison_sha256": "4829ea6433fc7d1b82c8544c1e078d471852d3b9e31e9d728d4efacff38e14b5",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "naor.toll.interval.implements_social_threshold"
+      ],
+      "source_item_id": "socialTollImplementsOptimalThreshold"
+    },
+    "stationaryPerformance": {
+      "comparison_sha256": "b306262dc4d1cfa3e6d95bbbcf5dbe0c999cce22784ac52695be63911468383d",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The formal statement uses the source's finite limiting values at traffic intensity one and states the positive-capacity domain needed for the final ratio identity.",
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "naor.stationary.performance_formulas"
+      ],
+      "source_item_id": "stationaryPerformance"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact with source clarification.** The formal statement uses the source-supported finite-sum interpretation at traffic intensity one, avoiding the removable singularity in the source's alternative rational display.",
+      "component_ids": [
+        "finiteCapacityStationaryLaw"
+      ],
+      "label": "source_clarification",
+      "result": "Equations (3)–(4): stationary law"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "selfOptimizingThreshold"
+      ],
+      "label": "exact",
+      "result": "Equations (12)–(16): individual threshold"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The threshold-order result uses the source-supported finite-sum values at traffic intensity one, where the source's rational stationary formulas require their stated limiting interpretation.",
+      "component_ids": [
+        "socialAndRevenueThresholdOrder"
+      ],
+      "label": "source_clarification",
+      "result": "Equations (27)–(31): threshold ordering"
+    },
+    {
+      "comparison": "**Exact with source clarification.** At traffic intensity ρ = 1, the formalization uses finite-sum stationary quantities to realize the finite limiting values that the source explicitly says exist; under that source-supported convention, the global social optimum and its self-interest bound match the source.",
+      "component_ids": [
+        "socialOptimalThreshold"
+      ],
+      "label": "source_clarification",
+      "result": "Equations (17)–(25): welfare optimum"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "socialTollImplementsOptimalThreshold"
+      ],
+      "label": "exact",
+      "result": "Equation (26): implementing toll"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The formal statement uses the source's finite limiting values at traffic intensity one and states the positive-capacity domain needed for the final ratio identity.",
+      "component_ids": [
+        "stationaryPerformance"
+      ],
+      "label": "source_clarification",
+      "result": "Equations (5)–(11): stationary performance"
+    }
+  ],
+  "evidence_items": {
+    "finiteCapacityStationaryLaw": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "9fcdddc2bef29722a031d96e4897be7a2fa9cccbd5ec1e04a6e6c21a4feac5c2",
+      "lean_declaration": "Naor1969QueueTolls.finiteCapacityStationaryLaw",
+      "proof_endpoint_sha256": "00abc7f9bf11095566e76096e3ec574cec13817f723b0056b82869d7dcfb58c0",
+      "proof_realization_sha256": "f8fd10e229ed9626cdf47cfae3a69e3bb9b52449f581c0c8ccdf4b8ad981a7ca",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "e959c5a44eebf3a45f6f58ad80108eaf46d6386d79378c54d78dee48c947e557",
+      "source_component_sha256s": {
+        "naor.stationary.finite_capacity_geometric_law": "bfa46dcf4948a27affd030ebf97f1b332b93630e213e728bd1317277da44e064"
+      },
+      "target_id": "Naor1969QueueTolls.finiteCapacityStationaryLawSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "9fcdddc2bef29722a031d96e4897be7a2fa9cccbd5ec1e04a6e6c21a4feac5c2",
+          "kind": "whole"
+        }
+      }
+    },
+    "selfOptimizingThreshold": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "e0319c71bbab47b5fd1f35800ea7eeb6ae27f08c97945ef7789dd36aee906ecd",
+      "lean_declaration": "Naor1969QueueTolls.selfOptimizingThreshold",
+      "proof_endpoint_sha256": "be550a165b5e0b3085c47fc0b47c7b3f6aaef4a0a5894cb539aee36a2f0b3bc2",
+      "proof_realization_sha256": "f755f3bc8577e2badf804db27ea3211c76181598577a009dd1a25559c4a44243",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "1cde88b640146cb4b27c115661cc4af50170d18767bbb32ebf164464ffa079f3",
+      "source_component_sha256s": {
+        "naor.self_optimization.floor_threshold": "34efb947d0e7c6a85b4cd9cad73b050cfa8e6242aecaf5ed4d9dfb03ce93f9fb"
+      },
+      "target_id": "Naor1969QueueTolls.selfOptimizingThresholdSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "e0319c71bbab47b5fd1f35800ea7eeb6ae27f08c97945ef7789dd36aee906ecd",
+          "kind": "whole"
+        }
+      }
+    },
+    "socialAndRevenueThresholdOrder": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "41b8194a7574c90ac4eedfcda8f996759a8a81b29ef0e5e576634b99f4ec7ea8",
+      "lean_declaration": "Naor1969QueueTolls.socialAndRevenueThresholdOrder",
+      "proof_endpoint_sha256": "9e2d7064439a4582be7c824b32eb4cedecafd2521ad900ee0b1f808dc149c77e",
+      "proof_realization_sha256": "efc1c8f786799bcea33b39c7723050f501b754268bffcad79b534302eecf40ba",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "8834e7a14a8d17a0d03a30c5c1174eed1ef1deb97481e0660c752c196d970cc0",
+      "source_component_sha256s": {
+        "naor.revenue.optimal_toll_formula": "36812878356a7218e074a8fe979606f9861cf4ce0853f4116289e832ff70ea21",
+        "naor.revenue.threshold.no_higher_than_social": "ebfcb61e8cfcfa0540f865dc7368d531e8757dc9f024d41c249b65c4e60bce85"
+      },
+      "target_id": "Naor1969QueueTolls.socialAndRevenueThresholdOrderSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "41b8194a7574c90ac4eedfcda8f996759a8a81b29ef0e5e576634b99f4ec7ea8",
+          "kind": "whole"
+        }
+      }
+    },
+    "socialOptimalThreshold": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "00bdcef4b47be97c9f1600e4deabf1d6982a49de7a486e2f365b17be6d777b8b",
+      "lean_declaration": "Naor1969QueueTolls.socialOptimalThreshold",
+      "proof_endpoint_sha256": "2f50ca33be995c8967ab82fb316681aa3ff9bab50a7ff53c3af1bf93210d491a",
+      "proof_realization_sha256": "cc51ff43ffafd4957c551041aeb49114b29249afbbae68584d3424443c12e261",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "dbb73d1c92c748e1c694de29913783b93224eb5b4b6755bc7332d4717fcb5ada",
+      "source_component_sha256s": {
+        "naor.social.threshold.bounded_by_self": "482147f3bf67b76cdad2ac9e30a52f838b7bf6cc56609dbffd7452fdd6f20e50",
+        "naor.social.threshold.global_optimum_and_self_bound": "657d49ae48c35fbd51bd120722a3adb48e840a5cd1bc6e7ac390ad7695a676f9"
+      },
+      "target_id": "Naor1969QueueTolls.socialOptimalThresholdSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "00bdcef4b47be97c9f1600e4deabf1d6982a49de7a486e2f365b17be6d777b8b",
+          "kind": "whole"
+        }
+      }
+    },
+    "socialTollImplementsOptimalThreshold": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "77bcc3f7d0319d5c7ee07ebd74c3b159c12d0fda8066a5a3a7fa2b43ba208d59",
+      "lean_declaration": "Naor1969QueueTolls.socialTollImplementsOptimalThreshold",
+      "proof_endpoint_sha256": "f12288088d52ed6c869b5d5ede5007b586c60c4b054360bb1f646acf523067dd",
+      "proof_realization_sha256": "0208b57845060583cc207c60e4128f7f719748e150f70e5dac1d07d292c6bf51",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "d776e959b65d5dec23ad62569e5379c5d26058f36247831b5ee40eb83421cf72",
+      "source_component_sha256s": {
+        "naor.toll.interval.implements_social_threshold": "ff5c5b198b5c78ae27bd722d5ae0ba2f84609a4b8a7884eb3e27ea0942b096f3"
+      },
+      "target_id": "Naor1969QueueTolls.socialTollImplementsOptimalThresholdSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "77bcc3f7d0319d5c7ee07ebd74c3b159c12d0fda8066a5a3a7fa2b43ba208d59",
+          "kind": "whole"
+        }
+      }
+    },
+    "stationaryPerformance": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ab640b1e86fa2b01349e2daf18c2e4e774377043f1c1972a6fb17a59dc505137",
+      "lean_declaration": "Naor1969QueueTolls.stationaryPerformance",
+      "proof_endpoint_sha256": "0e71187d7ceb2149f95dd4778a3202bd5b0dc7e2edbc4b9bff90f53147193a67",
+      "proof_realization_sha256": "58c5d3517636b8a97a5da3e258931626c3220ff4e2f4ec9ff2805728b71e368e",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "d48d30a89522bfa7d09af1d2c0ce0fb76cfa231d3bbe069583a88010a7554d8c",
+      "source_component_sha256s": {
+        "naor.stationary.performance_formulas": "0370051b339e60bc0b6a6dd33a684dd54c2bc47030ebf2975b7babbac1020a4e"
+      },
+      "target_id": "Naor1969QueueTolls.stationaryPerformanceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ab640b1e86fa2b01349e2daf18c2e4e774377043f1c1972a6fb17a59dc505137",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "Naor1969QueueTolls",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "594bfa2bc3c6f65d1f212029e72862240cbb5c6dc8fcf0db4f99733354dc2f8a",
+  "report_rows": [
+    {
+      "component_ids": [
+        "finiteCapacityStationaryLaw"
+      ],
+      "result": "Equations (3)–(4): stationary law"
+    },
+    {
+      "component_ids": [
+        "selfOptimizingThreshold"
+      ],
+      "result": "Equations (12)–(16): individual threshold"
+    },
+    {
+      "component_ids": [
+        "socialAndRevenueThresholdOrder"
+      ],
+      "result": "Equations (27)–(31): threshold ordering"
+    },
+    {
+      "component_ids": [
+        "socialOptimalThreshold"
+      ],
+      "result": "Equations (17)–(25): welfare optimum"
+    },
+    {
+      "component_ids": [
+        "socialTollImplementsOptimalThreshold"
+      ],
+      "result": "Equation (26): implementing toll"
+    },
+    {
+      "component_ids": [
+        "stationaryPerformance"
+      ],
+      "result": "Equations (5)–(11): stationary performance"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {}
+}

@@ -1,0 +1,967 @@
+{
+  "annotations": {},
+  "components": {
+    "equation21_adaboost_binary_kl": {
+      "comparison_sha256": "5d9aeca9151ecdf323eddcc996f4dfaaeb7eed2f3256d1a2a814f2c9ff869c95",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Uses interior executions for the source bound chain; no final-hypothesis rule is supplied for its closed-error endpoints.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "equation21.binary.kl.and.squared.edges"
+      ],
+      "source_item_id": "equation21_adaboost_binary_kl",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The KL terms have an ordinary effective finite-real domain, which alone would not qualify Exact. The complete selected chain also contains the inherited Theorem 6 training-error/product bound: that source bound is meaningful and zero at perfect or reversed-perfect observed errors, under the source’s explicit closed-error promise. The checked target excludes those execution cases and supplies no endpoint final hypothesis. The remaining qualification concerns that actual algorithm-domain ambiguity, not finite KL encoding or a changed exponential rate.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "equation21.binary.kl.and.squared.edges"
+            ],
+            "target_claim_atom_refs": [
+              "b/10"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "equation22_adaboost_uniform_edge": {
+      "comparison_sha256": "c0bcef5f108f184e535ede9ad80685ee39f31f7d2737ed75dd2549a5627cddfd",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Uses -1/2<gamma<1/2 for the executable uniform-error bound; its closed-error endpoint prediction rule is unspecified.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "equation22.uniform.edge.rate"
+      ],
+      "source_item_id": "equation22_adaboost_uniform_edge",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The finite KL/power notation itself has its ordinary domain and does not establish an added premise. The selected uniform-error statement also asserts an error/product bound inherited from Theorem 6. At common errors 0 or 1 (gamma=±1/2), its product bound for positive rounds is zero and describes a meaningful perfect/reversed-perfect prediction case, but the source algorithm does not specify the corresponding endpoint vote/return rule. The checked target removes those cases. The actual material issue is the closed-error execution definition, not a restriction to positive gamma or a different uniform exponential rate.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "equation22.uniform.edge.rate"
+            ],
+            "target_claim_atom_refs": [
+              "b/10",
+              "b/12",
+              "b/13"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "equation23_adaboost_iteration_budget": {
+      "comparison_sha256": "b5f1f89514d36a8cabadfa2da7f663689d3f2f13c3c76b779eb212a872deda41",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "equation23.iteration.budget"
+      ],
+      "source_item_id": "equation23_adaboost_iteration_budget"
+    },
+    "lemma1_weight_potential": {
+      "comparison_sha256": "a96dec31a9140ef14ae3d73e5cb35d8fef56065619999a68f315b7b7973b5ba9",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Uses 0<beta≤1 for the normalized Hedge execution; the printed beta=0 execution remains unspecified.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemma1.weight.potential"
+      ],
+      "source_item_id": "lemma1_weight_potential",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "Figure 1 explicitly permits beta=0 as well as beta=1. The selected checked execution removes beta=0 entirely while retaining beta=1. This is more than annotating a local logarithm: the source promises an algorithm over a closed tuning range, but gives no rule for a zero-total-weight trajectory at beta=0. A limit execution or an endpoint stopping rule would be a different supplied definition, and neither is checked in this target. The positive-beta reading therefore resolves a material execution-domain ambiguity; it is not evidence that the archival inequality is false.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemma1.weight.potential"
+            ],
+            "target_claim_atom_refs": [
+              "b/4",
+              "b/5"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "lemma4_learning_rate_bound": {
+      "comparison_sha256": "116c8ece1a1663ac0344ad4732684b75732706df9c9f27c832309634282d483e",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemma4.learning.rate.bound"
+      ],
+      "source_item_id": "lemma4_learning_rate_bound"
+    },
+    "theorem10_adaboost_m1_error": {
+      "comparison_sha256": "ed3e1b4e18fd129a83bab0c4ad955ab7a3ec03bc7c8a7d4d3ee22ea17b00a4dd",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Uses positive errors; Figure 3 leaves the zero-error return/voting convention unspecified.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem10.adaboost.m1.error"
+      ],
+      "source_item_id": "theorem10_adaboost_m1_error",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "Theorem 10 and Figure 3 retain classification errors at most one half and do not stop on a zero error. A zero-error weak hypothesis is an admitted perfect training predictor and makes the printed product guarantee zero. The checked positive-error execution excludes that case, rather than defining a perfect-hypothesis return or an infinite-weight argmax. This is a material endpoint-definition choice. The upper-half restriction remains source-stated, and neither endpoint falsity nor necessity is demonstrated.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem10.adaboost.m1.error"
+            ],
+            "target_claim_atom_refs": [
+              "b/10"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "theorem11_adaboost_m2_error": {
+      "comparison_sha256": "8bb31b09d051ebb83db148e8de2a2b1b45e8046996c803907fff6f63495277eb",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Uses interior pseudo-losses; the source supplies no classifier/continuation convention at pseudo-loss 0 or 1.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem11.adaboost.m2.error"
+      ],
+      "source_item_id": "theorem11_adaboost_m2_error",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The source bounded-score discrimination model admits pseudo-loss endpoints 0 and 1, which make the printed product guarantee zero. The checked recursive pair execution excludes them and does not specify an endpoint vote/return convention. Those perfect or reversed-perfect discrimination cases concern admitted instances and the meaning of the classifier output; they are not just a totalized log implementation detail. The ordinary pair-weight normalization and k≥2 conventions do not add qualifications, and no source error or necessary extra hypothesis is established.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem11.adaboost.m2.error"
+            ],
+            "target_claim_atom_refs": [
+              "b/16"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "theorem12_adaboost_r_error": {
+      "comparison_sha256": "c40c76320da0fa657e59676734fe00d9a3409cf97fa341203a290eb4644ccbb8",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Uses positive reduced errors; Figure 5 leaves the zero-error weighted-median return convention unspecified.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem12.adaboost.r.error"
+      ],
+      "source_item_id": "theorem12_adaboost_r_error",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "Figure 5 stops only above one half and does not stop on a zero reduced error. A zero-error reduced predictor is a meaningful admitted successful regression case, and the printed MSE bound then has a zero product. The checked positive-error density execution excludes that case rather than defining its logarithmic weighted-median return or continuation. This material endpoint-definition ambiguity remains distinct from ordinary density integration, candidate-median encoding and the source-stated stopping rule. No endpoint counterexample or necessity claim is made.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem12.adaboost.r.error"
+            ],
+            "target_claim_atom_refs": [
+              "b/9"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "theorem2_hedge_comparator_bounds": {
+      "comparison_sha256": "61f6b846d4bbaaac2345ceb09d96eafa1da5244590c1bc574fd76380fe9a706e",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem2.hedge.comparator.bounds"
+      ],
+      "source_item_id": "theorem2_hedge_comparator_bounds"
+    },
+    "theorem3_global_allocation_lower_tradeoff": {
+      "comparison_sha256": "0d203f12a39a9ecae5762d939a1d803f80b97f989a236f6b83618cda04afbbba",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem3.global.allocation.lower.tradeoff"
+      ],
+      "source_item_id": "theorem3_global_allocation_lower_tradeoff"
+    },
+    "theorem5_decision_prediction_general": {
+      "comparison_sha256": "302ab714cfd0924e11d70b3b4464db4c77b25133cb812cb710ecf78763aa36ce",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem5.decision.prediction.general"
+      ],
+      "source_item_id": "theorem5_decision_prediction_general"
+    },
+    "theorem6_adaboost_error": {
+      "comparison_sha256": "24d01f2a167488225cc35cda0001e0bb009182029f3396c7647c8516aa129cec",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Uses 0<epsilon_t<1; the source’s closed-error promise has no supplied endpoint execution convention.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem6.adaboost.error"
+      ],
+      "source_item_id": "theorem6_adaboost_error",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The source explicitly says its results hold for errors in the closed interval [0,1], and the displayed product guarantee is zero when an observed error is 0 or 1. Those are meaningful perfect or reversed-perfect prediction cases, rather than merely undefined values of a bound. Figure 2 gives no endpoint return/vote or continuation rule; the checked execution excludes both endpoints. Selecting that interior execution resolves a substantive endpoint-definition ambiguity and leaves the closed-endpoint algorithm unrepresented. No necessity or archival falsity follows.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem6.adaboost.error"
+            ],
+            "target_claim_atom_refs": [
+              "b/10"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "theorem8_weighted_threshold_vc": {
+      "comparison_sha256": "259cd1402cf0a6134eff36ad7f11b65bebebf912333e93488c303dc31fe7ce4f",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem8.weighted.threshold.vc"
+      ],
+      "source_item_id": "theorem8_weighted_threshold_vc"
+    },
+    "theorem9_soft_adaboost_error": {
+      "comparison_sha256": "2c3523844560582dc74ec5e462540aa75b2a1d7d7d125a29d46d78d3d07543c2",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem9.soft.adaboost.error"
+      ],
+      "source_item_id": "theorem9_soft_adaboost_error"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact with source clarification.** Uses 0<beta≤1 for the normalized Hedge execution; the printed beta=0 execution remains unspecified.",
+      "component_ids": [
+        "lemma1_weight_potential"
+      ],
+      "label": "source_clarification",
+      "result": "[Lemma 1](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-1-and-theorem-2-the-hedge-parameter-endpoints)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem2_hedge_comparator_bounds"
+      ],
+      "label": "exact",
+      "result": "[Theorem 2](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-1-and-theorem-2-the-hedge-parameter-endpoints)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem3_global_allocation_lower_tradeoff"
+      ],
+      "label": "exact",
+      "result": "Theorem 3"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemma4_learning_rate_bound"
+      ],
+      "label": "exact",
+      "result": "[Lemma 4](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-4-and-theorem-5-tuning-domains-and-closed-formulas)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem5_decision_prediction_general"
+      ],
+      "label": "exact",
+      "result": "[Theorem 5](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-4-and-theorem-5-tuning-domains-and-closed-formulas)"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Uses 0<epsilon_t<1; the source’s closed-error promise has no supplied endpoint execution convention.",
+      "component_ids": [
+        "theorem6_adaboost_error"
+      ],
+      "label": "source_clarification",
+      "result": "[Theorem 6](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions)"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Uses interior executions for the source bound chain; no final-hypothesis rule is supplied for its closed-error endpoints.",
+      "component_ids": [
+        "equation21_adaboost_binary_kl"
+      ],
+      "label": "source_clarification",
+      "result": "[Equation (21)](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions)"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Uses -1/2<gamma<1/2 for the executable uniform-error bound; its closed-error endpoint prediction rule is unspecified.",
+      "component_ids": [
+        "equation22_adaboost_uniform_edge"
+      ],
+      "label": "source_clarification",
+      "result": "[Equation (22)](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "equation23_adaboost_iteration_budget"
+      ],
+      "label": "exact",
+      "result": "Equation (23)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem8_weighted_threshold_vc"
+      ],
+      "label": "exact",
+      "result": "Theorem 8"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem9_soft_adaboost_error"
+      ],
+      "label": "exact",
+      "result": "Theorem 9"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Uses positive errors; Figure 3 leaves the zero-error return/voting convention unspecified.",
+      "component_ids": [
+        "theorem10_adaboost_m1_error"
+      ],
+      "label": "source_clarification",
+      "result": "[Theorem 10](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms)"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Uses interior pseudo-losses; the source supplies no classifier/continuation convention at pseudo-loss 0 or 1.",
+      "component_ids": [
+        "theorem11_adaboost_m2_error"
+      ],
+      "label": "source_clarification",
+      "result": "[Theorem 11](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms)"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Uses positive reduced errors; Figure 5 leaves the zero-error weighted-median return convention unspecified.",
+      "component_ids": [
+        "theorem12_adaboost_r_error"
+      ],
+      "label": "source_clarification",
+      "result": "[Theorem 12](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms)"
+    }
+  ],
+  "evidence_items": {
+    "equation21_adaboost_binary_kl": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f8e2626b0835dfad68f3e59863b5db4e705179d38d627d9ddecba36b649a70e8",
+      "lean_declaration": "FreundSchapire1997Hedge.equation21_adaBoost_binaryKL",
+      "proof_endpoint_sha256": "3066b90bec4ae1b7210f621cc434cae58ec63fb5c71fdb38dec266f85b5b3128",
+      "proof_realization_sha256": "b310ead0434bd0a06f0effddf3a70b113c728ee13fd47273bd39b1b8b2ccde48",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "d60ae90cd40bce722acd48c149857b099155d2888b139ee5d57307cd4d0e4d46",
+      "source_component_sha256s": {
+        "equation21.binary.kl.and.squared.edges": "4709c267576d1a5258dfd2db3ce734ffa61c9e34abb0a2507c413db5eb61fd61"
+      },
+      "target_id": "FreundSchapire1997Hedge.equation21_adaBoost_binaryKLSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f8e2626b0835dfad68f3e59863b5db4e705179d38d627d9ddecba36b649a70e8",
+          "kind": "whole"
+        }
+      }
+    },
+    "equation22_adaboost_uniform_edge": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "a697b56fad5baae19ad25e283be41c2c1f1e9b283b6408dacc0cd25b507864fa",
+      "lean_declaration": "FreundSchapire1997Hedge.equation22_adaBoost_uniform_edge",
+      "proof_endpoint_sha256": "a5fc47e6967be6285c550728b3447d3d5077ed5cddf909f66d8d0ca0f48e3b88",
+      "proof_realization_sha256": "70190061e57bd8bbce26274376bcd548216cbc4febbda7b8f1ccd226975ee313",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "899d60206fa985cc108106a83fba3a20757bfce4d89959c6039b7cca0ceba507",
+      "source_component_sha256s": {
+        "equation22.uniform.edge.rate": "8f2db2af07a1ca8d6e4401fdcc7c5beb2e4d4a45e127b582f8d2b64b93f74805"
+      },
+      "target_id": "FreundSchapire1997Hedge.equation22_adaBoost_uniform_edgeSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "a697b56fad5baae19ad25e283be41c2c1f1e9b283b6408dacc0cd25b507864fa",
+          "kind": "whole"
+        }
+      }
+    },
+    "equation23_adaboost_iteration_budget": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "9fffcebf34cf5469292f9cf40e787181d8a80382b0df030917ea459b1e1bfbbb",
+      "lean_declaration": "FreundSchapire1997Hedge.equation23_adaBoost_quadratic_iterations",
+      "proof_endpoint_sha256": "7e62cf304b20aa3a0d599006847a60ddd57bd1d5bfcb017f3e9cde1f785b8af8",
+      "proof_realization_sha256": "aeee8d36a01179f35dce7d58c423d0fe92a7b870c5a1040d550ecc3835163d99",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "b34181c1768eb4e604373ae9312624c5ca2a828bb2bda638a092ac1cf8539457",
+      "source_component_sha256s": {
+        "equation23.iteration.budget": "aa9059a65396951768a535111fc2293a1c0132202df46f6ec637b08cb13c0740"
+      },
+      "target_id": "FreundSchapire1997Hedge.equation23_adaBoost_quadratic_iterationsSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "9fffcebf34cf5469292f9cf40e787181d8a80382b0df030917ea459b1e1bfbbb",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemma1_weight_potential": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "0ba927c3ce986778d1d4d7b6f793c287b03f1de07ee3409d7b7f148aab9bff5c",
+      "lean_declaration": "FreundSchapire1997Hedge.lemma1_finite_weight_potential",
+      "proof_endpoint_sha256": "50a64f6e43ee6dbdd24cac51fafa2df10ff3ade48b2ca7d2efcb3818f13fcf48",
+      "proof_realization_sha256": "95146372c9e512c82d57874db00651c01b2d95648595964d9fbc8bc8dba5f1bf",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "016b917603a7e7d9018c8776ead47e5f8aa15eef2aff3141bb95c72c064a65fb",
+      "source_component_sha256s": {
+        "lemma1.weight.potential": "09e4ac2686b230ee04df3171cf6379c4dc855bfde3acf4dc74e281ebdd217fa7"
+      },
+      "target_id": "FreundSchapire1997Hedge.lemma1_finite_weight_potentialSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "0ba927c3ce986778d1d4d7b6f793c287b03f1de07ee3409d7b7f148aab9bff5c",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemma4_learning_rate_bound": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "1abcb5849ddb16e2e4bc0b22be408b2eeb49beec588c6a45965413ce2eaae308",
+      "lean_declaration": "FreundSchapire1997Hedge.lemma4_learning_rate_bound",
+      "proof_endpoint_sha256": "f7039dc78480eb099149299efdfe934b4b8ef468494e79240e4fae28d26b9811",
+      "proof_realization_sha256": "077d8f370035bdcfd212fabfecb1a74fb887497a32ea823e9fe79879ed39084a",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "427d1451c0d07f0ada9c5b4f5f3ec5170fd424e4359fe514653ff20e36130869",
+      "source_component_sha256s": {
+        "lemma4.learning.rate.bound": "eec2337c180f2315642d6ec63c2f4de520ff763e7d18582bc089701791d330b9"
+      },
+      "target_id": "FreundSchapire1997Hedge.lemma4_learning_rate_boundSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "1abcb5849ddb16e2e4bc0b22be408b2eeb49beec588c6a45965413ce2eaae308",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem10_adaboost_m1_error": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "3f984608f35a6e43f3b8d5eb68f116a3823f06d8110a0b9113887f60f38b8c9d",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem10_adaBoostM1_error",
+      "proof_endpoint_sha256": "b0461aa40914ce66708cab26b402ace33803c0ed052d9c1093c5b1b4a08dcb3e",
+      "proof_realization_sha256": "36dc860a2cae5512448207163394906804b69a24d9e4a92964c9f6a1635c0af5",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "27b2685f5b7164f9f5f167fd2c104000b8014fc9c5eca82cdc4f384de9c174c2",
+      "source_component_sha256s": {
+        "theorem10.adaboost.m1.error": "41f16507ff9c0e8e3d50ef9693a394de0fecb44c9f7409d8c198f366b6463403"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem10_adaBoostM1_errorSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "3f984608f35a6e43f3b8d5eb68f116a3823f06d8110a0b9113887f60f38b8c9d",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem11_adaboost_m2_error": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ab62f6bcc38c20951dd84786b17239a767622124c882b5bbd0a1e8a523503f68",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem11_adaBoostM2_error",
+      "proof_endpoint_sha256": "2d3d6ceee440964eeb0554a014472faefc38edd253a6bc2bcd1ac772fc1fa950",
+      "proof_realization_sha256": "3893abf435b2ad234a8ff96c093f191ce6c428ee23e4e67e9da02bbc71cab2db",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "eab5568f8a55817eabefed7219c70a73231b69a87ffb20e8d06fe676b485f901",
+      "source_component_sha256s": {
+        "theorem11.adaboost.m2.error": "c6b3b457849f882c3d401ff12f690f47c74ecd66bb1b86ca3ba58cee8e20d5a9"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem11_adaBoostM2_errorSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ab62f6bcc38c20951dd84786b17239a767622124c882b5bbd0a1e8a523503f68",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem12_adaboost_r_error": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "aebe02504598e02700521d26d7ce4f91f24e57e4b9fb36398359683cf97b563e",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem12_adaBoostR_error",
+      "proof_endpoint_sha256": "3321bb81504050dd39e193da11f5067fabd02aecf012eede0ca6bfd3e137a461",
+      "proof_realization_sha256": "132bd6f44683db1722b00c565ec6744a02b5c18c80cecf8e92e298b633e09c18",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "cc212ff27e82f2a608b7415413abc2630acc96e844d688fc539e8775233a1c37",
+      "source_component_sha256s": {
+        "theorem12.adaboost.r.error": "aafdf22926d7124fdb9488fd2791434016d17eee60c7f3beb02e1978e944ef26"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem12_adaBoostR_errorSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "aebe02504598e02700521d26d7ce4f91f24e57e4b9fb36398359683cf97b563e",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem2_hedge_comparator_bounds": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "0e157e53dc17d4f91c235f524e38016f55d13f81e4ea68d204f8a2f1f39b1d12",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem2_hedge_comparator_bounds",
+      "proof_endpoint_sha256": "5fbc9cda092b352a528d21b2e283a9009e89728c4eba7abb7238ac35553baec8",
+      "proof_realization_sha256": "e223c80493e54b8b412c82fcc030bf9ba870433b6e52bf3cf1a95d7275359b66",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "5e05d5cf678c34f944ffe89ccd432c6e7610c7448c60edfbd3991bc2722ac7b7",
+      "source_component_sha256s": {
+        "theorem2.hedge.comparator.bounds": "7bb826d568c29c424f558f4faf5679b797e545d1512bfda0ab445f1765c5e81c"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem2_hedge_comparator_boundsSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "0e157e53dc17d4f91c235f524e38016f55d13f81e4ea68d204f8a2f1f39b1d12",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem3_global_allocation_lower_tradeoff": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "428d64c160dd139f559594e682428eb337c7cf729f17a1c842c7d034e6bbebbb",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem3_global_allocation_lower_tradeoff_checked",
+      "proof_endpoint_sha256": "0317e0ac4d48c24b4d6b596a213af56f4096707b8b34fe9026f283d008febc40",
+      "proof_realization_sha256": "41b1ecd5eb2c510b2a719e81e8be5c217b622242faf1cb3d254c1aa39b2ce7fd",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "a368a820ffebf602ebcbc3629c6984b7c91f70b29e5a498b3b49f428df0fe364",
+      "source_component_sha256s": {
+        "theorem3.global.allocation.lower.tradeoff": "58fd8f04c95a94c2f80494c282f68d7da46dc8a76b9f034e3332afa4c236509b"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem3_global_allocation_lower_tradeoffSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "428d64c160dd139f559594e682428eb337c7cf729f17a1c842c7d034e6bbebbb",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem5_decision_prediction_general": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "d049b9473a4a2c8dc4d9f841ed8a826e234c57e86c8883ff278cf7f92e3ca51e",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem5_decision_prediction_general",
+      "proof_endpoint_sha256": "786ee61d58a5e01339ea389cb673001a7f7fcd51fae095671bec9ed4682ad275",
+      "proof_realization_sha256": "3201d7edfbb058b4d61b353b05d4cea21972d475ab16741a9b38613dba9fe166",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "1c81259682c258c639dd3d9493588149469d3211f6b4dd8ad3c296d310d121c6",
+      "source_component_sha256s": {
+        "theorem5.decision.prediction.general": "4322277349a0f277c8831bcd4d81572fc391e6627b87fa130c59a38a62c558ca"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem5_decision_prediction_generalSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "d049b9473a4a2c8dc4d9f841ed8a826e234c57e86c8883ff278cf7f92e3ca51e",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem6_adaboost_error": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "7bc9c804383f7ff02ab7d22d2efb414b4dc1dbb1390a745b9907e464bd770c36",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem6_adaBoost_finite",
+      "proof_endpoint_sha256": "03e21adf69fd297f35ef2beb276a0717359c2afc054df278e94655ad371bb46e",
+      "proof_realization_sha256": "5c6c83698e7ea7b3dab80757dc69d516c2fdf2514f405469c1220c845490ee07",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "978ae7a45c38714bf2ce48615a9150386a11b47f69a3e7220854b823e76c96c3",
+      "source_component_sha256s": {
+        "theorem6.adaboost.error": "0e19a924eea6675a299a872b50d1a581ea4346ddc4bf03b78f59cebf47141cec"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem6_adaBoost_finiteSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "7bc9c804383f7ff02ab7d22d2efb414b4dc1dbb1390a745b9907e464bd770c36",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem8_weighted_threshold_vc": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "a00ef007592a670da0bd65641b326d64809cc31df2458a3d577cc0a548e7f0ab",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem8_weighted_threshold_vc",
+      "proof_endpoint_sha256": "6c485f0d1f6c76432112b76d0734033681851c39669c639d220637fb87654c6b",
+      "proof_realization_sha256": "0c3d0667ffd179a54875f856dc89c1f5a6d4bb1cb0e50a1a0facc9d1312063ff",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "6543d19c4b6d26e36e0b0dab391b1682149bb067404de9480b4d1619cf561fcc",
+      "source_component_sha256s": {
+        "theorem8.weighted.threshold.vc": "19340ff62288f1f3767f8b79fc722046852aadb18696b3b52de33617d22d372f"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem8_weighted_threshold_vcSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "a00ef007592a670da0bd65641b326d64809cc31df2458a3d577cc0a548e7f0ab",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem9_soft_adaboost_error": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ee5c561e7c631ca63b4d8c4a016e0fffb99daec3569427799c0c8f84b688c426",
+      "lean_declaration": "FreundSchapire1997Hedge.theorem9_soft_adaBoost_error",
+      "proof_endpoint_sha256": "98a59c8c1b1ffd3363831678d858573be8adf0da0bad75429e5166801faefa88",
+      "proof_realization_sha256": "e3de51c5473fa007245f0e3c19f19d9e1726026699e83adef57b4fc52a1c064a",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "215763e37374b311c76a844c43b41fa0a95bce02a3d6fe1b2184f1ea98958bcc",
+      "source_component_sha256s": {
+        "theorem9.soft.adaboost.error": "dad3575044eaabdc23984bd9a93487edec328fde86aee4dd999bf8cce5ecc64e"
+      },
+      "target_id": "FreundSchapire1997Hedge.theorem9_soft_adaBoost_errorSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ee5c561e7c631ca63b4d8c4a016e0fffb99daec3569427799c0c8f84b688c426",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "FreundSchapire1997Hedge",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "036aed1aa3f1b0f9371cad88f2d8cdc0986eb57c0ad6d2aa3371af0d40a97b50",
+  "report_rows": [
+    {
+      "component_ids": [
+        "lemma1_weight_potential"
+      ],
+      "result": "[Lemma 1](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-1-and-theorem-2-the-hedge-parameter-endpoints)"
+    },
+    {
+      "component_ids": [
+        "theorem2_hedge_comparator_bounds"
+      ],
+      "result": "[Theorem 2](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-1-and-theorem-2-the-hedge-parameter-endpoints)"
+    },
+    {
+      "component_ids": [
+        "theorem3_global_allocation_lower_tradeoff"
+      ],
+      "result": "Theorem 3"
+    },
+    {
+      "component_ids": [
+        "lemma4_learning_rate_bound"
+      ],
+      "result": "[Lemma 4](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-4-and-theorem-5-tuning-domains-and-closed-formulas)"
+    },
+    {
+      "component_ids": [
+        "theorem5_decision_prediction_general"
+      ],
+      "result": "[Theorem 5](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-4-and-theorem-5-tuning-domains-and-closed-formulas)"
+    },
+    {
+      "component_ids": [
+        "theorem6_adaboost_error"
+      ],
+      "result": "[Theorem 6](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions)"
+    },
+    {
+      "component_ids": [
+        "equation21_adaboost_binary_kl"
+      ],
+      "result": "[Equation (21)](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions)"
+    },
+    {
+      "component_ids": [
+        "equation22_adaboost_uniform_edge"
+      ],
+      "result": "[Equation (22)](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions)"
+    },
+    {
+      "component_ids": [
+        "equation23_adaboost_iteration_budget"
+      ],
+      "result": "Equation (23)"
+    },
+    {
+      "component_ids": [
+        "theorem8_weighted_threshold_vc"
+      ],
+      "result": "Theorem 8"
+    },
+    {
+      "component_ids": [
+        "theorem9_soft_adaboost_error"
+      ],
+      "result": "Theorem 9"
+    },
+    {
+      "component_ids": [
+        "theorem10_adaboost_m1_error"
+      ],
+      "result": "[Theorem 10](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms)"
+    },
+    {
+      "component_ids": [
+        "theorem11_adaboost_m2_error"
+      ],
+      "result": "[Theorem 11](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms)"
+    },
+    {
+      "component_ids": [
+        "theorem12_adaboost_r_error"
+      ],
+      "result": "[Theorem 12](docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms)"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {}
+}

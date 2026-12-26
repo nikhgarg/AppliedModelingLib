@@ -1,0 +1,540 @@
+{
+  "annotations": {},
+  "components": {
+    "corollary5_1": {
+      "comparison_sha256": "b8ba38bd07bd4defaa6ccfc3ba73996577dcfd4d5d4867c65bff32049653090c",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "corollary5_1.preserve_first_choice"
+      ],
+      "source_item_id": "corollary5_1"
+    },
+    "lemma1": {
+      "comparison_sha256": "62bc56dd1a3f53cce0e32dee482d8f5e5252968fab95fb73e66e96f2c0a374d0",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemma1.simple_report_same_partner"
+      ],
+      "source_item_id": "lemma1"
+    },
+    "lemma2": {
+      "comparison_sha256": "87a00044855f70f2b38ecbb1907b49db7d736d10eed930591b72a48fe557c2e5",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemma2.no_man_harmed"
+      ],
+      "source_item_id": "lemma2"
+    },
+    "theorem1": {
+      "comparison_sha256": "7ed0ac11cd83f85fc865637d292786b02ef7421fdc1492721ac78f18395d10e6",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem1.stable_nonempty"
+      ],
+      "source_item_id": "theorem1"
+    },
+    "theorem2": {
+      "comparison_sha256": "cccd45e717a4adafa28c8aff53fd0d0a08ef9ace4891f1f7f785a3e59ecc3efe",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem2.two_side_optima"
+      ],
+      "source_item_id": "theorem2"
+    },
+    "theorem3": {
+      "comparison_sha256": "90dbbcc949905abcaaa8dd5c46cf5d868cb97ecb3255b2f9290d64317dd707eb",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem3.stability_truthfulness_impossible"
+      ],
+      "source_item_id": "theorem3"
+    },
+    "theorem4": {
+      "comparison_sha256": "b0fe90f01e56c32aad2d2f55ffef504e7e0c51ab9c5e2928f905b5383141973e",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem4.efficient_truthful_exists"
+      ],
+      "source_item_id": "theorem4"
+    },
+    "theorem5": {
+      "comparison_sha256": "634243e6a239b2be944707bee5075eba9437a310e3a2027f17ec2ecb49bf5ca2",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem5.proposing_side_truthful"
+      ],
+      "source_item_id": "theorem5"
+    },
+    "theorem6": {
+      "comparison_sha256": "21be87af633ad7ea9ec8730b973c793e6cf828a0d040ef3735049a0d8e336e58",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem6.weak_pareto_for_men"
+      ],
+      "source_item_id": "theorem6"
+    },
+    "theorem7": {
+      "comparison_sha256": "36bbe77f632c189ff3b6b19b2c4634f046ebfe9be9fb163438105498b42ce69c",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem7.later_rank_manipulation"
+      ],
+      "source_item_id": "theorem7"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem1",
+        "theorem2"
+      ],
+      "label": "exact",
+      "result": "Theorems 1–2"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem3",
+        "theorem4",
+        "theorem5"
+      ],
+      "label": "exact",
+      "result": "Theorems 3–5"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "corollary5_1"
+      ],
+      "label": "exact",
+      "result": "Corollary 5.1"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemma1",
+        "lemma2"
+      ],
+      "label": "exact",
+      "result": "Lemmas 1–2"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem6",
+        "theorem7"
+      ],
+      "label": "exact",
+      "result": "Theorems 6–7"
+    }
+  ],
+  "evidence_items": {
+    "corollary5_1": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "14cf12b1bfffce31ccc2031a1a86f67331216147bf416ef067b2df774ebce779",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.corollary5_1_first_choice_need_not_be_misrepresented",
+      "proof_endpoint_sha256": "7267a572fe4db54b3c7e25c85d089f2a988a23577aacd61958adf37fe0b3158c",
+      "proof_realization_sha256": "768a8635cbbe53298c3929766ded45e2d8207828cb0852e64b848a4735d69d0e",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "eeb498efd5e2736e7d3929252d63b1c5736924ace1436a4c78d92623b0a69436",
+      "source_component_sha256s": {
+        "corollary5_1.preserve_first_choice": "f7022a433b9054b49673153ff50b31b924e14d685b9425b10a3e44ce41a0b154"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.corollary5_1_first_choice_need_not_be_misrepresentedSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "14cf12b1bfffce31ccc2031a1a86f67331216147bf416ef067b2df774ebce779",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemma1": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "57cf628b60dbd40862a7d0f6c897c90ad2c2174dfdd2229f07334f9a404f3440",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.lemma1_simple_report_same_partner",
+      "proof_endpoint_sha256": "362a7c032ecc1e03f65c333ae8cd1f1cbae400c44997519d46e9d59b1af1852a",
+      "proof_realization_sha256": "d2ccca5faa3f729681416ab7ce13ec14e5c0ca85dbba4d34a730ed35ebde83f9",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "d1b0b580e1e0cfa37b8c2a35ef664a118a0a28740861414441244561aad5272c",
+      "source_component_sha256s": {
+        "lemma1.simple_report_same_partner": "181d27b6d3c449f7e2e50f309a367c8fee6cd401a808288b81df447dba813354"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.lemma1_simple_report_same_partnerSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "57cf628b60dbd40862a7d0f6c897c90ad2c2174dfdd2229f07334f9a404f3440",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemma2": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "49aa31f981cca24194574f188ce0dbdf079dec34c357078f9279f67a5d0702b7",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.lemma2_simple_report_harms_no_man",
+      "proof_endpoint_sha256": "8d836ad9698d6e6dec6874549cab6d80fd1c5647a245344b83844e2bd54661da",
+      "proof_realization_sha256": "d3b65de2c03f24d4a25ed2e526810a6c6eed5e02cfdcd482645a6bd207effc49",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "a6e36b6773ae5304b45e65cf915ceb08f46f8cc89d08c7e155ce81bc7d000a04",
+      "source_component_sha256s": {
+        "lemma2.no_man_harmed": "a300d7646f30a92098a5cab58ba68246acae65e2ee148145a12b04507aa6c118"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.lemma2_simple_report_harms_no_manSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "49aa31f981cca24194574f188ce0dbdf079dec34c357078f9279f67a5d0702b7",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem1": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "556979022716e715ca386e35647c74c0994bcbe135ea7ad1d09987dac804e46d",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.theorem1_stable_outcome_exists",
+      "proof_endpoint_sha256": "4cabdd8d9827e33603606a7d7ce95177044ca3a3ee9597f4d8ec88267a4c9c6b",
+      "proof_realization_sha256": "1aee2c2eb3b50048c6ae47e3f93de370ea6e7ce183c860b49dce2ec3eb9469f1",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "6fad1e0647051c2e1257341ac4375c8ebee2559875013a7426d6ec160a1c09c2",
+      "source_component_sha256s": {
+        "theorem1.stable_nonempty": "a9ab8c3f217f8a4bc81275146adf3a4d698e95127475fec79af8255f2b01c880"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.theorem1_stable_outcome_existsSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "556979022716e715ca386e35647c74c0994bcbe135ea7ad1d09987dac804e46d",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem2": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "77e520aa752601434ba55db8521a11ef69f670910fcaf10b38db8ce8bb8a1f4b",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.theorem2_side_optimal_stable_outcomes",
+      "proof_endpoint_sha256": "d66b256be4451f6827e335c73ab42b7f1e2885a09fbe2f5884972efe2bda41be",
+      "proof_realization_sha256": "92e58c3ee7685846decad8ea75e5d247245b13eb5c224cf2cc078f0cd08e4f53",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "0042e0df9c27154b7a5b0202c864cd497c29990e1ab128b88d44921b41f83dd1",
+      "source_component_sha256s": {
+        "theorem2.two_side_optima": "e62127198058080b4baed47bda73a473996241724cd090644e212b461ffda40f"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.theorem2_side_optimal_stable_outcomesSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "77e520aa752601434ba55db8521a11ef69f670910fcaf10b38db8ce8bb8a1f4b",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem3": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ac0f9ee4dfb79b27c1503eded52f6741574383f4aa43ce95117f92cafcfd47f2",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.theorem3_no_stable_truthful_procedure",
+      "proof_endpoint_sha256": "37ef087e80a12557a392bd1c81bbffca86c7c67401d007e5429f63a431563b64",
+      "proof_realization_sha256": "5bed4295706ed0584368089a6243cce0665ae2e4262311a12986c2f601116f1c",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "0d42d8fa486021b1e1cdb2ecc7eba17d2c7637694cca0ceee8ca8043f1e5beba",
+      "source_component_sha256s": {
+        "theorem3.stability_truthfulness_impossible": "70ff6c919e5151b2746af3b4f5a9fa87c5a80e5e3ef4e48a988faca780cce3f7"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.theorem3_no_stable_truthful_procedureSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ac0f9ee4dfb79b27c1503eded52f6741574383f4aa43ce95117f92cafcfd47f2",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem4": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "06d836d88b16ae5ff1096a658c2492835f5202d9277ce6d4390509f23a00df1c",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.theorem4_efficient_truthful_procedure_exists",
+      "proof_endpoint_sha256": "cf6a9bc348190b4cace2906bfe60a0ff09db32ab90d22e8caa91240e6f8749f3",
+      "proof_realization_sha256": "c437dd3d47f6f73fcd408cf47ed38a94dcb4f4a9f6d24e813145a030f99ea0b7",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "b7c7ab3a4fa7b206749c96985cbc5fc359640457c4ee09b3d2a86a52c0586fac",
+      "source_component_sha256s": {
+        "theorem4.efficient_truthful_exists": "986dc0d972177d4200495049ec99a1c46c9dbc425fb8bc01261c46461dee7580"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.theorem4_efficient_truthful_procedure_existsSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "06d836d88b16ae5ff1096a658c2492835f5202d9277ce6d4390509f23a00df1c",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem5": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "b78ad88ba4b2c6169bb9104f0039a601c1d7cb962a3946235f300d93520cf659",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.theorem5_optimal_side_truthful",
+      "proof_endpoint_sha256": "2103c68c30a415f85457b1d01a9e337ddb1e41db1cb096dc3ce10ae615f68f11",
+      "proof_realization_sha256": "ba210a7ef3b4a9de94abf2693a94dee45a29c23e3a5c3bc5ff5abc76b37b897a",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "b337d3c0783c317c52f3ef3b34e6eeaef2a2c8d552208be2bb82b478b52f2896",
+      "source_component_sha256s": {
+        "theorem5.proposing_side_truthful": "f66826dd41d5351286fb44f87ca58a27c6ddf6d7c55dec5a26f388ba3cd6e06c"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.theorem5_optimal_side_truthfulSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "b78ad88ba4b2c6169bb9104f0039a601c1d7cb962a3946235f300d93520cf659",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem6": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "16c5f1012da5dc0c96d18e475281eabdbe8e229e066990aa2a45b95335232849",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.theorem6_no_outcome_strictly_better_for_all_men",
+      "proof_endpoint_sha256": "65db8880d213a8b269923a4ba9425459286df93ae69f278bf7782e22037f48b6",
+      "proof_realization_sha256": "af6ee8d2286092181ca4a79010ecdded3c801e544e64965fe8522544a51d4f4a",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "18eabd5dbefb59b9dcf22adae52cdf5e3c9f14935fe8459178ecb1603aa207fa",
+      "source_component_sha256s": {
+        "theorem6.weak_pareto_for_men": "055a730e950f92ca03e8054a9eb6c516a92c4c66fd0b68cf6ae876985c5022d5"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.theorem6_no_outcome_strictly_better_for_all_menSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "16c5f1012da5dc0c96d18e475281eabdbe8e229e066990aa2a45b95335232849",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem7": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f21d75558fbee38f26843985878500a34270b252413f8ca1f5d29ce8bd7f6739",
+      "lean_declaration": "Roth82StableMatching.PaperInterface.theorem7_later_choice_manipulation_unavoidable",
+      "proof_endpoint_sha256": "f6b3535211aa4b788da509fa1cc6df967729a8b9180d32c08a0bff5be3534d6c",
+      "proof_realization_sha256": "2d1244cb80d1e44a783cc3f2607cf2ccab673420e267e762f7c6ea821641170c",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "0a5bef82036be3c6b7f2977b74d9f9131f4f77fbb5af14ce3d41ef6de18a550b",
+      "source_component_sha256s": {
+        "theorem7.later_rank_manipulation": "28a7fea4ff6c61a26a67e726f5755cd6852c2e6be5a1c828f437ac459320d1e9"
+      },
+      "target_id": "Roth82StableMatching.PaperInterface.theorem7_later_choice_manipulation_unavoidableSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f21d75558fbee38f26843985878500a34270b252413f8ca1f5d29ce8bd7f6739",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "Roth82StableMatching",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "8b47e5eebfbbe14b8ba31ae0115809f20122554f5979b5259b3de9763a8ea620",
+  "report_rows": [
+    {
+      "component_ids": [
+        "theorem1",
+        "theorem2"
+      ],
+      "result": "Theorems 1–2"
+    },
+    {
+      "component_ids": [
+        "theorem3",
+        "theorem4",
+        "theorem5"
+      ],
+      "result": "Theorems 3–5"
+    },
+    {
+      "component_ids": [
+        "corollary5_1"
+      ],
+      "result": "Corollary 5.1"
+    },
+    {
+      "component_ids": [
+        "lemma1",
+        "lemma2"
+      ],
+      "result": "Lemmas 1–2"
+    },
+    {
+      "component_ids": [
+        "theorem6",
+        "theorem7"
+      ],
+      "result": "Theorems 6–7"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {
+    "simple_report_unequal_sides": {
+      "kind": "broader_domain",
+      "memo": "",
+      "parent_components": [
+        "lemma1"
+      ],
+      "proof_status": "proved",
+      "report_home": 9,
+      "summary": "Within the complete strict-preference model and legal reports, Lemma 1 also holds for unequal finite sides when the original report obtains the stated partner and the replacement ranks that partner first."
+    }
+  }
+}

@@ -105,8 +105,10 @@ def build(repo: Path, output: Path, base_path: str = "/AppliedModelingLib") -> d
         path = PurePosixPath(name)
         if len(path.parts) < 3 or path.parts[0] != "papers" or path.parts[1] not in public | reference_folders:
             continue
-        if path.parts[1] in scopes and path.parts[2:] != ("README.md",):
-            continue
+        if path.parts[1] in scopes:
+            files = scopes[path.parts[1]].get("report_files", {})
+            if path.parts[2:] != ("README.md",) and "/".join(path.parts[2:]) not in files:
+                continue
         if path.suffix.lower() not in ASSET_SUFFIXES | {".md"}:
             continue
         source = repo / name

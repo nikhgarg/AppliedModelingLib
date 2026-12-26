@@ -69,3 +69,63 @@ class ResultListTests(unittest.TestCase):
         self.assertIn(row["results"], output)
         self.assertNotIn("Report", output)
         self.assertNotIn("Theorem index", output)
+
+    def test_report_needs_opt_in_pins_and_identical_rows(self):
+        import hashlib
+        from scripts.result_classification import BEGIN, END, markdown_table
+        prefix = "papers/Example/"
+        rows = [{"result": "Lemma 2", "comparison": "**Exact.**", "component_ids": ["a"]}]
+        comparison = {"paper": "Example", "projection": "public_result_classification_v2",
+                      "state": "accepted", "display_rows": rows}
+        comparison.update(components={"a": {"source_item_id": "item"}},
+                          evidence_items={"item": {"source_bundle_sha256": "a"*64, "target_id": "target",
+                              "lean_declaration": "proof", "proof_relation": "proves",
+                              "proof_status": "proved", "proof_endpoint_sha256": "b"*64}})
+        table = f"{BEGIN}\n{markdown_table(rows)}\n{END}\n"
+        report = "".join(f"## {i}. Heading\n\n" + (table if i == 4 else "Body\n") for i in range(1, 22))
+        self.files[prefix + docs.REPORT] = report.encode()
+        self.files[prefix + docs.COMPARISON] = json.dumps(comparison).encode()
+        memo = "docs/SOURCE_EXAMPLE.md"
+        self.files[prefix + memo] = b"Example"
+
+        def pin_files():
+            pins = {key: hashlib.sha256(self.files[prefix + key]).hexdigest()
+                    for key in (docs.REPORT, docs.COMPARISON, memo)}
+            row = dict(self.row, public_documentation="report", report_files=pins)
+            self.files[prefix + "README.md"] = docs.render_readme(row).encode()
+            self.files[prefix + "scope.json"] = json.dumps(row).encode()
+
+        pin_files()
+        with self.assertRaises(ValueError):
+            self.check()
+        self.files[docs.POLICY] = b'{"Example":"report"}'
+        self.assertEqual(self.check()["Example"]["public_documentation"], "report")
+        for file in (docs.REPORT, docs.COMPARISON, memo):
+            self.files[prefix + file] += b" "
+            with self.assertRaises(ValueError):
+                self.check()
+            self.files[prefix + file] = self.files[prefix + file][:-1]
+        for file in ("audit/receipt.json", "docs/SOURCE_PRIVATE.md", "docs/diagram.pdf"):
+            self.files[prefix + file] = b"{}"
+            with self.assertRaises(ValueError):
+                self.check()
+            self.files.pop(prefix + file)
+        for changed in (report.replace(table, "```\n" + table + "```\n"),
+                        report.replace("## 4. Heading", "## 3. Heading"),
+                        report.replace(table, table + "\n" + markdown_table(rows) + "\n")):
+            self.files[prefix + docs.REPORT] = changed.encode()
+            pin_files()
+            with self.assertRaises(ValueError):
+                self.check()
+        self.files[prefix + docs.REPORT] = report.encode()
+        self.files[prefix + docs.COMPARISON] = ('{"state":"pending",' + json.dumps(comparison)[1:]).encode()
+        pin_files()
+        with self.assertRaises(ValueError):
+            self.check()
+        for change in ({"evidence_items": {}}, {"evidence_items": {"item": {}}},
+                       {"components": {"x": {"source_item_id": "item"}}}, {"paper": "Other"}, {"projection": None}, {"state": "pending"},
+                       {"display_rows": [{"result": "Lemma 3", "comparison": "**Exact.**"}]}):
+            self.files[prefix + docs.COMPARISON] = json.dumps(dict(comparison, **change)).encode()
+            pin_files()
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.check()

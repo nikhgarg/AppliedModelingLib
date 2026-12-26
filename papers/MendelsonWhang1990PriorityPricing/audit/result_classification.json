@@ -1,0 +1,319 @@
+{
+  "annotations": {
+    "theorem-2-transitivity-proof-sign": {
+      "memo": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-cost-difference",
+      "parent_components": [
+        "theorem_2"
+      ],
+      "report_home": 7,
+      "summary": "**Theorem 2, proof on p.876:** replace the plus between the two total-cost terms by subtraction in the first expansion of `TC_i^i - TC_i^k`. The following line and the checked transitivity proof use that difference. The theorem's strict priority comparison is unchanged. [Source note](docs/SOURCE_CLARIFICATIONS.md#theorem-2-cost-difference)."
+    }
+  },
+  "components": {
+    "appendix_priority_queueing_time": {
+      "comparison_sha256": "913a7b2c4984759fa460488c5012758ee2f69e2f9448ee3f5be089191181a0c0",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "appendix.a1.mean_queueing_time"
+      ],
+      "source_item_id": "appendix_priority_queueing_time"
+    },
+    "theorem_1": {
+      "comparison_sha256": "816f538fd4e1611cb10d79456c6003657b2771f1f37a57f4ffde0ca9334c635d",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem.1.externality_price"
+      ],
+      "source_item_id": "theorem_1"
+    },
+    "theorem_2": {
+      "comparison_sha256": "b944db7102eb39aa86c1eed45c34deb46b5a476b9d4b3f439f70b07d3d1ad3a8",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem.2.incentive_compatibility"
+      ],
+      "source_item_id": "theorem_2"
+    },
+    "theorem_3": {
+      "comparison_sha256": "ab9dfb9f7a7671b8c9a9bfb192f5d2ba97440f2f2a410fbd41f7a0b7526865bc",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem.3.incentive_compatibility",
+        "theorem.3.joint_priority_and_flow_optimality",
+        "theorem.3.ptd_optimality"
+      ],
+      "source_item_id": "theorem_3"
+    },
+    "theorem_4": {
+      "comparison_sha256": "bd7f30ef8133b8d608f39ac344694347a27d9b59775f38bc9c7a5323c8b180b2",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem.4.strict_unimodality",
+        "theorem.4.truthful_penalty_zero"
+      ],
+      "source_item_id": "theorem_4"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem_1"
+      ],
+      "label": "exact",
+      "result": "Theorem 1"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem_2"
+      ],
+      "label": "exact",
+      "result": "Theorem 2"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem_3"
+      ],
+      "label": "exact",
+      "result": "Theorem 3"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem_4"
+      ],
+      "label": "exact",
+      "result": "Theorem 4"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "appendix_priority_queueing_time"
+      ],
+      "label": "exact",
+      "result": "Appendix (A-1)"
+    }
+  ],
+  "evidence_items": {
+    "appendix_priority_queueing_time": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "2e27d4451ae5002582d169a807f0c2c90c2fe2078a2b7abae1ac14c343447c64",
+      "lean_declaration": "MendelsonWhang1990PriorityPricing.appendixStationaryPopulation",
+      "proof_endpoint_sha256": "1481ae44f76168f6384c64f22eec19c83da54166f9601a11bda481efcdd7c8c1",
+      "proof_realization_sha256": "a71c25c7312ba0f70befe3ede2844ec077aa5dd6fa5d1299be36f4c7fe649236",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "ded439d11beb753a74b5f6998b94deeadfb448d84c2028fb9d6c20bc3f3e1642",
+      "source_component_sha256s": {
+        "appendix.a1.mean_queueing_time": "12ea5bb6d930261f2698734eda32e0c75edabb0f45574f7f64c128ed5c94b159"
+      },
+      "target_id": "MendelsonWhang1990PriorityPricing.appendixStationaryPopulationSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "2e27d4451ae5002582d169a807f0c2c90c2fe2078a2b7abae1ac14c343447c64",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem_1": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "fe26a352976f123014e74a5efa1fa8a704b34b5d4155482347b05ec45932259d",
+      "lean_declaration": "MendelsonWhang1990PriorityPricing.theoremOneExternalityPricing",
+      "proof_endpoint_sha256": "f3a0683749f7e2268a02b205b80ff6c0107462cecc9d54e6e3ad77eabb17a737",
+      "proof_realization_sha256": "8bb69e51b70b116d439215d3035cd3e2786ba855d497d9e818809fa7f3be2217",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "6642ef8b75b208cc3ce050c1d8a2152d85e865c49035d29f997c70d3d75f3c9e",
+      "source_component_sha256s": {
+        "theorem.1.externality_price": "bfd70bff96a994fa2a98b56fe1b7026fa9786fc88106394c136aa814d7d9f4ba"
+      },
+      "target_id": "MendelsonWhang1990PriorityPricing.theoremOneExternalityPricingSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "fe26a352976f123014e74a5efa1fa8a704b34b5d4155482347b05ec45932259d",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem_2": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "07978b37f13f511a0a6a4b65d7be8d8cae9e0a29c8807841f031dc7381b7e434",
+      "lean_declaration": "MendelsonWhang1990PriorityPricing.theoremTwoPriorityIncentiveCompatibility",
+      "proof_endpoint_sha256": "bed4b7bdba20a8cde258462082fe83e5b151d1fe07b2efef14f4baf8801c6f18",
+      "proof_realization_sha256": "d3dc165551e33f1f7947a7d76fcf4102997d5b06b76709c955473593d75cf3c5",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "6d8cc429a21ec25abe4947c292605b56734e67a40d5727aaa9b1bb6775e25b26",
+      "source_component_sha256s": {
+        "theorem.2.incentive_compatibility": "839c470a8126d64351540fb73df6065680ab02d5c1e0435de899b3e4fe737f6a"
+      },
+      "target_id": "MendelsonWhang1990PriorityPricing.theoremTwoPriorityIncentiveCompatibilitySpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "07978b37f13f511a0a6a4b65d7be8d8cae9e0a29c8807841f031dc7381b7e434",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem_3": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "496596333220de2afb7be817eb75e3d09d9863d4d6472babd9ee3c70f5195e28",
+      "lean_declaration": "MendelsonWhang1990PriorityPricing.theoremThreePriorityTimeDependentPricing",
+      "proof_endpoint_sha256": "880a218a08db7ee03e15a3f2430db8c1101d04c37a98c07d0d573e19e0093174",
+      "proof_realization_sha256": "bd2a1d8d3ab3ecdcaf7ec65648e28e2a5511feed2682c2da1adc796aa94ff7e6",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "91e62ef8b7535df88dc1bf8db60c1cff0e751e52c96fab7026b1f52770456723",
+      "source_component_sha256s": {
+        "theorem.3.incentive_compatibility": "74e09ba5c27a29b9eb94f96c8d845f9f10c579c0daeb30fec078010de2d7f4b2",
+        "theorem.3.joint_priority_and_flow_optimality": "01a03211cd9527096d23cbb336245b14a1c8c1b9e3b11fb1c9b2a3c732ce8fb3",
+        "theorem.3.ptd_optimality": "daa5f32855dd031090e2d21d8bf076ecb335da0e37dcc5ee566aad1b0e0119b6"
+      },
+      "target_id": "MendelsonWhang1990PriorityPricing.theoremThreePriorityTimeDependentPricingSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "496596333220de2afb7be817eb75e3d09d9863d4d6472babd9ee3c70f5195e28",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem_4": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ef2347cbfeae18198005798a2b725e1d183ff96d249ec103af4d4b9d4529b99a",
+      "lean_declaration": "MendelsonWhang1990PriorityPricing.theoremFourCheatingPenaltyMonotonicity",
+      "proof_endpoint_sha256": "6896ddfe6b17812b0341b34e2e4cf3f7036b6f2373761f5c1e90a4ac8cf543ee",
+      "proof_realization_sha256": "3010893ace0dc7c9bc19912d5391b878a6e2b940d61fc31abe1002d031d9a978",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "87ec8075cf3e8b7c69970ba879372d4d685374bb5e938e0c5a6c18dd153536ee",
+      "source_component_sha256s": {
+        "theorem.4.strict_unimodality": "6dc477a6b59af259dfdc9e41762bf9bb0d15fd7b786711b48ac116f4b2e63f02",
+        "theorem.4.truthful_penalty_zero": "299d55c88bdb3efc440f984137c2293eb568b0464f39ce8c4c72dfcf674161de"
+      },
+      "target_id": "MendelsonWhang1990PriorityPricing.theoremFourCheatingPenaltyMonotonicitySpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ef2347cbfeae18198005798a2b725e1d183ff96d249ec103af4d4b9d4529b99a",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "MendelsonWhang1990PriorityPricing",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "7e054b4a7eca0a63ba3a18d4132bb5f9ac078ba35883b925667f87880b59d1d6",
+  "report_rows": [
+    {
+      "component_ids": [
+        "theorem_1"
+      ],
+      "result": "Theorem 1"
+    },
+    {
+      "component_ids": [
+        "theorem_2"
+      ],
+      "result": "Theorem 2"
+    },
+    {
+      "component_ids": [
+        "theorem_3"
+      ],
+      "result": "Theorem 3"
+    },
+    {
+      "component_ids": [
+        "theorem_4"
+      ],
+      "result": "Theorem 4"
+    },
+    {
+      "component_ids": [
+        "appendix_priority_queueing_time"
+      ],
+      "result": "Appendix (A-1)"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {}
+}

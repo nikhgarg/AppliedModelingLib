@@ -1,7 +1,8 @@
+import MendelsonWhang1990PriorityPricing.StationaryPopulation
 import MendelsonWhang1990PriorityPricing.MainTheorems
 import MendelsonWhang1990PriorityPricing.Assumptions
 
-/-! # Lean statements -/
+/-! Lean statements. -/
 
 namespace MendelsonWhang1990PriorityPricing
 
@@ -56,19 +57,48 @@ def appendixPriorityQueueingTimeSpec : Prop :=
       priorityPopulation arrivalRate meanService i / arrivalRate i =
         prioritySojournTime arrivalRate meanService i
 
+/-- Appendix (A-1) with the class population measured as the actual
+original-arrival job count. Positive class rates, positive mean service and
+strict load stability derive count finiteness and integrability. -/
+def appendixStationaryPopulationSpec : Prop :=
+  ∀ {n : ℕ} (arrivalRate meanService : Fin n → ℝ),
+    ∀ (harrivalRate : ∀ j, 0 < arrivalRate j),
+    (∀ j, 0 < meanService j) →
+    (∑ j, arrivalRate j * meanService j < 1) →
+    ∀ i,
+      (∫ z, AppliedModelingLib.Queueing.stationaryPriorityClassTaggedResponseTime
+          meanService i z
+        ∂AppliedModelingLib.Queueing.stationaryPriorityClassTaggedPalmMeasure
+          arrivalRate harrivalRate i) = prioritySojournTime arrivalRate meanService i ∧
+      (∀ᵐ omega ∂AppliedModelingLib.Probability.PoissonProcess.multiclassStationaryPoissonWorkMeasure
+        arrivalRate,
+        stationaryClassJobPopulation arrivalRate meanService harrivalRate i omega < ⊤) ∧
+      MeasureTheory.Integrable (fun omega =>
+        (stationaryClassJobPopulation arrivalRate meanService harrivalRate i omega).toReal)
+        (AppliedModelingLib.Probability.PoissonProcess.multiclassStationaryPoissonWorkMeasure
+          arrivalRate) ∧
+      (∫ omega, (stationaryClassJobPopulation arrivalRate meanService harrivalRate i omega).toReal ∂
+        AppliedModelingLib.Probability.PoissonProcess.multiclassStationaryPoissonWorkMeasure
+          arrivalRate) = priorityPopulation arrivalRate meanService i ∧
+      (∫ omega, (stationaryClassJobPopulation arrivalRate meanService harrivalRate i omega).toReal ∂
+        AppliedModelingLib.Probability.PoissonProcess.multiclassStationaryPoissonWorkMeasure
+          arrivalRate) / arrivalRate i = prioritySojournTime arrivalRate meanService i
+
 /-- Theorem 1. -/
 def theoremOneExternalityPricingSpec : Prop :=
   ∀ {Class : Type*} [Fintype Class]
-    (value : Class → ℝ → ℝ) (delayCost flow price : Class → ℝ)
+    (value : Class → ℝ → ℝ) (delayCost flow price meanService : Class → ℝ)
     (waitingTime : Class → (Class → ℝ) → ℝ)
     (i : Class) (marginalValue : ℝ) (partialWaiting : Class → ℝ),
     sourceValueFunctionConditions value →
     sourceDelayCostConditions delayCost →
     (∀ j, 0 ≤ flow j) →
     0 < flow i →
+    (∀ j, 0 < meanService j) →
+    (∑ j, flow j * meanService j < 1) →
     IsMaxOn
       (netValue value delayCost waitingTime)
-      (Set.Ici (fun _ => 0)) flow →
+      (stablePriorityFlowDomain meanService) flow →
     individualDemandCondition value delayCost flow price waitingTime i
       marginalValue →
     (∀ j,
@@ -183,10 +213,7 @@ def theoremThreePriorityTimeDependentPricingSpec : Prop :=
         (priorityTimeLinearCoefficient arrivalRate delayCost meanService)
         i selectedPriority)
 
-/--
-Theorem 4 (pp. 880--881), stated as the two strict monotonicity chains around
-the assigned priority, together with the zero assigned-priority penalty.
--/
+/-- Theorem 4. -/
 def theoremFourCheatingPenaltyMonotonicitySpec : Prop :=
   ∀ {n : ℕ} (arrivalRate delayCost meanService : Fin n → ℝ),
     (∀ j, 0 < arrivalRate j) →
@@ -211,7 +238,13 @@ def theoremFourCheatingPenaltyMonotonicitySpec : Prop :=
           (priorityTimeLinearCoefficient arrivalRate delayCost meanService) i k <
         priorityCheatingPenalty meanService delayCost
           (priorityQueueingTime arrivalRate meanService)
-          (priorityTimeLinearCoefficient arrivalRate delayCost meanService) i j)
+          (priorityTimeLinearCoefficient arrivalRate delayCost meanService) i j) ∧
+    (∀ i selectedPriority : Fin n,
+      selectedPriority ≠ i →
+      0 < priorityCheatingPenalty meanService delayCost
+        (priorityQueueingTime arrivalRate meanService)
+        (priorityTimeLinearCoefficient arrivalRate delayCost meanService)
+        i selectedPriority)
 
 end
 

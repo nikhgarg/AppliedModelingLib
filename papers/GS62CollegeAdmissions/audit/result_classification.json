@@ -1,0 +1,337 @@
+{
+  "annotations": {},
+  "components": {
+    "displayed_optimal_assignment_definition": {
+      "comparison_sha256": "82b1ac5ce4fcb77fe79a932dffddef574c71def69b8441ba54255c103f8323b9",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "section2.college.applicant.optimal.definition"
+      ],
+      "source_item_id": "displayed_optimal_assignment_definition"
+    },
+    "displayed_unstable_college_assignment_definition": {
+      "comparison_sha256": "256c6d4329c235965d621a229586311a87ce3bfa2f09b7b984df4ec7f0ca264b",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "section2.college.replacement.pair.definition"
+      ],
+      "source_item_id": "displayed_unstable_college_assignment_definition"
+    },
+    "section3_marriage_instability_definition": {
+      "comparison_sha256": "deccf6ec847a69ea3f8e2a3dc4e3ede456a7f8949042f4d9e1f08bdffb50b309",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "section3.unstable.marriage.definition"
+      ],
+      "source_item_id": "section3_marriage_instability_definition"
+    },
+    "section4_waiting_list_terminal_stability": {
+      "comparison_sha256": "949b06e85561dcf835e0a1d746317488a1b20c37488eaeb8292e4047df75947d",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "section4.waiting.list.terminal.stability"
+      ],
+      "source_item_id": "section4_waiting_list_terminal_stability"
+    },
+    "theorem1_stable_marriage_exists": {
+      "comparison_sha256": "d75a73061765d4f83e9680ebf918b17870e5b349a7a55a12b421d749f94f7fc3",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem1.stable.marriage.existence"
+      ],
+      "source_item_id": "theorem1_stable_marriage_exists"
+    },
+    "theorem2_applicant_optimality": {
+      "comparison_sha256": "3129ed78009c1e3a888b2411079a40aec5c615f0f4cb71aa4e89b98d621dfb7f",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Applicant optimality compares assignments that respect quotas and acceptability and admit no mutually beneficial change through a vacancy or replacement. [Stability reading](docs/SOURCE_CLARIFICATIONS.md#reading-used-for-theorem-2).",
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem2.applicant.optimality"
+      ],
+      "source_item_id": "theorem2_applicant_optimality"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theorem1_stable_marriage_exists"
+      ],
+      "label": "exact",
+      "result": "Theorem 1"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Applicant optimality compares assignments that respect quotas and acceptability and admit no mutually beneficial change through a vacancy or replacement. [Stability reading](docs/SOURCE_CLARIFICATIONS.md#reading-used-for-theorem-2).",
+      "component_ids": [
+        "theorem2_applicant_optimality"
+      ],
+      "label": "source_clarification",
+      "result": "Theorem 2"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "section4_waiting_list_terminal_stability"
+      ],
+      "label": "exact",
+      "result": "Section 4"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "displayed_unstable_college_assignment_definition",
+        "displayed_optimal_assignment_definition",
+        "section3_marriage_instability_definition"
+      ],
+      "label": "exact",
+      "result": "Printed definitions"
+    }
+  ],
+  "evidence_items": {
+    "displayed_optimal_assignment_definition": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "763fc17830949f99657df9a834b392d0c821273f9f3e86a861d02205274c60ad",
+      "lean_declaration": "GS62CollegeAdmissions.PaperInterface.literalApplicantOptimalCollegeAssignment_iff_source_definition",
+      "proof_endpoint_sha256": "16d64e94144f5ba33a9efa93539495b9bd7066a591761c28d756594ae8ebef8f",
+      "proof_realization_sha256": "3043bd6ac077d93d2be47d5f26fb2c77b7e339078e43b8830a557362a067706d",
+      "proof_relation": "definitionally_realizes",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "f73b770b61f4307f7e86514972dc96bf720a0f5ea2aac36eed4e89345f5278db",
+      "source_component_sha256s": {
+        "section2.college.applicant.optimal.definition": "64fc3cd20c7ed83a98fe779bd2c8087c352977b7b5024d45be53b7508895486c"
+      },
+      "target_id": "GS62CollegeAdmissions.PaperInterface.literalApplicantOptimalCollegeAssignment_iff_source_definitionSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "763fc17830949f99657df9a834b392d0c821273f9f3e86a861d02205274c60ad",
+          "kind": "whole"
+        }
+      }
+    },
+    "displayed_unstable_college_assignment_definition": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "1434e4f378e1bdf2c15512176d9fa6d6d1f489a7df22c9379ddb4e4efb2fa57c",
+      "lean_declaration": "GS62CollegeAdmissions.PaperInterface.unstableCollegeAssignment_iff_source_definition",
+      "proof_endpoint_sha256": "bdd2d32bd5c991cf0c0e99fecfa0680b18f327f9d6d0a78ccc09c3ed3dfce0db",
+      "proof_realization_sha256": "4281ee15ad60df48048d3f137015c9c5f491d04dd5ad0c9e3c71bd7527f835a3",
+      "proof_relation": "definitionally_realizes",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "5b53a3fb0c1b77b54358c8eb5350ecfdce33d328aa5b7070bd35e88038def050",
+      "source_component_sha256s": {
+        "section2.college.replacement.pair.definition": "d1ee3d690270bf633132205625387efd48403875203cd506d360978a4ce58a3a"
+      },
+      "target_id": "GS62CollegeAdmissions.PaperInterface.unstableCollegeAssignment_iff_source_definitionSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "1434e4f378e1bdf2c15512176d9fa6d6d1f489a7df22c9379ddb4e4efb2fa57c",
+          "kind": "whole"
+        }
+      }
+    },
+    "section3_marriage_instability_definition": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "76371ef64a1bf51b18568d03ec9916827974bee953b324407667bcc0b5859c56",
+      "lean_declaration": "GS62CollegeAdmissions.PaperInterface.unstableMarriage_iff_source_definition",
+      "proof_endpoint_sha256": "6f05f3d56cc8d0ea5d3161d768cb606b52d07fbbed8a2689f529f9834f80a147",
+      "proof_realization_sha256": "b1cc8a3076c286486c5abf85d9d706dde3e3862043c152dc8ecabad467625f50",
+      "proof_relation": "definitionally_realizes",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "9cfca20cb362b64684984fd140251af4f7a82728d7c5a4f31c1d5734b2a60a69",
+      "source_component_sha256s": {
+        "section3.unstable.marriage.definition": "6ca5783351cd9a3058a203619663c396e5d041d1b56d37f19b3b953ffe1ebcff"
+      },
+      "target_id": "GS62CollegeAdmissions.PaperInterface.unstableMarriage_iff_source_definitionSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "76371ef64a1bf51b18568d03ec9916827974bee953b324407667bcc0b5859c56",
+          "kind": "whole"
+        }
+      }
+    },
+    "section4_waiting_list_terminal_stability": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "3c6043d8199db567423fed4f698d9e2617a6b2f94f0338e08e80ccf46a553c13",
+      "lean_declaration": "GS62CollegeAdmissions.PaperInterface.section4_waiting_list_terminal_stability",
+      "proof_endpoint_sha256": "b4d74b32d8e1a2bf0fb4ac31043fefa8891368202b749cf9d6646047c1a6130c",
+      "proof_realization_sha256": "c2c19b2aa253c0dee31ca05b7d53a1fbd959ecd2c79120674a39d79e3e1734ae",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "34c308c199df33614abc1ba0eccec7e9ded185cfabdc06d29bd60d9cfd0128bb",
+      "source_component_sha256s": {
+        "section4.waiting.list.terminal.stability": "8b47cb611d5573c7d4c24bbba6cd0ee40c82f76090b982051b963081ae6edad4"
+      },
+      "target_id": "GS62CollegeAdmissions.PaperInterface.section4_waiting_list_terminal_stabilitySpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "3c6043d8199db567423fed4f698d9e2617a6b2f94f0338e08e80ccf46a553c13",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem1_stable_marriage_exists": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "63d3ae37bc67160ce2b375dbfbd742d46fea24d397ed20fa3925cf3ec9560638",
+      "lean_declaration": "GS62CollegeAdmissions.PaperInterface.theorem1_stable_marriage_exists",
+      "proof_endpoint_sha256": "869b22071b09a8913a289603551e38b5b6185ed26b123c8a57ed10d34b3e5c59",
+      "proof_realization_sha256": "c78db46a7884c13fe75d71cfe490a3407dd0494b21beadc3a48d74bf9c496d29",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "d1c692541ab2033d796bd6ae45a7b034894917044bd3cfa47230a5d8960d5d41",
+      "source_component_sha256s": {
+        "theorem1.stable.marriage.existence": "1955dc87928d1889e272f4f8fe7f3c6a18d6cb46866f54c3016e836d459bb549"
+      },
+      "target_id": "GS62CollegeAdmissions.PaperInterface.theorem1_stable_marriage_existsSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "63d3ae37bc67160ce2b375dbfbd742d46fea24d397ed20fa3925cf3ec9560638",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem2_applicant_optimality": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "947c91d061bb95d99a8f209a85ad12f5bc509d5642ccd56b3fa44cd9ebea49f3",
+      "lean_declaration": "GS62CollegeAdmissions.PaperInterface.theorem2_applicant_optimality",
+      "proof_endpoint_sha256": "e27c659bc31825a7b6eaec2c5c9b86981dd98d5e1f0bc2a73a9551f63fbdbe1d",
+      "proof_realization_sha256": "2772782ae94fcc610e686980ca62afdaf70e1dbfa3c8ebbfb08a2cf5565f1b68",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "075bfe559c76048a14a9b33f5bcc48bbb9d2d1a7e8d97d985292de047b577c30",
+      "source_component_sha256s": {
+        "theorem2.applicant.optimality": "7226a057f727df09f3938c20b2fbacce2a1c48ee4be5128c75f12bac7c254aad"
+      },
+      "target_id": "GS62CollegeAdmissions.PaperInterface.theorem2_applicant_optimalitySpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "947c91d061bb95d99a8f209a85ad12f5bc509d5642ccd56b3fa44cd9ebea49f3",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "GS62CollegeAdmissions",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "b38dc0bd908653dcacf55e507f4166f7bb8d8ecccc811662667cf8cdea004393",
+  "report_rows": [
+    {
+      "component_ids": [
+        "theorem1_stable_marriage_exists"
+      ],
+      "result": "Theorem 1"
+    },
+    {
+      "component_ids": [
+        "theorem2_applicant_optimality"
+      ],
+      "result": "Theorem 2"
+    },
+    {
+      "component_ids": [
+        "section4_waiting_list_terminal_stability"
+      ],
+      "result": "Section 4"
+    },
+    {
+      "component_ids": [
+        "displayed_unstable_college_assignment_definition",
+        "displayed_optimal_assignment_definition",
+        "section3_marriage_instability_definition"
+      ],
+      "result": "Printed definitions"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {}
+}

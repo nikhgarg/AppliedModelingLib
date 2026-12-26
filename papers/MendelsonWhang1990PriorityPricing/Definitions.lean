@@ -91,7 +91,7 @@ is nonnegative, and the total offered work is strictly below the unit service
 capacity.  The strict load condition is needed for the Appendix (A-1)
 stationary waiting-time expression used in the objective. -/
 def stablePriorityFlowDomain
-    {n : ℕ} (meanService : Fin n → ℝ) : Set (Fin n → ℝ) :=
+    {Class : Type*} [Fintype Class] (meanService : Class → ℝ) : Set (Class → ℝ) :=
   { flow | (∀ j, 0 < meanService j) ∧
       (∀ j, 0 ≤ flow j) ∧ ∑ j, flow j * meanService j < 1 }
 

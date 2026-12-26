@@ -17,7 +17,7 @@
       "publication_year": 1962,
       "source_url": "https://www.jstor.org/stable/2312726",
       "human_review": "0/6",
-      "public_documentation": "scope_only",
+      "public_documentation": "report",
       "paper_info": "College Admissions and the Stability of Marriage by D. Gale and L. S. Shapley; American Mathematical Monthly, 1962.",
       "status": "Formalized",
       "human_translation": "0/6 reviewed",
@@ -28,10 +28,12 @@
       "main_note_citation": null,
       "main_note_review": null,
       "paper_folder": "papers/GS62CollegeAdmissions",
-      "review_entrypoint": "papers/GS62CollegeAdmissions/README.md",
+      "review_entrypoint": "papers/GS62CollegeAdmissions/FINAL_VALIDATION_REPORT.md",
       "artifacts": {
         "paper_interface": "papers/GS62CollegeAdmissions/PaperInterface.lean",
-        "readme": "papers/GS62CollegeAdmissions/README.md"
+        "readme": "papers/GS62CollegeAdmissions/README.md",
+        "report": "papers/GS62CollegeAdmissions/FINAL_VALIDATION_REPORT.md",
+        "result_classification": "papers/GS62CollegeAdmissions/audit/result_classification.json"
       }
     },
     {
@@ -42,7 +44,7 @@
       "publication_year": 1969,
       "source_url": "https://www.jstor.org/stable/1909200",
       "human_review": "0/6",
-      "public_documentation": "scope_only",
+      "public_documentation": "report",
       "paper_info": "The Regulation of Queue Size by Levying Tolls by P. Naor; Econometrica 37(1), 1969.",
       "status": "Formalized",
       "human_translation": "0/6 reviewed",
@@ -53,10 +55,12 @@
       "main_note_citation": null,
       "main_note_review": null,
       "paper_folder": "papers/Naor1969QueueTolls",
-      "review_entrypoint": "papers/Naor1969QueueTolls/README.md",
+      "review_entrypoint": "papers/Naor1969QueueTolls/FINAL_VALIDATION_REPORT.md",
       "artifacts": {
         "paper_interface": "papers/Naor1969QueueTolls/PaperInterface.lean",
-        "readme": "papers/Naor1969QueueTolls/README.md"
+        "readme": "papers/Naor1969QueueTolls/README.md",
+        "report": "papers/Naor1969QueueTolls/FINAL_VALIDATION_REPORT.md",
+        "result_classification": "papers/Naor1969QueueTolls/audit/result_classification.json"
       }
     },
     {
@@ -67,7 +71,7 @@
       "publication_year": 1982,
       "source_url": "https://pubsonline.informs.org/doi/epdf/10.1287/moor.7.4.617",
       "human_review": "0/10",
-      "public_documentation": "scope_only",
+      "public_documentation": "report",
       "paper_info": "The Economics of Matching: Stability and Incentives by Alvin E. Roth; Mathematics of Operations Research, 1982.",
       "status": "Formalized",
       "human_translation": "0/10 reviewed",
@@ -78,10 +82,12 @@
       "main_note_citation": null,
       "main_note_review": null,
       "paper_folder": "papers/Roth82StableMatching",
-      "review_entrypoint": "papers/Roth82StableMatching/README.md",
+      "review_entrypoint": "papers/Roth82StableMatching/FINAL_VALIDATION_REPORT.md",
       "artifacts": {
         "paper_interface": "papers/Roth82StableMatching/PaperInterface.lean",
-        "readme": "papers/Roth82StableMatching/README.md"
+        "readme": "papers/Roth82StableMatching/README.md",
+        "report": "papers/Roth82StableMatching/FINAL_VALIDATION_REPORT.md",
+        "result_classification": "papers/Roth82StableMatching/audit/result_classification.json"
       }
     },
     {
@@ -92,21 +98,23 @@
       "publication_year": 1990,
       "source_url": "https://pubsonline.informs.org/doi/10.1287/opre.38.5.870",
       "human_review": "0/5",
-      "public_documentation": "scope_only",
+      "public_documentation": "report",
       "paper_info": "Optimal Incentive-Compatible Priority Pricing for the M/M/1 Queue by Haim Mendelson and Seungjin Whang; Operations Research 38(5), 1990.",
       "status": "Formalized",
       "human_translation": "0/5 reviewed",
       "llm_as_judge_translation": "—",
       "llm_as_judge_paper_coverage": "—",
-      "lean_loc": 3492,
+      "lean_loc": 4149,
       "main_note": "Theorems 1–4 and Equation (A-1).",
       "main_note_citation": null,
       "main_note_review": null,
       "paper_folder": "papers/MendelsonWhang1990PriorityPricing",
-      "review_entrypoint": "papers/MendelsonWhang1990PriorityPricing/README.md",
+      "review_entrypoint": "papers/MendelsonWhang1990PriorityPricing/FINAL_VALIDATION_REPORT.md",
       "artifacts": {
         "paper_interface": "papers/MendelsonWhang1990PriorityPricing/PaperInterface.lean",
-        "readme": "papers/MendelsonWhang1990PriorityPricing/README.md"
+        "readme": "papers/MendelsonWhang1990PriorityPricing/README.md",
+        "report": "papers/MendelsonWhang1990PriorityPricing/FINAL_VALIDATION_REPORT.md",
+        "result_classification": "papers/MendelsonWhang1990PriorityPricing/audit/result_classification.json"
       }
     },
     {
@@ -117,7 +125,7 @@
       "publication_year": 1997,
       "source_url": "https://doi.org/10.1006/jcss.1997.1504",
       "human_review": "0/14",
-      "public_documentation": "scope_only",
+      "public_documentation": "report",
       "paper_info": "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting by Yoav Freund and Robert E. Schapire; Journal of Computer and System Sciences 55(1):119–139, 1997.",
       "status": "Formalized",
       "human_translation": "0/14 reviewed",
@@ -128,10 +136,12 @@
       "main_note_citation": null,
       "main_note_review": null,
       "paper_folder": "papers/FreundSchapire1997Hedge",
-      "review_entrypoint": "papers/FreundSchapire1997Hedge/README.md",
+      "review_entrypoint": "papers/FreundSchapire1997Hedge/FINAL_VALIDATION_REPORT.md",
       "artifacts": {
         "paper_interface": "papers/FreundSchapire1997Hedge/PaperInterface.lean",
-        "readme": "papers/FreundSchapire1997Hedge/README.md"
+        "readme": "papers/FreundSchapire1997Hedge/README.md",
+        "report": "papers/FreundSchapire1997Hedge/FINAL_VALIDATION_REPORT.md",
+        "result_classification": "papers/FreundSchapire1997Hedge/audit/result_classification.json"
       }
     },
     {
@@ -373,7 +383,7 @@
       "publication_year": 2020,
       "source_url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/cdaa9b682e10c291d3bbadca4c96f5de-Abstract.html",
       "human_review": "0/10",
-      "public_documentation": "scope_only",
+      "public_documentation": "report",
       "paper_info": "Axioms for Learning from Pairwise Comparisons by Ritesh Noothigattu, Dominik Peters, and Ariel D. Procaccia; NeurIPS, 2020.",
       "status": "Formalized",
       "human_translation": "0/10 reviewed",
@@ -384,10 +394,12 @@
       "main_note_citation": null,
       "main_note_review": null,
       "paper_folder": "papers/NoothigattuEtAl2020PairwiseComparisons",
-      "review_entrypoint": "papers/NoothigattuEtAl2020PairwiseComparisons/README.md",
+      "review_entrypoint": "papers/NoothigattuEtAl2020PairwiseComparisons/FINAL_VALIDATION_REPORT.md",
       "artifacts": {
         "paper_interface": "papers/NoothigattuEtAl2020PairwiseComparisons/PaperInterface.lean",
-        "readme": "papers/NoothigattuEtAl2020PairwiseComparisons/README.md"
+        "readme": "papers/NoothigattuEtAl2020PairwiseComparisons/README.md",
+        "report": "papers/NoothigattuEtAl2020PairwiseComparisons/FINAL_VALIDATION_REPORT.md",
+        "result_classification": "papers/NoothigattuEtAl2020PairwiseComparisons/audit/result_classification.json"
       }
     },
     {

@@ -1,4 +1,4 @@
-"""Check the regular-file projection used for results-only paper releases."""
+"""Check the regular-file projection used for numbered result lists and reviewed reports."""
 from __future__ import annotations
 
 import hashlib
@@ -6,8 +6,15 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import sys
 from typing import Callable
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+REPORT = "FINAL_VALIDATION_REPORT.md"
+COMPARISON = "audit/result_classification.json"
+SCOPE_MODES = ("scope_only", "report")
 POLICY = "config/public_documentation.json"
 SUPPORT = "config/public_support_dependencies.json"
 FIELDS = {
@@ -19,7 +26,7 @@ FIELDS = {
 
 def mode(policy: dict, paper: str) -> str:
     value = policy.get(paper, "scope_only")
-    if value not in ("full", "scope_only"):
+    if value not in ("full", *SCOPE_MODES):
         raise ValueError(f"{paper}: invalid public_documentation")
     return value
 
@@ -40,10 +47,11 @@ def validate_results(text: object) -> str:
 
 
 def render_readme(row: dict) -> str:
+    report = f" · [Report]({REPORT})" if row.get("public_documentation") == "report" else ""
     return (
         f"# {row['title']}\n\n{row['authors']} ({row['publication']}).\n\n"
         f"{row['results']}\n\n[Paper]({row['source_url']}) · "
-        f"[Lean statements](PaperInterface.lean)\n\n"
+        f"[Lean statements](PaperInterface.lean){report}\n\n"
         f"Build with `lake build {row['id']}`.\n"
     )
 
@@ -56,30 +64,87 @@ def lean_digest(paths: set[str], read: Callable[[str], bytes]) -> str:
     return digest.hexdigest()
 
 
-def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes]) -> dict:
+def validate_report(paper: str, pins: dict, read: Callable[[str], bytes]) -> set[str]:
+    """Check the private-release-pinned files without a proof build or third-party imports."""
+    from scripts.classification_rules import _object_from_bytes
+    from scripts.final_validation_report_sections import final_report_section_errors, section_four_result_table
+    from scripts.result_classification import BEGIN, END, markdown_table
+
+    if not isinstance(pins, dict) or not {REPORT, COMPARISON} <= pins.keys():
+        raise ValueError(f"{paper}: missing reviewed report or comparison")
+    prefix = f"papers/{paper}/"
+    for name, digest in pins.items():
+        if name not in (REPORT, COMPARISON) and not re.fullmatch(r"docs/SOURCE_[A-Z0-9_]+\.md", name):
+            raise ValueError(f"{paper}: invalid report artifact {name}")
+        if hashlib.sha256(read(prefix + name)).hexdigest() != digest:
+            raise ValueError(f"{paper}: changed report artifact {name}")
+    record = _object_from_bytes(read(prefix + COMPARISON), Path(prefix + COMPARISON))
+    if (not isinstance(record, dict) or record.get("paper") != paper
+            or record.get("projection") != "public_result_classification_v2"
+            or record.get("state") != "accepted" or not record.get("display_rows")):
+        raise ValueError(f"{paper}: expected an accepted public comparison")
+    report = read(prefix + REPORT).decode()
+    try:
+        table = markdown_table(record["display_rows"])
+    except (TypeError, KeyError, AttributeError) as exc:
+        raise ValueError(f"{paper}: invalid display rows") from exc
+    if (report.count(BEGIN) != 1 or report.count(END) != 1
+            or f"{BEGIN}\n{table}\n{END}" not in report):
+        raise ValueError(f"{paper}: report table differs from the accepted comparison")
+    rows, errors = section_four_result_table(report)
+    if (final_report_section_errors(report) or errors
+            or [(r.result, r.comparison) for r in rows] !=
+               [(r["result"], r["comparison"]) for r in record["display_rows"]]):
+        raise ValueError(f"{paper}: visible Section 4 differs from the comparison")
+    components = record.get("components", {})
+    evidence = record.get("evidence_items", {})
+    try:
+        ids = [cid for row in record["display_rows"] for cid in row["component_ids"]]
+        if (not ids or len(ids) != len(set(ids)) or set(ids) != set(components)
+                or {c["source_item_id"] for c in components.values()} != set(evidence)):
+            raise ValueError(f"{paper}: incomplete or repeated comparison links")
+        for item in evidence.values():
+            for key in ("source_bundle_sha256", "target_id", "lean_declaration",
+                        "proof_relation", "proof_status", "proof_endpoint_sha256"):
+                if not isinstance(item.get(key), str) or not item[key].strip():
+                    raise ValueError(f"{paper}: missing evidence key {key}")
+    except (KeyError, AttributeError, TypeError) as exc:
+        raise ValueError(f"{paper}: malformed comparison links") from exc
+    return {prefix + name for name in pins}
+
+
+def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
+                    selected: str = "scope_only") -> dict:
     prefix = f"papers/{paper}/"
     root = f"papers/{paper}.lean"
     members = {p for p in paths if p.startswith(prefix) or p == root}
     allowed = {prefix + suffix for suffix in (
         "scope.json", "README.md", "docs/citation.bib", "docs/citation_source.txt",
     )}
+    required = {prefix + "scope.json", prefix + "README.md", prefix + "PaperInterface.lean", root}
+    if not required <= members:
+        raise ValueError(f"{paper}: missing {sorted(required - members)}")
+    from scripts.classification_rules import _object_from_bytes
+    row = _object_from_bytes(read(prefix + "scope.json"), Path(prefix + "scope.json"))
+    fields = FIELDS | ({"report_files"} if selected == "report" else set())
+    if (not isinstance(row, dict) or set(row) != fields or row["id"] != paper
+            or not re.fullmatch(r"[A-Za-z0-9]+", paper)
+            or type(row["schema"]) is not int or row["schema"] != 1
+            or row["repository_visibility"] != "public"
+            or row["public_documentation"] != selected
+            or row["status"] not in ("formalized", "partially formalized")
+            or type(row["publication_year"]) is not int):
+        raise ValueError(f"{paper}: invalid scope record")
+    if selected == "report":
+        pins = row["report_files"]
+        if not isinstance(pins, dict) or any(prefix + name not in members for name in pins):
+            raise ValueError(f"{paper}: missing report files")
+        allowed.update(validate_report(paper, pins, read))
     for name in sorted(members - allowed):
         if not name.endswith(".lean"):
             raise ValueError(f"{paper}: unexpected scope-only file {name}")
     for name in members & allowed:
         read(name)  # Reject symlinks even in citation metadata.
-    required = {prefix + "scope.json", prefix + "README.md", prefix + "PaperInterface.lean", root}
-    if not required <= members:
-        raise ValueError(f"{paper}: missing {sorted(required - members)}")
-    row = json.loads(read(prefix + "scope.json"))
-    if (not isinstance(row, dict) or set(row) != FIELDS or row["id"] != paper
-            or not re.fullmatch(r"[A-Za-z0-9]+", paper)
-            or type(row["schema"]) is not int or row["schema"] != 1
-            or row["repository_visibility"] != "public"
-            or row["public_documentation"] != "scope_only"
-            or row["status"] not in ("formalized", "partially formalized")
-            or type(row["publication_year"]) is not int):
-        raise ValueError(f"{paper}: invalid scope record")
     for key in FIELDS - {"schema", "publication_year"}:
         value = row[key]
         if not isinstance(value, str) or not value.strip() or not value.isprintable():
@@ -120,7 +185,8 @@ def support_sources(paths: set[str], read: Callable[[str], bytes]) -> dict:
 
 
 def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tree=False) -> dict:
-    policy = json.loads(read(POLICY)) if POLICY in paths else {}
+    from scripts.classification_rules import _object_from_bytes
+    policy = _object_from_bytes(read(POLICY), Path(POLICY)) if POLICY in paths else {}
     if not isinstance(policy, dict):
         raise ValueError("Expected a paper-to-documentation-mode mapping")
     support_sources(paths, read)
@@ -134,9 +200,9 @@ def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tr
             continue
         selected = mode(policy, paper)
         if path.name == "scope.json":
-            if selected != "scope_only":
+            if selected not in SCOPE_MODES:
                 raise ValueError(f"{paper}: inconsistent scope-only documentation policy")
-            scopes[paper] = validate_folder(paper, paths, read)
+            scopes[paper] = validate_folder(paper, paths, read, selected)
         else:
             payload = json.loads(read(name))
             if not public_tree and payload.get("repository_visibility") != "public":
@@ -145,7 +211,8 @@ def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tr
                 raise ValueError(f"{paper}: missing public visibility")
             if path.name == "status.json" and selected != "full":
                 raise ValueError(f"{paper}: detailed reports require explicit full documentation")
-            if path.name == "external.json" and selected != payload.get("public_documentation", "scope_only"):
+            if path.name == "external.json" and (selected == "report" or
+                    selected != payload.get("public_documentation", "scope_only")):
                 raise ValueError(f"{paper}: inconsistent external documentation policy")
     for name in paths:
         path = PurePosixPath(name)
@@ -156,8 +223,8 @@ def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tr
             if path.suffix != ".lean":
                 raise ValueError(f"Unregistered paper document {name}")
     for paper in policy:
-        if mode(policy, paper) == "scope_only" and paper not in scopes:
-            if f"papers/{paper}/external.json" not in paths:
+        if mode(policy, paper) in SCOPE_MODES and paper not in scopes:
+            if policy[paper] == "report" or f"papers/{paper}/external.json" not in paths:
                 raise ValueError(f"{paper}: missing scope record")
     return scopes
 
@@ -179,4 +246,4 @@ if __name__ == "__main__":
     if POLICY not in files:
         raise ValueError("Public documentation policy is missing")
     scopes = check_checkout(root, files, public_tree=True)
-    print(f"Checked {len(scopes)} results-only formalizations.")
+    print(f"Checked {len(scopes)} paper scopes.")

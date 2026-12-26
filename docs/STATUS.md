@@ -14,7 +14,9 @@ Lean verification is the mechanism, not a distinct paper-status category.
 in the source paper. The Lean statements give the precise mathematical claims.
 
 New papers default to `scope_only`. List result numbers, mark partial results,
-and link to the Lean statements and repository. Use `full` only for papers
+and link to the Lean statements and repository. Use `report` for an approved
+report, its structured comparison and linked source notes. Pin those files
+in `scope.json`. Use `full` only for papers
 approved for detailed publication. The documentation choice is independent
 of the result, its severity, the review count and the location of the proofs.
 See [the release checklist](PUBLIC_RELEASE_CHECKLIST.md).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for the single human-facing validation-report template."""
+"""Regression tests for the full and compact validation-report templates."""
 
 from __future__ import annotations
 
@@ -19,8 +19,12 @@ for import_root in (ROOT, ROOT / "scripts"):
 
 import audit_repository  # noqa: E402
 import new_paper  # noqa: E402
+from scripts import public_release_documentation as documentation  # noqa: E402
+from scripts.final_validation_report_sections import final_report_section_errors  # noqa: E402
 from scripts import refresh_validation_report_audit_summaries as report_refresh  # noqa: E402
 
+
+COMPACT_FRONT_SECTIONS = ["Summary", "Status", "Source and scope", "Checked results"]
 
 EXPECTED_FRONT_SECTIONS = [
     "Human Verdict",
@@ -68,17 +72,24 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
         )
         self.assertEqual(findings, [])
 
-    def test_every_report_starts_with_the_shared_human_facing_surface(self) -> None:
+    def test_every_report_uses_the_front_sections_for_its_format(self) -> None:
+        policy = json.loads((ROOT / documentation.POLICY).read_text(encoding="utf-8"))
         for report in sorted((ROOT / "papers").glob("*/FINAL_VALIDATION_REPORT.md")):
             with self.subTest(report=report.parent.name):
                 text = report.read_text(encoding="utf-8")
+                expected = EXPECTED_FRONT_SECTIONS[:4]
+                scope_path = report.parent / "scope.json"
+                if scope_path.exists():
+                    scope = json.loads(scope_path.read_text(encoding="utf-8"))
+                    self.assertEqual(policy.get(report.parent.name), "report")
+                    self.assertEqual(scope["public_documentation"], "report")
+                    self.assertIn(report.name, scope["report_files"])
+                    self.assertEqual(final_report_section_errors(text), ())
+                    expected = COMPACT_FRONT_SECTIONS
                 headings = re.findall(r"(?m)^## (\d+)\. (.+)$", text)
                 self.assertEqual(
                     headings[:4],
-                    [
-                        (str(index), section)
-                        for index, section in enumerate(EXPECTED_FRONT_SECTIONS[:4], start=1)
-                    ],
+                    [(str(index), section) for index, section in enumerate(expected, start=1)],
                 )
 
     def test_generated_report_blocks_do_not_expose_machine_enum_labels(self) -> None:

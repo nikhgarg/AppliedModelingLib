@@ -95,11 +95,40 @@ class ResultListTests(unittest.TestCase):
             self.files[prefix + "README.md"] = docs.render_readme(row).encode()
             self.files[prefix + "scope.json"] = json.dumps(row).encode()
 
+        from unittest.mock import patch
+        from scripts.classification_rules import digest
+        comparison["public_content_sha256"] = digest(comparison)
+        self.files[prefix + docs.COMPARISON] = json.dumps(comparison).encode()
         pin_files()
+        scope = self.files[prefix + "scope.json"]
+        approved = {"Example": dict(scope=hashlib.sha256(scope).hexdigest(),
+                                     files=digest(json.loads(scope)["report_files"]),
+                                     content=comparison["public_content_sha256"])}
+        trust = patch.object(docs.review, "reviewed_reports", return_value=approved)
+        trust.start()
+        self.addCleanup(trust.stop)
         with self.assertRaises(ValueError):
             self.check()
         self.files[docs.POLICY] = b'{"Example":"report"}'
         self.assertEqual(self.check()["Example"]["public_documentation"], "report")
+        # Even a matching report table, new file pins and a fresh inner
+        # digest cannot confer a review of a different proof endpoint.
+        import copy
+        swapped = copy.deepcopy(comparison)
+        swapped["evidence_items"]["item"]["proof_endpoint_sha256"] = "c" * 64
+        swapped.pop("public_content_sha256")
+        swapped["public_content_sha256"] = digest(swapped)
+        self.files[prefix + docs.COMPARISON] = json.dumps(swapped).encode()
+        pin_files()
+        with self.assertRaisesRegex(ValueError, "independently reviewed content"):
+            self.check()
+        self.files[prefix + docs.COMPARISON] = json.dumps(comparison).encode()
+        self.files[prefix + memo] = b"Replacement"
+        pin_files()
+        with self.assertRaisesRegex(ValueError, "independently reviewed report"):
+            self.check()
+        self.files[prefix + memo] = b"Example"
+        pin_files()
         for file in (docs.REPORT, docs.COMPARISON, memo):
             self.files[prefix + file] += b" "
             with self.assertRaises(ValueError):

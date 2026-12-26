@@ -5298,13 +5298,26 @@ def _public_projection_validated(payload):
         "annotations": {sid: {k: a[k] for k in ("parent_components", "summary", "report_home", "memo")}
             for sid, a in payload["annotations"].items()}}
     result["public_content_sha256"] = rc.digest(result)
-    errors = public_record_errors(result)
+    errors = _public_record_structure_errors(result)
     if errors:
         raise rc.ClassificationError("; ".join(errors))
     return result
 
 
 def public_record_errors(payload):
+    """Validate the projection and its binding when it has been released."""
+    errors = _public_record_structure_errors(payload)
+    if errors:
+        return errors
+    from scripts.public_release_review import check_content
+    try:
+        check_content(payload, required=False)
+    except (OSError, ValueError) as exc:
+        return (str(exc),)
+    return ()
+
+
+def _public_record_structure_errors(payload):
     try:
         private_errors = private_reference_errors(payload)
         if private_errors: return private_errors

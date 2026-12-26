@@ -12,6 +12,8 @@ from typing import Callable
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from scripts import public_release_review as review
+
 REPORT = "FINAL_VALIDATION_REPORT.md"
 COMPARISON = "audit/result_classification.json"
 SCOPE_MODES = ("scope_only", "report")
@@ -110,6 +112,8 @@ def validate_report(paper: str, pins: dict, read: Callable[[str], bytes]) -> set
                     raise ValueError(f"{paper}: missing evidence key {key}")
     except (KeyError, AttributeError, TypeError) as exc:
         raise ValueError(f"{paper}: malformed comparison links") from exc
+    review.check_content(record, required=True)
+    review.check_files(paper, pins)
     return {prefix + name for name in pins}
 
 
@@ -125,7 +129,8 @@ def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
     if not required <= members:
         raise ValueError(f"{paper}: missing {sorted(required - members)}")
     from scripts.classification_rules import _object_from_bytes
-    row = _object_from_bytes(read(prefix + "scope.json"), Path(prefix + "scope.json"))
+    raw_scope = read(prefix + "scope.json")
+    row = _object_from_bytes(raw_scope, Path(prefix + "scope.json"))
     fields = FIELDS | ({"report_files"} if selected == "report" else set())
     if (not isinstance(row, dict) or set(row) != fields or row["id"] != paper
             or not re.fullmatch(r"[A-Za-z0-9]+", paper)
@@ -140,6 +145,7 @@ def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
         if not isinstance(pins, dict) or any(prefix + name not in members for name in pins):
             raise ValueError(f"{paper}: missing report files")
         allowed.update(validate_report(paper, pins, read))
+        review.check_scope(paper, raw_scope)
     for name in sorted(members - allowed):
         if not name.endswith(".lean"):
             raise ValueError(f"{paper}: unexpected scope-only file {name}")
@@ -226,6 +232,10 @@ def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tr
         if mode(policy, paper) in SCOPE_MODES and paper not in scopes:
             if policy[paper] == "report" or f"papers/{paper}/external.json" not in paths:
                 raise ValueError(f"{paper}: missing scope record")
+    if public_tree and review.BINDINGS in paths:
+        review.check_selection(scopes)
+        if read(review.BINDINGS) != Path(review.__file__).with_suffix(".json").read_bytes():
+            raise ValueError("The candidate cannot replace the trusted report registry")
     return scopes
 
 
@@ -239,11 +249,14 @@ def check_checkout(repo: Path, paths: set[str], *, public_tree=False) -> dict:
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1]
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+    root = parser.parse_args().repo.resolve()
     files = set(subprocess.check_output(
         ["git", "ls-files", "-z"], cwd=root, text=True
     ).split("\0")) - {""}
-    if POLICY not in files:
-        raise ValueError("Public documentation policy is missing")
+    if POLICY not in files or review.BINDINGS not in files:
+        raise ValueError("Public documentation policy or review registry is missing")
     scopes = check_checkout(root, files, public_tree=True)
     print(f"Checked {len(scopes)} paper scopes.")

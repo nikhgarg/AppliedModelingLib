@@ -1146,6 +1146,16 @@
         "scripts.tests.test_public_release_documentation verifies selection, hash pins, report table equality, visibility and file boundaries",
         "Reviewed scope rendering in both aggregate and site generators"
       ]
+    },
+    {
+      "engine_tree_sha256": "eabfa0e974080ff9dc2e7ff959c79a330818cc896ae49430bcadcfee41a2c088",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Combine the four ordinary paper checks when one current graph owns them. Preserve legacy audits, reject changed inputs, apply the correct paper and source selection, and check public comparisons against trusted release digests.",
+      "sequence": 100,
+      "verification": [
+        "Passed CI dispatch, mutation, failure, source policy, workflow and single-paper regressions. The checked-in release data and all Lean sources are unchanged.",
+        "All six reviewed reports passed. Repinned target swaps failed in both the document validator and the public comparison validator for each of the six."
+      ]
     }
   ],
   "schema": 2

@@ -112,7 +112,11 @@ jobs:
           python3 scripts/check_formalization_engine_revision.py --tree HEAD "${args[@]}"
       - name: Check public paper documentation
         if: github.event.repository.private != true
-        run: python3 scripts/public_release_documentation.py
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            python3 -I "$TRUSTED_CI_ROOT/scripts/public_release_documentation.py" --repo "$GITHUB_WORKSPACE"
+          fi
+          python3 -I scripts/public_release_documentation.py
       - name: Check aggregate projection after main push
         if: github.event_name == 'push'
         run: |
@@ -266,39 +270,21 @@ jobs:
       - name: Test semantic provenance audits
         if: steps.change-scope.outputs.mode == 'integration'
         run: python3 scripts/run_isolated_audit_tests.py
-      - name: Audit conclusion-bearing theorem inputs
+      - name: Audit paper evidence, conclusions, statements and coverage
         if: steps.change-scope.outputs.mode == 'integration'
         run: |
           SOURCE_FLAG=()
           if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--allow-missing-source-bytes); fi
-          python3 scripts/audit_conclusion_provenance.py --jobs 1 "${SOURCE_FLAG[@]}"
+          python3 scripts/audit_paper_evidence.py "${SOURCE_FLAG[@]}"
       - name: Check paper status aggregate
         if: >-
           github.event_name == 'workflow_dispatch' ||
           (github.event_name == 'pull_request' &&
           steps.change-scope.outputs.mode == 'integration')
         run: python3 scripts/sync_paper_status.py --check
-      - name: Audit source-evidence integrity
-        if: steps.change-scope.outputs.mode == 'integration'
-        run: |
-          SOURCE_FLAG=()
-          if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--allow-missing-source-bytes); fi
-          python3 scripts/audit_evidence_integrity.py "${SOURCE_FLAG[@]}"
       - name: Audit reusable library provenance
         if: steps.change-scope.outputs.mode == 'integration'
         run: python3 scripts/audit_repository.py --library-only --library-premise-audit --info-limit 0
-      - name: Audit statement translations
-        if: steps.change-scope.outputs.mode == 'integration'
-        run: |
-          SOURCE_FLAG=()
-          if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--allow-missing-source-bytes); fi
-          python3 scripts/audit_statement_coverage.py --kind statement "${SOURCE_FLAG[@]}"
-      - name: Audit paper coverage
-        if: steps.change-scope.outputs.mode == 'integration'
-        run: |
-          SOURCE_FLAG=()
-          if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--allow-missing-source-bytes); fi
-          python3 scripts/audit_statement_coverage.py --kind coverage "${SOURCE_FLAG[@]}"
       - name: Full repository closeout audit
         if: >-
           github.event_name == 'workflow_dispatch' ||

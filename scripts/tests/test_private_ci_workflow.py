@@ -115,15 +115,18 @@ class PrivateCIWorkflowTests(unittest.TestCase):
         ):
             self.assertNotIn(forbidden, body)
 
+    def test_public_pr_checks_the_independent_report_registry_from_the_base(self):
+        body = self.step("Check public paper documentation")
+        self.assertIn('"$TRUSTED_CI_ROOT/scripts/public_release_documentation.py"', body)
+        self.assertIn('--repo "$GITHUB_WORKSPACE"', body)
+        self.assertIn('python3 -I scripts/public_release_documentation.py', body)
+
     def test_every_broad_step_requires_integration_even_on_main_pushes(self) -> None:
         broad_steps = (
             "Build Lean targets",
             "Test semantic provenance audits",
-            "Audit conclusion-bearing theorem inputs",
-            "Audit source-evidence integrity",
+            "Audit paper evidence, conclusions, statements and coverage",
             "Audit reusable library provenance",
-            "Audit statement translations",
-            "Audit paper coverage",
         )
         for name in broad_steps:
             with self.subTest(name=name):
@@ -144,11 +147,8 @@ class PrivateCIWorkflowTests(unittest.TestCase):
         for name in (
             "Build Lean targets",
             "Test semantic provenance audits",
-            "Audit conclusion-bearing theorem inputs",
-            "Audit source-evidence integrity",
+            "Audit paper evidence, conclusions, statements and coverage",
             "Audit reusable library provenance",
-            "Audit statement translations",
-            "Audit paper coverage",
             "Full repository closeout audit",
         ):
             with self.subTest(name=name):

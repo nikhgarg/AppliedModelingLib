@@ -13094,6 +13094,7 @@ def _run_evidence_integrity(
     context: EvidenceRunContext | None = None,
     finalize_context: bool,
     require_current_final_closure_receipt: bool,
+    graph_papers: set[str] | None = None,
 ) -> list[Finding]:
     folders = paper_dirs(paper_filter, public_complete=public_complete)
     if context is not None and (
@@ -13150,6 +13151,8 @@ def _run_evidence_integrity(
                 require_source_bytes=require_source_bytes,
             )
             if graph_native_findings is not None:
+                if graph_papers is not None:
+                    graph_papers.add(folder.name)
                 findings.extend(graph_native_findings)
                 continue
         selected_context = context or build_evidence_run_context(
@@ -13251,6 +13254,21 @@ def run(
         finalize_context=True,
         require_current_final_closure_receipt=True,
     )
+
+
+def run_paper_ci(paper: str, *, require_source_bytes: bool) -> tuple[list[Finding], bool]:
+    """Return this call’s findings and whether it validated a selected graph.
+
+    Selection includes failed validations. The Boolean is never an approval
+    and is never an input to the validator.
+    """
+    graph_papers: set[str] = set()
+    findings = _run_evidence_integrity(
+        paper, False, require_source_bytes=require_source_bytes,
+        finalize_context=True, require_current_final_closure_receipt=True,
+        graph_papers=graph_papers,
+    )
+    return findings, paper in graph_papers
 
 
 def run_for_consolidated_closeout_transaction(

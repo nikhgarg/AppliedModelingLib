@@ -3,7 +3,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from scripts.ci_change_scope import plan, prune_build_cache, require_clean_head, successful_main_base
+from unittest.mock import patch
+from scripts.ci_change_scope import run_checks, plan, prune_build_cache, require_clean_head, successful_main_base
 
 
 class ScopeTests(unittest.TestCase):
@@ -98,6 +99,38 @@ class ScopeTests(unittest.TestCase):
         self.write('papers/AAA24Paper/Untracked.lean', '-- Hidden input')
         with self.assertRaisesRegex(ValueError, 'Untracked Lean'):
             require_clean_head(self.root, head)
+
+    def test_dependents_with_scope_only_must_stay_broad(self):
+        (self.root / 'papers/CCC24Paper/status.json').unlink()
+        self.write('papers/CCC24Paper/scope.json', '{}')
+        self.commit()
+        self.git('tag', 'mixed')
+        self.write('papers/AAA24Paper/Main.lean', '-- Different proof')
+        self.commit()
+        self.assertEqual(plan(self.root, 'mixed')['mode'], 'integration')
+        self.git('tag', 'before-list')
+        self.write('papers/CCC24Paper/README.md', '# Results')
+        self.commit()
+        self.assertEqual(plan(self.root, 'before-list')['mode'], 'integration')
+
+    def test_empty_selection_cannot_pass(self):
+        with self.assertRaisesRegex(ValueError, 'empty paper selection'):
+            run_checks(self.root, {'mode': 'papers', 'papers': []}, public=True)
+
+    def test_scoped_audits_preserve_source_policy_and_graph_dispatch(self):
+        selection = dict(mode='papers', papers=['AAA24Paper'], head='reviewed')
+        for public in (False, True):
+            with self.subTest(public=public), patch('scripts.ci_change_scope.require_clean_head') as check, \
+                    patch('scripts.ci_change_scope.subprocess.run') as command:
+                run_checks(self.root, selection, public=public)
+                self.assertEqual(check.call_count, 4)
+                calls = [c.args[0] for c in command.call_args_list]
+                self.assertEqual([Path(cmd[1]).stem for cmd in calls], [
+                    'audit_paper_evidence', 'audit_repository'])
+                for call, cmd in zip(command.call_args_list, calls):
+                    self.assertEqual('--allow-missing-source-bytes' in cmd, public)
+                    self.assertEqual(cmd[cmd.index('--paper')+1], 'AAA24Paper')
+                    self.assertTrue(call.kwargs['check'])
 
     def test_website_only_skips_lean(self):
         self.write('site/index.html', '<h1>Project</h1>')

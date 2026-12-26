@@ -123,6 +123,20 @@ class OrdinaryGraphAuditTests(unittest.TestCase):
         self.assertTrue(any("tuple/prod" in f.message for f in audit.check_post_paper_audit_interfaces(True)))
         self.assertFalse(any("tuple/prod" in f.message for f in audit.check_post_paper_audit_interfaces(True, graph_native_papers={self.folder.name})))
 
+    def test_scoped_graph_run_cannot_apply_legacy_check_to_unselected_interfaces(self):
+        self.status()
+        (self.folder / "PaperInterface.lean").write_text(
+            "def exampleSpec : (Nat → Prop) × (Nat → Prop) := (fun _ => True, fun _ => True)\n"
+        )
+        self.folder.with_suffix(".lean").write_text("import AB24Example.PaperInterface\n")
+        for selected, expected in ((None, True), (self.folder.name, True), ("CD24Other", False)):
+            checks = {check.name: check for check in ordinary_repository_checks(
+                audit, include_active=True, strict_style=False, library_premise_audit=False,
+                paper_filter=selected, require_source_bytes=False, deep_paper_prose=False,
+            )}
+            issues = checks["post_paper_audit_interfaces"].run()
+            self.assertEqual(any("tuple/prod" in issue.message for issue in issues), expected)
+
     def test_public_documents_still_require_packet_artifacts_and_valid_report_sections(self):
         docs = self.folder / "docs"
         docs.mkdir()

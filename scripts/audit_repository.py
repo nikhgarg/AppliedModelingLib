@@ -18392,15 +18392,19 @@ def check_paper_facing_ledgers(include_active: bool) -> list[Finding]:
 
 def check_post_paper_audit_interfaces(
     include_active: bool, *, graph_native_papers: Iterable[str] = (),
+    paper_filter: str | None = None,
 ) -> list[Finding]:
     findings: list[Finding] = []
+    # This check must use the same scope as graph validation. Unselected
+    # papers have no graph decision in this run and must not be judged as legacy.
+    folders = [folder for folder in paper_dirs() if not paper_filter or folder.name == paper_filter]
     interface_required = {
         folder.name
-        for folder in paper_dirs()
+        for folder in folders
         if is_closeout_status(paper_local_status(folder))
     }
 
-    for folder in paper_dirs():
+    for folder in folders:
         if folder.name in ACTIVE_PAPERS and not include_active:
             continue
 

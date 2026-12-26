@@ -164,7 +164,7 @@ def ordinary_repository_checks(
         _bound("paper_facing_ledgers", audit.check_paper_facing_ledgers, include_active),
         _bound(
             "post_paper_audit_interfaces", audit.check_post_paper_audit_interfaces,
-            include_active, graph_native_papers=graph_native_papers,
+            include_active, graph_native_papers=graph_native_papers, paper_filter=paper_filter,
         ),
         _bound(
             "machine_paper_status",

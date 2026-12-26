@@ -131,19 +131,22 @@ def plan(repo: Path, base: str, head: str = "HEAD") -> dict:
         if targets - paper_targets:
             return result
         papers |= targets
+    # A consumer may have only a public result list. Check the expanded
+    # inventory too, since the graph checks require a status-bearing paper.
+    if not papers or any(f"papers/{paper}/status.json" not in tracked for paper in papers):
+        return result
     return {**result, "mode": "papers", "papers": sorted(papers), "targets": sorted(targets)}
 
 
 def run_checks(repo, selection, *, public=False):
     if selection["mode"] != "papers":
         raise ValueError("Scoped paper checks require a papers plan")
+    if not selection["papers"]:
+        raise ValueError("Refusing to validate an empty paper selection")
     source_flag = ["--allow-missing-source-bytes"] if public else []
     for paper in selection["papers"]:
         commands = [
-            ["scripts/audit_conclusion_provenance.py", "--paper", paper],
-            ["scripts/audit_evidence_integrity.py", "--paper", paper, *source_flag],
-            ["scripts/review_dashboard.py", "--paper", paper, "--statement-check"],
-            ["scripts/review_dashboard.py", "--paper", paper, "--paper-coverage-check"],
+            ["scripts/audit_paper_evidence.py", "--paper", paper, *source_flag],
             ["scripts/audit_repository.py", "--paper", paper, "--include-active", "--library-premise-audit", "--info-limit", "0", *source_flag],
         ]
         for command in commands:

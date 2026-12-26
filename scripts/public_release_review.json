@@ -1,0 +1,35 @@
+{
+  "reports": {
+    "FreundSchapire1997Hedge": {
+      "content": "036aed1aa3f1b0f9371cad88f2d8cdc0986eb57c0ad6d2aa3371af0d40a97b50",
+      "files": "dde0490654cd69a186458b0cbbde585582ef1aa4c42dded750f59ff308b16ec4",
+      "scope": "d49a6e2d259cafdae53912ea0ddf50429bcbc4709c226267d5ca233e16b04292"
+    },
+    "GS62CollegeAdmissions": {
+      "content": "b38dc0bd908653dcacf55e507f4166f7bb8d8ecccc811662667cf8cdea004393",
+      "files": "e24a88665f287ca58e2c75eb4b54ab0f07591c05eeafee65926c068d3da9a931",
+      "scope": "d502662dda0d10c7711d378faa8eaea6f61808b7ac850def7a2a0604650b12cc"
+    },
+    "MendelsonWhang1990PriorityPricing": {
+      "content": "7e054b4a7eca0a63ba3a18d4132bb5f9ac078ba35883b925667f87880b59d1d6",
+      "files": "21e60d343872ec7ac13b6a654c59ff4f50cea48178c3d74497a1220b39014264",
+      "scope": "d459fcb4a58758347f1f80fb3109769f3bda73d85ada356373c943813ca9b45e"
+    },
+    "Naor1969QueueTolls": {
+      "content": "594bfa2bc3c6f65d1f212029e72862240cbb5c6dc8fcf0db4f99733354dc2f8a",
+      "files": "dcb23d867a138e010612d096e0802a2e39e329f9940719fc9dba1dfabaa28ab5",
+      "scope": "cb883e09188651be0f120d901d307d50998b7a98b8d79d264c22be2437847904"
+    },
+    "NoothigattuEtAl2020PairwiseComparisons": {
+      "content": "a84123d119460270522bf78caf4496472cbedf164b80e67cbd572779c79ba9ea",
+      "files": "3ef2c71d69f30a51efb6445d3fdb3592f90bea337ce0c1fd8c6e02b9b3802b99",
+      "scope": "b15b45bf488f7938edad49d8f81c587c0ab36efcae5baa2aa9ba82aeef297a78"
+    },
+    "Roth82StableMatching": {
+      "content": "8b47e5eebfbbe14b8ba31ae0115809f20122554f5979b5259b3de9763a8ea620",
+      "files": "1cb2116db36751a1186e42768e5ef0ed0405a972ea40d9a010c1d219f5a40c48",
+      "scope": "c93796ad73ee1369c3021b8c3de38944194c640528f8e6ad5ffec7ff81d2a88f"
+    }
+  },
+  "schema": 1
+}

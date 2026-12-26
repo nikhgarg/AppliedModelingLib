@@ -96,7 +96,7 @@ class GraphCredentialConclusionTests(unittest.TestCase):
 
     def test_workflow_passes_public_source_flag_only_for_public_mode(self) -> None:
         workflow = (ROOT / ".github/workflows/lean_action_ci.yml").read_text()
-        step = workflow.split("      - name: Audit conclusion-bearing theorem inputs\n", 1)[1]
+        step = workflow.split("      - name: Audit paper evidence, conclusions, statements and coverage\n", 1)[1]
         step = step.split("      - name:", 1)[0]
         body = step.split("        run: |\n", 1)[1]
         body = "\n".join(line[10:] for line in body.splitlines())
@@ -107,7 +107,7 @@ class GraphCredentialConclusionTests(unittest.TestCase):
                     ["bash", "-c", "python3() { printf '%s\\n' \"$@\"; }\n" + body],
                     env=environment, capture_output=True, text=True, check=True,
                 )
-                expected = ["scripts/audit_conclusion_provenance.py", "--jobs", "1"]
+                expected = ["scripts/audit_paper_evidence.py"]
                 if mode == "true":
                     expected.append("--allow-missing-source-bytes")
                 self.assertEqual(result.stdout.splitlines(), expected)

@@ -122,20 +122,20 @@ class StatementCoverageGateTests(unittest.TestCase):
 
     def test_actual_workflow_commands_use_public_override_only_in_public_mode(self):
         workflow = (ROOT / ".github/workflows/lean_action_ci.yml").read_text()
-        for name, kind in (("Audit statement translations", "statement"), ("Audit paper coverage", "coverage")):
-            step = workflow.split(f"      - name: {name}\n", 1)[1].split("      - name:", 1)[0]
-            body = step.split("        run: |\n", 1)[1]
-            body = "\n".join(line[10:] for line in body.splitlines())
-            for mode in ("true", "false", "", "unexpected"):
-                with self.subTest(kind=kind, mode=mode):
-                    result = subprocess.run(
-                        ["bash", "-c", "python3() { printf '%s\\n' \"$@\"; }\n" + body],
-                        env=dict(os.environ, PUBLIC_SOURCE_MODE=mode), capture_output=True, text=True, check=True,
-                    )
-                    expected = ["scripts/audit_statement_coverage.py", "--kind", kind]
-                    if mode == "true":
-                        expected.append("--allow-missing-source-bytes")
-                    self.assertEqual(result.stdout.splitlines(), expected)
+        name = "Audit paper evidence, conclusions, statements and coverage"
+        step = workflow.split(f"      - name: {name}\n", 1)[1].split("      - name:", 1)[0]
+        body = step.split("        run: |\n", 1)[1]
+        body = "\n".join(line[10:] for line in body.splitlines())
+        for mode in ("true", "false", "", "unexpected"):
+            with self.subTest(mode=mode):
+                result = subprocess.run(
+                    ["bash", "-c", "python3() { printf '%s\\n' \"$@\"; }\n" + body],
+                    env=dict(os.environ, PUBLIC_SOURCE_MODE=mode), capture_output=True, text=True, check=True,
+                )
+                expected = ["scripts/audit_paper_evidence.py"]
+                if mode == "true":
+                    expected.append("--allow-missing-source-bytes")
+                self.assertEqual(result.stdout.splitlines(), expected)
 
 
 if __name__ == "__main__":

@@ -119,7 +119,7 @@ theorem integrable_kernelConditionalRisk
             exact loss.le_one _ _))
     exact hbound
 
-/-- Source-faithful repaired Observation 4 for an arbitrary feature law and
+/-- Observation 4 for an arbitrary feature law and
 a Markov conditional label distribution.  When the action/label space is
 countable and the loss and current model are measurable, the paper's pointwise
 Bayes property is equivalent to every-measurable-group optimality after
@@ -142,7 +142,7 @@ theorem observation4_kernelAEBayesOptimal_iff_groupwiseOptimal
     exact integrable_kernelConditionalRisk featureLaw labels loss hloss
       (fun _ ↦ prediction) measurable_const
 
-/-- Arbitrary-label form of repaired Observation 4.  The current model is
+/-- Arbitrary-label form of Observation 4.  The current model is
 almost everywhere no worse than each integrable alternative model exactly
 when it is no worse on every measurable subgroup.  For countable labels,
 `observation4_kernelAEBayesOptimal_iff_groupwiseOptimal` identifies this with
@@ -278,7 +278,7 @@ theorem observation4_nullSpike_not_pointwiseBayesOnSupport :
   norm_num [deterministicFalsePointRisk, observation4NullSpikeModel,
     observation4FalseModel] at hpoint
 
-/-- Compact counterexample pair used by the source audit. -/
+/-- A predictor can be optimal on every measurable group while differing at a null point. -/
 theorem observation4_null_point_optimality :
     OptimalOnEveryMeasurableGroup observation4UniformFeatureLaw
         observation4NullSpikeModel ∧

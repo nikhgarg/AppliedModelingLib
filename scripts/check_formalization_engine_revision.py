@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Register audit engines independently without making code hashes paper evidence.
 
-The guard is commit, CI, and local closeout infrastructure. It hashes production
-audit implementation sources from an exact Git candidate view, then requires that
-pair of engine and canonical review-protocol identities to be registered in an
-append-only authority set.  Each current registration is validated directly;
+The guard hashes production audit sources and requires their engine and canonical
+review-protocol identities to be registered in the selected authority ledger.
+CI can inspect an exact Git candidate; runtime checks use filesystem bytes.
+Each current registration is validated directly;
 no predecessor-to-successor compatibility path grants evidence reuse.  The
 legacy linked revision history remains immutable provenance for older receipts.
 
@@ -39,6 +39,7 @@ except ModuleNotFoundError:  # pragma: no cover - direct-script import support.
     )
 
 
+ENGINE_ROOT = Path(__file__).resolve().parents[1]
 LEDGER_PATH = "config/formalization_engine_revisions.json"
 PROTOCOL_PATH = "config/formalization_audit_protocol.json"
 LEDGER_SCHEMA = 2
@@ -52,7 +53,7 @@ ENGINE_ROOTS = (
     "skills/econcs-formalizer/scripts",
     "AppliedModelingLib/Audit",
 )
-ENGINE_EXACT_PATHS = ("lakefile.toml",)
+ENGINE_EXACT_PATHS = ("lakefile.toml", "config/legacy_review_authority.json")
 ENGINE_PATHS = (*ENGINE_ROOTS, *ENGINE_EXACT_PATHS)
 ENGINE_SUFFIXES = frozenset({".py", ".lean", ".sh"})
 # Public-release packaging is a separate boundary from paper closeout. Changes
@@ -83,7 +84,7 @@ class CandidateBlob:
 
 @dataclass(frozen=True)
 class RuntimeEngineRegistration:
-    """One committed engine revision accepted for local closeout execution."""
+    """One selected registered engine revision for local closeout execution."""
 
     engine_tree_sha256: str
     review_semantic_class_sha256: str
@@ -714,15 +715,15 @@ def validate_revision_ledger(
         current_protocol_sha256,
         "current formalization_review_protocol_sha256",
     )
-    assert prior is not None
-    if prior["engine_tree_sha256"] != current_engine:
+    current_revision = next(
+        (revision for revision in revisions
+         if revision["engine_tree_sha256"] == current_engine
+         and revision["formalization_review_protocol_sha256"] == current_protocol),
+        None,
+    )
+    if current_revision is None:
         raise EngineRevisionError(
             "formalization engine implementation changed without a registered "
-            "independent engine authority"
-        )
-    if prior["formalization_review_protocol_sha256"] != current_protocol:
-        raise EngineRevisionError(
-            "canonical formalization review protocol changed without a registered "
             "independent engine authority"
         )
     result = {
@@ -895,6 +896,92 @@ def _candidate_material(
     return engine, protocol, file_count
 
 
+def _runtime_file(root: Path, relative: str) -> tuple[bytes, str]:
+    """Read one literal regular file and reject changes during its read."""
+    path = root / _normalized_repository_path(relative)
+    for parent in (path, *path.parents):
+        if parent == root:
+            break
+        if parent.is_symlink():
+            raise EngineRevisionError(f"runtime material must not use a symlink: {relative}")
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+        with os.fdopen(fd, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode):
+                raise EngineRevisionError(f"runtime material must be a regular file: {relative}")
+            raw = stream.read()
+            after = os.fstat(stream.fileno())
+        current = path.lstat()
+    except FileNotFoundError as exc:
+        raise EngineRevisionError(f"runtime material is missing: {relative}") from exc
+    except OSError as exc:
+        raise EngineRevisionError(f"cannot read runtime material {relative}: {exc}") from exc
+    identity = lambda item: (item.st_dev, item.st_ino, item.st_mode, item.st_size,
+                             item.st_mtime_ns, item.st_ctime_ns)
+    if identity(before) != identity(after) or identity(after) != identity(current):
+        raise EngineRevisionError(f"runtime material changed while reading: {relative}")
+    return raw, "100755" if before.st_mode & stat.S_IXUSR else "100644"
+
+
+def _runtime_engine_blobs(root: Path) -> tuple[CandidateBlob, ...]:
+    """Enumerate the complete selected filesystem boundary without Git."""
+    blobs: list[CandidateBlob] = []
+
+    def walk(directory: Path) -> None:
+        relative = directory.relative_to(root).as_posix()
+        if relative == "scripts/tests" or relative.startswith(EXCLUDED_PREFIXES) or directory.name == "__pycache__":
+            return
+        if directory.is_symlink():
+            raise EngineRevisionError(f"runtime engine path must not be a symlink: {relative}")
+        try:
+            with os.scandir(directory) as iterator:
+                entries = sorted(iterator, key=lambda entry: entry.name)
+        except FileNotFoundError:
+            return
+        except OSError as exc:
+            raise EngineRevisionError(f"cannot enumerate runtime engine path {relative}: {exc}") from exc
+        for entry in entries:
+            child = Path(entry.path)
+            name = child.relative_to(root).as_posix()
+            if name == "scripts/tests" or name.startswith(EXCLUDED_PREFIXES) or entry.name == "__pycache__":
+                continue
+            if entry.is_symlink():
+                try:
+                    regular_file_link = entry.is_file(follow_symlinks=True)
+                except OSError as exc:
+                    raise EngineRevisionError(f"cannot inspect runtime symlink {name}: {exc}") from exc
+                if is_engine_source_path(name) or not regular_file_link:
+                    raise EngineRevisionError(f"runtime engine path must not be a symlink: {name}")
+                continue
+            if entry.is_dir(follow_symlinks=False):
+                walk(child)
+            elif is_engine_source_path(name):
+                raw, mode = _runtime_file(root, name)
+                blobs.append(CandidateBlob(name, mode, "", raw))
+
+    for relative in ENGINE_ROOTS:
+        directory = root / relative
+        for parent in (directory, *directory.parents):
+            if parent == root:
+                break
+            if parent.is_symlink():
+                raise EngineRevisionError(f"runtime engine path must not use a symlink: {relative}")
+        walk(directory)
+    for relative in ENGINE_EXACT_PATHS:
+        path = root / relative
+        if not path.exists() and not path.is_symlink():
+            continue
+        raw, mode = _runtime_file(root, relative)
+        blobs.append(CandidateBlob(relative, mode, "", raw))
+    return tuple(blobs)
+
+
+def _runtime_snapshot(root: Path) -> tuple[tuple[CandidateBlob, ...], bytes, bytes]:
+    return (_runtime_engine_blobs(root), _runtime_file(root, PROTOCOL_PATH)[0],
+            _runtime_file(root, LEDGER_PATH)[0])
+
+
 def _nul_separated_paths(raw: bytes) -> set[str]:
     paths: set[str] = set()
     for item in raw.split(b"\0"):
@@ -1034,86 +1121,94 @@ def _runtime_dirty_material_paths(
     return tuple(sorted(blocking))
 
 
-def validate_runtime_engine_registration(root: Path) -> RuntimeEngineRegistration:
-    """Require local closeout code to be a registered, clean HEAD revision.
+def validated_runtime_engine_snapshot(root: Path) -> tuple[RuntimeEngineRegistration, object, bytes | None]:
+    """Verify a selected engine and ledger; return its exact authority if present.
 
-    This gate is operational and deliberately absent from paper evidence and
-    plan identities.  Exact lane-specific producer pins remain independently
-    authoritative even when the repository engine transition is compatible.
+    The selected implementation and ledger are the trust root. This establishes
+    content identity, not authenticity against replacement of both by an attacker.
     """
-
     root = root.resolve()
-    head_view = GitCandidateView(root, tree="HEAD")
-    dirty = _runtime_dirty_material_paths(root, head_view=head_view)
-    if dirty:
-        rendered = ", ".join(dirty[:8])
-        if len(dirty) > 8:
-            rendered += f", ... ({len(dirty) - 8} more)"
-        raise EngineRevisionError(
-            "formalization engine runtime material differs from clean HEAD: "
-            f"{rendered}; commit an append-only registered transition before closeout"
-        )
+    if (root / ".git").exists():
+        head_view = GitCandidateView(root, tree="HEAD")
+        dirty = _runtime_dirty_material_paths(root, head_view=head_view)
+        if dirty:
+            rendered = ", ".join(dirty[:8])
+            if len(dirty) > 8:
+                rendered += f", ... ({len(dirty) - 8} more)"
+            raise EngineRevisionError(
+                "formalization engine runtime material differs from clean HEAD: "
+                f"{rendered}; commit an append-only registered transition before closeout"
+            )
+    blobs, protocol_raw, ledger_raw = _runtime_snapshot(root)
+    authority = next((blob.content for blob in blobs if blob.path == "config/legacy_review_authority.json"), None)
+    try:
+        protocol_payload = json.loads(protocol_raw)
+        ledger_payload = json.loads(ledger_raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise EngineRevisionError("runtime protocol or engine ledger is not valid JSON") from exc
+    engine, count = engine_tree_digest(blobs)
+    protocol = formalization_review_protocol_digest(protocol_payload)
+    validated = validate_revision_ledger(ledger_payload, current_engine_sha256=engine,
+                                         current_protocol_sha256=protocol)
+    # Bind the result to stable bytes without a local or Git-backed cache.
+    after_blobs, after_protocol, after_ledger = _runtime_snapshot(root)
+    if (engine_tree_digest(after_blobs) != (engine, count) or after_protocol != protocol_raw
+            or after_ledger != ledger_raw):
+        raise EngineRevisionError("runtime engine, protocol or ledger changed during validation")
+    registration = next(
+        revision for revision in validated["revisions"]
+        if revision["engine_tree_sha256"] == engine
+        and revision["formalization_review_protocol_sha256"] == protocol
+    )
+    registration = RuntimeEngineRegistration(
+        engine_tree_sha256=engine, review_semantic_class_sha256=protocol,
+        revision_sequence=int(registration["sequence"]),
+        registration_kind=str(registration["registration_kind"]),
+        engine_file_count=count)
+    return registration, ledger_payload, authority
 
-    engine, protocol, file_count = _candidate_material(head_view)
-    validated = validate_revision_ledger(
-        _json_from_candidate(head_view, LEDGER_PATH),
-        current_engine_sha256=engine,
-        current_protocol_sha256=protocol,
-    )
-    revisions = validated["revisions"]
-    tip = revisions[-1]
-    return RuntimeEngineRegistration(
-        engine_tree_sha256=engine,
-        review_semantic_class_sha256=protocol,
-        revision_sequence=int(tip["sequence"]),
-        registration_kind=str(tip["registration_kind"]),
-        engine_file_count=file_count,
-    )
+
+def validate_runtime_engine_registration(root: Path) -> RuntimeEngineRegistration:
+    """Require the selected runtime engine and protocol to match its ledger."""
+    return validated_runtime_engine_snapshot(root)[0]
 
 
 def validated_runtime_engine_revision_ledger(root: Path) -> object:
-    """Return the immutable registered engine ledger from clean ``HEAD``.
-
-    Operational consumers may use this only after runtime registration has
-    established that the working tree is clean and that the exact ``HEAD``
-    implementation is the ledger tip.  It therefore cannot turn mutable
-    workflow configuration into paper evidence.
-    """
-
-    root = root.resolve()
-    validate_runtime_engine_registration(root)
-    head_view = GitCandidateView(root, tree="HEAD")
-    return _json_from_candidate(head_view, LEDGER_PATH)
+    """Return the same ledger whose runtime engine and protocol were verified."""
+    return validated_runtime_engine_snapshot(root)[1]
 
 
 def validated_recorded_engine_revision_ledger(root: Path) -> object:
-    """Validate the committed issuer history without accepting the live engine.
-
-    This is for non-authoritative presentation projections that need to confirm
-    that a recorded terminal issuer belongs to immutable committed history. It
-    deliberately does not hash or approve working-tree implementation bytes;
-    closeout, release, and evidence gates must use runtime registration instead.
-    """
-
+    """Validate selected historical ledger bytes without crediting the live engine."""
     root = root.resolve()
-    head_view = GitCandidateView(root, tree="HEAD")
-    payload = _json_from_candidate(head_view, LEDGER_PATH)
+    if (root / ".git").exists():
+        payload = _json_from_candidate(GitCandidateView(root, tree="HEAD"), LEDGER_PATH)
+        revisions = payload.get("revisions") if isinstance(payload, Mapping) else None
+        tip = revisions[-1] if isinstance(revisions, list) and revisions else None
+        if not isinstance(tip, Mapping):
+            raise EngineRevisionError("committed formalization engine history has no recorded issuer")
+        return validate_revision_ledger(
+            payload,
+            current_engine_sha256=_validated_sha256(tip.get("engine_tree_sha256"), "recorded engine"),
+            current_protocol_sha256=_validated_sha256(
+                tip.get("formalization_review_protocol_sha256"), "recorded review protocol"),
+        )
+    raw, _mode = _runtime_file(root, LEDGER_PATH)
+    try:
+        payload = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise EngineRevisionError("recorded engine ledger is not valid JSON") from exc
     revisions = payload.get("revisions") if isinstance(payload, Mapping) else None
     tip = revisions[-1] if isinstance(revisions, list) and revisions else None
     if not isinstance(tip, Mapping):
-        raise EngineRevisionError(
-            "committed formalization engine history has no recorded issuer"
-        )
-    return validate_revision_ledger(
-        payload,
-        current_engine_sha256=_validated_sha256(
-            tip.get("engine_tree_sha256"), "recorded engine"
-        ),
+        raise EngineRevisionError("recorded engine history has no recorded issuer")
+    validated = validate_revision_ledger(payload,
+        current_engine_sha256=_validated_sha256(tip.get("engine_tree_sha256"), "recorded engine"),
         current_protocol_sha256=_validated_sha256(
-            tip.get("formalization_review_protocol_sha256"),
-            "recorded formalization review protocol",
-        ),
-    )
+            tip.get("formalization_review_protocol_sha256"), "recorded review protocol"))
+    if _runtime_file(root, LEDGER_PATH)[0] != raw:
+        raise EngineRevisionError("recorded engine ledger changed during validation")
+    return validated
 
 
 def runtime_engine_registration_error(root: Path) -> str:

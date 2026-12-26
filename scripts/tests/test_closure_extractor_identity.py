@@ -29,6 +29,8 @@ class PythonSourceSliceIdentityTests(unittest.TestCase):
             "formalization_protocol.py",
             "python_source_slice_identity.py",
             "semantic_reuse_authority.py",
+            "portable_evidence_identity.py",
+            "source_record_runtime.py",
         ):
             (path.parent / dependency).write_bytes(
                 (MANIFEST_SOURCE.parent / dependency).read_bytes()
@@ -384,6 +386,8 @@ def public():
                 "formalization_protocol.py",
                 "python_source_slice_identity.py",
                 "semantic_reuse_authority.py",
+                "portable_evidence_identity.py",
+                "source_record_runtime.py",
             ):
                 (scripts / dependency).write_bytes(
                     (MANIFEST_SOURCE.parent / dependency).read_bytes()

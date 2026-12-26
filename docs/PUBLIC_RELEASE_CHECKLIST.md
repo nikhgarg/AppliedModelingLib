@@ -21,19 +21,19 @@ new release must rerun every applicable item against its exact candidate.
 - [ ] The release allowlist records one exact file path, provenance mode,
       rationale, and affirmative public-safety review for every exported path,
       with no directory or unused entries. `private_blob` and
-      `private_projection` entries pin an exact private source commit;
-      projections and public-base edits/additions pin the digests required by
-      their modes. Public-generated files and deletions use their explicit
-      non-copy modes and do not claim a private source commit.
+      `private_projection` entries pin the selected source path, mode and byte digest.
+      Record the selected root and its scope outside the public repository.
+      Pin the candidate and base digests required for edits and additions.
+      Generated files and deletions use their own provenance modes.
 - [ ] The trusted private guard passes for the clean one-commit candidate and
       exact allowlist. This is the required candidate/PR check and does not
       require a separate approval artifact.
 - [ ] Before a maintainer merges the accepted PR to `main`, the maintainer
-      places the schema-2 approval at the guard's fixed
+      places the schema-3 approval at the guard's fixed
       `~/.config/econcslib/public-release-approval.json` path outside both
       repositories. It pins the exact candidate and public-base commits,
       allowlist, guard, and deterministic private trusted-tooling bundle SHA256
-      values, and sorted private source commits. The tooling digest covers all
+      values. The tooling digest covers all
       non-test production files under the executed private `scripts/` directory,
       including imported and executed guard helpers.
       Its directory/file modes are `0700`/`0600`, and neither is a symlink.
@@ -44,11 +44,9 @@ new release must rerun every applicable item against its exact candidate.
       opening a PR:
       `python3 <private-repo>/scripts/public_release_candidate_guard.py --repo "$PWD"
       --allowlist <reviewed-allowlist.json>` passes. Every copied candidate blob
-      must byte-match its allowlisted path at the recorded private commit;
-      deletions and public-generated aggregate files use their explicit
-      non-copy provenance modes. Both repositories use their canonical
-      `origin` fetch and push URLs, do not share a Git object store, and every
-      private source commit is reachable from private `origin/main`.
+      must match its pinned input at the selected root. Check projected
+      bytes against their generator. Keep the candidate in a standalone
+      public clone with the canonical public `origin` URL.
 - [ ] Immediately before merging an accepted PR, the maintainer reruns that
       command with `--authoritative`; this verifies the maintainer's pinned
       approval record as well as the candidate checks.

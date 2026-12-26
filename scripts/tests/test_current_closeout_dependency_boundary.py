@@ -48,12 +48,15 @@ class CurrentCloseoutDependencyBoundaryTests(unittest.TestCase):
             "report_context_presentation.py",
         )]
         closure = repository_python_import_closure(ROOT, entrypoints)
-        # The public projection verifies correction digests before withholding
-        # private approval text. This pure identity helper imports no issuer,
-        # evidence gate, source reader, or Lean producer.
+        # Projection validates approved contexts through the existing source
+        # review owner. Its validation path is pure; the transitive import set
+        # must still exclude issuers, evidence gates, and Lean producers.
         self.assertEqual(
             set(closure),
-            set(entrypoints) | {ROOT / "scripts" / "corrected_target_identity.py"},
+            set(entrypoints) | {
+                ROOT / "scripts" / "corrected_target_identity.py",
+                ROOT / "scripts" / "source_review_input.py",
+            },
         )
 
     def test_source_manifest_owner_excludes_legacy_and_presentation(

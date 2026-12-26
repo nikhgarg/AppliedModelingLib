@@ -305,6 +305,45 @@ class PublicSourceRoleProjectionTests(unittest.TestCase):
                 display_bytes=display_bytes,
             )
 
+    def test_trusted_envelope_rejects_boolean_schema_versions(self) -> None:
+        envelope = self._build()
+        envelope["schema"] = True
+        with self.assertRaises(projection.PublicSourceRoleProjectionError):
+            self._runtime(envelope)
+        envelope = self._build()
+        envelope["bindings_by_source_item"]["scope_item"]["schema"] = True
+        with self.assertRaises(projection.PublicSourceRoleProjectionError):
+            self._runtime(envelope)
+
+    def test_trusted_envelope_rejects_malformed_projection_marker_types(self) -> None:
+        for kind in ("display_schema", "display_flag", "correction_schema",
+                     "correction_flag", "manifest_schema"):
+            with self.subTest(kind=kind):
+                envelope = self._build()
+                public_map = json.loads(self.public_bytes)
+                display = dict(self.display)
+                if kind == "display_schema":
+                    public_map[PUBLIC_SOURCE_DISPLAY_PROJECTION_FIELD]["schema"] = True
+                elif kind == "display_flag":
+                    public_map[PUBLIC_SOURCE_DISPLAY_PROJECTION_FIELD]["raw_source_bytes_included"] = 0
+                elif kind == "correction_schema":
+                    public_map[PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD]["schema"] = True
+                elif kind == "correction_flag":
+                    public_map[PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD]["approval_material_included"] = 0
+                else:
+                    display["schema"] = True
+                public_bytes = self._bytes(public_map)
+                display["public_source_map_sha256"] = _sha256(public_bytes)
+                display_bytes = self._bytes(display)
+                envelope.update(
+                    public_source_map_sha256=_sha256(public_bytes),
+                    public_source_map_material_sha256=projection._material_sha256("public_source_map", public_map),
+                    public_display_manifest_sha256=_sha256(display_bytes),
+                    public_display_manifest_material_sha256=projection._material_sha256("public_display_manifest", display),
+                )
+                with self.assertRaises(projection.PublicSourceRoleProjectionError):
+                    self._runtime(envelope, public_bytes=public_bytes, display_bytes=display_bytes)
+
     def test_tampered_envelope_cannot_rebind_an_accepted_role(self) -> None:
         envelope = self._build()
         envelope["bindings_by_source_item"]["scope_item"][

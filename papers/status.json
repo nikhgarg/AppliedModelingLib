@@ -402,6 +402,7 @@
     },
     {
       "artifacts": {
+        "pending_result_classification_intake": "papers/DSWG24DiscretizationBias/audit/result_classification_intake.json",
         "assumptions": "papers/DSWG24DiscretizationBias/Assumptions.lean",
         "dependency_dag_pdf": "papers/DSWG24DiscretizationBias/docs/DependencyDAG.pdf",
         "dependency_dag_render_status": "DependencyDAG.tex and DependencyDAG.pdf were rebuilt and visually inspected on 2026-07-18 after the exact-endpoint closure.",
@@ -415,7 +416,9 @@
       },
       "authors": "Evan Dong, Aaron Schein, Yixin Wang, and Nikhil Garg",
       "build_target": "lake build DSWG24DiscretizationBias",
-      "formalization_boundaries": [],
+      "formalization_boundaries": [
+        "Theorem 2(i): the bridges from an arbitrary source law to the target’s all-function expectation and selector-wise Bayes identity, a measurable optimizer, and domination of admissible randomized comparators remain unproved."
+      ],
       "human_review": {
         "mismatch_rows": 0,
         "reviewed_rows": 0,
@@ -426,7 +429,7 @@
       },
       "human_summary": "",
       "id": "DSWG24DiscretizationBias",
-      "main_caveat": "The generic Pareto vocabulary route is excluded from selected theorem credit; the checked Theorem 2(iii) conclusions do not depend on that wrapper.",
+      "main_caveat": "Theorem 2(i) has a general-law formalization gap: the selected target assumes a linear expectation and Bayes identity for every selector; the general source-law and randomized-comparison bridges remain unproved. The generic Pareto vocabulary route is excluded from selected theorem credit; the checked Theorem 2(iii) conclusions do not depend on that wrapper.",
       "paper_interface": {
         "declaration_rows": 64,
         "line_count": 341,
@@ -585,7 +588,7 @@
       },
       "schema": 1,
       "source_version": "cited publication source record",
-      "status": "partially formalized",
+      "status": "formalized",
       "title": "Addressing Discretization-Induced Bias in Demographic Prediction"
     },
     {
@@ -1623,6 +1626,7 @@
     },
     {
       "artifacts": {
+        "pending_result_classification_intake": "papers/GKGMM19IterativeLocalVoting/audit/result_classification_intake.json",
         "assumptions": "papers/GKGMM19IterativeLocalVoting/Assumptions.lean",
         "dependency_dag_pdf": "papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.pdf",
         "dependency_dag_tex": "papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.tex",
@@ -1653,7 +1657,7 @@
       },
       "id": "GKGMM19IterativeLocalVoting",
       "repository_visibility": "public",
-      "main_caveat": "The Proposition 2 C1 repair proves convergence of the paper proof's coordinate-sign processes to feasible expected-L1 minimizers; its printed ambient coordinate-median target is false on coupled convex domains. Appendix Theorem 5's adapted random-bias statement is proved with explicit probability-space regularity. Proposition 2's coordinatewise Model B reading and Theorem 3's projected/full-space distinction remain recorded source clarifications.",
+      "main_caveat": "The Proposition 2 C1 repair proves convergence of the paper proof's coordinate-sign processes to feasible expected-L1 minimizers; its printed ambient coordinate-median target is false on coupled convex domains. Appendix Theorem 5's adapted random-bias statement is proved with explicit probability-space regularity. Proposition 2's coordinatewise Model B reading and Theorem 3's projected/full-space distinction remain recorded source clarifications. Theorem 3's general bounded projected-domain zero-field conclusion and source-to-model bridge remain unproved. The public full-space target fixes the limit before its almost-sure convergence premise.",
       "paper_interface": {
         "declaration_rows": 189,
         "line_count": 5647,
@@ -1936,7 +1940,7 @@
       },
       "schema": 1,
       "source_version": "JAIR 64 (2019), 315-355; published 2019-02-18",
-      "status": "partially formalized",
+      "status": "formalized",
       "title": "Iterative Local Voting for Collective Decision-making in Continuous Spaces"
     },
     {
@@ -1946,9 +1950,13 @@
       "title": "How Many Features Can a Language Model Store Under the Linear Representation Hypothesis?",
       "authors": "Nikhil Garg, Jon Kleinberg, Kenny Peng",
       "source_version": "arXiv v1, 2026",
+      "source_license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
       "build_target": "lake build GKP26LinearRepresentationHypothesis",
-      "status": "partially formalized",
-      "main_caveat": "Partial-formalization boundary: the cited Alon (2003) normalized near-identity matrix-rank theorem, used by the lower, threshold, and activation/bias bounds, is not yet proved in AppliedModelingLib. The compressed-sensing, random-incoherence, upper-bound, and geometry result families are natively formalized.",
+      "status": "formalized",
+      "main_caveat": "The cited Alon rank theorem remains an explicit hypothesis for its separate Lean restatement and Corollary 8. The checked lower-bound, threshold, and activation endpoints do not use it; their source-scope comparisons remain pending.",
       "human_summary": "",
       "human_summary_review": {
         "status": "draft",
@@ -1965,21 +1973,22 @@
       },
       "paper_interface": {
         "path": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
-        "line_count": 2513,
+        "line_count": 2581,
         "declaration_rows": 89,
         "review_rows": 11,
         "oversized": true,
         "maintainability_issue": "The canonical interface contains 14 human-review claims plus two cited proof-support boundaries; auxiliary declarations remain outside the human-review denominator."
       },
       "artifacts": {
+        "pending_result_classification_intake": "papers/GKP26LinearRepresentationHypothesis/audit/result_classification_intake.json",
         "paper_interface": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
         "assumptions": "papers/GKP26LinearRepresentationHypothesis/Assumptions.lean",
         "final_validation_report": "papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md",
-        "human_review_packet_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.pdf",
-        "human_review_packet_tex": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.tex",
         "agent_source_audit": "papers/GKP26LinearRepresentationHypothesis/docs/AGENT_SOURCE_AUDIT.md",
         "dependency_dag_tex": "papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.tex",
-        "dependency_dag_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.pdf"
+        "dependency_dag_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.pdf",
+        "human_review_packet_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.pdf",
+        "human_review_packet_tex": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.tex"
       },
       "review_surface": {
         "source_file": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
@@ -2027,7 +2036,7 @@
         },
         "source_proof_fidelity_review": {
           "ledger_file": "papers/GKP26LinearRepresentationHypothesis/audit/source_proof_fidelity.json",
-          "policy": "Record source-proof defects and corrected targets by exact source locator and mathematical obligation. The Geometry Proposition 2 correction retains the archival denominator, explicitly rejects archival equivalence, and proves the documented squared-denominator target without treating the repaired proof step as a source assumption."
+          "policy": "Record source-proof obligations by exact locator and mathematical evidence. Proposition 11 retains the printed denominator on the checked positive normalization range; the unrestricted-tolerance counterexample and the alternative proof are distinct. The historical squared-denominator assessment requires reconciliation."
         },
         "assumption_policy": "strict",
         "assumption_names": [
@@ -2308,7 +2317,7 @@
       "source_version": "arXiv full version, arXiv:2206.13489",
       "build_target": "lake build JGS23SupplySideRecommenderSystems",
       "status": "formalized",
-      "main_caveat": "The selected theoretical source surface is formalized. Material source corrections and clarified regularity conditions are recorded in docs/SOURCE_CLARIFICATIONS.md and summarized in FINAL_VALIDATION_REPORT.md; empirical results are outside this paper-local scope.",
+      "main_caveat": "Six source-relative gaps remain: Corollary 3, Lemmas 10–12, Proposition 10 and Theorem 3. The selected endpoints have checked restricted proofs; see the final report.",
       "human_summary": "Selected theoretical surface formalized: Theorem 2 covers arbitrary finite-dimensional two-user geometry; Theorems 3–4 prove the corrected strictly acute canonical two-genre construction; Lemma 2 uses the tie-aware corrected characterization. See FINAL_VALIDATION_REPORT.md.",
       "review_entrypoint": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
       "human_review": {
@@ -2328,6 +2337,7 @@
         "maintainability_issue": "The 36-result paper-facing interface is intentionally retained as the source-to-Spec review surface; its size is not an open formalization boundary."
       },
       "artifacts": {
+        "pending_result_classification_intake": "papers/JGS23SupplySideRecommenderSystems/audit/result_classification_intake.json",
         "readme": "papers/JGS23SupplySideRecommenderSystems/README.md",
         "paper_interface": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
         "assumptions": "papers/JGS23SupplySideRecommenderSystems/Assumptions.lean",
@@ -2495,7 +2505,12 @@
         },
         "require_v11_raw_source_spec_screening": true,
         "require_source_spec_correspondence": true
-      }
+      },
+      "formalization_boundaries": [
+        "Corollary 3: infinity-norm endpoint remains unproved.",
+        "Lemmas 10–12: general-dimensional or source-derivative bridges remain unproved.",
+        "Proposition 10 and Theorem 3: general-user geometry remains unproved; Theorem 3 also lacks the orthogonal endpoint."
+      ]
     },
     {
       "schema": 1,
@@ -2661,6 +2676,7 @@
         }
       ],
       "artifacts": {
+        "pending_result_classification_intake": "papers/LBG24SpatialUnderreporting/audit/result_classification_intake.json",
         "assumptions": "papers/LBG24SpatialUnderreporting/Assumptions.lean",
         "audit_interface": "papers/LBG24SpatialUnderreporting/AuditInterface.lean",
         "dependency_dag_pdf": "papers/LBG24SpatialUnderreporting/docs/DependencyDAG.pdf",
@@ -2691,8 +2707,10 @@
       },
       "id": "LBG24SpatialUnderreporting",
       "last_status_checkpoint": "2026-09-07: The Appendix Lemma 2 repair is synchronized. The actual first report is used as the conditioning variable, the selected start is constrained only after that report and before the horizon, and the iid future interarrival law is transported to the source carrier. The selected-start tail and D.8.2 shifted-process endpoints compile under this corrected model.",
-      "main_caveat": "",
-      "open_source_boundaries": [],
+      "main_caveat": "Limited scope: Proposition 1 is checked for positive observed rates and duration laws with densities; the general-duration-law and zero observed-rate branches remain unproved.",
+      "open_source_boundaries": [
+        "Limited scope: Proposition 1 is checked for positive observed rates and duration laws with densities; the general-duration-law and zero observed-rate branches remain unproved."
+      ],
       "paper_interface": {
         "declaration_rows": 9,
         "line_count": 243,
@@ -3971,6 +3989,7 @@
         "maintainability_issue": null
       },
       "artifacts": {
+        "pending_result_classification_intake": "papers/PG23MonocultureMatching/audit/result_classification_intake.json",
         "paper_interface": "papers/PG23MonocultureMatching/PaperInterface.lean",
         "assumptions": "papers/PG23MonocultureMatching/Assumptions.lean",
         "final_validation_report": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",
@@ -4859,6 +4878,7 @@
     },
     {
       "artifacts": {
+        "pending_result_classification_intake": "papers/PKG25NoFreeLunch/audit/result_classification_intake.json",
         "assumptions": "papers/PKG25NoFreeLunch/Assumptions.lean",
         "dependency_dag_pdf": "papers/PKG25NoFreeLunch/docs/DependencyDAG.pdf",
         "dependency_dag_tex": "papers/PKG25NoFreeLunch/docs/DependencyDAG.tex",
@@ -5031,6 +5051,7 @@
         }
       ],
       "artifacts": {
+        "pending_result_classification_intake": "papers/PRPKG24AccuracyDiversity/audit/result_classification_intake.json",
         "assumptions": "papers/PRPKG24AccuracyDiversity/Assumptions.lean",
         "dependency_dag_pdf": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.pdf",
         "dependency_dag_tex": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.tex",
@@ -5398,7 +5419,7 @@
       "human_review": "0/15",
       "status": "formalized",
       "results": "Theorems 8–12, 14, 16, 20 and 23, Lemmas 15 and 21–22, Observation 4 and Remark 13.",
-      "lean_sha256": "853460bc95a9b09f76a556067ccb54fc361a62e58302fe0c483a7ce85c925f05"
+      "lean_sha256": "c0b721ca07b0d8edbfa894eeef15ae6f110243f1264405125bf2db7a44213bf4"
     },
     {
       "schema": 1,
@@ -5591,9 +5612,9 @@
       "publication_year": 2020,
       "source_url": "https://proceedings.mlr.press/v119/perdomo20a.html",
       "human_review": "0/11",
-      "status": "formalized",
+      "status": "partially formalized",
       "results": "Theorems 3.5, 3.8 and 4.3, parts of Theorem 3.10, Propositions 3.6 and 4.1–4.2, and Corollary 5.1.",
-      "lean_sha256": "b0b3106cf40a976bd2c60a23dbec8303f670a06a6664e3e240389eca9d226c73"
+      "lean_sha256": "cb8b9403307ceeaae1dff225d0f145952ffe4378c8cd571e08f7dd541e497f85"
     },
     {
       "schema": 1,
@@ -5623,7 +5644,7 @@
       "human_review": "0/11",
       "status": "formalized",
       "results": "Theorem 1, Lemmas 2–4 and Corollary 1. Appendix Lemmas 6 and 9–10, Facts 5 and 7, and Corollary 2.",
-      "lean_sha256": "65d0fb5fc7f94ef43a0fc40891cb6cd1406c62ac008d07be52e9cdd2e04e69c1"
+      "lean_sha256": "512d062922b7c9b0471197eed2ca4b27abbb1c641419cbdf084cef3e59624339"
     }
   ]
 }

@@ -20,6 +20,8 @@ from pathlib import Path, PurePosixPath
 from typing import Mapping
 from urllib.parse import unquote, urlsplit
 
+from scripts.report_json_projection import _heading_anchor
+
 from scripts.final_validation_report_sections import (
     ResultTableRow,
     section_four_result_table,
@@ -795,10 +797,14 @@ def _memo_text(path: Path) -> str:
     if path.suffix.lower() == ".md":
         return _COMMENTS.sub("", path.read_text(encoding="utf-8"))
     try:
-        return subprocess.run(
-            ["pdftotext", str(path), "-"], check=True, capture_output=True,
-            text=True, timeout=15,
-        ).stdout
+        from scripts.source_record_runtime import run_source_record_subprocess
+        result = run_source_record_subprocess(
+            ["pdftotext", str(path), "-"], cwd=Path.cwd(), phase="PDF memo text",
+            timeout_seconds=15, read_only=True, merge_stderr=False,
+        )
+        if result.returncode != 0:
+            raise ValueError(f"cannot read PDF memo with pdftotext: {path.name}: {result.stdout}")
+        return result.stdout
     except (OSError, subprocess.SubprocessError) as exc:
         raise ValueError(f"cannot read PDF memo with pdftotext: {path.name}: {exc}") from exc
 
@@ -811,23 +817,6 @@ def _memo_digest(text: str) -> str:
 def memo_content_sha256(path: Path) -> str:
     """Bind the explanation actually reviewed, excluding invisible comments."""
     return _memo_digest(_memo_text(path))
-
-
-def _heading_anchor(heading: str) -> str:
-    """Return the ordinary GitHub-style fragment for a Markdown heading."""
-
-    plain = re.sub(
-        r"\[([^\]]+)\]\(\s*(?:<[^>]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\s*\)",
-        r"\1",
-        heading,
-    )
-    # GFM removes a doubled ASCII dash as punctuation rather than retaining a
-    # separator between the adjacent visible tokens (for example, 3.4--3.5).
-    plain = plain.replace("--", "")
-    plain = re.sub(r"<[^>]*>", "", plain)
-    plain = re.sub(r"[`*_~]", "", plain).strip().lower()
-    plain = re.sub(r"[^\w\s-]", "", plain)
-    return re.sub(r"[\s-]+", "-", plain).strip("-")
 
 
 def _local_link_targets(text: str) -> set[str]:
@@ -1155,7 +1144,7 @@ def _result_table_errors(
             "grouping_reason",
             "split_reason",
         }
-        required_fields = allowed - {"grouping_reason", "split_reason"}
+        required_fields = {"row_mappings"}
         if not required_fields.issubset(mapping) or set(mapping) - allowed:
             errors.append(prefix + " has unexpected or missing fields")
         source_result = source_results.get(result_id)
@@ -1166,11 +1155,14 @@ def _result_table_errors(
         numbering = str(mapping.get("numbering") or "").strip()
         kind = str(source_result.get("kind") or "").strip()
         kind_label = _RESULT_KIND_LABELS.get(kind, "")
+        for key in ("printed_label", "printed_label_basis", "numbering"):
+            if mapping.get(key) is not None and not isinstance(mapping[key], str):
+                errors.append(prefix + f" {key} must be text or absent")
         if (
-            not printed_label
-            or not kind_label
+            not kind_label
             or (
-                basis == "source_text_heading"
+                printed_label
+                and basis == "source_text_heading"
                 and not re.match(
                     re.escape(kind_label) + r"\b",
                     printed_label,
@@ -1179,13 +1171,14 @@ def _result_table_errors(
             )
         ):
             errors.append(prefix + " has no valid human-facing printed label")
-        if basis not in _PRINTED_LABEL_BASES:
+        if printed_label and basis not in _PRINTED_LABEL_BASES:
             errors.append(prefix + " has no reviewed printed-label basis")
-        if numbering not in _NUMBERING_KINDS:
+        if (printed_label or numbering) and numbering not in _NUMBERING_KINDS:
             errors.append(prefix + " has no valid numbered/unnumbered disposition")
         source_inventory = result_table.get("source_inventory")
         if (
-            basis == "source_text_heading"
+            printed_label
+            and basis == "source_text_heading"
             and isinstance(source_inventory, Mapping)
         ):
             expected_label, _basis, expected_numbering = _automatic_printed_label(
@@ -1194,8 +1187,8 @@ def _result_table_errors(
             if not expected_label or printed_label != expected_label or numbering != expected_numbering:
                 errors.append(prefix + " printed label does not match the visible source heading")
         elif (
-            basis == "reviewed_rendered_source"
-            and not isinstance(mapping.get("printed_label"), str)
+            basis in _PRINTED_LABEL_BASES
+            and not printed_label
         ):
             errors.append(prefix + " rendered-source label review is incomplete")
         raw_row_mappings = mapping.get("row_mappings")
@@ -1221,7 +1214,7 @@ def _result_table_errors(
         for row_mapping in raw_row_mappings:
             row_id = str(row_mapping.get("row_sha256") or "")
             report_label = str(row_mapping.get("report_label") or "").strip()
-            if report_label != printed_label and not str(
+            if printed_label and report_label != printed_label and not str(
                 mapping.get("grouping_reason") or ""
             ).strip():
                 errors.append(prefix + " uses a grouped/subpart report label without a grouping_reason")
@@ -1303,10 +1296,12 @@ def _result_table_errors(
     return tuple(dict.fromkeys(errors))
 
 
-def report_memo_coverage_errors(
+def _report_memo_coverage_errors(
     folder: Path,
     *,
     expected_all_selected_semantic_review_sha256: str | None = None,
+    binding_validator,
+    require_schema: int | None = None,
 ) -> tuple[str, ...]:
     """Check explicit coverage, current reader text, and resolvable public notes.
 
@@ -1323,14 +1318,21 @@ def report_memo_coverage_errors(
         source_digest = coverage_source_sha256(folder)
     except (OSError, ValueError) as exc:
         return (str(exc),)
-    if type(assessment.get("schema")) is not int or assessment.get("schema") != 2 or assessment.get("paper") != folder.name:
-        errors.append("REPORT_MEMO_COVERAGE.json: expected schema 2 and the current paper id")
-    if set(assessment) != {
+    if require_schema is not None and assessment.get("schema") != require_schema:
+        errors.append(f"public coverage checker requires schema {require_schema}")
+    if type(assessment.get("schema")) is not int or assessment.get("schema") not in {2, 3} or assessment.get("paper") != folder.name:
+        errors.append("REPORT_MEMO_COVERAGE.json: expected schema 2 or 3 and the current paper id")
+    expected_fields = {
         "schema", "paper", "report_sha256", "source_items_sha256",
         "all_selected_semantic_review_sha256", "report_inventory_complete",
         "items", "result_table",
-    }:
+    }
+    if assessment.get("schema") == 3:
+        expected_fields.add("result_classification")
+    if set(assessment) != expected_fields:
         errors.append("REPORT_MEMO_COVERAGE.json: unexpected or missing assessment fields")
+    if assessment.get("schema") == 3:
+        errors.extend(binding_validator(folder, assessment.get("result_classification", {}), report))
     recorded_semantic_sha256 = str(
         assessment.get("all_selected_semantic_review_sha256") or ""
     ).strip().lower()
@@ -1425,9 +1427,14 @@ def report_memo_coverage_errors(
             errors.append(f"memo target is an internal approval or working document: {key}: {relative}")
             continue
         target = folder / relative
+        # A symlinked memo may otherwise defer a self-referential link failure
+        # until text loading, where it is indistinguishable from an ordinary
+        # missing memo.  Resolve a symlink strictly at the confinement boundary
+        # so loops and broken external links are reported as path escapes.
         try:
-            target.resolve().relative_to(folder.resolve())
-            target.resolve().relative_to((folder / "docs").resolve())
+            resolved_target = target.resolve(strict=target.is_symlink())
+            resolved_target.relative_to(folder.resolve())
+            resolved_target.relative_to((folder / "docs").resolve())
         except (OSError, RuntimeError, ValueError):
             errors.append(f"memo escapes the paper docs directory: {relative}")
             continue
@@ -1494,6 +1501,37 @@ def report_memo_coverage_errors(
                     f"coverage item is not linked from its reviewed Section {report_home} report_home: {key}: {target_link}"
                 )
     return tuple(dict.fromkeys(errors))
+
+
+def report_memo_coverage_errors(
+    folder: Path, *, expected_all_selected_semantic_review_sha256: str | None = None,
+) -> tuple[str, ...]:
+    """Check the private coverage owner against its private classification."""
+    from scripts.result_classification import coverage_binding_errors
+
+    return _report_memo_coverage_errors(
+        folder, expected_all_selected_semantic_review_sha256=expected_all_selected_semantic_review_sha256,
+        binding_validator=lambda paper, binding, _report: coverage_binding_errors(paper, binding),
+    )
+
+
+def public_report_memo_coverage_errors(
+    folder: Path, *, expected_all_selected_semantic_review_sha256: str | None = None,
+) -> tuple[str, ...]:
+    """Check public schema-3 structure; this does not authenticate or accept it.
+
+    Release owners must authenticate the private input and validate and project
+    the same frozen input set. A caller-supplied digest is not such evidence.
+    """
+    from scripts.public_report_coverage import public_coverage_binding_errors
+
+    return _report_memo_coverage_errors(
+        folder, expected_all_selected_semantic_review_sha256=expected_all_selected_semantic_review_sha256,
+        binding_validator=lambda paper, binding, report: public_coverage_binding_errors(
+            paper, binding, report_text=report
+        ),
+        require_schema=3,
+    )
 
 
 def main() -> int:

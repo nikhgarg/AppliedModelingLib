@@ -1145,5 +1145,38 @@ class PaperObligationIndexTests(unittest.TestCase):
             )
 
 
+def accepted_graph_with_build_closure(closure_digest):
+    """Build a complete synthetic graph for transport tests, not an acceptance."""
+    from scripts.obligation_evidence_contracts import PAPER_CLOSURE_CONTRACT
+    from scripts.obligation_evidence_graph import paper_closure_leaf
+
+    fixture = PaperObligationIndexTests()
+    original = fixture.complete_graph()
+    old_build = next(leaf for leaf in original.leaves.values() if leaf.kind.value == "build")
+    build = build_evidence_leaf(
+        contract_sha256=ALL_OBLIGATION_CONTRACTS["build"].contract_sha256,
+        target_declaration_sha256s=old_build.semantic_payload["target_declaration_sha256s"],
+        build_command_sha256="8" * 64, toolchain_sha256="9" * 64,
+        lean_import_closure_sha256=closure_digest,
+    )
+    leaves = [leaf for leaf in original.leaves.values() if leaf != old_build] + [build]
+    semantic = build_obligation_graph(
+        leaves,
+        root_leaf_sha256s=[digest for digest in original.root_leaf_sha256s
+                          if digest != old_build.leaf_sha256] + [build.leaf_sha256],
+    )
+    index = build_paper_obligation_index_from_preflight(
+        semantic, fixture.preflight(), complete_paper_surface=True,
+        route_leaf_sha256s_by_source_item=fixture.route_bindings(semantic),
+    )
+    closure = paper_closure_leaf(
+        contract_sha256=PAPER_CLOSURE_CONTRACT.contract_sha256,
+        semantic_graph_sha256=semantic.graph_sha256, paper_index_sha256=index.index_sha256,
+        terminal_verification_sha256="a" * 64, terminal_authority_sha256="b" * 64,
+        semantic_root_leaf_sha256s=semantic.root_leaf_sha256s,
+    )
+    return build_obligation_graph(leaves + [closure], root_leaf_sha256s=[closure.leaf_sha256]), index
+
+
 if __name__ == "__main__":
     unittest.main()

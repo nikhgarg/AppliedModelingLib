@@ -233,7 +233,7 @@ def _issue_current_closeout_pass(
     existing = accepted_current_closeout_pass(evidence_context)
     if existing is not None:
         return existing
-    engine, engine_error = current_registered_engine_projection(root)
+    engine, engine_error = current_registered_engine_projection()
     if engine is None:
         raise CurrentCloseoutPassError(
             engine_error or "registered current engine is unavailable"

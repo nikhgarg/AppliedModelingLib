@@ -40,7 +40,9 @@ if __package__ in {None, ""}:  # Import the trusted current-closeout package.
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.current_closeout.protocol_selection import current_v11_protocol_selected
-from scripts.final_validation_report_status import public_display_status
+from scripts.final_validation_report_status import (
+    public_display_status, public_reader_status, reader_status_finding_errors,
+)
 from scripts import public_release_documentation as documentation
 
 try:
@@ -72,9 +74,9 @@ except ModuleNotFoundError:  # pragma: no cover - supports module-style imports
         CLOSEOUT_STATUSES,
     )
 try:
-    from paper_path_resolution import resolve_paper_folder
+    from paper_path_resolution import paper_lean_sources, resolve_paper_folder
 except ModuleNotFoundError:  # pragma: no cover - supports module-style imports
-    from scripts.paper_path_resolution import resolve_paper_folder
+    from scripts.paper_path_resolution import paper_lean_sources, resolve_paper_folder
 try:
     from legacy_v10_trust_ledger import evaluate_saved_status_reuse
     from saved_status_reuse import (
@@ -305,12 +307,27 @@ def load_paper_status(folder: Path) -> dict[str, Any]:
         raise ValueError(f"{path} should use schema 1")
     if payload.get("id") != folder.name:
         raise ValueError(f"{path} id should be {folder.name!r}")
+    issues = reader_status_finding_errors(folder, payload)
+    if issues:
+        raise ValueError(f"{path}: {'; '.join(issues)}")
     return payload
 
 
 def paper_records(
     *, include_untracked: bool = False
 ) -> list[tuple[Path, dict[str, Any]]]:
+    # A sparse paper tree can silently omit records, proofs and review inputs.
+    # Never overwrite repository-wide projections from such an incomplete view.
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", "-t", "-z", "--", "papers"], cwd=ROOT,
+            check=True, capture_output=True, text=True,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ValueError("aggregate status cannot verify the papers checkout") from exc
+    for entry in result.stdout.split("\0"):
+        if entry and (entry.startswith("S ") or not (ROOT / entry[2:]).is_file()):
+            raise ValueError("aggregate status requires a complete papers checkout; tracked files are missing")
     records = [
         (folder, load_paper_status(folder))
         for folder in paper_dirs(include_untracked=include_untracked)
@@ -393,13 +410,11 @@ def status_label(status: str) -> str:
     return STATUS_LABELS.get(status, status.capitalize())
 
 
-def human_status_label(status: str, *, paper_id: str | None = None) -> str:
-    """Display checked coverage without changing the paper's audit disposition."""
-    return status_label(public_display_status(
-        status,
-        paper_id=paper_id,
-        preserve_partial_status=CATALOG_PAYLOAD.get("preserve_partial_status", []),
-    ))
+def human_status_label(status: str | dict[str, Any]) -> str:
+    """Display the paper-owned coverage disposition."""
+    if isinstance(status, dict):
+        return status_label(public_reader_status(status)[0])
+    return status_label(public_display_status(status))
 
 
 def publication_for(payload: dict[str, Any]) -> tuple[str, int]:
@@ -2041,11 +2056,11 @@ def current_v11_source_spec_label(
         return None
     total = counts["total"]
     matches = counts["matches"]
-    prefix = "accepted closeout: " if counts.get("recorded_closeout") else ""
+    prefix = "recorded review: " if counts.get("recorded_closeout") else ""
     if coverage:
-        parts = [f"{prefix}{matches}/{total} source claims covered"]
+        parts = [f"{prefix}{matches}/{total} selected target judgments matched"]
     else:
-        parts = [f"{prefix}{matches}/{total} raw-source-to-Spec match"]
+        parts = [f"{prefix}{matches}/{total} source-to-Spec judgments matched"]
     for key, label in (
         ("mismatch", "mismatch"),
         ("uncertain", "uncertain"),
@@ -2053,6 +2068,7 @@ def current_v11_source_spec_label(
     ):
         if counts[key]:
             parts.append(f"{counts[key]} {label}")
+    parts.append("see current report for scope")
     return "; ".join(parts)
 
 
@@ -2294,10 +2310,10 @@ def llm_paper_coverage_label(
 
 
 def lean_loc(folder: Path) -> int:
-    """Count all Lean lines in one paper folder, including proof modules."""
+    """Count active Lean lines in one paper folder, including proof modules."""
 
     total = 0
-    for path in folder.rglob("*.lean"):
+    for path in paper_lean_sources(folder):
         with path.open(encoding="utf-8") as handle:
             total += sum(1 for _line in handle)
     return total
@@ -2318,7 +2334,7 @@ def component_loc(paths: list[str]) -> int:
     return total
 
 
-def human_note(payload: dict[str, Any]) -> str:
+def _human_note_base(payload: dict[str, Any]) -> str:
     # Public copy has a separate maintainer-owned source. A paper closeout or
     # merge may refresh status metadata without replacing that approved prose.
     overrides = CATALOG_PAYLOAD.get("public_summary_overrides", {})
@@ -2326,8 +2342,12 @@ def human_note(payload: dict[str, Any]) -> str:
         not isinstance(value, str) for value in overrides.values()
     ):
         raise ValueError("public_summary_overrides must map paper IDs to exact text")
+    limitation = str(payload.get("main_caveat") or "").strip()
     if payload.get("id") in overrides:
-        return overrides[payload["id"]]
+        public_note = overrides[payload["id"]]
+        if not public_note and limitation.startswith("Limited scope:"):
+            return limitation
+        return public_note
     note = payload.get("human_summary")
     review = human_summary_review(payload)
     # A status record can retain an agent-authored draft for internal editing,
@@ -2346,8 +2366,17 @@ def human_note(payload: dict[str, Any]) -> str:
     ):
         return note
     if payload.get("status") == "formalized":
-        return ""
+        return limitation if limitation.startswith("Limited scope:") else ""
     return str(payload.get("main_caveat", ""))
+
+
+def human_note(payload: dict[str, Any]) -> str:
+    note = _human_note_base(payload)
+    if payload.get("repository_visibility") == "public":
+        _, gap = public_reader_status(payload)
+        if gap and gap not in note:
+            return f"{note} {gap}".strip()
+    return note
 
 
 def human_summary_review(payload: dict[str, Any]) -> dict[str, str] | None:
@@ -2362,6 +2391,26 @@ def human_summary_review(payload: dict[str, Any]) -> dict[str, str] | None:
     if isinstance(note, str) and note.strip():
         review["note"] = note.strip()
     return review
+
+
+def public_note_review(payload: dict[str, Any]) -> dict[str, str] | None:
+    """Preserve the review provenance of an explicitly revised public note."""
+    reviews = CATALOG_PAYLOAD.get("public_summary_review_overrides", {})
+    summaries = CATALOG_PAYLOAD.get("public_summary_overrides", {})
+    if not isinstance(reviews, dict) or not isinstance(summaries, dict):
+        raise ValueError("public summary review overrides must map paper IDs to reviews")
+    for paper, review in reviews.items():
+        if (paper not in summaries or not isinstance(review, dict)
+                or set(review) - {"status", "note"}
+                or not isinstance(review.get("status"), str) or not review["status"].strip()
+                or ("note" in review and (not isinstance(review["note"], str) or not review["note"].strip()))):
+            raise ValueError("public summary review overrides require an existing summary and valid review")
+    paper = payload.get("id")
+    if paper in reviews:
+        return dict(reviews[paper])
+    if paper in summaries and summaries[paper] != payload.get("human_summary"):
+        return None
+    return human_summary_review(payload)
 
 
 def human_status_rows(
@@ -2434,7 +2483,7 @@ def human_status_rows(
             "publication_year": year,
             "source_url": source_url_for(payload),
             "paper_info": f"{payload['title']} by {payload['authors']}; {publication}.",
-            "status": human_status_label(str(payload["status"]), paper_id=payload["id"]),
+            "status": human_status_label(payload),
             "human_review": human_review_label(payload, counts=human_counts),
             "human_translation": human_translation_label(payload, counts=human_counts),
             "llm_as_judge_translation": llm_translation_label(
@@ -2456,7 +2505,7 @@ def human_status_rows(
             ),
             "main_note": human_note(payload),
             "main_note_citation": note_citation(payload),
-            "main_note_review": human_summary_review(payload),
+            "main_note_review": public_note_review(payload),
             "paper_folder": str(folder.relative_to(ROOT)),
             "review_entrypoint": payload["review_entrypoint"],
             "artifacts": payload.get("artifacts", {}),
@@ -2506,9 +2555,8 @@ def human_payload(
         ),
         "generated_by": "python3 scripts/sync_paper_status.py",
         "sort_policy": (
-            "Checked papers normally display as Formalized; designated unfinished papers "
-            "retain Partially formalized. Status groups are ordered by publication year. "
-            "Internal audit dispositions remain in papers/status.json."
+            "Public labels follow the paper-local status. Status groups are ordered "
+            "by publication year. Detailed audit dispositions remain in papers/status.json."
         ),
         "note_policy": (
             "Results-only entries list source numbers. See Lean statements for the precise claims."
@@ -2525,7 +2573,7 @@ def human_payload(
             "as formalization-boundary statement rows and explicit assumption/source "
             "conditions are shown as source-condition rows so totals reconcile with "
             "the human-review surface. llm_as_judge_paper_coverage reports the "
-            "paper-level source-inventory-to-dashboard-row coverage audit. For an "
+            "source-to-target and inventory review counts, not proof of complete archival claims. For a "
             "formalized target that differs from the archive and has a current pinned semantic contract, "
             "both generated labels identify that contract rather than stale archive-only "
             "LLM sidecars."
@@ -2893,7 +2941,12 @@ def generated_paper_readme_block(
         "",
         "| Field | Value |",
         "|---|---|",
-        f"| Final status | {md_escape(status_label(str(payload['status'])))} |",
+        f"| Final status | {md_escape(human_status_label(payload) if payload.get('reader_status_decision') is not None else status_label(str(payload['status'])))} |",
+        *(
+            [f"| Open gap | {md_escape(public_reader_status(payload)[1])} |"]
+            if payload.get("repository_visibility") == "public" and public_reader_status(payload)[1]
+            else []
+        ),
         *(
             [
                 "| Scope note | The formalized model differs from the pinned archive; the report details the changes |"
@@ -2959,17 +3012,36 @@ def render_paper_readme(
     *,
     lean_line_count: int | None = None,
 ) -> str:
-    return generated_paper_readme_block(
+    generated = generated_paper_readme_block(
         folder,
         payload,
         lean_line_count=lean_line_count,
     )
+    current_path = folder / "README.md"
+    if not current_path.exists():
+        return generated
+    current = current_path.read_bytes().decode("utf-8")
+    start = current.find(PAPER_README_BEGIN)
+    stop = current.find(PAPER_README_END)
+    if start < 0 and stop < 0:
+        return generated + "\n" + current
+    if (
+        start < 0
+        or stop < start
+        or current.count(PAPER_README_BEGIN) != 1
+        or current.count(PAPER_README_END) != 1
+    ):
+        raise ValueError(
+            f"{current_path.relative_to(ROOT)} has malformed generated README markers"
+        )
+    stop += len(PAPER_README_END)
+    return current[:start] + generated.rstrip("\n") + current[stop:]
 
 
 def write_output_if_changed(path: Path, rendered: str) -> bool:
     """Write one generated artifact only when its exact text changed."""
 
-    current = path.read_text(encoding="utf-8") if path.exists() else None
+    current = path.read_bytes().decode("utf-8") if path.exists() else None
     if current == rendered:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -3296,7 +3368,7 @@ def check_one_paper_generated_status(
 
     local_outputs, problems = one_paper_local_status_outputs(paper_id)
     for path, rendered in local_outputs.items():
-        current = path.read_text(encoding="utf-8") if path.exists() else ""
+        current = path.read_bytes().decode("utf-8") if path.exists() else ""
         if current != rendered:
             problems.append(f"{path.relative_to(ROOT)} is out of sync")
     return problems
@@ -3473,7 +3545,11 @@ def main() -> int:
         )
         return 0
 
-    records = paper_records(include_untracked=args.include_untracked)
+    try:
+        records = paper_records(include_untracked=args.include_untracked)
+    except ValueError as exc:
+        print(f"could not read aggregate status inputs: {exc}")
+        return 2
     if args.dashboard_paper and args.dashboard_paper not in {
         folder.name for folder, _payload in records
     }:
@@ -3523,7 +3599,7 @@ def main() -> int:
     if args.check:
         stale = []
         for path, rendered in outputs.items():
-            current = path.read_text(encoding="utf-8") if path.exists() else ""
+            current = path.read_bytes().decode("utf-8") if path.exists() else ""
             if current != rendered:
                 stale.append(path.relative_to(ROOT))
         if stale:

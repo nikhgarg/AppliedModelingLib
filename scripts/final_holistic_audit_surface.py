@@ -95,6 +95,7 @@ from scripts.source_review_scope import (
     CANDIDATE_PRESENTATION_REGIONS_FIELD,
     PROSE_DEFINITION_PRESENTATION_REGIONS_FIELD,
     SourceReviewScopeError,
+    current_closeout_review_policy_errors,
     primary_source_region_projection,
     selected_terminal_source_item_ids,
     source_region_partition_projection,
@@ -1520,6 +1521,8 @@ def final_holistic_source_assurance_projection_sha256(
         "source_proof_fidelity_semantics",
     }
     schema = projection.get("schema")
+    if type(schema) is not int:
+        raise FinalHolisticAuditSurfaceError("source-assurance schema must be an integer")
     if schema == POLICY_AWARE_FINAL_HOLISTIC_AUDIT_SURFACE_SCHEMA:
         required = legacy_required | {
             "review_policy_assurance",
@@ -1808,6 +1811,48 @@ def _historical_source_item_coverage_sha256(item: dict[str, Any]) -> str:
     return _digest(material)
 
 
+_SOURCE_ITEM_FACT_FIELDS = frozenset({
+    "source_item_semantic_sha256", "source_input_bundle_sha256",
+    "source_claim_atoms_sha256", "source_defect_ids", "corrected_target_review_sha256",
+})
+
+
+def _historical_source_fact_row_preimages(
+    row: Mapping[str, Any], previous_digest: str,
+) -> dict[str, dict[str, Any]]:
+    """The exact two old row shapes; never a fresh assurance issuer."""
+
+    if set(row) != _SOURCE_ITEM_FACT_FIELDS or not SHA256_RE.fullmatch(previous_digest):
+        raise FinalHolisticAuditSurfaceError("historical source-fact row is malformed")
+    previous = dict(row, source_item_semantic_sha256=previous_digest)
+    return {
+        "historical_schema6_preimage": previous,
+        "historical_schema6_without_correction_field": {
+            key: value for key, value in previous.items()
+            if key != "corrected_target_review_sha256"
+        },
+    }
+
+
+def source_item_fact_preimages_for_recorded_audit(
+    row: Mapping[str, Any], *, source_item: Mapping[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Expose the owning reader's supported current and historical row shapes.
+
+    The caller must already have authenticated the original audit and its
+    current source inputs. These are identity-matching options, not source
+    assurance, new acceptance, or permission to issue an old schema.
+    """
+
+    if set(row) != _SOURCE_ITEM_FACT_FIELDS:
+        raise FinalHolisticAuditSurfaceError("current source-fact row is malformed")
+    result = {"current": dict(row)}
+    previous_digest = _historical_source_item_coverage_sha256(dict(source_item))
+    if previous_digest:
+        result.update(_historical_source_fact_row_preimages(row, previous_digest))
+    return result
+
+
 def historical_final_holistic_source_assurance_sha256s(
     projection: Mapping[str, object], *, source_map: Mapping[str, Any]
 ) -> frozenset[str]:
@@ -1873,26 +1918,71 @@ def historical_final_holistic_source_assurance_sha256s(
     baseline_digest = _digest(baseline)
     if any(len(values) != 1 or "" in values for values in previous.values()):
         return frozenset((baseline_digest,))
-    old_rows = [
-        dict(row, source_item_semantic_sha256=next(iter(
+    old_preimages = [
+        _historical_source_fact_row_preimages(row, next(iter(
             previous[row["source_item_semantic_sha256"]]
-        )))
-        for row in rows
+        ))) for row in rows
     ]
+    old_rows = [options["historical_schema6_preimage"] for options in old_preimages]
     old = dict(
         baseline,
         source_inventory=dict(baseline_inventory, items=sorted(old_rows, key=_digest)),
     )
     with_correction_field = _digest(old)
-    without_correction = [
-        {key: value for key, value in row.items()
-         if key != "corrected_target_review_sha256"}
-        for row in old_rows
-    ]
+    without_correction = [options["historical_schema6_without_correction_field"]
+                          for options in old_preimages]
     old["source_inventory"] = dict(
         baseline_inventory, items=sorted(without_correction, key=_digest)
     )
     return frozenset((baseline_digest, with_correction_field, _digest(old)))
+
+
+def historical_full_review_source_assurance_sha256s(
+    folder: Path,
+    projection: Mapping[str, object],
+    *,
+    source_map: Mapping[str, Any],
+) -> frozenset[str]:
+    """Read an unchanged full, single-review historical contract.
+
+    Adding validated placement and the explicit legacy policy does not issue
+    those new assurances. Only exact historical preimages are returned; the
+    accepting caller still checks their digest and original full-surface audit.
+    Generic policy-aware fallback remains unsupported by the historical reader.
+    """
+
+    final_holistic_source_assurance_projection_sha256(projection)
+    legacy_policy = {
+        "schema": 1, "source_scope": "all_named_theory",
+        "repeat_final_scope": "all_selected", "required_final_adversary_count": 1,
+    }
+    if (projection.get("schema") != POLICY_AWARE_FINAL_HOLISTIC_AUDIT_SURFACE_SCHEMA
+            or _digest(projection.get("review_policy_assurance")) != _digest(legacy_policy)
+            or projection.get("source_coverage_mode") != "named_theoretical_statements"):
+        return frozenset()
+    errors = current_closeout_review_policy_errors(folder, source_map)
+    if errors:
+        raise FinalHolisticAuditSurfaceError("historical full-review metadata is invalid: " + "; ".join(errors))
+    policy = explicit_closeout_review_policy_from_source_map(source_map)
+    if (policy is None
+            or _digest(closeout_review_policy_assurance_projection(policy)) != _digest(legacy_policy)
+            or _digest({key: source_map["closeout_review_policy"].get(key) for key in legacy_policy}) != _digest(legacy_policy)
+            or _digest(source_region_partition_projection(source_map)) != _digest(projection["source_region_partition"])):
+        raise FinalHolisticAuditSurfaceError("historical full-review metadata disagrees with current source map")
+    historical = {key: value for key, value in projection.items()
+                  if key not in {"review_policy_assurance", "source_region_partition"}}
+    historical["schema"] = 2
+    candidates = historical_final_holistic_source_assurance_sha256s(
+        historical, source_map=source_map
+    )
+    if not candidates:
+        return frozenset()
+    # Policy-unaware v2 closures used this exact schema-2 preimage. Keep the
+    # historical map validation above; the envelope authenticates no new policy.
+    historical_v2 = final_holistic_source_assurance_v2_projection(historical)
+    return candidates | {
+        final_holistic_source_assurance_v2_projection_sha256(historical_v2)
+    }
 
 
 def build_current_final_holistic_source_assurance_projection(

@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Edition bindings and claim version links; no mathematical acceptance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "edges"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/edge"
+      }
+    }
+  },
+  "definitions": {
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "edition_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "edition_id",
+        "source_artifact_ref"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "edition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_artifact_ref": {
+          "$ref": "#/definitions/artifact_ref"
+        }
+      }
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "artifact_ref",
+        "line_start",
+        "line_end",
+        "slice_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "source_statement",
+            "maintainer_designation"
+          ]
+        },
+        "artifact_ref": {
+          "$ref": "#/definitions/artifact_ref"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "slice_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "relation",
+        "predecessor_source_item_id",
+        "successor_source_item_id",
+        "basis",
+        "archival_equivalence_claimed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "const": "version_replaces"
+        },
+        "predecessor_source_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "successor_source_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "$ref": "#/definitions/basis"
+        },
+        "archival_equivalence_claimed": {
+          "const": false
+        }
+      }
+    }
+  }
+}

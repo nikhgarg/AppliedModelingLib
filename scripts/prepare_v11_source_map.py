@@ -12,6 +12,7 @@ no selected semantic target remains visible for the subsequent review.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -70,6 +71,7 @@ from scripts.source_review_input import (
     canonical_source_anchor_evidence,
     materialize_approved_review_contexts,
 )
+from scripts import source_edition_metadata as source_metadata
 
 _SOURCE_LOCATOR_RE = re.compile(r"^(?P<path>[^:]+):(?P<start>[1-9][0-9]*)(?:-(?P<end>[1-9][0-9]*))?$")
 
@@ -1679,6 +1681,10 @@ def _add_source_items(
             item["source_anchor_evidence"] = _canonical_anchor_evidence(
                 folder, source_location
             )
+            if source_metadata.CLAIM_BINDING_FIELD in raw_item:
+                item[source_metadata.CLAIM_BINDING_FIELD] = copy.deepcopy(
+                    raw_item[source_metadata.CLAIM_BINDING_FIELD]
+                )
             if source_status:
                 item["source_status"] = source_status
             else:
@@ -1714,6 +1720,10 @@ def _add_source_items(
             "claim_bearing": claim_bearing,
             "source_anchor_evidence": _canonical_anchor_evidence(folder, source_location),
         }
+        if source_metadata.CLAIM_BINDING_FIELD in raw_item:
+            item[source_metadata.CLAIM_BINDING_FIELD] = copy.deepcopy(
+                raw_item[source_metadata.CLAIM_BINDING_FIELD]
+            )
         if declarations:
             item["lean_declarations"] = [value.strip() for value in declarations]
             item["aliases"] = [value.strip().rsplit(".", maxsplit=1)[-1] for value in declarations]
@@ -2223,6 +2233,20 @@ def _apply_prose_definition_reconciliations(
 def prepare(
     source_map: dict[str, Any], config: Mapping[str, Any], *, folder: Path | None = None
 ) -> dict[str, Any]:
+    if config.get("preparation_kind") == "retained_source_metadata":
+        if (set(config) != {"schema", "paper", "preparation_kind", source_metadata.FIELD}
+                or type(config.get("schema")) is not int or config["schema"] != 1):
+            raise PreparationError("retained source metadata configuration fields/schema are malformed")
+        if (folder is None or config["paper"] != folder.name
+                or source_map.get("paper", folder.name) != folder.name):
+            raise PreparationError("retained source metadata requires the matching paper folder")
+        result = copy.deepcopy(source_map)
+        result[source_metadata.FIELD] = copy.deepcopy(config[source_metadata.FIELD])
+        try:
+            source_metadata.validate(folder, result)
+        except (ValueError, TypeError, KeyError) as error:
+            raise PreparationError(str(error)) from error
+        return result
     paper = str(config.get("paper") or "").strip()
     if paper != str(source_map.get("paper") or "").strip():
         raise PreparationError("config paper must match paper_statement_map.json")
@@ -3196,6 +3220,16 @@ def prepare(
                 )
             )
         except SourceInventoryReviewError as error:
+            raise PreparationError(str(error)) from error
+    for field in (source_metadata.FIELD, source_metadata.CLAIM_VERSIONS_FIELD):
+        if field in config:
+            result[field] = copy.deepcopy(config[field])
+    if source_metadata.FIELD in result or source_metadata.has_claim_versions(result):
+        if folder is None:
+            raise PreparationError("source edition metadata requires the owning paper folder")
+        try:
+            source_metadata.validate(folder, result)
+        except (ValueError, TypeError, KeyError) as error:
             raise PreparationError(str(error)) from error
     return result
 

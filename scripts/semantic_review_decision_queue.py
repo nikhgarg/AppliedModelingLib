@@ -17,6 +17,7 @@ must compare those identities before accepting the verdict.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -926,6 +927,9 @@ def validated_queue_items(
             source_items[selected].get("verbatim_source_input_sha256"),
             label=f"{selected} source text",
         )
+        row["_reviewed_approved_review_contexts"] = copy.deepcopy(
+            source_items[selected].get("approved_review_contexts", [])
+        )
         approved_corrected_target = source_items[selected].get(
             "approved_corrected_target"
         )
@@ -993,6 +997,7 @@ def validate_current_identity(
     semantic_target_sha256_field: str,
     declaration_source_sha256_field: str,
     declaration_identity: Mapping[str, Any] | None = None,
+    source_record: Mapping[str, Any] | None = None,
 ) -> None:
     """Reject time-of-review/time-of-issuance source-semantic identity drift.
 
@@ -1069,3 +1074,24 @@ def validate_current_identity(
             raise SemanticReviewDecisionQueueError(
                 f"{name}: Lean declaration identity changed after review; prepare a new queue"
             )
+
+    # The bundle digest alone cannot authenticate the displayed worksheet:
+    # reconstruct approval guidance from the actual current source owner.
+    reviewed_contexts = decision.get("_reviewed_approved_review_contexts", [])
+    reviewed_corrected = decision.get("_reviewed_approved_corrected_target")
+    if source_record is None:
+        if reviewed_contexts or reviewed_corrected is not None:
+            raise SemanticReviewDecisionQueueError(
+                f"{name}: approved review guidance has no current source owner"
+            )
+        return
+    current_contexts, error = validated_approved_review_contexts(source_record)
+    if error or reviewed_contexts != current_contexts:
+        raise SemanticReviewDecisionQueueError(
+            f"{name}: approved review context changed or was omitted from the review queue"
+        )
+    current_corrected, error = approved_corrected_target_review_context(source_record)
+    if error or reviewed_corrected != current_corrected:
+        raise SemanticReviewDecisionQueueError(
+            f"{name}: approved corrected target worksheet differs from the current source owner"
+        )

@@ -5,9 +5,10 @@
   "title": "How Many Features Can a Language Model Store Under the Linear Representation Hypothesis?",
   "authors": "Nikhil Garg, Jon Kleinberg, Kenny Peng",
   "source_version": "arXiv v1, 2026",
+  "source_license": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
   "build_target": "lake build GKP26LinearRepresentationHypothesis",
-  "status": "partially formalized",
-  "main_caveat": "Partial-formalization boundary: the cited Alon (2003) normalized near-identity matrix-rank theorem, used by the lower, threshold, and activation/bias bounds, is not yet proved in AppliedModelingLib. The compressed-sensing, random-incoherence, upper-bound, and geometry result families are natively formalized.",
+  "status": "formalized",
+  "main_caveat": "The cited Alon rank theorem remains an explicit hypothesis for its separate Lean restatement and Corollary 8. The checked lower-bound, threshold, and activation endpoints do not use it; their source-scope comparisons remain pending.",
   "human_summary": "",
   "human_summary_review": {
     "status": "draft",
@@ -24,21 +25,22 @@
   },
   "paper_interface": {
     "path": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
-    "line_count": 2513,
+    "line_count": 2581,
     "declaration_rows": 89,
     "review_rows": 11,
     "oversized": true,
     "maintainability_issue": "The canonical interface contains 14 human-review claims plus two cited proof-support boundaries; auxiliary declarations remain outside the human-review denominator."
   },
   "artifacts": {
+    "pending_result_classification_intake": "papers/GKP26LinearRepresentationHypothesis/audit/result_classification_intake.json",
     "paper_interface": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
     "assumptions": "papers/GKP26LinearRepresentationHypothesis/Assumptions.lean",
     "final_validation_report": "papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md",
-    "human_review_packet_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.pdf",
-    "human_review_packet_tex": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.tex",
     "agent_source_audit": "papers/GKP26LinearRepresentationHypothesis/docs/AGENT_SOURCE_AUDIT.md",
     "dependency_dag_tex": "papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.tex",
-    "dependency_dag_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.pdf"
+    "dependency_dag_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/DependencyDAG.pdf",
+    "human_review_packet_pdf": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.pdf",
+    "human_review_packet_tex": "papers/GKP26LinearRepresentationHypothesis/docs/HUMAN_REVIEW_PACKET.tex"
   },
   "review_surface": {
     "source_file": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
@@ -86,7 +88,7 @@
     },
     "source_proof_fidelity_review": {
       "ledger_file": "papers/GKP26LinearRepresentationHypothesis/audit/source_proof_fidelity.json",
-      "policy": "Record source-proof defects and corrected targets by exact source locator and mathematical obligation. The Geometry Proposition 2 correction retains the archival denominator, explicitly rejects archival equivalence, and proves the documented squared-denominator target without treating the repaired proof step as a source assumption."
+      "policy": "Record source-proof obligations by exact locator and mathematical evidence. Proposition 11 retains the printed denominator on the checked positive normalization range; the unrestricted-tolerance counterexample and the alternative proof are distinct. The historical squared-denominator assessment requires reconciliation."
     },
     "assumption_policy": "strict",
     "assumption_names": [

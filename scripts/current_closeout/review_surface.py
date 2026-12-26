@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 import hashlib
 import json
 import re
+import stat
 from typing import Callable
 
 from scripts import semantic_review_decision_queue as review_queue
@@ -46,6 +47,7 @@ from scripts.obligation_routes import (
     SemanticReviewTargetKind,
 )
 from scripts.portable_evidence_identity import canonical_json_bytes
+from scripts.paper_path_resolution import paper_lean_sources
 from scripts.source_review_input import validated_approved_review_contexts
 from scripts.report_context_presentation import (
     report_context_presentation,
@@ -623,6 +625,7 @@ PAPER_PREREQUISITE_LEDGER_NAME = "audit/paper_semantic_prerequisites.json"
 LIBRARY_SEMANTIC_REVIEW_NAME = "audit/library_semantic_review.json"
 PACKET_LEAN_CACHE_NAME = "audit/human_review_packet_lean_cache.json"
 PACKET_LEAN_CACHE_SCHEMA = 5
+SOURCE_FACSIMILE_NAME = "docs/SOURCE_EXCERPTS.pdf"
 _PACKET_LEAN_CACHE_SCHEMA_3_PROTOCOLS = {
     "spec_proposition": "lean_transparent_paper_expansion_with_claim_atoms_v2",
     "definition_declaration": "lean_paper_definition_declaration_display_v1",
@@ -665,6 +668,7 @@ class PreparedReviewSurface:
     paper_prerequisites: tuple[dict[str, Any], ...]
     library_prerequisites: tuple[dict[str, Any], ...]
     governing_declarations: tuple[dict[str, Any], ...] = ()
+    source_facsimile: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -691,7 +695,7 @@ def _paper_lean_tree_sha256(paper_dir: Path) -> str:
     """Hash the exact paper-local Lean sources behind a cached display pass."""
 
     digest = hashlib.sha256()
-    for path in sorted(paper_dir.rglob("*.lean")):
+    for path in paper_lean_sources(paper_dir):
         relative = path.relative_to(paper_dir).as_posix().encode("utf-8")
         digest.update(len(relative).to_bytes(8, "big"))
         digest.update(relative)
@@ -3050,6 +3054,27 @@ def model_convention_contexts_from_source_map(
     )
 
 
+def source_facsimile_ref(paper_dir: Path) -> Mapping[str, Any] | None:
+    """Pin an optional literal source-page PDF for presentation only."""
+
+    path = paper_dir / SOURCE_FACSIMILE_NAME
+    if paper_dir.is_symlink() or path.parent.is_symlink() or path.is_symlink():
+        raise ValueError("source facsimile must use a literal paper-local path")
+    if not path.exists():
+        return None
+    metadata = path.stat()
+    if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
+        raise ValueError("source facsimile must be an unaliased regular PDF")
+    raw = path.read_bytes()
+    if not raw.startswith(b"%PDF-"):
+        raise ValueError("source facsimile is not a PDF")
+    return MappingProxyType({
+        "path": SOURCE_FACSIMILE_NAME,
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "byte_length": len(raw),
+    })
+
+
 def prepared_review_surface(
     paper: str,
     *,
@@ -3611,6 +3636,7 @@ def prepared_review_surface(
         paper_prerequisites=tuple(paper_prerequisites),
         library_prerequisites=tuple(library_prerequisites),
         governing_declarations=tuple(governing_declarations),
+        source_facsimile=source_facsimile_ref(paper_dir),
     )
 
 
@@ -4049,6 +4075,14 @@ def bind_current_v11_source_spec_screening(
     """
 
     path = folder / V11_RAW_SOURCE_SPEC_SCREENING_FILE
+    def clear_screening(row: dict[str, Any]) -> None:
+        row.update({"llm_match_judgment": "not recorded", "llm_match_reason": "",
+                    "llm_match_current": False, "llm_match_stale": True,
+                    "llm_match_resolution": "", "llm_match_source_routes": []})
+
+    for row in claim_rows:
+        if row.get("llm_match_source") == path.name:
+            clear_screening(row)
     payload = _dashboard_json_payload(path)
     if not isinstance(payload, Mapping):
         return
@@ -4115,9 +4149,18 @@ def bind_current_v11_source_spec_screening(
     for row in claim_rows:
         full_name = str(row.get("full_name") or "").strip()
         raw = raw_items.get(full_name)
+        # Callers may reuse a previously populated card.  A missing or stale
+        # current ledger row must not leave its old positive verdict visible.
+        clear_screening(row)
         if not full_name or not isinstance(raw, Mapping):
             continue
         approved_corrected_target = is_current_approved_corrected_target(row, raw)
+        source_record = source_map_items.get(
+            str(row.get("human_claim_source_key") or "").strip()
+        )
+        corrected_route = isinstance(source_record, Mapping) and _source_item_is_corrected_target(
+            dict(source_record)
+        )
         # Preserve the reviewed disposition on the reviewer-facing card.
         # Earlier code flattened a current approved correction to ``matches``
         # here, even though the raw ledger and the displayed reason correctly
@@ -4151,6 +4194,8 @@ def bind_current_v11_source_spec_screening(
         current = bool(
             verdict
             in {*POSITIVE_SEMANTIC_MATCH_JUDGMENTS, "mismatch", "uncertain"}
+            and (verdict != APPROVED_CORRECTED_TARGET_MATCH or approved_corrected_target)
+            and (verdict != "matches" or not corrected_route)
             and source_sha256
             and raw.get("source_input_bundle_sha256") == source_sha256
             and raw.get("paper_statement_sha256") == paper_target_sha256

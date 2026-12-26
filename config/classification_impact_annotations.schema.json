@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Impact grade and rationale",
+  "$ref": "#/definitions/gap_impact",
+  "definitions": {
+    "grade": {
+      "enum": [
+        "very_minor",
+        "minor",
+        "substantive",
+        null
+      ]
+    },
+    "gap_impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{"if": {"properties": {"grade": {"type": "null"}}}, "then": {"properties": {"grade_confidence": {"type": "null"}}}}],
+      "required": [
+        "grade",
+        "rationale"
+      ],
+      "properties": {
+        "grade": {
+          "$ref": "#/definitions/grade"
+        },
+        "grade_confidence": {
+          "enum": ["tentative", "firm", null],
+          "description": "Confidence in this impact grade; absent or null means unrecorded."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  }
+}

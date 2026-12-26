@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Accepted public result-classification projection",
+  "description": "Structural format for a reviewed public projection. Validation does not authenticate a review or a proof.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "projection", "paper", "policy_version", "policy_sha256", "state", "evidence_items", "components", "report_rows", "display_rows", "supplements", "annotations", "public_content_sha256"],
+  "properties": {
+    "schema": {"const": 2},
+    "projection": {"const": "public_result_classification_v2"},
+    "paper": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"},
+    "policy_version": {"type": "string", "minLength": 1},
+    "policy_sha256": {"$ref": "#/definitions/sha256"},
+    "state": {"const": "accepted"},
+    "public_content_sha256": {"$ref": "#/definitions/sha256"},
+    "components": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/component"}},
+    "evidence_items": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/evidence_item"}},
+    "report_rows": {"$ref": "result_classification_v2.schema.json#/properties/report_rows"},
+    "display_rows": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/display_row"}},
+    "supplements": {"type": "object", "additionalProperties": {"$ref": "#/definitions/supplement"}},
+    "annotations": {"type": "object", "additionalProperties": {"$ref": "#/definitions/annotation"}}
+  },
+  "definitions": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "text": {"type": "string", "minLength": 1},
+    "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/text"}},
+    "label": {"enum": ["exact", "source_clarification", "typos", "additional_assumptions", "corrected_result", "formalization_gap", "incorrect"]},
+    "labels": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/label"}},
+    "scope": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind", "target_selector"], "properties": {"kind": {"const": "whole"}, "target_selector": {"const": "whole"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "target_selector", "direction"], "properties": {"kind": {"const": "iff_direction"}, "target_selector": {"$ref": "#/definitions/text"}, "direction": {"enum": ["forward", "reverse"]}}}
+      ]
+    },
+    "component": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_item_id", "source_claim_atom_ids", "scope", "label", "labels", "public_explanation", "memo_ref", "comparison_sha256"],
+      "properties": {
+        "source_item_id": {"$ref": "#/definitions/text"},
+        "source_claim_atom_ids": {"$ref": "#/definitions/ids"},
+        "scope": {"$ref": "#/definitions/scope"}, "label": {"$ref": "#/definitions/label"},
+        "labels": {"$ref": "#/definitions/labels"}, "public_explanation": {"type": "string"},
+        "relationship": {"description": "Recorded primary source-to-Lean relationship; not a proof credential.", "$ref": "result_classification_v2.schema.json#/definitions/facts/properties/relationship"},
+        "memo_ref": {"type": "string"}, "comparison_sha256": {"$ref": "#/definitions/sha256"},
+        "qualification_certainty": {"type": "object", "propertyNames": {"enum": ["source_clarification", "typos", "additional_assumptions", "corrected_result", "incorrect"]}, "additionalProperties": {"enum": ["confirmed", "suspected", "unassessed"]}},
+        "statement_qualification_evidence": {"type": "array", "items": {"$ref": "#/definitions/qualification"}}
+      }
+    },
+    "qualification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["finding_type", "finding_kind", "certainty", "evidence_level", "explanation"],
+      "properties": {
+        "finding_type": {"enum": ["material_difference", "premise_finding"]}, "finding_kind": {"$ref": "#/definitions/text"},
+        "certainty": {"enum": ["confirmed", "suspected", "unassessed"]},
+        "evidence_level": {"enum": ["lean_refutation", "mathematical_argument", "partial_mathematical_argument", "source_proof_defect", "author_correction", "direct_source_evidence", "source_context_interpretation", null]},
+        "explanation": {"$ref": "#/definitions/text"}, "finding_label": {"$ref": "#/definitions/label"},
+        "finding_locator": {"$ref": "result_classification_v2.schema.json#/definitions/finding_locator"}
+      },
+      "allOf": [
+        {"if": {"properties": {"finding_type": {"const": "material_difference"}}}, "then": {"properties": {"finding_kind": {"enum": ["hypothesis", "quantifier", "formula", "domain", "constant", "rate", "conclusion", "proof"]}}}, "else": {"properties": {"finding_kind": {"enum": ["stated_in_result", "stated_elsewhere_in_source", "derived", "equivalent_convention", "supported_interpretation", "additional", "unresolved_source_implication", "conclusion_equivalent"]}}}},
+        {"if": {"properties": {"certainty": {"const": "unassessed"}}}, "then": {"properties": {"evidence_level": {"type": "null"}}}, "else": {"properties": {"evidence_level": {"type": "string"}}}},
+        {"not": {"properties": {"certainty": {"const": "confirmed"}, "evidence_level": {"const": "source_proof_defect"}}}}
+      ]
+    },
+    "evidence_item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_bundle_sha256", "expanded_target_sha256", "source_component_sha256s", "semantic_basis", "proof_status", "proof_endpoint_sha256", "proof_realization_sha256", "axiom_closure", "target_projections"],
+      "properties": {
+        "source_bundle_sha256": {"$ref": "#/definitions/sha256"}, "expanded_target_sha256": {"$ref": "#/definitions/sha256"},
+        "proof_endpoint_sha256": {"$ref": "#/definitions/sha256"}, "proof_realization_sha256": {"$ref": "#/definitions/sha256"},
+        "target_id": {"description": "Lean specification declaration identifying the target within this paper.", "type": "string", "pattern": "\\S"},
+        "lean_declaration": {"description": "Lean evidence declaration; its relation to the target is recorded separately.", "type": "string", "pattern": "\\S"},
+        "proof_relation": {"enum": ["proves", "definitionally_realizes", "refutes"]},
+        "source_component_sha256s": {"type": "object", "additionalProperties": {"$ref": "#/definitions/sha256"}},
+        "semantic_basis": {"enum": ["source_match", "approved_corrected_target_match", "source_status"]},
+        "source_status": {"enum": ["matches", "matches_approved_corrected_target", "mismatch", "uncertain"]},
+        "proof_status": {"enum": ["proved", "partial", "assumed_external", "not_started"]},
+        "axiom_closure": {"type": "array", "items": {"type": "string"}},
+        "target_projections": {"type": "object", "required": ["whole"], "additionalProperties": {"$ref": "#/definitions/target_projection"}}
+      },
+      "dependencies": {"target_id": ["lean_declaration", "proof_relation"], "lean_declaration": ["target_id", "proof_relation"], "proof_relation": ["target_id", "lean_declaration"]},
+      "allOf": [{"if": {"properties": {"semantic_basis": {"const": "source_status"}}}, "then": {"required": ["source_status"]}, "else": {"not": {"required": ["source_status"]}}}]
+    },
+    "target_projection": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "expanded_target_sha256"],
+      "properties": {"kind": {"enum": ["whole", "iff_direction"]}, "expanded_target_sha256": {"$ref": "#/definitions/sha256"}, "direction": {"enum": ["forward", "reverse"]}},
+      "allOf": [{"if": {"properties": {"kind": {"const": "iff_direction"}}}, "then": {"required": ["direction"]}, "else": {"not": {"required": ["direction"]}}}]
+    },
+    "display_row": {
+      "type": "object", "additionalProperties": false, "required": ["result", "comparison", "label", "component_ids"],
+      "properties": {"result": {"$ref": "#/definitions/text"}, "comparison": {"$ref": "#/definitions/text"}, "label": {"anyOf": [{"$ref": "#/definitions/label"}, {"type": "null"}]}, "labels": {"$ref": "#/definitions/labels"}, "component_ids": {"$ref": "#/definitions/ids"}, "version_replacement": {"$ref": "#/definitions/version_replacement"}}
+    },
+    "version_replacement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version_edge_id", "predecessor_component_ids", "successor_component_ids", "predecessor_labels", "successor_labels"],
+      "properties": {"version_edge_id": {"$ref": "#/definitions/text"}, "predecessor_component_ids": {"$ref": "#/definitions/ids"}, "successor_component_ids": {"$ref": "#/definitions/ids"}, "predecessor_labels": {"$ref": "#/definitions/labels"}, "successor_labels": {"$ref": "#/definitions/labels"}}
+    },
+    "supplement": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "proof_status", "parent_components", "summary", "report_home", "memo"],
+      "properties": {"kind": {"enum": ["finite_bound", "broader_domain", "alternative_conclusion", "conjecture"]}, "proof_status": {"enum": ["proved", "unproved"]}, "parent_components": {"$ref": "#/definitions/ids"}, "summary": {"$ref": "#/definitions/text"}, "report_home": {"const": 9}, "memo": {"type": "string"}}
+    },
+    "annotation": {
+      "type": "object", "additionalProperties": false, "required": ["parent_components", "summary", "report_home", "memo"],
+      "properties": {"parent_components": {"$ref": "#/definitions/ids"}, "summary": {"$ref": "#/definitions/text"}, "report_home": {"enum": [7, 8]}, "memo": {"type": "string"}}
+    }
+  }
+}

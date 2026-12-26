@@ -1,0 +1,2255 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "paper",
+    "policy_version",
+    "policy_sha256",
+    "state",
+    "components",
+    "report_rows",
+    "supplements",
+    "supplement_inventory_review",
+    "history",
+    "presentation_review",
+    "evidence_items",
+    "evidence_binding_sha256",
+    "legacy_source_sha256",
+    "annotations",
+    "source_proof_presentations",
+    "proof_relationship_units",
+    "proof_relationship_inventory_review"
+  ],
+  "properties": {
+    "schema": {
+      "const": 3
+    },
+    "paper": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "accepted"
+      ]
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/component"
+      }
+    },
+    "report_rows": {
+      "$ref": "result_classification_v2.schema.json#/properties/report_rows"
+    },
+    "supplements": {
+      "$ref": "result_classification_v2.schema.json#/properties/supplements"
+    },
+    "supplement_inventory_review": {
+      "$ref": "result_classification_v2.schema.json#/properties/supplement_inventory_review"
+    },
+    "history": {
+      "$ref": "result_classification_v2.schema.json#/properties/history"
+    },
+    "presentation_review": {
+      "$ref": "result_classification_v2.schema.json#/properties/presentation_review"
+    },
+    "evidence_items": {
+      "$ref": "result_classification_v2.schema.json#/properties/evidence_items"
+    },
+    "evidence_binding_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "legacy_source_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "annotations": {
+      "$ref": "result_classification_v2.schema.json#/properties/annotations"
+    },
+    "legacy_import_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_record"
+      ],
+      "properties": {
+        "source_record": {
+          "$ref": "#/definitions/git_predecessor_ref"
+        },
+        "reporting_review": {
+          "$ref": "#/definitions/git_predecessor_ref"
+        }
+      }
+    },
+    "source_proof_presentations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_ref",
+          "selector",
+          "source_map_ref",
+          "source_scope",
+          "proof_scope"
+        ],
+        "properties": {
+          "artifact_ref": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "selector": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "start_byte",
+              "end_byte_exclusive",
+              "span_sha256"
+            ],
+            "properties": {
+              "kind": {
+                "const": "byte_span"
+              },
+              "start_byte": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_byte_exclusive": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "span_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "source_map_ref": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "source_scope": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_item_id",
+                "clause_scope",
+                "clause_ids"
+              ],
+              "properties": {
+                "source_item_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "clause_scope": {
+                  "enum": [
+                    "whole_item",
+                    "selected_clauses",
+                    "unspecified"
+                  ]
+                },
+                "clause_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "clause_scope": {
+                        "const": "selected_clauses"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "clause_ids": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "clause_scope": {
+                        "const": "unspecified"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "clause_ids": {
+                        "maxItems": 0
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "proof_scope": {
+            "enum": [
+              "whole_proof",
+              "partial_proof",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "proof_relationship_units": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/proof_relationship_unit"
+      }
+    },
+    "proof_relationship_inventory_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_universe_state",
+        "candidate_universe",
+        "candidate_dispositions",
+        "complete",
+        "review_state",
+        "reviewer",
+        "evidence_refs",
+        "selection_rule_ref",
+        "decision",
+        "candidate_universe_sha256",
+        "review_input_sha256"
+      ],
+      "properties": {
+        "candidate_universe_state": {
+          "enum": [
+            "available",
+            "unavailable"
+          ]
+        },
+        "candidate_universe": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_map_ref",
+                  "source_scope",
+                  "source_proof_id",
+                  "proof_scope",
+                  "target_selection_state",
+                  "selected_targets"
+                ],
+                "properties": {
+                  "source_map_ref": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  "source_scope": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "source_item_id",
+                        "clause_scope",
+                        "clause_ids"
+                      ],
+                      "properties": {
+                        "source_item_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "clause_scope": {
+                          "enum": [
+                            "whole_item",
+                            "selected_clauses",
+                            "unspecified"
+                          ]
+                        },
+                        "clause_ids": {
+                          "type": "array",
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      },
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "clause_scope": {
+                                "const": "selected_clauses"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "clause_ids": {
+                                "minItems": 1
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "clause_scope": {
+                                "const": "unspecified"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "clause_ids": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "source_proof_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "proof_scope": {
+                    "enum": [
+                      "whole_proof",
+                      "partial_proof",
+                      "unknown"
+                    ]
+                  },
+                  "target_selection_state": {
+                    "enum": [
+                      "selected",
+                      "unavailable"
+                    ]
+                  },
+                  "selected_targets": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "minItems": 1,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "evidence_ref",
+                            "target_selector",
+                            "expanded_target_sha256",
+                            "proof_endpoint_sha256",
+                            "proof_realization_sha256",
+                            "proof_material_ref"
+                          ],
+                          "properties": {
+                            "evidence_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "target_selector": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "expanded_target_sha256": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            },
+                            "proof_endpoint_sha256": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            },
+                            "proof_realization_sha256": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            },
+                            "proof_material_ref": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "artifact_ref",
+                                "selector"
+                              ],
+                              "properties": {
+                                "artifact_ref": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "path",
+                                    "sha256"
+                                  ],
+                                  "properties": {
+                                    "path": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "sha256": {
+                                      "type": "string",
+                                      "pattern": "^[0-9a-f]{64}$"
+                                    }
+                                  }
+                                },
+                                "selector": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "kind",
+                                    "start_byte",
+                                    "end_byte_exclusive",
+                                    "span_sha256"
+                                  ],
+                                  "properties": {
+                                    "kind": {
+                                      "const": "byte_span"
+                                    },
+                                    "start_byte": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "end_byte_exclusive": {
+                                      "type": "integer",
+                                      "minimum": 1
+                                    },
+                                    "span_sha256": {
+                                      "type": "string",
+                                      "pattern": "^[0-9a-f]{64}$"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "argument_attachment_sha256": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^[0-9a-f]{64}$"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "candidate_dispositions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "disposition",
+              "unit_id",
+              "reason"
+            ],
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "classified",
+                  "excluded",
+                  "not_applicable",
+                  "unclassified"
+                ]
+              },
+              "unit_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "review_state": {
+          "enum": [
+            "not_issued",
+            "pending",
+            "accepted",
+            "disputed"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "artifact_ref",
+              "selector"
+            ],
+            "properties": {
+              "artifact_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "selector": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "start_byte",
+                      "end_byte_exclusive",
+                      "span_sha256"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "byte_span"
+                      },
+                      "start_byte": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "end_byte_exclusive": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "span_sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "origin_pointer"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "json_pointer"
+                      },
+                      "origin_pointer": {
+                        "type": "string",
+                        "pattern": "^/"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "selection_rule_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact_ref",
+                "selector"
+              ],
+              "properties": {
+                "artifact_ref": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "selector": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "start_byte",
+                        "end_byte_exclusive",
+                        "span_sha256"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "byte_span"
+                        },
+                        "start_byte": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "end_byte_exclusive": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "span_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "origin_pointer"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "json_pointer"
+                        },
+                        "origin_pointer": {
+                          "type": "string",
+                          "pattern": "^/"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "decision": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "actor_kind",
+                "actor",
+                "protocol",
+                "input_sha256",
+                "outcome",
+                "upstream_decision_ref"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "proof_relationship",
+                    "proof_relationship_inventory"
+                  ]
+                },
+                "actor_kind": {
+                  "enum": [
+                    "human",
+                    "legacy_import",
+                    "llm"
+                  ]
+                },
+                "actor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "protocol": {
+                  "const": "proof-comparison-v1"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "outcome": {
+                  "enum": [
+                    "substantively_similar",
+                    "repaired_source_argument",
+                    "completed_source_argument",
+                    "alternative_argument",
+                    "mixed",
+                    "unknown",
+                    "not_applicable",
+                    "complete",
+                    "pending"
+                  ]
+                },
+                "upstream_decision_ref": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          ]
+        },
+        "candidate_universe_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "review_input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "semantic_reuse_composition_ref": {
+      "$ref": "#/definitions/issuance_artifact_ref"
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shared-reference result classification with a separate proof-relationship lane (v3)",
+  "definitions": {
+    "facts": {
+      "$ref": "result_classification_v2.schema.json#/definitions/facts"
+    },
+    "component": {
+      "$ref": "result_classification_v2.schema.json#/definitions/component"
+    },
+    "decision": {
+      "$ref": "result_classification_v2.schema.json#/definitions/decision"
+    },
+    "uncertainty": {
+      "$ref": "result_classification_v2.schema.json#/definitions/uncertainty"
+    },
+    "issuance_ref": {
+      "$ref": "result_classification_v2.schema.json#/definitions/issuance_ref"
+    },
+    "issuance_artifact_ref": {
+      "$ref": "result_classification_v2.schema.json#/definitions/issuance_artifact_ref"
+    },
+    "native_proof_evidence": {
+      "$ref": "result_classification_v2.schema.json#/definitions/native_proof_evidence"
+    },
+    "original_audit_proof_evidence": {
+      "$ref": "result_classification_v2.schema.json#/definitions/original_audit_proof_evidence"
+    },
+    "original_audit_reference": {
+      "$ref": "result_classification_v2.schema.json#/definitions/original_audit_reference"
+    },
+    "git_predecessor_ref": {
+      "$ref": "result_classification_v2.schema.json#/definitions/git_predecessor_ref"
+    },
+    "proof_basis_ref": {
+      "$ref": "result_classification_v2.schema.json#/definitions/proof_basis_ref"
+    },
+    "source_error_evidence": {
+      "$ref": "result_classification_v2.schema.json#/definitions/source_error_evidence"
+    },
+    "proof_change": {
+      "$ref": "result_classification_v2.schema.json#/definitions/proof_change"
+    },
+    "condition_types": {
+      "$ref": "result_classification_v2.schema.json#/definitions/condition_types"
+    },
+    "proof_material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_map_ref",
+        "source_scope",
+        "source_proof_id",
+        "proof_scope",
+        "target_selection_state",
+        "selected_targets"
+      ],
+      "properties": {
+        "source_map_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "source_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_item_id",
+              "clause_scope",
+              "clause_ids"
+            ],
+            "properties": {
+              "source_item_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clause_scope": {
+                "enum": [
+                  "whole_item",
+                  "selected_clauses",
+                  "unspecified"
+                ]
+              },
+              "clause_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "clause_scope": {
+                      "const": "selected_clauses"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "clause_ids": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "clause_scope": {
+                      "const": "unspecified"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "clause_ids": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "source_proof_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "proof_scope": {
+          "enum": [
+            "whole_proof",
+            "partial_proof",
+            "unknown"
+          ]
+        },
+        "target_selection_state": {
+          "enum": [
+            "selected",
+            "unavailable"
+          ]
+        },
+        "selected_targets": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "evidence_ref",
+                  "target_selector",
+                  "expanded_target_sha256",
+                  "proof_endpoint_sha256",
+                  "proof_realization_sha256",
+                  "proof_material_ref"
+                ],
+                "properties": {
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target_selector": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "expanded_target_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "proof_endpoint_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "proof_realization_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "proof_material_ref": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "artifact_ref",
+                      "selector"
+                    ],
+                    "properties": {
+                      "artifact_ref": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      },
+                      "selector": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "start_byte",
+                          "end_byte_exclusive",
+                          "span_sha256"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "const": "byte_span"
+                          },
+                          "start_byte": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "end_byte_exclusive": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "span_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "argument_attachment_sha256": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "proof_evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_ref",
+        "selector"
+      ],
+      "properties": {
+        "artifact_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "selector": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "start_byte",
+                "end_byte_exclusive",
+                "span_sha256"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "byte_span"
+                },
+                "start_byte": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end_byte_exclusive": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "span_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "origin_pointer"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "json_pointer"
+                },
+                "origin_pointer": {
+                  "type": "string",
+                  "pattern": "^/"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "proof_source_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_item_id",
+        "clause_scope",
+        "clause_ids"
+      ],
+      "properties": {
+        "source_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clause_scope": {
+          "enum": [
+            "whole_item",
+            "selected_clauses",
+            "unspecified"
+          ]
+        },
+        "clause_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "clause_scope": {
+                "const": "selected_clauses"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clause_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "clause_scope": {
+                "const": "unspecified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "clause_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "proof_relationship_unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_map_ref",
+        "source_scope",
+        "source_proof_id",
+        "proof_scope",
+        "target_selection_state",
+        "selected_targets",
+        "classification_state",
+        "relationship",
+        "relationship_basis",
+        "substantive_change_dispositions",
+        "mixed_components",
+        "evidence_refs",
+        "uncertainty",
+        "documentary_assertion_ref",
+        "material_identity_sha256",
+        "review_input_sha256",
+        "review"
+      ],
+      "properties": {
+        "source_map_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "source_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_item_id",
+              "clause_scope",
+              "clause_ids"
+            ],
+            "properties": {
+              "source_item_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clause_scope": {
+                "enum": [
+                  "whole_item",
+                  "selected_clauses",
+                  "unspecified"
+                ]
+              },
+              "clause_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "clause_scope": {
+                      "const": "selected_clauses"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "clause_ids": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "clause_scope": {
+                      "const": "unspecified"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "clause_ids": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "source_proof_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "proof_scope": {
+          "enum": [
+            "whole_proof",
+            "partial_proof",
+            "unknown"
+          ]
+        },
+        "target_selection_state": {
+          "enum": [
+            "selected",
+            "unavailable"
+          ]
+        },
+        "selected_targets": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "evidence_ref",
+                  "target_selector",
+                  "expanded_target_sha256",
+                  "proof_endpoint_sha256",
+                  "proof_realization_sha256",
+                  "proof_material_ref"
+                ],
+                "properties": {
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target_selector": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "expanded_target_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "proof_endpoint_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "proof_realization_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "proof_material_ref": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "artifact_ref",
+                      "selector"
+                    ],
+                    "properties": {
+                      "artifact_ref": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      },
+                      "selector": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "start_byte",
+                          "end_byte_exclusive",
+                          "span_sha256"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "const": "byte_span"
+                          },
+                          "start_byte": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "end_byte_exclusive": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "span_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "argument_attachment_sha256": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "classification_state": {
+          "enum": [
+            "classified",
+            "unclassified",
+            "not_applicable"
+          ]
+        },
+        "relationship": {
+          "enum": [
+            "substantively_similar",
+            "repaired_source_argument",
+            "completed_source_argument",
+            "alternative_argument",
+            "mixed",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "relationship_basis": {
+          "enum": [
+            "explicit_comparison",
+            "complete_classification_residual",
+            "not_assessed"
+          ]
+        },
+        "substantive_change_dispositions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repair",
+            "completion",
+            "alternative_argument",
+            "mixed"
+          ],
+          "properties": {
+            "repair": {
+              "enum": [
+                "present",
+                "absent",
+                "unknown"
+              ]
+            },
+            "completion": {
+              "enum": [
+                "present",
+                "absent",
+                "unknown"
+              ]
+            },
+            "alternative_argument": {
+              "enum": [
+                "present",
+                "absent",
+                "unknown"
+              ]
+            },
+            "mixed": {
+              "enum": [
+                "present",
+                "absent",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "mixed_components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "relationship",
+              "selector",
+              "source_scope"
+            ],
+            "properties": {
+              "relationship": {
+                "enum": [
+                  "substantively_similar",
+                  "repaired_source_argument",
+                  "completed_source_argument",
+                  "alternative_argument"
+                ]
+              },
+              "selector": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "start_byte",
+                  "end_byte_exclusive",
+                  "span_sha256"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "byte_span"
+                  },
+                  "start_byte": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end_byte_exclusive": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "span_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "source_scope": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_item_id",
+                    "clause_scope",
+                    "clause_ids"
+                  ],
+                  "properties": {
+                    "source_item_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "clause_scope": {
+                      "enum": [
+                        "whole_item",
+                        "selected_clauses",
+                        "unspecified"
+                      ]
+                    },
+                    "clause_ids": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "clause_scope": {
+                            "const": "selected_clauses"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "clause_ids": {
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "clause_scope": {
+                            "const": "unspecified"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "clause_ids": {
+                            "maxItems": 0
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "artifact_ref",
+              "selector"
+            ],
+            "properties": {
+              "artifact_ref": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "selector": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "start_byte",
+                      "end_byte_exclusive",
+                      "span_sha256"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "byte_span"
+                      },
+                      "start_byte": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "end_byte_exclusive": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "span_sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "origin_pointer"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "json_pointer"
+                      },
+                      "origin_pointer": {
+                        "type": "string",
+                        "pattern": "^/"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "uncertainty": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "missing_material",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "not_assessed",
+                "resolved",
+                "uncertain"
+              ]
+            },
+            "missing_material": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "source_proof_passage",
+                  "selected_lean_proof",
+                  "complete_candidate_roster",
+                  "independent_proof_relationship_review"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        },
+        "documentary_assertion_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact_ref",
+                "selector"
+              ],
+              "properties": {
+                "artifact_ref": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "selector": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "start_byte",
+                        "end_byte_exclusive",
+                        "span_sha256"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "byte_span"
+                        },
+                        "start_byte": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "end_byte_exclusive": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "span_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "origin_pointer"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "json_pointer"
+                        },
+                        "origin_pointer": {
+                          "type": "string",
+                          "pattern": "^/"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "material_identity_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "review_input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reviewer",
+            "decision"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "not_issued",
+                "pending",
+                "accepted",
+                "disputed"
+              ]
+            },
+            "reviewer": {
+              "type": "string"
+            },
+            "decision": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "actor_kind",
+                    "actor",
+                    "protocol",
+                    "input_sha256",
+                    "outcome",
+                    "upstream_decision_ref"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "proof_relationship",
+                        "proof_relationship_inventory"
+                      ]
+                    },
+                    "actor_kind": {
+                      "enum": [
+                        "human",
+                        "legacy_import",
+                        "llm"
+                      ]
+                    },
+                    "actor": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "protocol": {
+                      "const": "proof-comparison-v1"
+                    },
+                    "input_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "outcome": {
+                      "enum": [
+                        "substantively_similar",
+                        "repaired_source_argument",
+                        "completed_source_argument",
+                        "alternative_argument",
+                        "mixed",
+                        "unknown",
+                        "not_applicable",
+                        "complete",
+                        "pending"
+                      ]
+                    },
+                    "upstream_decision_ref": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "issuance_ref": {
+                      "$ref": "#/definitions/issuance_ref"
+                    },
+                    "visible_input_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "actor_kind": {
+                            "const": "llm"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "issuance_ref",
+                          "visible_input_sha256"
+                        ]
+                      },
+                      "else": {
+                        "not": {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "issuance_ref"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "visible_input_sha256"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "classification_state": {
+                "const": "classified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relationship": {
+                "enum": [
+                  "substantively_similar",
+                  "repaired_source_argument",
+                  "completed_source_argument",
+                  "alternative_argument",
+                  "mixed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classification_state": {
+                "const": "unclassified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relationship": {
+                "const": "unknown"
+              },
+              "relationship_basis": {
+                "const": "not_assessed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classification_state": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relationship": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_proof_presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_ref",
+        "selector",
+        "source_map_ref",
+        "source_scope",
+        "proof_scope"
+      ],
+      "properties": {
+        "artifact_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "selector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "start_byte",
+            "end_byte_exclusive",
+            "span_sha256"
+          ],
+          "properties": {
+            "kind": {
+              "const": "byte_span"
+            },
+            "start_byte": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_byte_exclusive": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "span_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "source_map_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "source_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_item_id",
+              "clause_scope",
+              "clause_ids"
+            ],
+            "properties": {
+              "source_item_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clause_scope": {
+                "enum": [
+                  "whole_item",
+                  "selected_clauses",
+                  "unspecified"
+                ]
+              },
+              "clause_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "clause_scope": {
+                      "const": "selected_clauses"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "clause_ids": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "clause_scope": {
+                      "const": "unspecified"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "clause_ids": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "proof_scope": {
+          "enum": [
+            "whole_proof",
+            "partial_proof",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "proof_relationship_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification_state",
+        "relationship",
+        "relationship_basis",
+        "substantive_change_dispositions",
+        "mixed_components",
+        "evidence_refs",
+        "uncertainty",
+        "material_identity_sha256",
+        "findings",
+        "context_requests"
+      ],
+      "properties": {
+        "classification_state": {
+          "$ref": "#/definitions/proof_relationship_unit/properties/classification_state"
+        },
+        "relationship": {
+          "$ref": "#/definitions/proof_relationship_unit/properties/relationship"
+        },
+        "relationship_basis": {
+          "$ref": "#/definitions/proof_relationship_unit/properties/relationship_basis"
+        },
+        "substantive_change_dispositions": {
+          "$ref": "#/definitions/proof_relationship_unit/properties/substantive_change_dispositions"
+        },
+        "mixed_components": {
+          "$ref": "#/definitions/proof_relationship_unit/properties/mixed_components"
+        },
+        "evidence_refs": {
+          "$ref": "#/definitions/proof_relationship_unit/properties/evidence_refs"
+        },
+        "uncertainty": {
+          "$ref": "#/definitions/proof_relationship_unit/properties/uncertainty"
+        },
+        "material_identity_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "audit_learning_observation.schema.json#/definitions/finding"
+          }
+        },
+        "context_requests": {
+          "type": "array",
+          "items": {
+            "$ref": "audit_learning_observation.schema.json#/definitions/context_request"
+          }
+        }
+      }
+    },
+    "result_relationship_assessment": {
+      "$ref": "result_classification_v2.schema.json#/definitions/result_relationship_assessment"
+    },
+    "qualification_evidence": {
+      "$ref": "result_classification_v2.schema.json#/definitions/qualification_evidence"
+    },
+    "independent_case_commission": {
+      "$ref": "result_classification_v2.schema.json#/definitions/independent_case_commission"
+    },
+    "independent_case_terminal_return": {
+      "$ref": "result_classification_v2.schema.json#/definitions/independent_case_terminal_return"
+    }
+  }
+}

@@ -398,6 +398,79 @@ def load_semantic_reuse_cache(
     return _validated_cache_result(payload.get("result"), paper_dir.name)
 
 
+def _semantic_reuse_required_material_paths(
+    root: Path, paper_dir: Path, raw_audit: Mapping[str, Any],
+) -> set[str]:
+    """Derive mandatory inputs independently of the persisted watch roster.
+
+    An old raw closure need not contain later helper modules. Require the
+    existing current closure carrier's exact source/ownership/control reader;
+    a stale or absent carrier is a cache miss, never native acquisition here.
+    This is only a necessary cache boundary, not build or semantic authority.
+    """
+
+    from scripts.configured_paper_inputs import configured_source_proof_fidelity_ledger_path
+    from scripts.lean_import_closure import (
+        validated_lean_import_closure_payload,
+        validated_lean_import_closure_receipt_payload,
+    )
+    from scripts.lean_signature_manifest import RepositoryBuildInputSnapshotProvider
+
+    root, paper_dir = root.resolve(), paper_dir.resolve()
+    if paper_dir != root / "papers" / paper_dir.name:
+        raise ValueError("semantic authority paper folder is outside the repository")
+    raw_closure = validated_lean_import_closure_payload(raw_audit.get("lean_import_closure"))
+    carrier_path = paper_dir / "audit" / "LEAN_IMPORT_CLOSURE_RECEIPT.json"
+    carrier = validated_lean_import_closure_receipt_payload(
+        json.loads(carrier_path.read_bytes()), paper=paper_dir.name,
+    )
+    current_closure = carrier["lean_import_closure"]
+    raw_entry = (root / raw_closure["entrypoint"]).resolve()
+    if (not (raw_entry.is_relative_to(paper_dir)
+        or raw_entry == root / "papers" / f"{paper_dir.name}.lean")
+        or current_closure["entrypoint"] not in {
+        raw_closure["entrypoint"], f"papers/{paper_dir.name}.lean",
+    } or raw_closure["entry_module"] not in {
+        row["module"] for row in current_closure["sources"]
+    }):
+        raise ValueError("current semantic closure does not cover the raw review entry")
+    provider = RepositoryBuildInputSnapshotProvider(root)
+    sources = provider.validated_repository_source_snapshot(current_closure)
+    required = {path.resolve() for _module, path, _content, _digest in sources}
+    if not {root / row["path"] for row in raw_closure["sources"]}.issubset(required):
+        raise ValueError("current semantic closure omits an old review source")
+    required.update(root / relative for relative in provider._CONTROL_PATHS)
+    routing = "lakefile.lean" if current_closure["lake_routing"]["kind"] == "lean" else "lakefile.toml"
+    required.update({root / routing, paper_dir / "status.json",
+        root / "config" / "formalization_audit_protocol.json",
+        paper_dir / "audit" / "source_record_audit.json"})
+    status = json.loads((paper_dir / "status.json").read_bytes())
+    if not isinstance(status, Mapping):
+        raise ValueError("semantic reuse status is malformed")
+    fidelity, error = configured_source_proof_fidelity_ledger_path(
+        paper_dir, status, repository_root=root,
+    )
+    if error:
+        raise ValueError(error)
+    if fidelity is None:
+        organized = paper_dir / "audit" / "source_proof_fidelity.json"
+        fidelity = organized if organized.exists() else paper_dir / "source_proof_fidelity.json"
+    required.add(fidelity)
+    fingerprint = raw_audit.get("source_record_input_fingerprint")
+    if not isinstance(fingerprint, Mapping):
+        raise ValueError("semantic reuse fingerprint is missing")
+    for field in ("source_artifact_identities", "toolchain_identities"):
+        identities = fingerprint.get(field)
+        if not isinstance(identities, list):
+            raise ValueError("semantic reuse input identities are missing")
+        for identity in identities:
+            relative = identity.get("path") if isinstance(identity, Mapping) else None
+            if not isinstance(relative, str) or not relative or Path(relative).is_absolute():
+                raise ValueError("semantic reuse input path is invalid")
+            required.add(root / relative)
+    return {path.resolve().relative_to(root).as_posix() for path in required}
+
+
 def load_current_semantic_reuse_authority(
     *,
     root: Path,
@@ -450,6 +523,12 @@ def load_current_semantic_reuse_authority(
     effective_material = _semantic_authority_material(
         material, paper_dir, drop_statement_map=True
     )
+    try:
+        required_paths = _semantic_reuse_required_material_paths(root, paper_dir, raw_audit)
+    except (OSError, RuntimeError, TypeError, ValueError):
+        return None
+    if not required_paths.issubset(effective_material):
+        return None
     current_material, material_error = _repository_material_snapshot(
         root, {root / str(relative) for relative in effective_material}
     )
@@ -1072,3 +1151,92 @@ def validate_current_semantic_reuse(
         "semantic_identity_sha256": _canonical_sha256(identity),
         "current": True,
     }, ""
+
+
+# Native comparison composition: normal full-witness replay, no nominal token.
+from scripts import lean_signature_manifest as lean
+from scripts import result_classification as rc
+import copy
+
+def require(value, message):
+    if not value:
+        raise rc.ClassificationError(message)
+
+
+def pair_identity(old_manifest, current_manifest, *, proof_scoped=False):
+    """Recompute full normal identities; compact signatures alone never suffice."""
+    values = []
+    for manifest in (old_manifest, current_manifest):
+        signature = lean.signature_manifest_digest(dict(manifest))
+        dependency = lean.semantic_dependency_manifest(manifest)
+        require(signature and signature == manifest.get("sha256"), "invalid full native signature")
+        require(dependency is not None and dependency.get("complete") is True,
+                "full transitive dependency/proposition/terminal/environment identity unavailable")
+        values.append({"signature": signature, **dependency})
+    old, new = values
+    for key in ("signature", "semantic_dependency_sha256", "elaborated_proposition_graph_sha256",
+                "execution_state_refinement_shape_sha256"):
+        require(old[key] == new[key], "full native statement identity changed: " + key)
+    if proof_scoped:
+        require(old["realization_dependency_sha256"] == new["realization_dependency_sha256"],
+                "proof-scoped finding has changed full realization dependencies")
+    return {"signature_sha256": old["signature"],
+        "semantic_dependency_sha256": old["semantic_dependency_sha256"],
+        "proposition_graph_sha256": old["elaborated_proposition_graph_sha256"],
+        "execution_state_shape_sha256": old["execution_state_refinement_shape_sha256"],
+        "proof_realization_checked": proof_scoped,
+        "old_realization_dependency_sha256": old["realization_dependency_sha256"],
+        "current_realization_dependency_sha256": new["realization_dependency_sha256"]}
+
+
+def replay_side(root, side, *, expected_binding, read_ref):
+    """Pair locators can supply only the already owner-selected full output."""
+    from scripts.authenticated_manifest_store import read_portable_manifest_generation
+    require(set(side) == {"profile_label", "declaration", "index_ref", "profile_links_ref",
+        "source_catalog_ref", "external_artifacts_ref"}, "portable native side has missing or unknown fields")
+    require(side["declaration"] == expected_binding["declaration"], "native declaration binding changed")
+    try:
+        selected = read_portable_manifest_generation(root, expected_binding=expected_binding)
+    except ValueError as exc:
+        raise rc.ClassificationError(str(exc)) from exc
+    require(all(side[key] == selected["side"][key] for key in
+        ("profile_label", "declaration", "source_catalog_ref", "external_artifacts_ref")),
+        "portable generation source/artifact locator differs")
+    index = read_ref(side["index_ref"])
+    rows = [row for row in index["rows"] if row["profile_label"] == side["profile_label"]
+        and row["declaration"] == side["declaration"]]
+    require(len(rows) == 1, "one actual completed native output required")
+    manifest = read_ref(rows[0]["manifest_payload_ref"])[side["declaration"]]
+    require(manifest == selected["manifest"],
+        "full native output differs from independently selected generation")
+    return copy.deepcopy(manifest)
+
+
+def read_native_comparison_semantic_pair(root, pair_ref, *, expected_old_binding, expected_current_binding, proof_scoped, read_ref):
+    pair = read_ref(pair_ref)
+    require(set(pair) in ({"schema", "artifact_kind", "acceptance_credential", "old", "current"},
+                          {"schema", "artifact_kind", "acceptance_credential", "old", "current", "proof_pair_ref"})
+        and pair["schema"] == 1 and pair["artifact_kind"] == "native_semantic_identity_pair"
+        and pair["acceptance_credential"] is False, "invalid full native pair record")
+    if proof_scoped:
+        require("proof_pair_ref" in pair, "proof-scoped finding needs full selected endpoint realization evidence")
+    old = replay_side(root, pair["old"], expected_binding=expected_old_binding, read_ref=read_ref)
+    new = replay_side(root, pair["current"], expected_binding=expected_current_binding, read_ref=read_ref)
+    identity = pair_identity(old, new, proof_scoped=proof_scoped)
+    if proof_scoped:
+        require("proof_pair_ref" in pair, "proof-scoped finding needs full selected endpoint realization evidence")
+        proof_pair = read_ref(pair["proof_pair_ref"])
+        proof_bindings = []
+        for binding in (expected_old_binding, expected_current_binding):
+            proof_binding = dict(binding)
+            proof_binding.update(declaration=binding["evidence_declaration"],
+                compact_signature_sha256=binding["evidence_signature_sha256"])
+            require(proof_binding["compact_signature_sha256"], "selected proof endpoint lacks an authenticated native signature")
+            proof_bindings.append(proof_binding)
+        require(set(proof_pair) == {"schema", "artifact_kind", "acceptance_credential", "old", "current"}
+            and proof_pair["schema"] == 1 and proof_pair["artifact_kind"] == "native_semantic_identity_pair"
+            and proof_pair["acceptance_credential"] is False, "proof endpoint pair must be separately bounded")
+        endpoint_manifests = [replay_side(root, proof_pair[role], expected_binding=binding, read_ref=read_ref)
+            for role, binding in zip(("old", "current"), proof_bindings)]
+        identity["selected_proof_endpoint_identity"] = pair_identity(*endpoint_manifests, proof_scoped=True)
+    return identity

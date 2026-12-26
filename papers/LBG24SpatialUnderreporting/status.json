@@ -22,6 +22,7 @@
     }
   ],
   "artifacts": {
+    "pending_result_classification_intake": "papers/LBG24SpatialUnderreporting/audit/result_classification_intake.json",
     "assumptions": "papers/LBG24SpatialUnderreporting/Assumptions.lean",
     "audit_interface": "papers/LBG24SpatialUnderreporting/AuditInterface.lean",
     "dependency_dag_pdf": "papers/LBG24SpatialUnderreporting/docs/DependencyDAG.pdf",
@@ -52,8 +53,10 @@
   },
   "id": "LBG24SpatialUnderreporting",
   "last_status_checkpoint": "2026-09-07: The Appendix Lemma 2 repair is synchronized. The actual first report is used as the conditioning variable, the selected start is constrained only after that report and before the horizon, and the iid future interarrival law is transported to the source carrier. The selected-start tail and D.8.2 shifted-process endpoints compile under this corrected model.",
-  "main_caveat": "",
-  "open_source_boundaries": [],
+  "main_caveat": "Limited scope: Proposition 1 is checked for positive observed rates and duration laws with densities; the general-duration-law and zero observed-rate branches remain unproved.",
+  "open_source_boundaries": [
+    "Limited scope: Proposition 1 is checked for positive observed rates and duration laws with densities; the general-duration-law and zero observed-rate branches remain unproved."
+  ],
   "paper_interface": {
     "declaration_rows": 9,
     "line_count": 243,

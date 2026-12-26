@@ -34,6 +34,7 @@ from scripts import semantic_review_decision_queue as review_queue  # noqa: E402
 from scripts.corrected_target_identity import (  # noqa: E402
     CORRECTED_TARGET_REVIEW_PROTOCOL,
     corrected_target_review_digest,
+    current_approved_corrected_target_metadata,
 )
 from scripts.current_closeout.review_surface import (  # noqa: E402
     load_current_v11_review_graph_projection,
@@ -814,6 +815,7 @@ def reissued_row(
             },
             semantic_target_sha256_field="semantic_target_sha256",
             declaration_source_sha256_field="declaration_source_sha256",
+            source_record=record,
             declaration_identity={
                 "review_claim_atoms_sha256": claim_atoms_digest,
                 "review_claim_manifest_sha256": claim_manifest_digest,
@@ -855,28 +857,23 @@ def reissued_row(
         str(record.get("coverage_status") or "").strip()
         == "corrected_source_statement"
     )
-    if approved_correction:
-        if (
-            str(record.get("coverage_status") or "").strip()
-            != "corrected_source_statement"
-            or not isinstance(corrected_target, Mapping)
-            or corrected_target.get("archival_equivalence_claimed") is not False
-            or not str(corrected_target.get("corrected_target_sha256") or "").strip()
-            or corrected_target_review_digest(corrected_target)
-            != str(
-                corrected_target.get("corrected_target_review_sha256")
-                or corrected_target_review_digest(corrected_target)
-            ).strip().lower()
-        ):
+    corrected_metadata: dict[str, str] = {}
+    if is_corrected_source_statement:
+        if verdict not in {APPROVED_CORRECTED_TARGET_MATCH, "mismatch", "uncertain"}:
             raise ScreeningReissueError(
-                f"{full_name}: approved-corrected-target judgment requires a current "
-                "corrected_source_statement map record"
+                f"{full_name}: a corrected_source_statement retains different archival "
+                "text; use `matches_approved_corrected_target`, `mismatch`, or `uncertain`"
             )
-    elif is_corrected_source_statement:
+        try:
+            corrected_metadata = current_approved_corrected_target_metadata(
+                record, decision.get("_reviewed_approved_corrected_target")
+            )
+        except ValueError as exc:
+            raise ScreeningReissueError(f"{full_name}: {exc}") from exc
+    elif approved_correction:
         raise ScreeningReissueError(
-            f"{full_name}: a corrected_source_statement retains different archival "
-            "text and therefore requires the "
-            "`matches_approved_corrected_target` verdict"
+            f"{full_name}: approved-corrected-target judgment requires a current "
+            "corrected_source_statement map record"
         )
     row: dict[str, object] = {
         "judgment": verdict,
@@ -903,12 +900,18 @@ def reissued_row(
     ).strip()
     if semantic_review_declaration != full_name:
         row["semantic_review_declaration"] = semantic_review_declaration
-    if approved_correction:
-        assert isinstance(corrected_target, Mapping)
-        row["corrected_target_protocol"] = CORRECTED_TARGET_REVIEW_PROTOCOL
-        row["corrected_target_review_sha256"] = corrected_target_review_digest(
-            corrected_target
-        )
+    row.update(corrected_metadata)
+    if "result_classification_facts" in decision:
+        # A new review may supply reporting facts in the same pass. Retain
+        # malformed/pending proposals for terminal document repair; they must
+        # never change the semantic verdict or rewrite historical ledger rows.
+        from scripts.result_classification import ClassificationError, resolve_facts
+        proposed = decision["result_classification_facts"]
+        row["result_classification_facts"] = proposed
+        try:
+            row["result_classification_proposed_label"] = resolve_facts(proposed)
+        except (ClassificationError, TypeError, KeyError) as exc:
+            row["result_classification_pending_reason"] = str(exc)
     return row
 
 
@@ -1000,6 +1003,7 @@ def reissue(
             )
         decision = decisions.get(full_name)
         prior_review_target = ""
+        prior = None
         if decision is None:
             prior_name, reviewer = bindings[full_name]
             prior = existing_items[prior_name]
@@ -1032,6 +1036,25 @@ def reissue(
         # regenerated and checked independently.
         if re.fullmatch(r"[0-9a-f]{64}", prior_review_target):
             row["source_review_target_sha256"] = prior_review_target
+        if prior is not None:
+            # Exact semantic reuse retains the historical reporting proposal;
+            # it neither rejudges it nor supplies facts to a new decision.
+            for field in ("result_classification_facts",
+                          "result_classification_proposed_label",
+                          "result_classification_pending_reason"):
+                if field in prior:
+                    row[field] = prior[field]
+            # Preserve the original reviewer when the container mixes opinions.
+            has_row_reviewer = "validator" in prior or "validated_at" in prior
+            if has_row_reviewer and not (str(prior.get("validator") or "").strip()
+                    and str(prior.get("validated_at") or "").strip()):
+                raise ScreeningReissueError(f"{full_name}: incomplete row reviewer provenance")
+            if has_row_reviewer or decisions:
+                for field in ("validator", "validated_at"):
+                    value = str(prior.get(field) or current.get(field) or "").strip()
+                    if not value:
+                        raise ScreeningReissueError(f"{full_name}: reviewer provenance is missing")
+                    row[field] = value
         items[full_name] = row
     effective_validator = (
         validator.strip()

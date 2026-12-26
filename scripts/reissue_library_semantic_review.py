@@ -604,6 +604,13 @@ def reissue(
             prior_name, reviewer = bindings[name]
             raw = existing_items[prior_name]
         if decision is not None:
+            source_item = str(entry.get("source_item") or "").strip()
+            source_items = source_map.get("items")
+            source_record = (
+                source_items.get(source_item)
+                if isinstance(source_items, Mapping)
+                else None
+            )
             try:
                 if current_support is None:
                     current_support = _review_support(review_graph, set(decisions))
@@ -617,26 +624,22 @@ def reissue(
                     {**entry, "semantic_supporting_declarations_sha256": support_digest},
                     semantic_target_sha256_field="library_semantic_target_sha256",
                     declaration_source_sha256_field="library_definition_sha256",
+                    source_record=source_record,
                 )
             except review_queue.SemanticReviewDecisionQueueError as exc:
                 raise LibraryReviewReissueError(str(exc)) from exc
-            source_item = str(entry.get("source_item") or "").strip()
-            source_items = source_map.get("items")
-            source_record = (
-                source_items.get(source_item)
-                if isinstance(source_items, Mapping)
-                else None
-            )
             requires_corrected_target = source_requires_approved_corrected_target(
                 source_record
             )
             if (
                 requires_corrected_target
-                and decision["judgment"] != APPROVED_CORRECTED_TARGET_MATCH
+                and decision["judgment"] not in {
+                    APPROVED_CORRECTED_TARGET_MATCH, "mismatch", "uncertain"
+                }
             ):
                 raise LibraryReviewReissueError(
                     f"{name}: corrected source route requires a "
-                    "`matches_approved_corrected_target` judgment"
+                    "`matches_approved_corrected_target`, `mismatch`, or `uncertain` judgment"
                 )
             if (
                 not requires_corrected_target
@@ -665,7 +668,7 @@ def reissue(
                         raw.get("corrected_target_review_sha256") or ""
                     ).strip().lower(),
                 }
-                if reviewer.get("judgment") == APPROVED_CORRECTED_TARGET_MATCH
+                if str(entry.get("corrected_target_review_sha256") or "").strip()
                 else {}
             )
         record: dict[str, Any] = {}

@@ -226,6 +226,28 @@ TERMINAL_SOURCE_ASSURANCE_V2_CONTRACT = _contract(
 )
 
 
+TERMINAL_ARGUMENT_ATTACHMENT_TRANSITION_CONTRACT = _contract(
+    "terminal_argument_attachment_transition",
+    "exact_current_selected_accepted_predecessor",
+    "unchanged_complete_semantic_graph_and_paper_index_projection",
+    "unchanged_strict_semantic_authority_and_source_assurances",
+    "fresh_graph_owner_native_argument_capability",
+    "exact_accepted_atom_spec_endpoint_and_realization_binding",
+    "retained_native_argument_closure_and_frozen_input_preimages",
+    "cumulative_append_only_attachment_selection",
+    "distinct_current_registered_terminal_transition_authority",
+    "atomic_predecessor_checked_terminal_selection",
+)
+
+ARGUMENT_ATTACHED_PAPER_CLOSURE_CONTRACT = _contract(
+    "paper_closure",
+    "unchanged_strict_semantic_paper_closure",
+    "exact_accepted_predecessor_and_complete_index_projection",
+    "cumulative_native_argument_attachment_commitment",
+    "distinct_fresh_terminal_argument_transition_authority",
+)
+
+
 ALL_OBLIGATION_CONTRACTS: Mapping[str, ObligationContract] = MappingProxyType(
     {
         contract.family: contract
@@ -269,6 +291,7 @@ REGISTERED_OBLIGATION_CONTRACT_SHA256S: Mapping[str, frozenset[str]] = (
                 {
                     PAPER_CLOSURE_CONTRACT.contract_sha256,
                     STRICT_SEMANTIC_PAPER_CLOSURE_CONTRACT.contract_sha256,
+                    ARGUMENT_ATTACHED_PAPER_CLOSURE_CONTRACT.contract_sha256,
                 }
             ),
         }

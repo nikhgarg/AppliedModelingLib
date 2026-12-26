@@ -114,13 +114,15 @@ def graph_native_realization_receipts_from_inventory(
     context_input_sha256: str,
     expected_paper_declarations: Iterable[str],
     expected_library_declarations: Iterable[str],
+    include_historical_source_positions: bool = False,
 ) -> tuple[dict[str, dict[str, str]], list[str]]:
     """Return one portable realization receipt for every typed result route.
 
     All declaration discovery and semantic expansion must already have been
     performed by Lean.  Python validates the serialized graph envelope,
     follows only Lean-emitted prerequisite edges, and hashes the resulting
-    exact content projection.
+    exact content projection. The historical-position option reconstructs an
+    already issued identity; new realizations use the default projection.
     """
 
     context_digest = str(context_input_sha256 or "").strip().lower()
@@ -260,8 +262,13 @@ def graph_native_realization_receipts_from_inventory(
             "library_prerequisites": {
                 name: dict(row) for name, row in sorted(library_rows.items())
             },
+            # Source positions remain in the raw graph for declaration lookup.
+            # Moving an unchanged declaration does not change its semantics.
             "declaration_nodes": {
-                name: dict(declarations[name]) for name in sorted(relevant_names)
+                name: (dict(declarations[name]) if include_historical_source_positions else {
+                    field: value for field, value in declarations[name].items()
+                    if field not in {"source_range", "owner_source_range"}})
+                for name in sorted(relevant_names)
             },
         }
         closure_sha = _stable_sha256(closure_projection)

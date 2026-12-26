@@ -31,6 +31,7 @@ def lean_declaration_graph_producer_identity(
     root: Path,
     *,
     semantic_hash_tool_identity: Mapping[str, object],
+    file_bytes_override: Mapping[Path, bytes] | None = None,
 ) -> dict[str, object]:
     """Return the exact portable identity of the native graph producer.
 
@@ -44,11 +45,13 @@ def lean_declaration_graph_producer_identity(
     for relative in LEAN_DECLARATION_GRAPH_PRODUCER_SOURCES:
         path = repository / relative
         try:
-            content = path.read_bytes()
-        except OSError as exc:
+            content = path.read_bytes() if file_bytes_override is None else file_bytes_override[path]
+        except (OSError, KeyError) as exc:
             raise ValueError(
                 f"Lean declaration-graph producer source is unavailable: {relative}"
             ) from exc
+        if not isinstance(content, bytes):
+            raise ValueError(f"Lean declaration-graph producer source is not bytes: {relative}")
         rows.append(
             {
                 "path": relative,

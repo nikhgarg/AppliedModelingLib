@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Any
 
@@ -183,6 +183,10 @@ class PaperObligationIndex:
         str, Mapping[str, tuple[str, ...]]
     ]
     index_sha256: str
+    # Derived from the validated graph, never serialized into index identity.
+    prerequisite_source_atom_partitions_by_declaration: Mapping[
+        str, tuple[tuple[str, ...], ...]
+    ] = field(default_factory=lambda: MappingProxyType({}))
 
     def projection(self) -> dict[str, Any]:
         return {
@@ -226,11 +230,21 @@ class PaperObligationIndex:
         }
 
 
+def _source_owners(value: object) -> tuple[str, ...]:
+    if isinstance(value, str) and value and value == value.strip():
+        return (value,)
+    if isinstance(value, (list, tuple)) and value and all(
+        isinstance(item, str) and item and item == item.strip() for item in value
+    ) and len(set(value)) == len(value):
+        return tuple(sorted(value))
+    raise PaperObligationIndexError("authenticated prerequisite source ownership is malformed")
+
+
 def prerequisite_source_judgments_by_source_item(
     index: PaperObligationIndex,
     preflight: ObligationStructuralPreflight,
     *,
-    authenticated_source_items_by_declaration: Mapping[str, str] | None = None,
+    authenticated_source_items_by_declaration: Mapping[str, str | tuple[str, ...]] | None = None,
 ) -> Mapping[str, tuple[str, ...]]:
     """Route prerequisite judgments through graph-owned exact source atoms.
 
@@ -260,25 +274,26 @@ def prerequisite_source_judgments_by_source_item(
         raise PaperObligationIndexError(
             "semantic prerequisites differ from typed source-item ownership"
         )
-    if not isinstance(authenticated_owners, Mapping) or any(
-        not isinstance(declaration, str)
-        or not declaration
-        or declaration != declaration.strip()
-        or not isinstance(source_item_id, str)
-        or not source_item_id
-        or source_item_id != source_item_id.strip()
-        for declaration, source_item_id in authenticated_owners.items()
-    ):
+    if not isinstance(authenticated_owners, Mapping):
         raise PaperObligationIndexError(
             "authenticated prerequisite source-item ownership is malformed"
         )
+    if any(not isinstance(declaration, str) or not declaration
+           or declaration != declaration.strip() for declaration in authenticated_owners):
+        raise PaperObligationIndexError(
+            "authenticated prerequisite source-item ownership is malformed"
+        )
+    authenticated_owners = {
+        declaration: _source_owners(value)
+        for declaration, value in authenticated_owners.items()
+    }
     if not set(authenticated_owners).issubset(prerequisites):
         raise PaperObligationIndexError(
             "authenticated prerequisite source-item ownership names an unknown "
             "declaration"
         )
     if owners and any(
-        owners[declaration] != source_item_id
+        _source_owners(owners[declaration]) != source_item_id
         for declaration, source_item_id in authenticated_owners.items()
     ):
         raise PaperObligationIndexError(
@@ -292,13 +307,17 @@ def prerequisite_source_judgments_by_source_item(
                 f"semantic prerequisite {declaration} has no typed source route"
             )
         source_atoms = tuple(roles.get("source_atom", ()))
+        partitions = getattr(index, "prerequisite_source_atom_partitions_by_declaration", {}).get(
+            declaration, (source_atoms,)
+        )
         candidates = tuple(
             source_item_id
             for source_item_id, source_roles in sorted(routes.items())
             if isinstance(source_roles, Mapping)
-            and tuple(source_roles.get("source_atom", ())) == source_atoms
+            and tuple(source_roles.get("source_atom", ())) in partitions
         )
-        if not candidates:
+        if any(not any(tuple(routes[item].get("source_atom", ())) == atoms
+                       for item in candidates) for atoms in partitions):
             raise PaperObligationIndexError(
                 f"semantic prerequisite {declaration} has no graph-owned source route"
             )
@@ -306,11 +325,14 @@ def prerequisite_source_judgments_by_source_item(
         if owner is None and owners:
             owner = owners[declaration]
         if owner is not None:
-            if owner not in candidates:
+            selected = _source_owners(owner)
+            if any(item not in candidates for item in selected) or tuple(sorted(
+                tuple(routes[item]["source_atom"]) for item in selected
+            )) != tuple(sorted(partitions)):
                 raise PaperObligationIndexError(
                     f"semantic prerequisite {declaration} binds a different source route"
                 )
-            candidates = (owner,)
+            candidates = selected
         judgments = tuple(roles.get("source_lean_judgment", ()))
         if len(judgments) != 1:
             raise PaperObligationIndexError(
@@ -593,11 +615,15 @@ def _validate_prerequisite_bindings(
             raise PaperObligationIndexError(
                 f"semantic prerequisite {declaration} judgment binds different source/Lean leaves"
             )
-        if not any(
-            tuple(source_roles.get("source_atom", ()))
-            == tuple(roles["source_atom"])
+        parts = judgment.semantic_payload.get("source_binding_partitions")
+        source_partitions = (
+            tuple(tuple(part["source_atom_sha256s"]) for part in parts)
+            if parts is not None else (tuple(roles["source_atom"]),)
+        )
+        if any(not any(
+            tuple(source_roles.get("source_atom", ())) == atoms
             for source_roles in route_bindings.values()
-        ):
+        ) for atoms in source_partitions):
             raise PaperObligationIndexError(
                 f"semantic prerequisite {declaration} has no graph-owned source route"
             )
@@ -610,17 +636,19 @@ def _validate_prerequisite_bindings(
                 + (f"; missing: {', '.join(missing)}" if missing else "")
                 + (f"; unexpected: {', '.join(extra)}" if extra else "")
             )
-        for declaration, source_item_id in expected_source_item_by_declaration.items():
+        for declaration, source_owners in expected_source_item_by_declaration.items():
+            owners = _source_owners(source_owners)
             try:
-                expected_source_atoms = route_bindings[source_item_id]["source_atom"]
+                expected_parts = tuple(sorted(
+                    tuple(route_bindings[item]["source_atom"]) for item in owners
+                ))
             except KeyError as exc:
-                raise PaperObligationIndexError(
-                    f"semantic prerequisite {declaration} has no source-route atoms"
-                ) from exc
-            if bindings[declaration]["source_atom"] != expected_source_atoms:
-                raise PaperObligationIndexError(
-                    f"semantic prerequisite {declaration} binds different source atoms"
-                )
+                raise PaperObligationIndexError("semantic prerequisite has no source-route atoms") from exc
+            judgment = graph.leaves[bindings[declaration]["source_lean_judgment"][0]]
+            parts = judgment.semantic_payload.get("source_binding_partitions")
+            actual_parts = tuple(sorted(tuple(part["source_atom_sha256s"]) for part in parts)) if parts is not None else (tuple(bindings[declaration]["source_atom"]),)
+            if actual_parts != expected_parts:
+                raise PaperObligationIndexError("semantic prerequisite binds different source partitions")
     if not require_complete_surface:
         return
     bound_prerequisite_lean = {
@@ -723,28 +751,25 @@ def _validate_navigation_free_current_surface(
         for source_item_id in preflight.route_obligation_counts
     }
     for roles in prerequisite_bindings.values():
-        recorded_source = _source_quote_tuple(
-            graph, tuple(roles.get("source_atom", ()))
-        )
-        if recorded_source not in current_route_sources:
-            raise PaperObligationIndexError(
-                "recorded prerequisite binding has no current semantic source route"
-            )
+        judgment = graph.leaves[roles["source_lean_judgment"][0]]
+        parts = judgment.semantic_payload.get("source_binding_partitions")
+        partitions = (tuple(tuple(part["source_atom_sha256s"]) for part in parts)
+                      if parts is not None else (tuple(roles.get("source_atom", ())),))
+        if any(_source_quote_tuple(graph, atoms) not in current_route_sources for atoms in partitions):
+            raise PaperObligationIndexError("recorded prerequisite binding has no current semantic source route")
 
 
-def current_reviewed_source_item_ids(
+def current_route_leaf_candidates(
     index: PaperObligationIndex,
     graph: ObligationEvidenceGraph,
     preflight: ObligationStructuralPreflight,
     *,
     source_map: Mapping[str, Any],
-) -> frozenset[str]:
-    """Resolve authenticated reviewed routes to current navigation labels.
+) -> Mapping[str, tuple[Mapping[str, tuple[str, ...]], ...]]:
+    """Match current labels to exact recorded atoms and roles, preserving ambiguity.
 
-    Selection remains graph-owned: direct judgments and exact prerequisite
-    source-atom joins choose recorded routes. The existing pure atom projector
-    resolves current routes without navigation labels or quote-only ambiguity.
-    Both descriptor comparisons preserve multiplicity; drift fails closed.
+    The whole descriptor multiset must agree before any route is exposed.
+    Target owners disambiguate distinct candidates with their checked targets.
     """
 
     preflight.require_current()
@@ -761,22 +786,15 @@ def current_reviewed_source_item_ids(
     items = source_map.get("items")
     if not isinstance(items, Mapping):
         raise PaperObligationIndexError("reviewed source selection has no current items")
-    prerequisite_atoms = {
-        tuple(roles["source_atom"]) for roles in prerequisites.values()
-    }
     recorded_descriptors = []
-    reviewed_descriptors = set()
+    candidates = {}
     for roles in routes.values():
-        reviewed = bool(roles.get("source_lean_judgment")) or (
-            tuple(roles.get("source_atom", ())) in prerequisite_atoms
-        )
         descriptor = (
             tuple(roles.get("source_atom", ())),
             tuple(sorted((role, len(digests)) for role, digests in roles.items())),
         )
         recorded_descriptors.append(descriptor)
-        if reviewed:
-            reviewed_descriptors.add(descriptor)
+        candidates.setdefault(descriptor, []).append(roles)
     current_descriptors = {}
     for source_item_id, counts in preflight.route_obligation_counts.items():
         item = items.get(source_item_id)
@@ -796,10 +814,33 @@ def current_reviewed_source_item_ids(
         raise PaperObligationIndexError(
             "recorded source atoms disagree with the current reviewed source surface"
         )
-    return frozenset(
-        source_item_id
+    return MappingProxyType({
+        source_item_id: tuple(candidates[descriptor])
         for source_item_id, descriptor in current_descriptors.items()
-        if descriptor in reviewed_descriptors
+    })
+
+
+def current_reviewed_source_item_ids(
+    index: PaperObligationIndex,
+    graph: ObligationEvidenceGraph,
+    preflight: ObligationStructuralPreflight,
+    *,
+    source_map: Mapping[str, Any],
+) -> frozenset[str]:
+    """Resolve graph-owned reviewed routes to current navigation labels."""
+
+    candidates = current_route_leaf_candidates(index, graph, preflight, source_map=source_map)
+    prerequisite_atoms = {
+        atoms
+        for declaration, roles in index.prerequisite_leaf_sha256s_by_declaration.items()
+        for atoms in index.prerequisite_source_atom_partitions_by_declaration.get(
+            declaration, (tuple(roles["source_atom"]),)
+        )
+    }
+    return frozenset(
+        source_id for source_id, routes in candidates.items()
+        if any(roles.get("source_lean_judgment")
+               or tuple(roles.get("source_atom", ())) in prerequisite_atoms for roles in routes)
     )
 
 
@@ -920,6 +961,16 @@ def _construct_paper_obligation_index(
                 )
             }
         ),
+        prerequisite_source_atom_partitions_by_declaration=MappingProxyType({
+            declaration: tuple(
+                tuple(part["source_atom_sha256s"])
+                for part in graph.leaves[roles["source_lean_judgment"][0]]
+                .semantic_payload["source_binding_partitions"]
+            )
+            for declaration, roles in prerequisite_leaf_sha256s_by_declaration.items()
+            if "source_binding_partitions"
+            in graph.leaves[roles["source_lean_judgment"][0]].semantic_payload
+        }),
         index_sha256=portable_evidence_sha256(
             _identity_material(
                 material,

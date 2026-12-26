@@ -1,0 +1,126 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "LBG24SpatialUnderreporting",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "b18c11568aba19de2e5b7e5d6726c2b15b625ff21572e0142b43b2cf2bc14f4d",
+    "audit/paper_statement_map.json": "fb3720b0bbf1036915a7b4639792d80c82354ae5c8cf30deed023e4cefcfb4aa",
+    "PaperInterface.lean": "50fd74f59ab333e7542de1d7ff2d8ba02395b14ab17f81f80b078ac12bf7d782",
+    "ProofInterface.lean": "f1c3f278cbd4a3b3f09cd9074ee4c61a0b202e36b046f07502aa65f06e6e11b5"
+  },
+  "source_map_item_ids": [
+    "appendix_shifted_poisson_after_first_jump",
+    "condition1_selected_start",
+    "condition2_endpoint_selection",
+    "equation2_poisson_count_pmf_formula",
+    "equation33_nyc_observation_end",
+    "equation34_chicago_observation_end",
+    "equation3_mle_formula_and_maximum_likelihood_claim",
+    "equation4_equation5_poisson_regression_rate_formula",
+    "equation6_poisson_regression_likelihood_formula",
+    "equation7_zero_inflated_extension_and_likelihood",
+    "equations17_20_zero_report_proof_cluster",
+    "equations21_26_one_report_proof_cluster",
+    "equations27_32_multi_report_proof_cluster",
+    "equations9_16_lemma2_proof_cluster",
+    "homogeneous_reporting_delay_mean_formula",
+    "lemma1_process_thinning_and_detection_rate",
+    "lemma2_exponential_waiting_tail",
+    "proposition1_nonidentifiability",
+    "source_incident_birth_death_model",
+    "source_lemma1_reporting_duration_primitives",
+    "source_observed_data_model",
+    "source_reporting_process_model",
+    "source_zero_inflated_incident_model",
+    "theorem1_likelihood_decomposition_presentation",
+    "theorem1_theorem2_likelihood_decomposition"
+  ],
+  "transport_state": "historical_only",
+  "reason": "The earlier classification has not been authenticated against the current public proof graph; this source-scoped record is pending and grants no acceptance.",
+  "blocker_codes": [
+    "retained_basis_unavailable"
+  ],
+  "resolution_needed": [
+    "Review each selected source scope against the exact public proof surface and current graph."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "LBG24SpatialUnderreporting:proposition1_nonidentifiability:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "LBG24SpatialUnderreporting",
+          "source_item_ids": [
+            "proposition1_nonidentifiability"
+          ],
+          "clause_ids": [
+            "proposition1_complete_nonidentifiability_claim"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "LBG24SpatialUnderreporting.sourceProposition1CalendarTimeNonidentifiabilitySpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/LBG24SpatialUnderreporting/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b18c11568aba19de2e5b7e5d6726c2b15b625ff21572e0142b43b2cf2bc14f4d"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/LBG24SpatialUnderreporting/PaperInterface.lean",
+            "sha256": "50fd74f59ab333e7542de1d7ff2d8ba02395b14ab17f81f80b078ac12bf7d782"
+          },
+          "selector": "sourceProposition1CalendarTimeNonidentifiabilitySpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The complete selected count-rate limit for duration distributions without a density and the zero observed-rate branch remain unproved. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous",
+      "gap_impact": {
+        "grade": "very_minor",
+        "grade_confidence": "firm",
+        "rationale": "Both the positive first-report rate and the density assumption for the shared duration distribution were assessed as very minor for Proposition 1. Whether either condition is necessary remains unresolved."
+      }
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "LBG24SpatialUnderreporting:proposition1_nonidentifiability:approved-gap-intake:request",
+      "finding_id": "LBG24SpatialUnderreporting:proposition1_nonidentifiability:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "LBG24SpatialUnderreporting",
+        "source_item_ids": [
+          "proposition1_nonidentifiability"
+        ],
+        "clause_ids": [
+          "proposition1_complete_nonidentifiability_claim"
+        ],
+        "lean_declarations": [
+          "LBG24SpatialUnderreporting.sourceProposition1CalendarTimeNonidentifiabilitySpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "50fd74f59ab333e7542de1d7ff2d8ba02395b14ab17f81f80b078ac12bf7d782"
+      },
+      "reason": "The complete selected count-rate limit for duration distributions without a density and the zero observed-rate branch remain unproved."
+    }
+  ]
+}

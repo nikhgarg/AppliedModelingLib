@@ -6,13 +6,14 @@ Updated: 2026-09-08
 
 The formalization proves the zero-information, perfect-classifier, and
 calibrated argmax-bias results, the tightness example, and the joint-decision
-and optimization results. The standard event form of
+and optimization results. Theorem 2(i) is subject to the boundary in Section 5.
+The standard event form of
 calibration used in Theorem 1(iii) is recorded in the
 [calibration reading](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading).
 
 ## 2. Closeout Status
 
-- Completion status: formalized.
+- Completion status: formalized, with the Theorem 2(i) gap disclosed below.
 - Selected mathematical scope: Theorems 1–2, their model
   premises, and Appendix B.1 proof support.
 - Empirical results and implementation code are outside the theorem targets.
@@ -35,17 +36,25 @@ implementation code are not formal theorem targets.
 | --- | --- |
 | Theorem 1(i)–(ii); Theorem 1(iii) tightness example | **Exact.** |
 | Theorem 1(iii) general bound | **Exact.** [standard score-event reading](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading) |
-| Theorem 2(i)–(ii) | **Exact.** |
-| [Theorem 2(iii), weighted clause](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording) | **Exact with source clarification:** an optimal independent rule must agree almost surely with argmax; the proof also covers `gamma=0`. [Exact wording](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording). |
+| Theorem 2(i) | **Formalization gap.** The checked optimizer uses a supplied linear expectation and Bayes identity; the general population-law bridge and the comparison with randomized rules remain unproved. |
+| Theorem 2(ii) | **Exact.** |
+| [Theorem 2(iii), weighted clause](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording) | **Corrected result (minor).** The printed claim incorrectly requires `gamma=1`. The public Lean target proves the separate necessary condition that an optimal independent rule agrees almost surely with argmax for `0<=gamma<1`. The note gives a counterexample to the extra weight condition. |
 
 ## 5. Remaining Boundaries and Gaps
 
-None for the configured theoretical scope. Empirical results and implementation
+For Theorem 2(i), the selected target assumes a linear expectation and Bayes
+identity for every selector. The general source-law bridge to those hypotheses,
+a measurable source optimizer, and a bridge showing domination of admissible
+randomized comparators remain unproved. The source existential statement does
+not require a randomized optimizer. Empirical results and implementation
 code are not formal theorem targets.
 
 ## 6. Additional Assumptions Beyond Paper
 
-None.
+Theorem 2(i)'s supplied expectation and Bayes hypotheses are described in
+Section 5; their derivation from the general source model remains open. The
+[scope note](docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge)
+distinguishes the checked hypotheses from the source-law bridge.
 
 ## 7. Proof-Strategy Deviations
 
@@ -68,10 +77,10 @@ No additional generalization is claimed by this closeout.
 Theorem 1(iii) uses the [standard score-event calibration identity](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading)
 intended by the source proof.
 
-Theorem 2(iii)'s weighted claim is read as: for `0<=gamma<1`, an independent
-maximizer must agree almost surely with argmax. This neither requires
-`gamma=1` for an agreeing rule nor asserts that agreement is sufficient for
-optimality; see the [exact wording note](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording).
+For Theorem 2(iii), the Lean target proves that, for `0<=gamma<1`, an independent
+maximizer must agree almost surely with argmax. The printed claim's additional
+`gamma=1` necessity is false; the [wording note](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording)
+gives a counterexample. Agreement alone is not asserted to be sufficient.
 
 <!-- BEGIN GENERATED SETTLED REVIEW CONTEXT -->
 <!-- settled-review-context-sha256: 39238d334f8ea4ab69e81489bbdd2e3e3a0dae06309092adc5cf1b76418b73e9 -->
@@ -91,13 +100,13 @@ Theorem 2(iii) comparisons.
 
 Canonical audit source:
 
-- path: `publication text;
+- source: publication text
 - line count: 2,379;
 - SHA-256: `2370832850d19fc3e0b74c5471316b099bcab9f958c268ffcd9de9d38ef55295`.
 
-The cited publication is the source reference for these anchors.txt` has SHA-256
+A separate text extraction has SHA-256
 `ab554d513936d2b898b72f87e2f70674ce12737065b04591a5a00c371a6fb5cf`
-and a different line layout. It was not overwritten.
+and a different line layout. The source locators refer to the first extraction.
 
 The selected `PaperInterface.lean` surface contains nine source-facing
 specifications: the dataset-dependent reference-family definition and eight
@@ -130,17 +139,18 @@ reference-family statements stay paper-local.
 ## 16. DAG Audit
 
 `docs/DependencyDAG.pdf` is generated from the current TeX source. It shows the
-nine selected direct routes and records the source model's `K ≥ 2` premise for
-Theorem 2(i)–(ii).
-The rendered DAG was visually inspected on September 7, 2026; its labels and
-arrows are legible and unclipped.
+Theorem 1 and 2 families, records the source model's `K ≥ 2` premise for
+Theorem 2(i)–(ii), and marks the Theorem 2(i) source-scope gap.
+The updated DAG was visually inspected; its labels and arrows are legible and
+unclipped.
 
 ## 17. Validation Checks
 
 The current non-accepting Lean graph has nine selected specifications, nine proof
 contracts, forty-six paper declaration dependencies, and fourteen library declaration
-dependencies. The current [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md)
-contains nine matching judgments. The
+dependencies. The recorded [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md)
+contains nine historical matching judgments; the Theorem 2(i) judgment
+predates the gap in Section 5. The
 [paper-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) contains
 eleven matching judgments, and the
 [library-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) contains none.
@@ -169,13 +179,14 @@ and two independently checkable clauses of Theorem 2(iii).
 | `theorem1ii_prior_reference_zero_bias` | `theorem1ii_perfect_classifier_zero_biasSpec` | matches |
 | `theorem1iii_argmax_bias_le_mae` | `theorem1iii_argmax_bias_le_maeSpec` | matches |
 | `theorem1iii_tight_binary_example` | `theorem1iii_tight_binary_exampleSpec` | matches |
-| `theorem2i_joint_rule_exists` | `theorem2i_joint_rule_existsSpec` | matches |
+| `theorem2i_joint_rule_exists` | `theorem2i_joint_rule_existsSpec` | historical match; see Theorem 2(i) gap in Section 5 |
 | `theorem2ii_argmax_accuracy_maximizing` | `theorem2ii_argmax_accuracy_maximizingSpec` | matches |
 | `theorem2iii_non_argmax_not_pareto` | `theorem2iii_randomized_non_argmax_not_paretoSpec` | matches |
-| `theorem2iii_weighted_objective_maximizer_agrees_argmax` | `theorem2iii_randomized_weighted_objective_maximizer_agrees_argmaxSpec` | matches |
+| `theorem2iii_weighted_objective_maximizer_agrees_argmax` | `theorem2iii_randomized_weighted_objective_maximizer_agrees_argmaxSpec` | historical match; see correction in Section 4 |
 
-These are the nine current rows in the saved source-to-Spec ledger. The table
-reports that ledger; it does not issue or broaden any semantic judgment.
+These rows preserve the saved source-to-Spec ledger. Its historical match for
+Theorem 2(i) predates the current general-law gap assessment in Section 5;
+the table does not issue or broaden a semantic judgment.
 
 ## 21. Source-Coverage Audit Ledger
 

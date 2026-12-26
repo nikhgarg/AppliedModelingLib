@@ -300,6 +300,20 @@ class FormalizationEngineRevisionTests(unittest.TestCase):
                 current_protocol_sha256=self.protocol_v1,
             )
 
+    def test_historical_independent_registration_does_not_displace_runtime(self) -> None:
+        ledger = updated_payload(
+            self.bootstrap(),
+            engine_sha256=self.engine_v2,
+            protocol_sha256=self.protocol_v1,
+            rationale="Record a historic selected-graph issuer without changing runtime.",
+            verification=["historic issuer registration regression"],
+        )
+        validate_revision_ledger(
+            ledger,
+            current_engine_sha256=self.engine_v1,
+            current_protocol_sha256=self.protocol_v1,
+        )
+
     def test_independent_registration_rejects_pairwise_raw_producer_grant(
         self,
     ) -> None:

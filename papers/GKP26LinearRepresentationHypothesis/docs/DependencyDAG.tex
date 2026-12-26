@@ -68,32 +68,30 @@
 
 \node[dag_partial] (Lower) at (8,-7.2) {
   \textbf{Theorem: lower bound} \\
-  source-scale lower bound conditional on the cited Alon theorem
+  source-scale bound via symmetric powers; source scope pending
 };
 
 \node[dag_result] (GeometryTwo) at (16,-7.2) {
   \textbf{Geometry Prop. 2} \\
-  proved with documented squared-denominator correction
+  printed denominator on checked range; source review pending
 };
 
 \node[dag_partial] (Threshold) at (0,-10.8) {
   \textbf{Theorem: threshold} \\
-  printed $k<\sqrt m$ regime, conditional on the cited Alon theorem
+  original-regime filter; source scope pending
 };
 
 \node[dag_partial] (Activation) at (8,-10.8) {
   \textbf{Corollary: activation/bias} \\
-  full printed regime via threshold reduction, conditional on cited Alon theorem
+  original-regime filter via threshold reduction; source scope pending
 };
 
 \draw[dag_arrow] (Defs.east) -- (ClassicalCS.west);
 \draw[dag_arrow] (Defs.south) -- (Rademacher.north);
 \draw[dag_arrow] (Rademacher.east) -- (Upper.west);
 \draw[dag_arrow] (Upper.east) -- (GeometryOne.west);
-\draw[dag_arrow] (Rademacher.south) -- (RankTuran.north);
-\draw[dag_dashed_arrow] (RankTuran.east) -- (Lower.west);
-\draw[dag_dashed_arrow] (RankTuran.south) -- (Threshold.north);
-\draw[dag_dashed_arrow] (Threshold.east) -- (Activation.west);
+% The cited rank theorem is a separate boundary; none of the three
+% lower-bound endpoints depends on it or on another endpoint.
 
 \end{dagPaperBody}
 \end{tikzpicture}

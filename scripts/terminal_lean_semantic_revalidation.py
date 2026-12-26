@@ -188,13 +188,16 @@ def _approved_public_source_role_digests(raw: bytes, paper: str) -> tuple[str, .
     return tuple(approvals.get(paper, ()))
 
 
-def _trusted_public_source_role_envelope(paper_dir: Path) -> bytes:
-    """Read release authority from a fetched canonical public main Git tree.
+def _trusted_public_source_role_envelope(
+    paper_dir: Path, *, trusted_sha256: str | None = None
+) -> bytes:
+    """Read an independently trusted envelope, or use canonical public main.
 
-    A contributor's working file or branch cannot issue this bridge. CI checks
-    out the canonical repository with full remote history; offline readers
-    must likewise have fetched its main ref. The private release guard checks
-    issuance against private inputs before the public maintainer merges it.
+    A contributor's working file or branch cannot issue this bridge. The
+    optional digest must come from an independently trusted channel, not from
+    the candidate being checked. Without one, the default uses fetched canonical
+    public main. The private release guard checks issuance against private
+    inputs before the public maintainer merges it.
     An exact envelope hash may first be approved in the canonical-main
     registry so that a later release PR can undergo the same strict checks
     before its envelope file itself reaches main. Branch-local approval files
@@ -208,6 +211,17 @@ def _trusted_public_source_role_envelope(paper_dir: Path) -> bytes:
     ):
         raise ValueError("public source-role envelope has an invalid paper path")
     relative = f"papers/{paper_dir.name}/{PUBLIC_SOURCE_ROLE_PROJECTION_FILE}"
+
+    if trusted_sha256 is not None:
+        if not isinstance(trusted_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", trusted_sha256):
+            raise ValueError("trusted source-role digest must be a lowercase SHA-256")
+        try:
+            current = (root / relative).read_bytes()
+        except OSError as exc:
+            raise ValueError("public source-role envelope is unavailable") from exc
+        if hashlib.sha256(current).hexdigest() != trusted_sha256:
+            raise ValueError("public source-role envelope differs from the externally trusted digest")
+        return current
 
     def git(*args: str) -> bytes:
         result = subprocess.run(
@@ -257,6 +271,7 @@ def _validate_current_source_routes(
     *,
     paper_dir: Path,
     allow_withheld_source_material: bool = False,
+    trusted_public_source_role_sha256: str | None = None,
     authenticated_prerequisite_source_items_by_declaration: (
         Mapping[str, str] | None
     ) = None,
@@ -267,6 +282,11 @@ def _validate_current_source_routes(
     semantics still agree; a renamed key is accepted only through a complete
     mutual one-to-one match of source atoms and reviewed verbatim bundle.
     """
+
+    if trusted_public_source_role_sha256 is not None and not allow_withheld_source_material:
+        raise TerminalLeanSemanticRevalidationError(
+            "external source-role trust is only for withheld-source validation"
+        )
 
     paper_index = getattr(loaded, "paper_index", None)
     indexed = getattr(paper_index, "route_leaf_sha256s_by_source_item", None)
@@ -380,8 +400,12 @@ def _validate_current_source_routes(
                     paper_dir / "audit/public_source_display_projection.json",
                     "public source display manifest",
                 )
+                envelope = (_trusted_public_source_role_envelope(paper_dir)
+                            if trusted_public_source_role_sha256 is None else
+                            _trusted_public_source_role_envelope(
+                                paper_dir, trusted_sha256=trusted_public_source_role_sha256))
                 validate_runtime_public_source_role_projection(
-                    trusted_envelope_bytes=_trusted_public_source_role_envelope(paper_dir),
+                    trusted_envelope_bytes=envelope,
                     paper=paper_dir.name,
                     public_source_map_bytes=map_bytes,
                     public_display_manifest_bytes=display_bytes,
@@ -1140,6 +1164,7 @@ def revalidate_terminal_lean_semantics(
     accepted_import_closure: Mapping[str, Any],
     current_import_closure: Mapping[str, Any] | None = None,
     allow_withheld_source_material: bool = False,
+    trusted_public_source_role_sha256: str | None = None,
     authenticated_prerequisite_source_items_by_declaration: (
         Mapping[str, str] | None
     ) = None,
@@ -1163,6 +1188,23 @@ def revalidate_terminal_lean_semantics(
         status, paper, accepted_import_closure=execution_import_closure,
     )
     source_map, source_map_raw = _json_bytes(source_map_path, "paper statement map")
+    portable_role_snapshots: dict[Path, bytes] = {}
+    if trusted_public_source_role_sha256 is not None:
+        if not allow_withheld_source_material:
+            raise TerminalLeanSemanticRevalidationError(
+                "external source-role trust is only for withheld-source validation"
+            )
+        try:
+            envelope_path = paper_dir / PUBLIC_SOURCE_ROLE_PROJECTION_FILE
+            display_path = audit_dir / "public_source_display_projection.json"
+            portable_role_snapshots = {
+                envelope_path: _trusted_public_source_role_envelope(
+                    paper_dir, trusted_sha256=trusted_public_source_role_sha256
+                ),
+                display_path: display_path.read_bytes(),
+            }
+        except (ValueError, OSError) as exc:
+            raise TerminalLeanSemanticRevalidationError(str(exc)) from exc
     configured_assumptions = _configured_assumption_names(
         status, entry_module=import_module
     )
@@ -1179,6 +1221,8 @@ def revalidate_terminal_lean_semantics(
         preflight,
         paper_dir=paper_dir,
         allow_withheld_source_material=allow_withheld_source_material,
+        **({"trusted_public_source_role_sha256": trusted_public_source_role_sha256}
+           if trusted_public_source_role_sha256 is not None else {}),
         authenticated_prerequisite_source_items_by_declaration=(
             authenticated_prerequisite_source_items_by_declaration
         ),
@@ -1343,6 +1387,7 @@ def revalidate_terminal_lean_semantics(
     snapshots: dict[Path, bytes] = {
         status_path: status_raw,
         source_map_path: source_map_raw,
+        **portable_role_snapshots,
     }
     for path, expected in snapshots.items():
         try:

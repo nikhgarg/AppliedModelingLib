@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import contextlib
+import gzip
+import copy
 import hashlib
 import io
 import json
@@ -23,6 +25,7 @@ if str(ROOT) not in sys.path:
 from scripts import public_release_candidate_guard as guard  # noqa: E402
 from scripts import public_source_role_projection as role_projection  # noqa: E402
 from scripts.obligation_evidence_projection import _source_role_contract  # noqa: E402
+from scripts.strict_closeout_authority import CURRENT_STRICT_CLOSEOUT_CONTRACT_SHA256  # noqa: E402
 from scripts.corrected_target_identity import (  # noqa: E402
     CORRECTED_TARGET_RECORD_SHA256_FIELD,
     CORRECTED_TARGET_REVIEW_SHA256_FIELD,
@@ -86,6 +89,76 @@ def _projected_corrected_target_map() -> dict[str, object]:
 
 
 class PublicReleaseCandidateGuardTests(unittest.TestCase):
+    def test_unchanged_public_argument_predecessor_keeps_semantic_boundary(self) -> None:
+        graph = "a" * 64
+        old_closure = {
+            "semantic_graph_sha256": "s", "paper_index_sha256": "i",
+            "source_assurance_sha256": "source", "final_holistic_audit_surface_sha256": "audit",
+            "terminal_verification_sha256": "old-terminal", "terminal_authority_sha256": "old-authority",
+        }
+        old = {"paper_index": {"items": [1]}, "accepted_graph": {"root_leaf_sha256s": ["old"]},
+               "leaves": {"old": {"depends_on": ["semantic"], "semantic_payload": old_closure},
+                          "semantic": {"kind": "source_claim", "content": "unchanged"}}}
+        new = copy.deepcopy(old)
+        new["accepted_graph"]["root_leaf_sha256s"] = ["new"]
+        root = new["leaves"].pop("old")
+        new["leaves"]["new"] = root
+        root["semantic_payload"].update(
+            predecessor_accepted_graph_sha256=graph, argument_attachments={"x": {}},
+            argument_transition_authority={"kind": "native"},
+            terminal_verification_sha256="new-terminal", terminal_authority_sha256="new-authority",
+        )
+        pointer = b"public pointer"
+        pack = json.dumps(old).encode()
+        material = (graph, {"item": "role"}, pointer, pack, "pack.json")
+
+        def check(successor, *, changes="", roles=None, base="base", baseline=None):
+            selected = ("b" * 64, roles or {"item": "role"}, b"private pointer",
+                        json.dumps(successor).encode(), "private-pack.json")
+            def base_blob(_repo, args):
+                if baseline is not None:
+                    return baseline
+                return pointer if args[-1].endswith("current_accepted_graph.json") else pack
+            with mock.patch.object(guard, "_git", return_value=changes), \
+                 mock.patch.object(guard, "_git_bytes", side_effect=base_blob), \
+                 mock.patch.object(guard, "_accepted_source_role_material", return_value=selected):
+                return guard._unchanged_public_argument_predecessor(
+                    Path("public"), "candidate", base, "Fixture", material, selected
+                )
+
+        self.assertTrue(check(new))
+        self.assertFalse(check(new, base=None))
+        self.assertFalse(check(new, baseline=b"different"))
+        self.assertFalse(check(new, changes="papers/Fixture/Proof.lean\n"))
+        self.assertFalse(check(new, changes="lakefile.toml\n"))
+        self.assertFalse(check(new, changes="scripts/semantic_checker.py\n"))
+        self.assertFalse(check(new, roles={"item": "different"}))
+        for mutation in ("predecessor", "source", "semantic", "index", "attachment"):
+            changed = copy.deepcopy(new)
+            closure = changed["leaves"]["new"]["semantic_payload"]
+            if mutation == "predecessor": closure["predecessor_accepted_graph_sha256"] = "wrong"
+            elif mutation == "source": closure["source_assurance_sha256"] = "wrong"
+            elif mutation == "semantic": changed["leaves"]["semantic"]["content"] = "changed"
+            elif mutation == "index": changed["paper_index"]["items"] = [2]
+            else: closure["argument_attachments"] = {}
+            with self.subTest(mutation=mutation):
+                self.assertFalse(check(changed))
+
+    def test_unchanged_public_argument_predecessor_rejects_renamed_lean_input(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            self.init_repo(repo)
+            lean = repo / "papers/Fixture/Proof.lean"
+            lean.parent.mkdir(parents=True)
+            lean.write_text("theorem proof : True := trivial\n")
+            base = self.commit(repo, "proof input")
+            lean.rename(lean.with_suffix(".txt"))
+            candidate = self.commit(repo, "rename proof input")
+            material = ("a" * 64, {}, b"pointer", b"pack", "pack.json")
+            self.assertFalse(guard._unchanged_public_argument_predecessor(
+                repo, candidate, base, "Fixture", material, material
+            ))
+
     def test_external_reference_is_link_only_and_checked_from_candidate_tree(self) -> None:
         from scripts.public_release_external_references import render_readme
         from scripts.tests.test_public_release_external_references import fixture_reference
@@ -221,7 +294,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             self.init_repo(repo)
             engine = "a" * 64
             protocol = "b" * 64
-            closeout_contract = "c" * 64
+            closeout_contract = CURRENT_STRICT_CLOSEOUT_CONTRACT_SHA256
             authority_material = {
                 "schema": 2,
                 "acceptance_credential": False,
@@ -370,7 +443,6 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
         candidate_commit: str,
         public_base_commit: str,
         allowlist: Path,
-        private_source_commits: list[str],
         guard_sha256: str | None = None,
         trusted_tooling_sha256: str | None = None,
     ) -> None:
@@ -379,7 +451,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
         path.write_text(
             json.dumps(
                 {
-                    "schema": 2,
+                    "schema": 3,
                     "candidate_commit": candidate_commit,
                     "public_base_commit": public_base_commit,
                     "allowlist_sha256": guard._sha256_bytes(allowlist.read_bytes()),
@@ -387,7 +459,6 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     "trusted_tooling_sha256": (
                         trusted_tooling_sha256 or guard._trusted_tooling_sha256()
                     ),
-                    "private_source_commits": sorted(private_source_commits),
                 }
             ),
             encoding="utf-8",
@@ -400,13 +471,14 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             path.write_text(
                 json.dumps(
                     {
-                        "schema": 1,
+                        "schema": 2,
                         "entries": [
                             {
                                 "path": "papers/Fixture/PaperInterface.lean",
                                 "kind": "file",
                                 "provenance": "private_blob",
-                                "source_commit": "1" * 40,
+                                "private_source_path": "reviewed.txt", "private_source_mode": "100644",
+                                "private_source_blob_sha256": "a" * 64, "candidate_blob_sha256": "a" * 64,
                                 "reason": "reviewed paper export",
                                 "public_safety_reviewed": False,
                             }
@@ -437,7 +509,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             )
             approval.chmod(0o600)
 
-            with self.assertRaisesRegex(ValueError, "schema-2"):
+            with self.assertRaisesRegex(ValueError, "schema-3"):
                 guard.load_release_approval(approval)
 
     def test_trusted_tooling_digest_covers_production_files_only(self) -> None:
@@ -488,17 +560,17 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
         }
 
         entries = guard.parse_allowlist(
-            json.dumps({"schema": 1, "entries": [base_entry]}).encode(),
+            json.dumps({"schema": 2, "entries": [base_entry]}).encode(),
             source="fixture",
         )
 
         self.assertEqual(entries[0].public_base_blob_sha256, "1" * 64)
         self.assertEqual(entries[0].candidate_blob_sha256, "2" * 64)
         for field, value, expected in (
-            ("candidate_blob_sha256", None, "candidate_blob_sha256"),
-            ("public_base_blob_sha256", "bad", "public_base_blob_sha256"),
+            ("candidate_blob_sha256", None, "candidate SHA256"),
+            ("public_base_blob_sha256", "bad", "base and candidate SHA256s"),
             ("candidate_blob_sha256", "1" * 64, "distinct"),
-            ("source_commit", "3" * 40, "cannot declare"),
+            ("source_commit", "3" * 40, "historical source_commit"),
         ):
             with self.subTest(field=field, value=value):
                 candidate = dict(base_entry)
@@ -508,7 +580,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate[field] = value
                 with self.assertRaisesRegex(ValueError, expected):
                     guard.parse_allowlist(
-                        json.dumps({"schema": 1, "entries": [candidate]}).encode(),
+                        json.dumps({"schema": 2, "entries": [candidate]}).encode(),
                         source="fixture",
                     )
 
@@ -518,22 +590,23 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             "kind": "file",
             "provenance": "public_base_addition",
             "candidate_blob_sha256": "2" * 64,
+            "private_source_blob_sha256": "absent",
             "reason": "reviewed public-only trust configuration",
             "public_safety_reviewed": True,
         }
 
         entries = guard.parse_allowlist(
-            json.dumps({"schema": 1, "entries": [addition]}).encode(),
+            json.dumps({"schema": 2, "entries": [addition]}).encode(),
             source="fixture",
         )
 
         self.assertIsNone(entries[0].public_base_blob_sha256)
         self.assertEqual(entries[0].candidate_blob_sha256, "2" * 64)
         for field, value, expected in (
-            ("candidate_blob_sha256", None, "candidate_blob_sha256"),
-            ("candidate_blob_sha256", "bad", "candidate_blob_sha256"),
-            ("public_base_blob_sha256", "1" * 64, "cannot declare"),
-            ("source_commit", "3" * 40, "cannot declare"),
+            ("candidate_blob_sha256", None, "candidate SHA256"),
+            ("candidate_blob_sha256", "bad", "candidate SHA256"),
+            ("public_base_blob_sha256", "1" * 64, "public_base_addition"),
+            ("source_commit", "3" * 40, "historical source_commit"),
         ):
             with self.subTest(field=field, value=value):
                 candidate = dict(addition)
@@ -543,7 +616,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate[field] = value
                 with self.assertRaisesRegex(ValueError, expected):
                     guard.parse_allowlist(
-                        json.dumps({"schema": 1, "entries": [candidate]}).encode(),
+                        json.dumps({"schema": 2, "entries": [candidate]}).encode(),
                         source="fixture",
                     )
 
@@ -554,13 +627,14 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 path.write_text(
                     json.dumps(
                         {
-                            "schema": 1,
+                            "schema": 2,
                             "entries": [
                                 {
                                     "path": directory,
                                     "kind": "directory",
                                     "provenance": "private_blob",
-                                    "source_commit": "1" * 40,
+                                    "private_source_path": "reviewed.txt", "private_source_mode": "100644",
+                                "private_source_blob_sha256": "a" * 64, "candidate_blob_sha256": "a" * 64,
                                     "reason": "overbroad fixture",
                                     "public_safety_reviewed": True,
                                 }
@@ -764,9 +838,9 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 "scripts/shared.py",
                 "file",
                 "private_blob",
-                source_commit,
+                "scripts/shared.py",
                 "reviewed shared tool",
-                None,
+                None, None, guard._sha256_bytes(b"value = 1\n"), guard._sha256_bytes(b"value = 1\n"), "100644",
             )
             change = guard.CandidateChange("M", "scripts/shared.py")
 
@@ -789,7 +863,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 candidate, private, "HEAD", [change], [entry]
             )
 
-        self.assertTrue(any("differs from private source commit" in issue for issue in issues), issues)
+        self.assertTrue(any("differs from reviewed private content" in issue for issue in issues), issues)
 
     def _display_projection_fixture(
         self, root: Path
@@ -896,7 +970,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             path=map_path,
             kind="file",
             provenance="private_projection",
-            source_commit=source_commit,
+            private_source_path=map_path, private_source_mode="100644",
             reason="projected source map",
             generator=guard.PUBLIC_PROJECTION_GENERATOR,
             private_source_blob_sha256=guard._sha256_bytes(private_blob),
@@ -1025,12 +1099,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             )
 
             # A saved manifest cannot be used to authenticate an unmarked map.
-            private_blob = subprocess.run(
-                ["git", "show", f"{entry.source_commit}:{entry.path}"],
-                cwd=private,
-                check=True,
-                stdout=subprocess.PIPE,
-            ).stdout
+            private_blob = (private / entry.private_source_path).read_bytes()
             unmarked_blob = guard.project_bytes(entry.path, private_blob)
             (candidate / entry.path).write_bytes(unmarked_blob)
             (candidate / "papers/Fixture/audit/public_source_display_projection.json").write_bytes(
@@ -1106,7 +1175,6 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 check=True,
                 stdout=subprocess.PIPE,
             ).stdout
-            entry = replace(entry, source_commit=pinned_commit)
             private_map = json.loads(private_blob)
             accepted_roles = {
                 "fixture_definition": _source_role_contract(
@@ -1135,6 +1203,50 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 pack_bytes,
                 pack_path,
             )
+
+            retained = private / "retained/map.json.gz"
+            retained.parent.mkdir()
+            retained.write_bytes(gzip.compress(private_blob))
+            content_entry = replace(entry, private_source_path="retained/map.json.gz")
+            actual_git_bytes = guard._git_bytes
+
+            def no_private_git(repo, args, **kwargs):
+                if repo.resolve() == private.resolve():
+                    raise AssertionError("content projection must not read private Git history")
+                return actual_git_bytes(repo, args, **kwargs)
+
+            with mock.patch.object(guard, "_accepted_source_role_material", return_value=accepted_material), \
+                 mock.patch.object(guard, "_git_bytes", side_effect=no_private_git):
+                snapshots = {}
+                self.assertEqual(guard.source_provenance_issues(
+                    candidate, private, candidate_commit,
+                    [guard.CandidateChange("M", entry.path)], [content_entry],
+                    public_base_ref=_candidate_commit, content_snapshots=snapshots), [])
+                self.assertEqual(guard.public_source_role_projection_issues(
+                    candidate, candidate_commit, [content_entry], private_repo=private,
+                    public_base_ref=None, content_snapshots=snapshots), [])
+                self.assertEqual(len(snapshots), 3)
+                retained.write_bytes(gzip.compress(private_blob + b"\n"))
+                self.assertTrue(guard.source_provenance_issues(
+                    candidate, private, candidate_commit,
+                    [guard.CandidateChange("M", entry.path)], [content_entry],
+                    public_base_ref=_candidate_commit, content_snapshots=snapshots))
+                retained.write_bytes(gzip.compress(private_blob))
+                (private / pointer_path).write_bytes(b"different pointer\n")
+                self.assertTrue(guard.public_source_role_projection_issues(
+                    candidate, candidate_commit, [content_entry], private_repo=private,
+                    public_base_ref=None))
+                (private / pointer_path).write_bytes(pointer_bytes)
+                with self.assertRaises(ValueError):
+                    guard._private_projection_input(private, replace(
+                        content_entry, private_source_path="../outside.gz"), entry.path)
+                (candidate / entry.path).chmod(0o755)
+                executable_commit = self.commit(candidate, "make projected JSON executable")
+                executable_issues = guard.source_provenance_issues(
+                    candidate, private, executable_commit,
+                    [guard.CandidateChange("M", entry.path)], [content_entry],
+                    public_base_ref=_candidate_commit)
+                self.assertTrue(any("mode/type differs" in x for x in executable_issues))
 
             with mock.patch.object(
                 guard,
@@ -1206,8 +1318,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             missing_provenance,
         )
         self.assertTrue(
-            any("differs from the pinned private source commit" in issue
-                for issue in wrong_graph),
+            any("accepted obligation graph pointer" in issue for issue in wrong_graph),
             wrong_graph,
         )
 
@@ -1365,7 +1476,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 path=path,
                 kind="file",
                 provenance="private_projection",
-                source_commit=source_commit,
+                private_source_path=path, private_source_mode="100644",
                 reason="public projection removes private audit provisioning",
                 generator=guard.PUBLIC_PROJECTION_GENERATOR,
                 private_source_blob_sha256=guard._sha256_bytes(private_blob),
@@ -1397,6 +1508,40 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             any("trusted public projection" in issue for issue in tamper_issues),
             tamper_issues,
         )
+
+    def test_classification_provenance_dispatches_exact_blob_to_checked_owner(self) -> None:
+        from scripts import result_classification as classification
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            private, candidate = root / "private", root / "candidate"
+            self.init_repo(private)
+            self.init_repo(candidate)
+            path = "papers/Fixture/audit/result_classification.json"
+            source = b'{"synthetic_private_fixture":true}\n'
+            projected = b'{"synthetic_public_fixture":true}\n'
+            for repo, raw in ((private, source), (candidate, projected)):
+                target = repo / path
+                target.parent.mkdir(parents=True)
+                target.write_bytes(raw)
+            source_commit = self.commit(private, "synthetic private fixture")
+            candidate_commit = self.commit(candidate, "synthetic public fixture")
+            entry = guard.AllowlistEntry(
+                path=path, kind="file", provenance="private_projection", private_source_path=path, private_source_mode="100644",
+                reason="Synthetic dispatch test; no paper acceptance.", generator=guard.PUBLIC_PROJECTION_GENERATOR,
+                private_source_blob_sha256=guard._sha256_bytes(source),
+                candidate_blob_sha256=guard._sha256_bytes(projected))
+            change = guard.CandidateChange("A", path)
+            with mock.patch.object(classification, "checked_public_projection_bytes", return_value=projected) as owner, \
+                    mock.patch.object(guard, "project_bytes", side_effect=AssertionError("generic route forbidden")):
+                self.assertEqual(guard.source_provenance_issues(
+                    candidate, private, candidate_commit, [change], [entry]), [])
+                owner.assert_called_once_with(path, source)
+            with mock.patch.object(classification, "checked_public_projection_bytes", side_effect=classification.ClassificationError("proof unavailable")):
+                issues = guard.source_provenance_issues(candidate, private, candidate_commit, [change], [entry])
+                self.assertTrue(any("proof unavailable" in issue for issue in issues), issues)
+            with mock.patch.object(classification, "checked_public_projection_bytes", return_value=projected + b"\n"):
+                issues = guard.source_provenance_issues(candidate, private, candidate_commit, [change], [entry])
+                self.assertTrue(any("does not equal the trusted public" in issue for issue in issues), issues)
 
     def test_changed_corrected_target_projection_requires_private_projection_provenance(
         self,
@@ -1432,7 +1577,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 path=path,
                 kind="file",
                 provenance="private_projection",
-                source_commit=source_commit,
+                private_source_path=path, private_source_mode="100644",
                 reason="withhold private approval material",
                 generator=guard.PUBLIC_PROJECTION_GENERATOR,
                 private_source_blob_sha256=guard._sha256_bytes(private_blob),
@@ -1442,7 +1587,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 path=path,
                 kind="file",
                 provenance="private_blob",
-                source_commit=source_commit,
+                private_source_path=path, private_source_mode="100644",
                 reason="incorrect raw transport",
                 generator=None,
             )
@@ -1475,12 +1620,102 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             wrong_mode,
         )
 
+    def test_public_base_edit_reuses_only_unchanged_corrected_target_objects(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            repo = Path(temp_dir) / "candidate"
+            self.init_repo(repo)
+            rel = "papers/Fixture/audit/paper_statement_map.json"
+            path = repo / rel
+            path.parent.mkdir(parents=True)
+            base_map = _projected_corrected_target_map()
+            base_blob = (json.dumps(base_map) + "\n").encode()
+            path.write_bytes(base_blob)
+            base = self.commit(repo, "already public corrected targets")
+            candidate_map = json.loads(base_blob)
+            candidate_map["items"]["theorem_1"]["source_note"] = "A separately reviewed source note."
+            candidate_blob = (json.dumps(candidate_map) + "\n").encode()
+            path.write_bytes(candidate_blob)
+            candidate = self.commit(repo, "edit public source note")
+            entry = guard.AllowlistEntry(
+                rel, "file", "public_base_edit", None, "reviewed public edit", None,
+                guard._sha256_bytes(base_blob), guard._sha256_bytes(candidate_blob),
+            )
+            changes = [guard.CandidateChange("M", rel)]
+            self.assertEqual(guard.source_provenance_issues(
+                repo, repo, candidate, changes, [entry], public_base_ref=base), [])
+            self.assertTrue(guard.source_provenance_issues(
+                repo, repo, candidate, changes,
+                [replace(entry, public_base_blob_sha256="f" * 64)], public_base_ref=base))
+            self.assertTrue(guard.source_provenance_issues(
+                repo, repo, candidate, changes,
+                [replace(entry, candidate_blob_sha256="e" * 64)], public_base_ref=base))
+
+            changed = json.loads(candidate_blob)
+            changed["items"]["theorem_1"]["corrected_target"]["statement"] = "Changed target."
+            changed_blob = (json.dumps(changed) + "\n").encode()
+            path.write_bytes(changed_blob)
+            changed_commit = self.commit(repo, "change corrected target")
+            changed_entry = replace(entry, candidate_blob_sha256=guard._sha256_bytes(changed_blob))
+            issues = guard.source_provenance_issues(
+                repo, repo, changed_commit, changes, [changed_entry], public_base_ref=base)
+            self.assertTrue(any("requires private_projection provenance" in x for x in issues), issues)
+
+    def test_public_corrected_target_reuse_fails_closed_on_ambiguous_or_changed_inputs(self) -> None:
+        original = _projected_corrected_target_map()
+        raw = json.dumps(original).encode()
+        self.assertTrue(guard._unchanged_public_corrected_targets(raw, raw))
+        for mutation in ("deleted", "added", "moved", "approval", "marker", "bool_schema", "target_bool"):
+            with self.subTest(mutation=mutation):
+                value = json.loads(raw)
+                items = value["items"]
+                if mutation == "deleted":
+                    del items["theorem_1"]["corrected_target"]
+                elif mutation == "added":
+                    items["another"] = {"corrected_target": _public_corrected_target()}
+                elif mutation == "moved":
+                    items["another"] = items.pop("theorem_1")
+                elif mutation == "approval":
+                    items["theorem_1"]["corrected_target"]["approval"] = {"private": "text"}
+                elif mutation == "marker":
+                    value[guard.PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD]["approval_material_included"] = True
+                elif mutation == "bool_schema":
+                    value[guard.PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD]["schema"] = True
+                else:
+                    items["theorem_1"]["corrected_target"]["schema"] = True
+                self.assertFalse(guard._unchanged_public_corrected_targets(raw, json.dumps(value).encode()))
+        duplicate = b'{"items":{},"items":{}}'
+        self.assertFalse(guard._unchanged_public_corrected_targets(raw, duplicate))
+        self.assertFalse(guard._unchanged_public_corrected_targets(raw, b'{"items":NaN}'))
+
+    def test_corrected_target_reuse_preserves_numeric_tokens_and_types(self) -> None:
+        value = _projected_corrected_target_map()
+        value["items"]["theorem_1"]["corrected_target"]["numeric_metadata"] = "TOKEN"
+        template = json.dumps(value).encode()
+        with self.subTest("rounded finite numbers"):
+            first = template.replace(b'"TOKEN"', b'1e100')
+            different = template.replace(b'"TOKEN"', b'1.00000000000000001e100')
+            self.assertTrue(guard._unchanged_public_corrected_targets(first, first))
+            self.assertFalse(guard._unchanged_public_corrected_targets(first, different))
+        with self.subTest("overflowing numbers"):
+            first = template.replace(b'"TOKEN"', b'1e400')
+            different = template.replace(b'"TOKEN"', b'1e500')
+            self.assertFalse(guard._unchanged_public_corrected_targets(first, different))
+        with self.subTest("string and numeric token"):
+            number = template.replace(b'"TOKEN"', b'1e100')
+            string = template.replace(b'"TOKEN"', b'"1e100"')
+            self.assertFalse(guard._unchanged_public_corrected_targets(number, string))
+        with self.subTest("nested boolean and number"):
+            first = template.replace(b'"TOKEN"', b'{"nested":[true]}')
+            different = template.replace(b'"TOKEN"', b'{"nested":[1]}')
+            self.assertFalse(guard._unchanged_public_corrected_targets(first, different))
+
     def test_private_projection_allowlist_requires_exact_projection_receipts(self) -> None:
         entry = {
             "path": "papers/Fixture/audit/paper_statement_map.json",
             "kind": "file",
             "provenance": "private_projection",
-            "source_commit": "1" * 40,
+            "private_source_path": "retained/source",
+            "private_source_mode": "100644",
             "generator": guard.PUBLIC_PROJECTION_GENERATOR,
             "private_source_blob_sha256": "2" * 64,
             "candidate_blob_sha256": "3" * 64,
@@ -1488,14 +1723,14 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             "public_safety_reviewed": True,
         }
         parsed = guard.parse_allowlist(
-            json.dumps({"schema": 1, "entries": [entry]}).encode(), source="fixture"
+            json.dumps({"schema": 2, "entries": [entry]}).encode(), source="fixture"
         )
         self.assertEqual(parsed[0].private_source_blob_sha256, "2" * 64)
         for field, value, expected in (
-            ("generator", "python3 unsafe.py", "must declare generator"),
-            ("private_source_blob_sha256", None, "private_source_blob_sha256"),
+            ("generator", "python3 unsafe.py", "trusted generator"),
+            ("private_source_blob_sha256", None, "private source SHA256"),
             ("candidate_blob_sha256", "2" * 64, "distinct"),
-            ("public_base_blob_sha256", "4" * 64, "cannot declare"),
+            ("public_base_blob_sha256", "4" * 64, "public base SHA256"),
         ):
             with self.subTest(field=field, value=value):
                 candidate = dict(entry)
@@ -1505,9 +1740,85 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate[field] = value
                 with self.assertRaisesRegex(ValueError, expected):
                     guard.parse_allowlist(
-                        json.dumps({"schema": 1, "entries": [candidate]}).encode(),
+                        json.dumps({"schema": 2, "entries": [candidate]}).encode(),
                         source="fixture",
                     )
+
+    def test_private_projection_content_input_is_explicit_and_scoped(self) -> None:
+        row = {
+            "path": "papers/Fixture/audit/paper_statement_map.json", "kind": "file",
+            "provenance": "private_projection", "private_source_path": "retained/map.json.gz", "private_source_mode": "100644",
+            "generator": guard.PUBLIC_PROJECTION_GENERATOR,
+            "private_source_blob_sha256": "2" * 64, "candidate_blob_sha256": "3" * 64,
+            "reason": "project-reviewed content", "public_safety_reviewed": True,
+        }
+        def parse(value):
+            return guard.parse_allowlist(json.dumps({"schema": 2, "entries": [value]}).encode(), source="fixture")
+        self.assertEqual(parse(row)[0].private_source_path, "retained/map.json.gz")
+        for change in ({"private_source_path": "../outside.gz"},
+                       {"private_source_path": "/absolute/map.gz"},
+                       {"source_commit": "1" * 40},
+                       {"private_source_blob_sha256": "bad"},
+                       {"provenance": "public_base_addition"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                parse({**row, **change})
+        with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as other:
+            root = Path(t)
+            outside = Path(other) / "map.json"
+            outside.write_bytes(b"outside")
+            (root / "link.json").symlink_to(outside)
+            with self.assertRaises(ValueError):
+                guard._read_private_content(root, "link.json")
+            local = root / "input.json"
+            local.write_bytes(b"first")
+            snapshots = {}
+            self.assertEqual(guard._read_private_content(root, "input.json", snapshots), b"first")
+            local.write_bytes(b"second")
+            with self.assertRaises(ValueError):
+                guard._read_private_content(root, "input.json", snapshots)
+
+    def test_guard_rechecks_private_content_after_other_release_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            private, candidate = root / "private", root / "candidate"
+            self.init_repo(private)
+            self.init_repo(candidate)
+            (private / "README.md").write_text("private\n")
+            private_base = self.commit(private, "private base")
+            self.configure_origin(private, "https://github.com/nikhgarg/EconCSLib-private.git", private_base)
+            (candidate / "README.md").write_text("public\n")
+            public_base = self.commit(candidate, "public base")
+            self.configure_origin(candidate, "https://github.com/nikhgarg/EconCSLib.git", public_base)
+            subprocess.run(["git", "switch", "-qc", "release/content"], cwd=candidate, check=True)
+            path = "papers/Fixture/audit/paper_statement_map.json"
+            source = json.dumps({"source_version": "arXiv; byte-pinned private text extraction",
+                                 "source_artifact_path": ".audit_source/Fixture.txt",
+                                 "source_artifact_sha256": "a" * 64}).encode()
+            projected = guard.project_bytes(path, source)
+            dest = candidate / path
+            dest.parent.mkdir(parents=True)
+            dest.write_bytes(projected)
+            self.commit(candidate, "add projected map")
+            retained = private / "retained/map.json.gz"
+            retained.parent.mkdir()
+            retained.write_bytes(gzip.compress(source))
+            allowlist = root / "allowlist.json"
+            allowlist.write_text(json.dumps({"schema": 2, "private_source_root": str(private.resolve()), "private_source_scope": "synthetic fixture", "entries": [{
+                "path": path, "kind": "file", "provenance": "private_projection",
+                "private_source_path": "retained/map.json.gz", "private_source_mode": "100644", "generator": guard.PUBLIC_PROJECTION_GENERATOR,
+                "private_source_blob_sha256": guard._sha256_bytes(source),
+                "candidate_blob_sha256": guard._sha256_bytes(projected),
+                "reason": "reviewed input", "public_safety_reviewed": True,
+            }]}))
+            def mutate(*_args, **_kwargs):
+                retained.write_bytes(gzip.compress(source + b"\n"))
+                return []
+            with mock.patch.object(guard, "ROOT", private), \
+                 mock.patch.object(guard, "_trusted_tooling_sha256", return_value="0" * 64), \
+                 mock.patch.object(guard, "generated_status_freshness_issues", return_value=[]), \
+                 mock.patch.object(guard, "public_source_role_projection_issues", side_effect=mutate):
+                issues = guard.run_guard(candidate, allowlist_path=allowlist)
+            self.assertIn("selected private content changed during release validation", issues)
 
     def test_public_artifact_content_check_rejects_workflow_not_source_excerpt(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -1552,7 +1863,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             self.init_repo(repo)
             map_path = repo / "papers" / "Fixture" / "audit" / "paper_statement_map.json"
             map_path.parent.mkdir(parents=True)
-            quote = "/home/nkgarg/secret-private-workflow"
+            quote = "/home/example/secret-private-workflow"
             map_path.write_text(
                 json.dumps(
                     {
@@ -1584,7 +1895,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             self.init_repo(repo)
             audit = repo / "papers" / "Fixture" / "audit"
             audit.mkdir(parents=True)
-            quote = "/home/nkgarg/secret-private-workflow"
+            quote = "/home/example/secret-private-workflow"
             (audit / "record.json").write_text(
                 json.dumps(
                     {
@@ -1612,6 +1923,9 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 "New paper formalizations should start in a private workflow.\n",
                 encoding="utf-8",
             )
+            templates = repo / "templates"
+            templates.mkdir()
+            (templates / "PROMPT.md").write_text("Local input: /home/example/private.txt\n", encoding="utf-8")
             commit = self.commit(repo, "candidate")
             issues = guard.public_artifact_content_issues(
                 repo,
@@ -1620,15 +1934,16 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             )
 
         self.assertTrue(any("private workflow reference" in issue for issue in issues), issues)
+        self.assertTrue(any("templates/PROMPT.md" in issue for issue in issues), issues)
 
-    def test_public_artifact_content_check_allows_exact_landing_page_guidance(self) -> None:
+    def test_public_artifact_content_check_allows_landing_page_guidance(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             repo = Path(temp_dir) / "candidate"
             self.init_repo(repo)
             site = repo / "site"
             site.mkdir()
             (site / "index.html").write_text(
-                "New paper formalizations should start in a private workflow and be\n"
+                "New paper formalizations should start in a nonpublic workspace and be\n"
                 "            proposed to enter the library through a pull request when ready.\n",
                 encoding="utf-8",
             )
@@ -2029,6 +2344,8 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
 
     def test_public_base_addition_pins_absence_and_candidate_bytes(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
+            private = Path(temp_dir) / "private"
+            private.mkdir()
             repo = Path(temp_dir) / "candidate"
             self.init_repo(repo)
             (repo / "README.md").write_text("base\n", encoding="utf-8")
@@ -2042,10 +2359,11 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 path="config/formalization_audit_protocol.json",
                 kind="file",
                 provenance="public_base_addition",
-                source_commit=None,
+                private_source_path=None,
                 reason="reviewed public-only trust configuration",
                 generator=None,
                 candidate_blob_sha256=guard._sha256_bytes(added_blob),
+                private_source_blob_sha256="absent",
             )
             change = guard.CandidateChange(
                 "A", "config/formalization_audit_protocol.json"
@@ -2053,7 +2371,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
 
             issues = guard.source_provenance_issues(
                 repo,
-                repo,
+                private,
                 candidate,
                 [change],
                 [entry],
@@ -2064,7 +2382,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             )
             digest_issues = guard.source_provenance_issues(
                 repo,
-                repo,
+                private,
                 candidate,
                 [change],
                 [wrong_digest],
@@ -2072,7 +2390,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             )
             status_issues = guard.source_provenance_issues(
                 repo,
-                repo,
+                private,
                 candidate,
                 [guard.CandidateChange("M", change.path)],
                 [entry],
@@ -2109,24 +2427,15 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             private_path.parent.mkdir()
             private_path.write_bytes(candidate_path.read_bytes())
             private_commit = self.commit(private_repo, "private source")
-            private_entry = guard.AllowlistEntry(
-                path="scripts/reviewed.py",
-                kind="file",
-                provenance="private_blob",
-                source_commit=private_commit,
-                reason="pins the reviewed private source commit",
-                generator=None,
-            )
             addition = guard.AllowlistEntry(
                 path=path,
                 kind="file",
                 provenance="public_base_addition",
-                source_commit=None,
+                private_source_path=None,
                 reason="claimed public-only addition",
                 generator=None,
-                candidate_blob_sha256=guard._sha256_bytes(
-                    candidate_path.read_bytes()
-                ),
+                candidate_blob_sha256=guard._sha256_bytes(candidate_path.read_bytes()),
+                private_source_blob_sha256=guard._sha256_bytes(candidate_path.read_bytes()),
             )
 
             issues = guard.source_provenance_issues(
@@ -2134,7 +2443,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 private_repo,
                 candidate,
                 [guard.CandidateChange("A", path)],
-                [addition, private_entry],
+                [addition],
                 public_base_ref=public_base,
             )
 
@@ -2271,6 +2580,58 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
 
         self.assertTrue(any("exactly one squashed commit" in issue for issue in issues), issues)
 
+    def test_invalid_history_stops_before_expensive_provenance_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            candidate = root / "candidate"
+            candidate.mkdir()
+            (root / "private").mkdir()
+            allowlist = root / "allowlist.json"
+            allowlist.write_text(json.dumps({"schema": 2, "private_source_root": str((root / "private").resolve()), "private_source_scope": "synthetic fixture", "entries": [{
+                "path": "reviewed.txt", "kind": "file", "provenance": "private_blob",
+                "private_source_path": "reviewed.txt", "private_source_mode": "100644",
+                                "private_source_blob_sha256": "a" * 64, "candidate_blob_sha256": "a" * 64, "reason": "reviewed", "public_safety_reviewed": True,
+            }]}))
+            with (mock.patch.object(guard, "ROOT", root / "private"),
+                  mock.patch.object(guard, "is_git_repository", return_value=True),
+                  mock.patch.object(guard, "canonical_remote_issues", return_value=[]),
+                  mock.patch.object(guard, "standalone_public_git_issues", return_value=[]),
+                  mock.patch.object(guard, "_trusted_tooling_sha256", return_value="a" * 64),
+                  mock.patch.object(guard, "_git", side_effect=["", "release/test\n"]),
+                  mock.patch.object(guard, "resolved_commit", return_value="b" * 40),
+                  mock.patch.object(guard, "candidate_history", return_value=([], ["invalid history"])),
+                  mock.patch.object(guard, "source_provenance_issues") as expensive):
+                issues = guard.run_guard(candidate, allowlist_path=allowlist)
+            self.assertIn("invalid history", issues)
+            expensive.assert_not_called()
+
+
+    def test_invalid_public_artifacts_stop_before_expensive_provenance_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            candidate = root / "candidate"
+            candidate.mkdir()
+            (root / "private").mkdir()
+            allowlist = root / "allowlist.json"
+            allowlist.write_text(json.dumps({"schema": 2, "private_source_root": str((root / "private").resolve()), "private_source_scope": "synthetic fixture", "entries": [{
+                "path": "reviewed.txt", "kind": "file", "provenance": "private_blob",
+                "private_source_path": "reviewed.txt", "private_source_mode": "100644",
+                                "private_source_blob_sha256": "a" * 64, "candidate_blob_sha256": "a" * 64, "reason": "reviewed", "public_safety_reviewed": True,
+            }]}))
+            with (mock.patch.object(guard, "ROOT", root / "private"),
+                  mock.patch.object(guard, "is_git_repository", return_value=True),
+                  mock.patch.object(guard, "canonical_remote_issues", return_value=[]),
+                  mock.patch.object(guard, "standalone_public_git_issues", return_value=[]),
+                  mock.patch.object(guard, "_trusted_tooling_sha256", return_value="a" * 64),
+                  mock.patch.object(guard, "_git", side_effect=["", "release/test\n"]),
+                  mock.patch.object(guard, "resolved_commit", return_value="b" * 40),
+                  mock.patch.object(guard, "candidate_history", return_value=([object()], [])),
+                  mock.patch.object(guard, "candidate_public_artifact_policy_issues", return_value=["obsolete artifact"]),
+                  mock.patch.object(guard, "candidate_tree_entry_issues") as expensive):
+                issues = guard.run_guard(candidate, allowlist_path=allowlist)
+            self.assertIn("obsolete artifact", issues)
+            expensive.assert_not_called()
+
     def test_private_blob_provenance_compares_git_mode_as_well_as_bytes(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -2291,7 +2652,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             (candidate / "shared").symlink_to("target")
             candidate_commit = self.commit(candidate, "change file into symlink")
             entry = guard.AllowlistEntry(
-                "shared", "file", "private_blob", source_commit, "reviewed", None
+                "shared", "file", "private_blob", "shared", "reviewed", None, None, guard._sha256_bytes(b"target"), guard._sha256_bytes(b"target"), "100644"
             )
 
             issues = guard.source_provenance_issues(
@@ -2302,7 +2663,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 [entry],
             )
 
-        self.assertTrue(any("Git mode/type differs" in issue for issue in issues), issues)
+        self.assertTrue(any("mode/type differs" in issue for issue in issues), issues)
 
     def test_candidate_rejects_symlink_even_when_private_mode_matches(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -2331,20 +2692,19 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             changes = [guard.CandidateChange("A", "shared")]
             entries = [
                 guard.AllowlistEntry(
-                    "shared", "file", "private_blob", private_commit,
+                    "shared", "file", "private_blob", "shared",
                     "reviewed fixture", None,
                 )
             ]
 
-            self.assertEqual(
+            self.assertTrue(
                 guard.source_provenance_issues(
                     candidate,
                     private,
                     candidate_commit,
                     changes,
                     entries,
-                ),
-                [],
+                )
             )
             issues = guard.candidate_tree_entry_issues(
                 candidate, candidate_commit, changes
@@ -2385,13 +2745,14 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             allowlist.write_text(
                 json.dumps(
                     {
-                        "schema": 1,
+                        "schema": 2,
                         "entries": [
                             {
                                 "path": "reviewed.txt",
                                 "kind": "file",
                                 "provenance": "private_blob",
-                                "source_commit": "1" * 40,
+                                "private_source_path": "reviewed.txt", "private_source_mode": "100644",
+                                "private_source_blob_sha256": "a" * 64, "candidate_blob_sha256": "a" * 64,
                                 "reason": "reviewed",
                                 "public_safety_reviewed": True,
                             }
@@ -2406,7 +2767,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 candidate_commit="2" * 40,
                 public_base_commit="3" * 40,
                 allowlist=allowlist,
-                private_source_commits=["1" * 40],
+
             )
             with (
                 mock.patch.object(guard, "ROOT", root / "not-a-repository"),
@@ -2414,7 +2775,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             ):
                 issues = guard.run_guard(candidate, allowlist_path=allowlist)
         self.assertEqual(len(issues), 1)
-        self.assertIn("canonical private ROOT is not a Git repository", issues[0])
+        self.assertIn("selected private ROOT is not a directory", issues[0])
 
     def test_canonical_remote_match_does_not_accept_lookalike_host(self) -> None:
         self.assertIsNotNone(
@@ -2474,29 +2835,6 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
         self.assertTrue(any("push" in issue for issue in issues), issues)
         self.assertFalse(any("fetch" in issue for issue in issues), issues)
 
-    def test_private_source_commit_must_be_reachable_from_origin_main(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            repo = Path(temp_dir) / "private"
-            self.init_repo(repo)
-            (repo / "reviewed.txt").write_text("version one\n", encoding="utf-8")
-            main_commit = self.commit(repo, "main source")
-            self.configure_origin(
-                repo, "https://github.com/nikhgarg/EconCSLib-private.git", main_commit
-            )
-            (repo / "reviewed.txt").write_text("unpublished\n", encoding="utf-8")
-            unpublished_commit = self.commit(repo, "unpublished source")
-            entry = guard.AllowlistEntry(
-                "reviewed.txt",
-                "file",
-                "private_blob",
-                unpublished_commit,
-                "reviewed fixture",
-                None,
-            )
-
-            issues = guard.private_source_commit_issues(repo, [entry])
-
-        self.assertTrue(any("not reachable" in issue for issue in issues), issues)
 
     def test_candidate_and_private_repository_cannot_share_git_storage(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -2505,11 +2843,10 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             (repo / "README.md").write_text("base\n", encoding="utf-8")
             self.commit(repo, "base")
 
-            issues = guard.shared_git_storage_issues(repo, repo)
+            issues = guard.standalone_public_git_issues(repo, repo)
 
-        self.assertEqual(len(issues), 2, issues)
-        self.assertTrue(any("common directory" in issue for issue in issues), issues)
-        self.assertTrue(any("object directory" in issue for issue in issues), issues)
+        self.assertEqual(len(issues), 1, issues)
+        self.assertTrue(any("must not overlap" in issue for issue in issues), issues)
 
     def test_candidate_cannot_borrow_private_objects_through_alternates(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -2525,7 +2862,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 check=True,
             )
 
-            issues = guard.shared_git_storage_issues(candidate, private)
+            issues = guard.standalone_public_git_issues(candidate, private)
 
         self.assertTrue(any("alternates" in issue for issue in issues), issues)
 
@@ -2600,13 +2937,17 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             allowlist.write_text(
                 json.dumps(
                     {
-                        "schema": 1,
+                        "schema": 2,
+                        "private_source_root": str(private.resolve()), "private_source_scope": "synthetic fixture",
                         "entries": [
                             {
                                 "path": "reviewed.txt",
                                 "kind": "file",
                                 "provenance": "private_blob",
-                                "source_commit": source_commit,
+                                "private_source_path": "reviewed.txt",
+                                "private_source_mode": "100644",
+                                "private_source_blob_sha256": guard._sha256_bytes(b"reviewed\n"),
+                                "candidate_blob_sha256": guard._sha256_bytes(b"reviewed\n"),
                                 "reason": "reviewed fixture export",
                                 "public_safety_reviewed": True,
                             }
@@ -2621,7 +2962,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 candidate_commit=candidate_commit,
                 public_base_commit=public_base,
                 allowlist=allowlist,
-                private_source_commits=[source_commit],
+
             )
 
             with (
@@ -2653,7 +2994,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate_commit="f" * 40,
                     public_base_commit=public_base,
                     allowlist=allowlist,
-                    private_source_commits=[source_commit],
+
                 )
                 candidate_pin_issues = guard.run_guard(
                     candidate, allowlist_path=allowlist, authoritative=True
@@ -2663,7 +3004,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate_commit=candidate_commit,
                     public_base_commit="e" * 40,
                     allowlist=allowlist,
-                    private_source_commits=[source_commit],
+
                 )
                 base_pin_issues = guard.run_guard(
                     candidate, allowlist_path=allowlist, authoritative=True
@@ -2673,17 +3014,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate_commit=candidate_commit,
                     public_base_commit=public_base,
                     allowlist=allowlist,
-                    private_source_commits=[],
-                )
-                source_pin_issues = guard.run_guard(
-                    candidate, allowlist_path=allowlist, authoritative=True
-                )
-                self.write_approval(
-                    approval,
-                    candidate_commit=candidate_commit,
-                    public_base_commit=public_base,
-                    allowlist=allowlist,
-                    private_source_commits=[source_commit],
+
                     guard_sha256="d" * 64,
                 )
                 guard_pin_issues = guard.run_guard(
@@ -2694,7 +3025,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate_commit=candidate_commit,
                     public_base_commit=public_base,
                     allowlist=allowlist,
-                    private_source_commits=[source_commit],
+
                     trusted_tooling_sha256="c" * 64,
                 )
                 tooling_pin_issues = guard.run_guard(
@@ -2705,7 +3036,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                     candidate_commit=candidate_commit,
                     public_base_commit=public_base,
                     allowlist=allowlist,
-                    private_source_commits=[source_commit],
+
                 )
                 allowlist.write_bytes(allowlist.read_bytes() + b"\n")
                 changed_allowlist_issues = guard.run_guard(
@@ -2722,10 +3053,6 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
         self.assertTrue(
             any("public base" in issue for issue in base_pin_issues),
             base_pin_issues,
-        )
-        self.assertTrue(
-            any("private source commits" in issue for issue in source_pin_issues),
-            source_pin_issues,
         )
         self.assertTrue(
             any("release guard" in issue for issue in guard_pin_issues),
@@ -2777,7 +3104,8 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             allowlist.write_text(
                 json.dumps(
                     {
-                        "schema": 1,
+                        "schema": 2,
+                        "private_source_root": str(private.resolve()), "private_source_scope": "synthetic fixture",
                         "entries": [
                             {
                                 "path": "lakefile.toml",
@@ -2803,7 +3131,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 candidate_commit=candidate_commit,
                 public_base_commit=public_base,
                 allowlist=allowlist,
-                private_source_commits=[],
+
             )
 
             with (
@@ -2913,6 +3241,28 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 "exact public projection marker",
             ),
             (
+                "boolean_marker_schema",
+                {
+                    **_projected_corrected_target_map(),
+                    guard.PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD: {
+                        "schema": True,
+                        "approval_material_included": False,
+                    },
+                },
+                "exact public projection marker",
+            ),
+            (
+                "numeric_marker_approval",
+                {
+                    **_projected_corrected_target_map(),
+                    guard.PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD: {
+                        "schema": guard.PUBLIC_CORRECTED_TARGET_PROJECTION_SCHEMA,
+                        "approval_material_included": 0,
+                    },
+                },
+                "exact public projection marker",
+            ),
+            (
                 "marker_without_target",
                 {
                     guard.PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD: {
@@ -2953,6 +3303,7 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
 
         malformed_cases = (
             ("approval", lambda target: target.__setitem__("approval", {"secret": "text"}), "private approval"),
+            ("boolean_schema", lambda target: target.__setitem__("schema", True), "must use schema 1"),
             (
                 "record",
                 lambda target: target.__setitem__(CORRECTED_TARGET_RECORD_SHA256_FIELD, "0"),
@@ -3001,10 +3352,8 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             WORKTREE_IDENTITY_SCHEMA, LAKE_ROUTING_SCHEMA,
             lean_import_closure_payload_sha256,
         )
-        from scripts.obligation_evidence_graph import (
-            build_evidence_leaf, build_obligation_graph, lean_reviewed_semantic_target_leaf,
-        )
         from scripts.portable_evidence_identity import canonical_json_bytes
+        from scripts.tests.test_obligation_paper_index import accepted_graph_with_build_closure
 
         closure = {
             "schema": WORKTREE_IDENTITY_SCHEMA,
@@ -3025,19 +3374,10 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                              "sha256": "4" * 64, "byte_length": 0},
         }
         closure_digest = lean_import_closure_payload_sha256(closure)
-        target = lean_reviewed_semantic_target_leaf(
-            contract_sha256="5" * 64, semantic_target_kind="spec_proposition",
-            reviewed_semantic_target_sha256="6" * 64,
-        )
-        build = build_evidence_leaf(
-            contract_sha256="7" * 64, target_declaration_sha256s=[target.leaf_sha256],
-            build_command_sha256="8" * 64, toolchain_sha256="9" * 64,
-            lean_import_closure_sha256=closure_digest,
-        )
-        graph = build_obligation_graph([target, build], root_leaf_sha256s=[build.leaf_sha256])
+        graph, index = accepted_graph_with_build_closure(closure_digest)
         pack = {"schema": 1, "paper": "Fixture", "accepted_graph": graph.projection(),
                 "leaves": {d: graph.leaves[d].projection() for d in graph.topological_leaf_sha256s},
-                "paper_index": {}}
+                "paper_index": index.projection()}
         base = "papers/Fixture/audit/obligation_evidence"
         pointer = base + "/current_accepted_graph.json"
         pack_path = f"{base}/accepted_graphs/sha256/{graph.graph_sha256[:2]}/{graph.graph_sha256}.json"
@@ -3550,6 +3890,8 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
         )
 
     def test_reviewed_stage_guides_and_readme_boundary_pass_content_check(self) -> None:
+        guidance = ("General lessons from development examples are incorporated into the\n"
+                    "  public skills; the underlying wiki and feedback history remain nonpublic.")
         stage_paths = {
             "skills/econcs-formalizer/references/human-facing-artifacts.md",
             "skills/econcs-formalizer/references/intake-and-source-surface.md",
@@ -3564,13 +3906,13 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes((guard.ROOT / relative).read_bytes())
             (repo / "README.md").write_text(
-                guard.PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE + "\n",
+                guidance + "\n",
                 encoding="utf-8",
             )
             candidate = self.commit(repo, "reviewed contributor guidance")
             self.assertEqual(guard.public_artifact_content_issues(repo, candidate), [])
             (repo / "README.md").write_text(
-                guard.PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE
+                guidance
                 + "\nPrivate source cache: /tmp/unreviewed.txt\n",
                 encoding="utf-8",
             )
@@ -3650,6 +3992,113 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 issues = guard.generated_status_freshness_issues(candidate)
 
         self.assertEqual(issues, [])
+
+    def test_generated_status_check_keeps_trusted_package_when_candidate_path_is_added(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            candidate = root / "candidate"
+            self.init_repo(candidate)
+            (candidate / "scripts").mkdir()
+            (candidate / "scripts" / "probe.py").write_text("ORIGIN = 'candidate'\n")
+            self.commit(candidate, "candidate")
+
+            trusted = root / "trusted"
+            trusted.mkdir()
+            (trusted / "probe.py").write_text("ORIGIN = 'trusted'\n")
+            status_sync = trusted / "sync_paper_status.py"
+            status_sync.write_text(
+                "import pathlib, sys\n"
+                "sys.path.insert(0, str(pathlib.Path.cwd()))\n"
+                "from scripts.probe import ORIGIN\n"
+                "raise SystemExit(0 if ORIGIN == 'trusted' else 9)\n"
+            )
+            with mock.patch.object(guard, "TRUSTED_STATUS_SYNC", status_sync):
+                issues = guard.generated_status_freshness_issues(candidate)
+
+        self.assertEqual(issues, [])
+
+    def test_status_check_only_carries_forward_unchanged_base_output(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            candidate = root / "candidate"
+            self.init_repo(candidate)
+            (candidate / "input.txt").write_text("same\n")
+            readme = candidate / "papers/Fixture/README.md"
+            readme.parent.mkdir(parents=True)
+            readme.write_text("old baseline\n")
+            base = self.commit(candidate, "base with an old generated README")
+            (candidate / "unrelated.txt").write_text("update\n")
+            unchanged = self.commit(candidate, "unrelated release")
+            trusted = root / "trusted_status_sync.py"
+            trusted.write_text(
+                "import pathlib, sys\n"
+                "root = pathlib.Path(sys.argv[sys.argv.index('--repo') + 1])\n"
+                "output = root / 'papers/Fixture/README.md'\n"
+                "expected = 'generated: ' + (root / 'input.txt').read_text()\n"
+                "if '--check' in sys.argv:\n"
+                "    if output.read_text() != expected:\n"
+                "        print('generated status files are out of sync')\n"
+                "        print('- papers/Fixture/README.md')\n"
+                "        raise SystemExit(1)\n"
+                "else:\n"
+                "    output.write_text(expected)\n"
+            )
+            with mock.patch.object(guard, "TRUSTED_STATUS_SYNC", trusted):
+                self.assertTrue(guard.generated_status_freshness_issues(candidate, unchanged))
+                self.assertEqual(guard.generated_status_freshness_issues(
+                    candidate, unchanged, public_base_ref=base), [])
+                (candidate / "input.txt").write_text("changed\n")
+                changed_input = self.commit(candidate, "change generator input")
+                self.assertTrue(guard.generated_status_freshness_issues(
+                    candidate, changed_input, public_base_ref=base))
+                (candidate / "input.txt").write_text("same\n")
+                readme.write_text("unreviewed edit\n")
+                changed_output = self.commit(candidate, "change stale output")
+                self.assertTrue(guard.generated_status_freshness_issues(
+                    candidate, changed_output, public_base_ref=base))
+
+    def test_status_check_reports_candidate_drift_without_inherited_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            candidate = root / "candidate"
+            self.init_repo(candidate)
+            (candidate / "input.txt").write_text("base\n")
+            (candidate / "inherited.txt").write_text("old baseline\n")
+            (candidate / "changed.txt").write_text("old baseline\n")
+            base = self.commit(candidate, "base with two old outputs")
+            (candidate / "input.txt").write_text("candidate\n")
+            changed = self.commit(candidate, "candidate changes one generator input")
+            trusted = root / "trusted_status_sync.py"
+            trusted.write_text(
+                "import pathlib, sys\n"
+                "root = pathlib.Path(sys.argv[sys.argv.index('--repo') + 1])\n"
+                "outputs = {'inherited.txt': 'new baseline\\n', "
+                "'changed.txt': (root / 'input.txt').read_text()}\n"
+                "if '--check' in sys.argv:\n"
+                "    stale = [p for p, text in outputs.items() if (root / p).read_text() != text]\n"
+                "    if stale:\n"
+                "        print('generated status files are out of sync')\n"
+                "        for p in stale: print('- ' + p)\n"
+                "        raise SystemExit(1)\n"
+                "else:\n"
+                "    for p, text in outputs.items(): (root / p).write_text(text)\n"
+            )
+            with mock.patch.object(guard, "TRUSTED_STATUS_SYNC", trusted):
+                issues = guard.generated_status_freshness_issues(candidate, changed, public_base_ref=base)
+                self.assertEqual(len(issues), 1)
+                self.assertIn("changed.txt", issues[0])
+                self.assertNotIn("inherited.txt", issues[0])
+                (candidate / "changed.txt").write_text("candidate\n")
+                fixed = self.commit(candidate, "regenerate candidate output")
+                self.assertEqual(guard.generated_status_freshness_issues(
+                    candidate, fixed, public_base_ref=base), [])
+
+                # An additional generator error must never be hidden by drift carry-forward.
+                trusted.write_text(trusted.read_text().replace(
+                    "for p in stale: print('- ' + p)",
+                    "for p in stale: print('- ' + p)\n        print('unexpected generator failure')"))
+                self.assertTrue(guard.generated_status_freshness_issues(
+                    candidate, fixed, public_base_ref=base))
 
     def test_trusted_status_helpers_share_cross_checkout_repository_root(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

@@ -25,8 +25,9 @@
 \node[dag_lemma, dag_template_legend] (legLem) at (4.2,0) {formalized\\lemma};
 \node[dag_model, dag_template_legend] (legDef) at (8.4,0) {formalized\\definition};
 \node[dag_unformalized, dag_template_legend] (legExtra) at (12.6,0) {supplemental\\illustration};
+\node[dag_conditional, dag_template_legend] (legCorrection) at (16.8,0) {correction or\\additional condition};
 }
-\daglegend{(legRes)(legLem)(legDef)(legExtra)}{Legend}
+\daglegend{(legRes)(legLem)(legDef)(legExtra)(legCorrection)}{Legend}
 
 \begin{dagPaperBody}
 % Grid: source definitions, appendix machinery, main results, and corollaries.
@@ -79,15 +80,15 @@
   reflected-CDF and \\
   upper-tail formulations
 };
-\node[dag_lemma] (LemmaD3) at (13.2,-12.8) {
+\node[dag_conditional] (LemmaD3) at (13.2,-12.8) {
   \textbf{Lemma D.3} \\
   exponential order statistics \\
-  harmonic/top-$k$ oracle
+  corrected $1/\lambda$ factor
 };
-\node[dag_lemma] (LemmaD4) at (13.2,-17.2) {
+\node[dag_conditional] (LemmaD4) at (13.2,-17.2) {
   \textbf{Lemma D.4} \\
-  Pareto order statistics \\
-  iid gamma-ratio asymptotics
+  normalized Pareto density; \\
+  valid-rank qualification
 };
 \node[dag_lemma] (LemmaD5) at (13.2,-22.6) {
   \textbf{Lemma D.5} \\
@@ -138,12 +139,12 @@
   i.i.d. Bernoulli \\
   $0$-homogeneity
 };
-\node[dag_result] (Thm2) at (32.4,-22.8) {
+\node[dag_conditional] (Thm2) at (32.4,-22.8) {
   \textbf{Theorem 2} \\
   decaying Bernoulli \\
   top-one parts (i)--(iii) \\
   and all-consumed part (iv) \\
-  homogeneity regimes
+  homogeneity regimes; nondegenerate boundaries
 };
 \node[dag_result] (Prop4) at (22.0,-28.8) {
   \textbf{Proposition 4} \\

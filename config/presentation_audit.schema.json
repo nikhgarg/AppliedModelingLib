@@ -1,0 +1,313 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Independent presentation worker assessment, non-accepting",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "material_identity_sha256",
+    "reviewer",
+    "status",
+    "context_sufficient",
+    "inspected_artifacts",
+    "exact_assessments",
+    "non_exact_assessments",
+    "findings",
+    "finding_targets",
+    "context_requests"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "material_identity_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "context_isolated",
+        "did_not_author"
+      ],
+      "properties": {
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context_isolated": {
+          "const": true
+        },
+        "did_not_author": {
+          "const": true
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "missing_context",
+        "abstained"
+      ]
+    },
+    "context_sufficient": {
+      "type": "boolean"
+    },
+    "inspected_artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "audit_learning_observation.schema.json#/definitions/ref"
+      }
+    },
+    "exact_assessments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "no_unnecessary_description",
+          "rationale"
+        ],
+        "properties": {
+          "no_unnecessary_description": {
+            "type": "boolean"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "non_exact_assessments": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/quality_assessment"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "audit_learning_observation.schema.json#/definitions/finding"
+      }
+    },
+    "finding_targets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "finding_id",
+              "component_id",
+              "criterion"
+            ],
+            "properties": {
+              "finding_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "component_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "criterion": {
+                "enum": [
+                  "no_unnecessary_description",
+                  "concise",
+                  "understandable",
+                  "necessary",
+                  "detail_sufficient",
+                  "report_context"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "finding_id",
+              "criterion",
+              "section_number"
+            ],
+            "properties": {
+              "finding_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "criterion": {
+                "enum": [
+                  "concise",
+                  "understandable",
+                  "necessary",
+                  "detail_sufficient",
+                  "report_context"
+                ]
+              },
+              "section_number": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 21
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "finding_id",
+              "criterion",
+              "whole_report"
+            ],
+            "properties": {
+              "finding_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "criterion": {
+                "enum": [
+                  "concise",
+                  "understandable",
+                  "necessary",
+                  "detail_sufficient",
+                  "report_context"
+                ]
+              },
+              "whole_report": {
+                "const": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    "context_requests": {
+      "type": "array",
+      "items": {
+        "$ref": "audit_learning_observation.schema.json#/definitions/context_request"
+      }
+    },
+    "section_assessments": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(?:[1-9]|1[0-9]|2[01])$": {
+          "$ref": "#/definitions/quality_assessment"
+        }
+      }
+    },
+    "whole_report_assessment": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/definitions/quality_assessment"
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "quality_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concise",
+        "understandable",
+        "necessary",
+        "detail_sufficient",
+        "rationale"
+      ],
+      "properties": {
+        "concise": {
+          "type": "boolean"
+        },
+        "understandable": {
+          "type": "boolean"
+        },
+        "necessary": {
+          "type": "boolean"
+        },
+        "detail_sufficient": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "section_assessments": false,
+          "finding_targets": {
+            "items": {
+              "required": [
+                "component_id"
+              ]
+            }
+          },
+          "whole_report_assessment": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "section_assessments",
+          "whole_report_assessment"
+        ],
+        "properties": {
+          "exact_assessments": {
+            "maxProperties": 0
+          },
+          "non_exact_assessments": {
+            "maxProperties": 0
+          },
+          "finding_targets": {
+            "items": {
+              "anyOf": [
+                {
+                  "required": [
+                    "section_number"
+                  ]
+                },
+                {
+                  "required": [
+                    "whole_report"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

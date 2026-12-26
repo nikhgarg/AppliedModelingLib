@@ -258,12 +258,33 @@ def _configured_paths_from_payloads(
     raw_paths = list(
         _mapping_file_values(status_payload, field_names=status_file_fields)
     )
-    raw_paths.extend(
-        _mapping_file_values(statement_map, field_names=MAP_FILE_FIELDS)
-    )
+    # The documentary owner deliberately names two root schemas and a versioned
+    # vocabulary. All other configured file fields remain paper-local.
+    map_files = dict(statement_map)
+    archive_surface = map_files.pop("source_archive_surface", None)
+    metadata = map_files.get('source_edition_metadata')
+    shared_paths = set()
+    if isinstance(metadata, Mapping):
+        metadata = dict(metadata)
+        vocabulary = metadata.pop('vocabulary_ref', None)
+        if (not isinstance(vocabulary, Mapping) or not isinstance(vocabulary.get('path'), str)
+                or not re.fullmatch(r'config/source_metadata_vocabulary(?:_v[1-9][0-9]*)?\.json', vocabulary['path'])):
+            raise DashboardFrozenInputError('invalid retained source metadata vocabulary path')
+        map_files['source_edition_metadata'] = metadata
+        shared_paths.update({root / 'config/source_edition_metadata.schema.json', root / vocabulary['path']})
+        items = statement_map.get('items', {})
+        if ('source_claim_versions' in statement_map or any(
+                isinstance(i, Mapping) and 'source_edition_binding' in i
+                for i in (items.values() if isinstance(items, Mapping) else []))):
+            shared_paths.add(root / 'config/source_claim_versions.schema.json')
+    raw_paths.extend(_mapping_file_values(map_files, field_names=MAP_FILE_FIELDS))
+    if isinstance(archive_surface, Mapping):
+        archive = archive_surface.get("archive")
+        if isinstance(archive, Mapping):
+            raw_paths.append(archive.get("path"))
     raw_paths.extend(_cited_source_registry_file_values(statement_map))
     raw_paths.extend(_companion_file_values(statement_map))
-    paths: set[Path] = set()
+    paths: set[Path] = shared_paths
     for raw_path in raw_paths:
         resolved = _configured_paper_path(root, paper_folder, raw_path)
         if resolved is not None:

@@ -29,7 +29,9 @@ class PrerequisiteStructuralRefreshTests(unittest.TestCase):
                 declaration: name, "source_item": "definition",
                 f"{lane}_semantic_target_protocol": protocol,
                 "elaborated_signature_sha256": "a" * 64,
-                "source_input_bundle_sha256": "b" * 64,
+                # The prior review saw only the anchor; new guidance may be
+                # attached without treating changed guidance as reviewed.
+                "source_input_bundle_sha256": "c" * 64,
                 "source_anchor_bundle_sha256": "c" * 64,
                 code_digest: "d" * 64,
                 f"{lane}_semantic_target_sha256": "e" * 64,

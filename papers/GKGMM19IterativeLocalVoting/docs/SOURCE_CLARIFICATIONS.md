@@ -23,10 +23,10 @@ $L^\infty$ normalization. Their balance is a weighted median.
 
 ## Theorem 3's full-space and projected readings
 
-- **Two conclusions:** the zero-field result holds under an explicit tail
-  feasibility condition. On bounded convex domains, the formalization also
-  proves the alternative: the limiting aggregate field is zero or that
-  condition fails. Here $G(x)$ is the population mean of voters' normalized
+- **Two conclusions:** for a finite voter population, the zero-field result
+  holds under an explicit tail feasibility condition. On bounded convex domains,
+  the formalization also proves the alternative: the limiting aggregate field
+  is zero or that condition fails. Here $G(x)$ is the population mean of voters' normalized
   utility gradients; the condition requires a positive step in $G(x^*)$ to
   remain feasible from the relevant late iterates. A binding constraint can
   prevent such a step.

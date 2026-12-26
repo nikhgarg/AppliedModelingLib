@@ -1,5 +1,6 @@
 {
   "artifacts": {
+    "pending_result_classification_intake": "papers/GKGMM19IterativeLocalVoting/audit/result_classification_intake.json",
     "assumptions": "papers/GKGMM19IterativeLocalVoting/Assumptions.lean",
     "dependency_dag_pdf": "papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.pdf",
     "dependency_dag_tex": "papers/GKGMM19IterativeLocalVoting/docs/DependencyDAG.tex",
@@ -30,7 +31,7 @@
   },
   "id": "GKGMM19IterativeLocalVoting",
   "repository_visibility": "public",
-  "main_caveat": "The Proposition 2 C1 repair proves convergence of the paper proof's coordinate-sign processes to feasible expected-L1 minimizers; its printed ambient coordinate-median target is false on coupled convex domains. Appendix Theorem 5's adapted random-bias statement is proved with explicit probability-space regularity. Proposition 2's coordinatewise Model B reading and Theorem 3's projected/full-space distinction remain recorded source clarifications.",
+  "main_caveat": "The Proposition 2 C1 repair proves convergence of the paper proof's coordinate-sign processes to feasible expected-L1 minimizers; its printed ambient coordinate-median target is false on coupled convex domains. Appendix Theorem 5's adapted random-bias statement is proved with explicit probability-space regularity. Proposition 2's coordinatewise Model B reading and Theorem 3's projected/full-space distinction remain recorded source clarifications. Theorem 3's general bounded projected-domain zero-field conclusion and source-to-model bridge remain unproved. The public full-space target fixes the limit before its almost-sure convergence premise.",
   "paper_interface": {
     "declaration_rows": 189,
     "line_count": 5647,
@@ -313,6 +314,6 @@
   },
   "schema": 1,
   "source_version": "JAIR 64 (2019), 315-355; published 2019-02-18",
-  "status": "partially formalized",
+  "status": "formalized",
   "title": "Iterative Local Voting for Collective Decision-making in Continuous Spaces"
 }

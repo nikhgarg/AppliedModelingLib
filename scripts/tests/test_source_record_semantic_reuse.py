@@ -84,6 +84,19 @@ class SemanticFingerprintProjectionTests(unittest.TestCase):
 
 
 class SemanticReuseOperationalCacheTests(unittest.TestCase):
+    def test_missing_current_closure_cannot_issue_authority(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper = root / "papers" / "Paper"
+            source = paper / "PaperInterface.lean"
+            source.parent.mkdir(parents=True)
+            source.write_text("def Claim : Prop := True\n", encoding="utf-8")
+            self.assertEqual(reuse.write_semantic_reuse_cache(
+                root=root, paper_dir=paper, raw_audit_file_sha256=SHA_B,
+                watched_paths={source}, result=self.cached_result()), "")
+            self.assertIsNone(reuse.load_current_semantic_reuse_authority(
+                root=root, paper_dir=paper, raw_audit_file_sha256=SHA_B, raw_audit=raw_audit()))
+
     def cached_result(self) -> dict[str, object]:
         return {
             "schema": 1,
@@ -188,7 +201,8 @@ class SemanticReuseOperationalCacheTests(unittest.TestCase):
 
         self.assertEqual(loaded, self.cached_result())
 
-    def test_acceptance_authority_recomputes_semantic_identity_from_raw_rows(self) -> None:
+    @patch.object(reuse, "_semantic_reuse_required_material_paths", return_value={"papers/Paper/PaperInterface.lean"})
+    def test_acceptance_authority_recomputes_semantic_identity_from_raw_rows(self, _required) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
             paper = root / "papers" / "Paper"
@@ -276,8 +290,9 @@ class SemanticReuseOperationalCacheTests(unittest.TestCase):
                 )
             )
 
+    @patch.object(reuse, "_semantic_reuse_required_material_paths", return_value={"papers/Paper/PaperInterface.lean"})
     def test_semantic_control_rebind_avoids_lean_for_presentation_only_status_edit(
-        self,
+        self, _required,
     ) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)

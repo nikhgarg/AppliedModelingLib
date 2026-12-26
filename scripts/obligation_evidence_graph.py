@@ -548,6 +548,9 @@ def paper_closure_leaf(
     strict_closeout_authority: Mapping[str, Any] | None = None,
     final_holistic_audit_surface_sha256: str | None = None,
     source_assurance_sha256: str | None = None,
+    predecessor_accepted_graph_sha256: str | None = None,
+    argument_attachments: Mapping[str, Any] | None = None,
+    argument_transition_authority: Mapping[str, Any] | None = None,
 ) -> ObligationEvidenceLeaf:
     """Mint the one terminal root that turns a semantic DAG into a credential.
 
@@ -597,6 +600,20 @@ def paper_closure_leaf(
                     source_assurance_sha256, "source assurance"
                 ),
             }
+        )
+    attachment_fields = (predecessor_accepted_graph_sha256, argument_attachments,
+                         argument_transition_authority)
+    if any(value is not None for value in attachment_fields):
+        if any(value is None for value in (*current_fields, *attachment_fields)):
+            raise ObligationEvidenceError("argument closure requires predecessor, attachments and both authorities")
+        if not isinstance(argument_attachments, Mapping) or not argument_attachments:
+            raise ObligationEvidenceError("argument closure requires a nonempty attachment map")
+        if not isinstance(argument_transition_authority, Mapping):
+            raise ObligationEvidenceError("argument transition authority is malformed")
+        payload.update(
+            predecessor_accepted_graph_sha256=_sha256(predecessor_accepted_graph_sha256, "accepted predecessor"),
+            argument_attachments=dict(argument_attachments),
+            argument_transition_authority=dict(argument_transition_authority),
         )
     return _issue_leaf(
         kind=ObligationKind.PAPER_CLOSURE,
@@ -711,13 +728,14 @@ def _validated_semantic_payload(
             "verbatim_source_bundle_sha256",
             "verdict",
         }
-        if set(payload) != required or not isinstance(
+        optional = {"source_binding_partitions"}
+        if not required.issubset(payload) or set(payload) - required - optional or not isinstance(
             payload.get("source_atom_sha256s"), list
         ):
             raise ObligationEvidenceError(
                 "source-Lean judgment payload fields are malformed"
             )
-        return {
+        normalized = {
             "source_atom_sha256s": list(
                 _sha256s(
                     payload["source_atom_sha256s"],
@@ -736,6 +754,42 @@ def _validated_semantic_payload(
                 payload["verdict"], SourceLeanVerdict, "source-Lean verdict"
             ),
         }
+        if "source_binding_partitions" in payload:
+            raw = payload["source_binding_partitions"]
+            if not isinstance(raw, (list, tuple)) or len(raw) < 2:
+                raise ObligationEvidenceError("shared source judgment needs at least two partitions")
+            partitions = []
+            for part in raw:
+                if not isinstance(part, Mapping) or set(part) != {
+                    "source_atom_sha256s", "verbatim_source_bundle_sha256"
+                } or not isinstance(part.get("source_atom_sha256s"), list):
+                    raise ObligationEvidenceError("shared source partition is malformed")
+                partitions.append({
+                    "source_atom_sha256s": list(_sha256s(
+                        part["source_atom_sha256s"], "partition source atom", nonempty=True
+                    )),
+                    "verbatim_source_bundle_sha256": _sha256(
+                        part["verbatim_source_bundle_sha256"], "partition source bundle"
+                    ),
+                })
+            union = sorted({atom for part in partitions for atom in part["source_atom_sha256s"]})
+            if union != normalized["source_atom_sha256s"]:
+                raise ObligationEvidenceError("shared source partitions do not equal the source union")
+            # Retained partition judgments use this exact navigation-free
+            # combined-bundle identity. No source bytes or new review are inferred.
+            combined = portable_evidence_sha256({
+                "schema": 1,
+                "kind": "combined_prerequisite_source_bundle",
+                "source_inputs": sorted(
+                    part["verbatim_source_bundle_sha256"] for part in partitions
+                ),
+            })
+            if combined != normalized["verbatim_source_bundle_sha256"]:
+                raise ObligationEvidenceError("shared source partitions do not bind the combined bundle")
+            normalized["source_binding_partitions"] = sorted(
+                partitions, key=portable_evidence_sha256
+            )
+        return normalized
     if kind is ObligationKind.PROOF_REALIZATION:
         required = {
             "spec_declaration_sha256",
@@ -810,8 +864,10 @@ def _validated_semantic_payload(
             "final_holistic_audit_surface_sha256",
             "source_assurance_sha256",
         }
+        argument_required = {*current_required, "predecessor_accepted_graph_sha256",
+                             "argument_attachments", "argument_transition_authority"}
         payload_fields = set(payload)
-        if payload_fields not in (legacy_required, current_required) or not isinstance(
+        if payload_fields not in (legacy_required, current_required, argument_required) or not isinstance(
             payload.get("semantic_root_leaf_sha256s"), list
         ):
             raise ObligationEvidenceError("paper-closure payload fields are malformed")
@@ -835,7 +891,7 @@ def _validated_semantic_payload(
                 )
             ),
         }
-        if payload_fields == current_required:
+        if payload_fields in (current_required, argument_required):
             authority = payload.get("strict_closeout_authority")
             if not isinstance(authority, Mapping):
                 raise ObligationEvidenceError(
@@ -852,6 +908,19 @@ def _validated_semantic_payload(
                         payload["source_assurance_sha256"], "source assurance"
                     ),
                 }
+            )
+        if payload_fields == argument_required:
+            attachments = payload["argument_attachments"]
+            authority = payload["argument_transition_authority"]
+            if (not isinstance(attachments, Mapping) or not attachments
+                    or not isinstance(authority, Mapping)
+                    or any(not isinstance(value, Mapping) for value in attachments.values())):
+                raise ObligationEvidenceError("argument closure attachments or authority are malformed")
+            result.update(
+                predecessor_accepted_graph_sha256=_sha256(payload["predecessor_accepted_graph_sha256"], "accepted predecessor"),
+                argument_attachments={_sha256(digest, "argument attachment"): dict(value)
+                                      for digest, value in sorted(attachments.items())},
+                argument_transition_authority=dict(authority),
             )
         return result
     raise ObligationEvidenceError("unsupported obligation kind")

@@ -46,6 +46,7 @@ try:  # Supports direct execution and package imports in focused tests.
         source_record_source_item_semantic_sha256,
     )
     from scripts.source_record_integrity import (
+        source_record_payload_is_non_evidence as _payload_is_non_evidence,
         canonical_digest_payload,
         source_record_audit_receipt_error,
     )
@@ -59,6 +60,7 @@ except ModuleNotFoundError:  # pragma: no cover - direct-script fallback.
         source_record_source_item_semantic_sha256,
     )
     from source_record_integrity import (
+        source_record_payload_is_non_evidence as _payload_is_non_evidence,
         canonical_digest_payload,
         source_record_audit_receipt_error,
     )
@@ -191,27 +193,6 @@ def _read_json_object(path: Path, *, label: str) -> tuple[dict[str, Any], bytes]
     return value, contents
 
 
-def _payload_is_non_evidence(payload: Mapping[str, Any]) -> bool:
-    """Recognize only explicit non-evidence markers, never a filename hint."""
-
-    if any(
-        bool(payload.get(marker))
-        for marker in (
-            "candidate_only",
-            "not_evidence",
-            "must_not_be_written_to_repository_sidecar",
-            "non_evidence_scaffold",
-        )
-    ):
-        return True
-    artifact_kind = str(payload.get("artifact_kind") or "").strip().lower()
-    validator_type = str(payload.get("validator_type") or "").strip().lower()
-    return (
-        "candidate" in artifact_kind
-        or "proposal" in artifact_kind
-        or "candidate" in validator_type
-        or "proposal" in validator_type
-    )
 
 
 def _relative_paper_path(path: Path, paper_dir: Path) -> str:

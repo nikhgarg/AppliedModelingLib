@@ -733,3 +733,16 @@ def source_record_raw_reusable_item_metadata_error(
             if item_error:
                 return f"generated `{section}[{index}]` {item_error}"
     return ""
+
+
+def source_record_payload_is_non_evidence(payload: Mapping[str, Any]) -> bool:
+    """Recognize explicitly marked candidates and proposals, not filenames."""
+    if any(bool(payload.get(marker)) for marker in (
+        "candidate_only", "not_evidence", "must_not_be_written_to_repository_sidecar",
+        "non_evidence_scaffold",
+    )):
+        return True
+    artifact_kind = str(payload.get("artifact_kind") or "").strip().lower()
+    validator_type = str(payload.get("validator_type") or "").strip().lower()
+    return ("candidate" in artifact_kind or "proposal" in artifact_kind
+            or "candidate" in validator_type or "proposal" in validator_type)

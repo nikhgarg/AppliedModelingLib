@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "vocabulary_id": "econcs-source-metadata-v1",
+  "venues": {
+    "soda": {
+      "name": "ACM-SIAM Symposium on Discrete Algorithms",
+      "kind": "conference"
+    },
+    "american_mathematical_monthly": {
+      "name": "The American Mathematical Monthly",
+      "kind": "journal"
+    },
+    "jair": {
+      "name": "Journal of Artificial Intelligence Research",
+      "kind": "journal"
+    },
+    "games_and_economic_behavior": {
+      "name": "Games and Economic Behavior",
+      "kind": "journal"
+    }
+  },
+  "topics": {
+    "auctions": {
+      "name": "Auctions"
+    },
+    "matching": {
+      "name": "Matching"
+    },
+    "social_choice": {
+      "name": "Social choice"
+    },
+    "convex_optimization": {
+      "name": "Convex optimization"
+    }
+  },
+  "topic_scope": "Coarse positive subject annotations; complete coverage concerns this finite vocabulary only.",
+  "venue_identifier_scope": "Local controlled identifiers qualified by this exact vocabulary artifact digest; public display catalog remains separate."
+}

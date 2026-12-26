@@ -30,7 +30,9 @@ except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
 
 
 ROOT = Path(__file__).resolve().parents[1]
-IMPORT_LINE_RE = re.compile(r"^[ \t]*import[ \t]+([^\r\n]+)$", re.MULTILINE)
+IMPORT_LINE_RE = re.compile(
+    r"^[ \t]*(?:public[ \t\r\n]+)?(?:meta[ \t\r\n]+)?"
+    r"import[ \t\r\n]+(?:all[ \t\r\n]+)?([^\r\n]+)$", re.MULTILINE)
 MODULE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$")
 EXTERNAL_MODULE_PREFIXES = frozenset(
     {
@@ -471,8 +473,29 @@ def durable_lean_build_control_records(
     ]
 
 
+def _without_resource_only_lean_args(routing: Mapping[str, object]) -> dict[str, object]:
+    """Exclude only attached thread and memory limits from TOML routing."""
+    projection = dict(routing)
+    if projection.get("kind") == "toml":
+        for key in ("package_configuration", "lean_library"):
+            value = projection.get(key)
+            if not isinstance(value, Mapping):
+                continue
+            value = dict(value)
+            args = value.get("weakLeanArgs")
+            if isinstance(args, list):
+                args = [arg for arg in args if not isinstance(arg, str)
+                        or not re.fullmatch(r"-(?:j|M)[0-9]+", arg)]
+                if args:
+                    value["weakLeanArgs"] = args
+                else:
+                    value.pop("weakLeanArgs")
+            projection[key] = value
+    return projection
+
+
 def durable_lake_routing_projection(routing: object) -> dict[str, object]:
-    """Remove only retired administrative TOML fields from routing identity.
+    """Remove administrative fields and resource-only Lean arguments.
 
     Early v2 receipts retained package presentation metadata. Preserve those
     raw receipt bytes and hashes, but compare saved and current routing through
@@ -481,7 +504,7 @@ def durable_lake_routing_projection(routing: object) -> dict[str, object]:
 
     if not isinstance(routing, Mapping):
         raise ValueError("Lean import-closure Lake routing projection is malformed")
-    projection = dict(routing)
+    projection = _without_resource_only_lean_args(routing)
     if projection.get("kind") == "toml":
         package = projection.get("package_configuration")
         if not isinstance(package, Mapping):
@@ -519,11 +542,13 @@ def lean_import_closure_source_only_recovery_problem(
         "external_import_modules",
         "external_module_artifacts_sha256",
         "build_controls",
-        "lake_routing",
     )
     for field in immutable_fields:
         if accepted_closure[field] != current_closure[field]:
             return f"Lean import-closure {field} changed"
+    if (_without_resource_only_lean_args(accepted_closure["lake_routing"])
+            != _without_resource_only_lean_args(current_closure["lake_routing"])):
+        return "Lean import-closure lake_routing changed"
     accepted_sources = [
         {"module": row["module"], "path": row["path"]}
         for row in accepted_closure["sources"]
@@ -535,6 +560,14 @@ def lean_import_closure_source_only_recovery_problem(
     if accepted_sources != current_sources:
         return "Lean import-closure repository source ownership changed"
     return ""
+
+
+def lean_import_closures_differ_only_in_resource_limits(accepted: object, current: object) -> bool:
+    """Recognize unchanged closure inputs with only resource-setting drift."""
+    old = validated_lean_import_closure_payload(accepted)
+    new = validated_lean_import_closure_payload(current)
+    return (old["sources"] == new["sources"]
+            and not lean_import_closure_source_only_recovery_problem(old, new))
 
 
 def lean_import_closure_receipt_payload(
@@ -999,38 +1032,60 @@ def single_threaded_lean_build_environment() -> dict[str, str]:
     return {**os.environ, "LEAN_NUM_THREADS": "1"}
 
 
+def terminate_owned_lean_process(process):
+    """Kill and reap one owned process group; preserve the caller's failure.
+
+    The return value retains any final partial stdout/stderr for existing
+    native runners. This is the same cleanup used by run_owned_lean_process.
+    """
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    except OSError:
+        try:
+            process.kill()
+        except OSError:
+            pass
+    try:
+        return process.communicate(timeout=1)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
 def run_owned_lean_process(
     command: list[str], *, cwd: Path, timeout: int,
     env: Mapping[str, str] | None = None,
-) -> subprocess.CompletedProcess[bytes]:
+    text: bool = False,
+    stdin: object = None,
+) -> subprocess.CompletedProcess:
     """Run one native command; clean owned descendants on failure or cancellation."""
+    if __package__:
+        from .source_record_runtime import native_command_phase
+    else:  # pragma: no cover - direct script entrypoint
+        from source_record_runtime import native_command_phase
 
-    process = subprocess.Popen(
-        command, cwd=cwd, env=env, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, start_new_session=True,
-    )
-    try:
-        stdout, stderr = process.communicate(timeout=timeout)
-    except BaseException as exc:
+    with native_command_phase(command, timeout) as (spawned, supervised, close_lifeline):
+        process = subprocess.Popen(
+            spawned, cwd=cwd, env=env, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, start_new_session=True, text=text, stdin=stdin,
+            **supervised,
+        )
         try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        except OSError:
-            # Cleanup must not hide the original failure. Even when group
-            # termination fails, try to terminate and reap the owned parent.
-            try:
-                process.kill()
-            except OSError:
-                pass
-        try:
-            stdout, stderr = process.communicate(timeout=1)
-            if isinstance(exc, subprocess.TimeoutExpired):
-                exc.output, exc.stderr = stdout, stderr
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-        raise
-    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+            stdout, stderr = process.communicate(timeout=timeout)
+        except BaseException as exc:
+            close_lifeline()
+            if supervised:
+                try:
+                    captured = process.communicate(timeout=6)
+                except (OSError, subprocess.TimeoutExpired):
+                    captured = terminate_owned_lean_process(process)
+            else:
+                captured = terminate_owned_lean_process(process)
+            if isinstance(exc, subprocess.TimeoutExpired) and captured is not None:
+                exc.output, exc.stderr = captured
+            raise
+        return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
 
 
 def lean_loaded_module_closure(
@@ -1086,7 +1141,7 @@ def lean_loaded_module_closure(
         driver.write_text(script, encoding="utf-8")
         try:
             result = run_owned_lean_process(
-                ["lake", "env", "lean", str(driver)],
+                ["lake", "env", "lean", "-M", "8192", "-j", "1", str(driver)],
                 cwd=root,
                 timeout=timeout_seconds,
             )
@@ -1995,6 +2050,27 @@ class WorktreeImportClosureProvider:
                 dependency_path=routing_path,
                 reason="effective Lake routing file has unstaged changes",
             )
+        # The loaded modules are not known until Lean returns.  In lazy mode,
+        # snapshot candidate digests before invoking Lean, rather than first
+        # reading an imported source after the graph was produced.  Otherwise
+        # a concurrent edit (including an already-dirty file) could pair the
+        # graph with different source bytes and pass the later finalization.
+        # Keep only digests here: saved-closure validation remains lazy and a
+        # fresh extraction need not retain every unrelated source in memory.
+        candidate_paths = set(self._modules.values())
+        if self._allow_dirty_worktree_sources:
+            candidate_paths.update(self._untracked_modules.values())
+        before_graph = {}
+        for path in candidate_paths:
+            try:
+                content = self._sources[path] if path in self._sources else (self.root / path).read_bytes()
+            except OSError:
+                content = None
+            before_graph[path] = (
+                (len(content), hashlib.sha256(content).hexdigest())
+                if content is not None else None
+            )
+
         modules, graph_error = self._module_graph_loader(
             self.root,
             entry_module,
@@ -2103,6 +2179,17 @@ class WorktreeImportClosureProvider:
                     imported_module=module,
                     dependency_path=dependency,
                     reason=f"repository Lean source cannot be read: {detail}",
+                )
+            if before_graph.get(dependency) != (
+                len(source), hashlib.sha256(source).hexdigest()
+            ):
+                return self._problem(
+                    code="worktree_changed_during_lean_graph",
+                    entrypoint=entrypoint,
+                    importer=entrypoint,
+                    imported_module=module,
+                    dependency_path=dependency,
+                    reason="Lean-loaded source bytes changed during graph extraction",
                 )
             source_records.append(
                 {

@@ -15,8 +15,11 @@
   and differential monoculture cutoffs from market clearing. Necessity for
   the source conclusion is unresolved; no counterexample is known here.
 - **Corollary 4 and the strict Theorem 1--2 comparisons: add nondegenerate
-  noise.** The proof uses two distinct support points; necessity of the full
-  regularity package for the source conclusions is unproved.
+  noise.** The proof uses two distinct support points. Theorem 2's strict
+  top-choice comparison also uses at least two firms, as in the earlier cutoff
+  corollary: with one firm the monoculture and polyculture models coincide.
+  Necessity of the full regularity package for the source conclusions is
+  unproved.
 - **Unqualified appendix intervals/endpoints → nonempty open intervals
   meeting the support interior.** A singleton has zero uniform mass, while
   an endpoint atom can make the lower-endpoint CDF positive. The interior
@@ -29,8 +32,12 @@
   is unproved. Theorem 2's eventual-advantage branch also uses atomless values.
 - **Differential-access Nash sentence → ex-ante expected payoffs over
   same-cardinality application sets**, with ranking-monotone utility and
-  the equal-cutoff success law. The current incentive result does not cover
-  unrestricted application counts or different information timing.
+  independent equal-cutoff success events. In the source's monoculture model,
+  applications share the same noise rather than independent success events;
+  that branch is not established by the selected application-game target.
+  The current result also does not cover unrestricted application counts or
+  different information timing. These are limits of the checked route; no
+  counterexample to the source Nash statement is asserted.
 
 ## Uniform maximum-concentration example
 

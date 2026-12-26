@@ -691,6 +691,49 @@ class SourceProofFidelityTests(unittest.TestCase):
         partial = self.findings(ledger, "partially formalized")
         self.assertFalse(any(finding.severity == "ERROR" for finding in partial))
 
+    def test_human_formalized_label_keeps_open_proof_separate_from_closeout(self) -> None:
+        ledger = self.valid_ledger()
+        defect = ledger["defects"][0]  # type: ignore[index]
+        defect.update(
+            resolution="open_proof_obligation",
+            status_impact="formalized_note",
+            status_impact_rationale="A scoped human decision keeps the paper label Formalized while the gap is disclosed.",
+            formalized_open_gap_basis="human_status_decision",
+            formalized_status_decision_ref="human-case:synthetic-decision-1",
+        )
+        # This only recognizes the recorded label decision; it does not
+        # authenticate the person, prove the obligation, or issue closeout.
+        self.assertEqual(source_validation.formalized_open_gap_basis_errors(defect), ())
+        recorded = self.findings(ledger, "partially formalized")
+        self.assertFalse(any("formalized_open_gap_basis" in f.message for f in recorded), recorded)
+        self.assertFalse(any("formalized_status_decision_ref" in f.message for f in recorded), recorded)
+        closed = self.findings(ledger, "formalized")
+        self.assertTrue(any(f.severity == "ERROR" and "open_proof_obligation" in f.message for f in closed), closed)
+        from scripts.sync_paper_status import human_status_label
+        self.assertEqual(human_status_label("formalized"), "Formalized")
+
+    def test_human_label_basis_requires_a_decision_reference(self) -> None:
+        for reference in (None, "", "short", {}, []):
+            with self.subTest(reference=reference):
+                errors = source_validation.formalized_open_gap_basis_errors({
+                    "formalized_open_gap_basis": "human_status_decision",
+                    "formalized_status_decision_ref": reference,
+                })
+                self.assertTrue(any("formalized_status_decision_ref" in e for e in errors))
+        self.assertTrue(source_validation.formalized_open_gap_basis_errors(
+            {"formalized_open_gap_basis": []}))
+
+    def test_existing_open_gap_bases_preserve_their_prior_behavior(self) -> None:
+        for basis in ("very_minor", "appendix_result"):
+            with self.subTest(basis=basis):
+                ledger = self.valid_ledger()
+                defect = ledger["defects"][0]  # type: ignore[index]
+                defect.update(resolution="open_proof_obligation", status_impact="formalized_note",
+                              formalized_open_gap_basis=basis)
+                findings = self.findings(ledger, "formalized")
+                self.assertFalse(any("formalized_open_gap_basis" in f.message or
+                                     "open_proof_obligation" in f.message for f in findings), findings)
+
     def test_unrelated_open_obligation_is_not_laundered_into_a_corrected_scope(self) -> None:
         """A narrow approved correction cannot force unrelated debt to look approved."""
 

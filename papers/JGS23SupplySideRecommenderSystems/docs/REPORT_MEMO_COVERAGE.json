@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "JGS23SupplySideRecommenderSystems",
-  "report_sha256": "9cfd8567d6c3d28882c5ca7a468932ca234fdf8a2a3bf2fd48cab34213036195",
-  "source_items_sha256": "29ffef1d71ac7abc8c2b57cd70d34b94ecdb00b5a507066c60af56cee882ba3c",
-  "all_selected_semantic_review_sha256": "971e83d2f3209ce4b16b008689948b4e68affa95d4ff5bfb4c3747d92b90e3d6",
-  "report_inventory_complete": true,
+  "report_sha256": "1b62db36bf26967e467ee49f7ee7755f6bd38f177969efb1c4bcb43e4f8c5362",
+  "source_items_sha256": "30dc0c56ea6215cc58c4d1e29a008ad72769f66dbf842844d65ccac4f1801a4b",
+  "all_selected_semantic_review_sha256": "",
+  "report_inventory_complete": false,
   "items": {
     "defect/JGS23-ONEPOPULATION-CDF-EXPONENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The one-population corollary gives support through N^(1/beta) but prints F(q) = (q/N)^(beta/(P-1)).",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -18,7 +18,7 @@
     "defect/JGS23-ONE-DIMENSIONAL-UNIQUENESS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The labelled one-dimensional example asserts that its displayed power-law distribution is the unique symmetric equilibrium.",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -27,7 +27,7 @@
     "defect/JGS23-ZERO-GENRE-NORMALIZATION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "Genre is defined as p / ||p|| for every p in topological support, without excluding zero.",
       "report_home": 10,
       "memo_heading": "One-dimensional law and genre convention",
@@ -36,7 +36,7 @@
     "defect/JGS23-NECESSARYSUFF-TIE-NULLNESS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The necessary-and-sufficient characterization replaces expected winner mass by marginal maximum CDFs without a score-tie nullness condition.",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -49,7 +49,7 @@
     "defect/JGS23-INFINITE-GENRE-LIMIT-MODEL-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The infinite-producer limiting discussion uses inconsistent indices and the named theorem assumes an angle arccos(...) < 0 and weights alpha_1 = alpha_2 = 2 while requiring weights to sum to one.",
       "report_home": 4,
       "memo_heading": "Infinite-producer limit",
@@ -58,7 +58,7 @@
     "defect/JGS23-INDUCED-COST-GENERAL-DIMENSION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The induced-cost display is stated for two linearly independent users in arbitrary dimension as though the score pair determines the Euclidean production cost.",
       "report_home": 10,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -67,7 +67,7 @@
     "defect/JGS23-NONZERO-SPAN-IMPLICATION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "Lemma nonzero says that a singleton genre lies in the span of the users, parenthetically treating that as implying strictly positive score against every user.",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -76,7 +76,7 @@
     "defect/JGS23-SINGLE-GENRE-PROFIT-REGULARITY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "Proposition zeroutilitysinglegenre states that every single-genre equilibrium has zero expected profit.",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -89,7 +89,7 @@
     "defect/JGS23-UTILITY-PROFIT-BRIDGE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "Proposition utility concludes that every symmetric equilibrium has strictly positive profit from the displayed geometric condition.",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -98,7 +98,7 @@
     "defect/JGS23-TWO-USER-CALCULUS-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The FOC, secondderiv, and regionscolor lemmas state derivative, sign, and support-curve conclusions for arbitrary-dimensional nonnegative users using C1--C3 without stating derivative-base, graph, density, or SOC hypotheses.",
       "report_home": 10,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -107,7 +107,7 @@
     "defect/JGS23-SUPINF-ATTAINMENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "Lemma supinf claims the ratio sup-inf identity for every subset of the strictly positive orthant, including a proof sketch that treats a product argmax as available or approximable without compactness.",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -116,7 +116,7 @@
     "defect/JGS23-OPTIMIZATION-MINIMAX-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The informal optimization-program lemma equates a single-genre equilibrium condition with an inf-sup equals sup-inf ratio expression; its appendix restatement parameterizes the same display by Ball_m.",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -125,7 +125,7 @@
     "defect/JGS23-OPT-SINGLE-DIRECTION-IDENTIFICATION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "Lemma optsingledirection identifies the existence of a symmetric equilibrium with genre {p*} with a ratio bound, then argues through the CDF that the equilibrium must be the canonical ray law.",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -134,7 +134,7 @@
     "defect/JGS23-CONDITIONGEN-INFIMUM-ATTAINMENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "Lemma conditiongen states an infimum-over-Ball_m ratio condition for single-genre equilibrium existence without separately stating a minimizer or the regularity used by its fixed-direction and CDF arguments.",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -143,7 +143,7 @@
     "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "The beta-one, beta-p, and beta corollaries package their conclusions through beta-star even though the source defines beta-star only as a supremum and does not separately establish endpoint attainment or the regularity used by the single-genre route.",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -156,7 +156,7 @@
     "source/claim_necessarysuff/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "claim_necessarysuff",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -165,7 +165,7 @@
     "source/corollary_beta/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "corollary_beta",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -174,7 +174,7 @@
     "source/corollary_betaone/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "corollary_betaone",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -183,7 +183,7 @@
     "source/corollary_betap/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "corollary_betap",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -192,7 +192,7 @@
     "source/corollary_onepopulation/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "corollary_onepopulation",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -201,7 +201,7 @@
     "source/corollary_singlegenrestructure/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "corollary_singlegenrestructure",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -210,7 +210,7 @@
     "source/corollary_twousers/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "corollary_twousers",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -219,7 +219,7 @@
     "source/definition_infinitegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "definition_infinitegenre",
       "report_home": 4,
       "memo_heading": "Infinite-producer limit",
@@ -228,7 +228,7 @@
     "source/example_one_dimensional_setup/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "example_one_dimensional_setup",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -237,7 +237,7 @@
     "source/infinite_producer_model/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "infinite_producer_model",
       "report_home": 4,
       "memo_heading": "Infinite-producer limit",
@@ -246,7 +246,7 @@
     "source/lemma_cdf/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_cdf",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -255,7 +255,7 @@
     "source/lemma_conditiongen/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_conditiongen",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -264,7 +264,7 @@
     "source/lemma_foc/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_foc",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -273,7 +273,7 @@
     "source/lemma_inducedcost/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_inducedcost",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -282,7 +282,7 @@
     "source/lemma_nonzero/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_nonzero",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -291,7 +291,7 @@
     "source/lemma_optimizationprogram/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_optimizationprogram",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -300,7 +300,7 @@
     "source/lemma_optimizationprogramrestated/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_optimizationprogramrestated",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -309,7 +309,7 @@
     "source/lemma_optsingledirection/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_optsingledirection",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -318,7 +318,7 @@
     "source/lemma_regionscolor/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_regionscolor",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -331,7 +331,7 @@
     "source/lemma_supinf/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "lemma_supinf",
       "report_home": 4,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -340,7 +340,7 @@
     "source/proposition_finitegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "proposition_finitegenre",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -353,7 +353,7 @@
     "source/proposition_uniqueness/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "proposition_uniqueness",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -362,7 +362,7 @@
     "source/proposition_utility/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "proposition_utility",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -371,7 +371,7 @@
     "source/proposition_zeroutilitysinglegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "proposition_zeroutilitysinglegenre",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -380,7 +380,7 @@
     "source/quality_and_genre_model/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "quality_and_genre_model",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -389,7 +389,7 @@
     "source/reparameterized_equilibrium_model/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "reparameterized_equilibrium_model",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -398,7 +398,7 @@
     "source/single_and_multi_genre_regimes/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "single_and_multi_genre_regimes",
       "report_home": 4,
       "memo_heading": "One-dimensional law and genre convention",
@@ -407,7 +407,7 @@
     "source/theorem_infinitegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "theorem_infinitegenre",
       "report_home": 4,
       "memo_heading": "Infinite-producer limit",
@@ -416,7 +416,7 @@
     "source/theorem_infinitegenreformal/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "theorem_infinitegenreformal",
       "report_home": 4,
       "memo_heading": "Infinite-producer limit",
@@ -425,7 +425,7 @@
     "source/theorem_phasetransition/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "theorem_phasetransition",
       "report_home": 4,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -434,7 +434,7 @@
     "source/theorem_singlegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "theorem_singlegenre",
       "report_home": 7,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -443,7 +443,7 @@
     "report/corrected-target-scope": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "source_reading": "report/corrected-target-scope",
       "report_home": 10,
       "memo_heading": "Source Clarifications",
@@ -456,7 +456,7 @@
     "report/theorem2-equilibrium-reduction": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "449e8ad9993a5680a6a2f187f75ff6f3d19421e5041967fa0f859be158a87d0b",
+      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
       "memo_heading": "Theorem 2: reduction to the two-user plane",
       "memo_anchor": "theorem-2-reduction-to-the-two-user-plane",
       "report_home": 7,
@@ -1143,7 +1143,7 @@
         "row_mappings": [
           {
             "report_label": "Corollary 3",
-            "row_sha256": "8e91525b951b0ea7d773b1ca720e50ebe6bd5f7a58aa2a9cdb36716f4b427485"
+            "row_sha256": "9615f75f409345ab62933e6f23cdc12ea436b578aec299088495e1a1a7f0952e"
           }
         ],
         "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
@@ -1238,7 +1238,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 10",
-            "row_sha256": "d40c4a7a5d4644804d11fe36ea75c00c6aac6aa76390eadaa9e582e603c1aa79"
+            "row_sha256": "ea3b775d2a969a5a3f04618ca9d7389725b9a520ffda3e8a1ab79b1c38c89263"
           }
         ]
       },
@@ -1307,7 +1307,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 12",
-            "row_sha256": "027808b1d835d7c5e1a4725bd25426b3234581d7612ba8e504e0b7e0ef1fc98a"
+            "row_sha256": "ac2a000a41781fe429b7a7f3857dcef73c59f8f56d4cba6b1745b591b8110f45"
           }
         ]
       },
@@ -1318,7 +1318,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 11",
-            "row_sha256": "f13fdaa21bab19ef4054d8b9e5c7a9527b0ac5e224e6e593cabd5cc20dc49fad"
+            "row_sha256": "27a03174e3af5f3e7d8015a6cb52dac60b7d408dc0fe0cf4c77e01b6a550ae98"
           }
         ]
       },
@@ -1376,11 +1376,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorem 2 and Propositions 9--10",
-            "row_sha256": "467c532a3a031c52d42f19e9ff12445b796720d4bbeb851e9ad191f7c4f17578"
+            "report_label": "Proposition 10",
+            "row_sha256": "62fdab746da7044f892054db0f1c9598b9c696fd2f2f3f86410f12dc8936f3d2"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_finitep": {
         "numbering": "numbered",
@@ -1436,11 +1435,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorem 2 and Propositions 9--10",
-            "row_sha256": "467c532a3a031c52d42f19e9ff12445b796720d4bbeb851e9ad191f7c4f17578"
+            "report_label": "Theorem 2 and Proposition 9",
+            "row_sha256": "71cf84f75a7113653c473e1501d04f3abb931d9df2c060d39d1b9752a957e707"
           }
         ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        "grouping_reason": "The report presents these selected results together."
       },
       "proposition_utility": {
         "numbering": "numbered",
@@ -1472,11 +1471,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Definition 1 and Theorems 3--4",
-            "row_sha256": "19756a5daed4cd50ab4aad1691e9f38c06c13f96f0fd51b3dc08cd29daf6602f"
+            "report_label": "Theorem 3",
+            "row_sha256": "c4dc75b206e54bf10daa79ff956865317d92a54dd85e12435ee5adeac5a99cf5"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "theorem_infinitegenreformal": {
         "numbering": "numbered",
@@ -1484,11 +1482,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Definition 1 and Theorems 3--4",
-            "row_sha256": "19756a5daed4cd50ab4aad1691e9f38c06c13f96f0fd51b3dc08cd29daf6602f"
+            "report_label": "Definition 1 and Theorem 4",
+            "row_sha256": "db0402712ef07b8c2203846b37519516885f67ff0db145b8b411a159e16cc332"
           }
         ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        "grouping_reason": "The report presents these selected results together."
       },
       "theorem_phasetransition": {
         "numbering": "numbered",
@@ -1496,11 +1494,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorem 2 and Propositions 9--10",
-            "row_sha256": "467c532a3a031c52d42f19e9ff12445b796720d4bbeb851e9ad191f7c4f17578"
+            "report_label": "Theorem 2 and Proposition 9",
+            "row_sha256": "71cf84f75a7113653c473e1501d04f3abb931d9df2c060d39d1b9752a957e707"
           }
         ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        "grouping_reason": "The report presents these selected results together."
       },
       "theorem_singlegenre": {
         "numbering": "numbered",
@@ -1569,15 +1567,6 @@
         ],
         "supplemental_reason": ""
       },
-      "8e91525b951b0ea7d773b1ca720e50ebe6bd5f7a58aa2a9cdb36716f4b427485": {
-        "explanation_keys": [
-          "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01",
-          "source/corollary_beta/corrected_target",
-          "source/corollary_betaone/corrected_target",
-          "source/corollary_betap/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
       "b78442a8355ef752d03b8835a4591d22bed39a21029445709bee5b71e7b42a79": {
         "explanation_keys": [
           "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01",
@@ -1605,14 +1594,6 @@
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "467c532a3a031c52d42f19e9ff12445b796720d4bbeb851e9ad191f7c4f17578": {
-        "explanation_keys": [
-          "source/proposition_finitegenre/corrected_target",
-          "source/proposition_uniqueness/corrected_target",
-          "source/theorem_phasetransition/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
       "e47d40cd482f238aff863b48dc6659bffc1cd37af2cc430d221fa211e4a968c7": {
         "explanation_keys": [],
         "supplemental_reason": ""
@@ -1631,22 +1612,6 @@
         ],
         "supplemental_reason": ""
       },
-      "d40c4a7a5d4644804d11fe36ea75c00c6aac6aa76390eadaa9e582e603c1aa79": {
-        "explanation_keys": [
-          "source/lemma_foc/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "f13fdaa21bab19ef4054d8b9e5c7a9527b0ac5e224e6e593cabd5cc20dc49fad": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "027808b1d835d7c5e1a4725bd25426b3234581d7612ba8e504e0b7e0ef1fc98a": {
-        "explanation_keys": [
-          "source/lemma_regionscolor/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
       "231a0b8692972453881951cc1237db084284080126f149e273745288a9458c53": {
         "explanation_keys": [
           "defect/JGS23-UTILITY-PROFIT-BRIDGE-01",
@@ -1656,11 +1621,55 @@
         ],
         "supplemental_reason": ""
       },
-      "19756a5daed4cd50ab4aad1691e9f38c06c13f96f0fd51b3dc08cd29daf6602f": {
+      "9615f75f409345ab62933e6f23cdc12ea436b578aec299088495e1a1a7f0952e": {
+        "explanation_keys": [
+          "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01",
+          "source/corollary_beta/corrected_target",
+          "source/corollary_betaone/corrected_target",
+          "source/corollary_betap/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "ea3b775d2a969a5a3f04618ca9d7389725b9a520ffda3e8a1ab79b1c38c89263": {
+        "explanation_keys": [
+          "source/lemma_foc/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "27a03174e3af5f3e7d8015a6cb52dac60b7d408dc0fe0cf4c77e01b6a550ae98": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "ac2a000a41781fe429b7a7f3857dcef73c59f8f56d4cba6b1745b591b8110f45": {
+        "explanation_keys": [
+          "source/lemma_regionscolor/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "71cf84f75a7113653c473e1501d04f3abb931d9df2c060d39d1b9752a957e707": {
+        "explanation_keys": [
+          "source/proposition_uniqueness/corrected_target",
+          "source/theorem_phasetransition/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "62fdab746da7044f892054db0f1c9598b9c696fd2f2f3f86410f12dc8936f3d2": {
+        "explanation_keys": [
+          "source/proposition_finitegenre/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "db0402712ef07b8c2203846b37519516885f67ff0db145b8b411a159e16cc332": {
         "explanation_keys": [
           "defect/JGS23-INFINITE-GENRE-LIMIT-MODEL-01",
-          "source/theorem_infinitegenre/corrected_target",
           "source/theorem_infinitegenreformal/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "c4dc75b206e54bf10daa79ff956865317d92a54dd85e12435ee5adeac5a99cf5": {
+        "explanation_keys": [
+          "defect/JGS23-INFINITE-GENRE-LIMIT-MODEL-01",
+          "source/theorem_infinitegenre/corrected_target"
         ],
         "supplemental_reason": ""
       }

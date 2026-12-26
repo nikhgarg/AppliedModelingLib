@@ -218,7 +218,17 @@ def status_route_projection_errors(
         return ("status.json has no review_surface to project from the typed map",)
     errors: list[str] = []
     for field in ("include_names", "proposition_spec_proofs"):
-        if observed.get(field) != expected.get(field):
+        actual = observed.get(field)
+        required = expected.get(field)
+        # Source-map JSON projection may reorder keys without changing routes.
+        # Preserve duplicate detection while allowing that presentation order.
+        if field == "include_names" and isinstance(actual, list) and all(
+            isinstance(name, str) for name in actual
+        ):
+            same = sorted(actual) == sorted(required)
+        else:
+            same = actual == required
+        if not same:
             errors.append(
                 f"status.json review_surface.{field} is stale relative to the typed "
                 "source-map routes; run activate_v11_review_surface.py --write"

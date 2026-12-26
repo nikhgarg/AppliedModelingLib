@@ -45,6 +45,10 @@ class PortableEvidenceIdentityTests(unittest.TestCase):
             portable_evidence_sha256(first), portable_evidence_sha256(second)
         )
 
+    def test_hash_tool_rejects_wrong_known_vector(self) -> None:
+        invalid = dict(self.HASH_TOOL, known_vector_sha256="0" * 64)
+        self.assertEqual(portable_semantic_hash_tool_identity(invalid), {})
+
     def test_lean_closure_drops_runtime_search_and_stat_envelope(self) -> None:
         closure = {
             "schema": 1,

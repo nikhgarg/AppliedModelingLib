@@ -81,24 +81,24 @@
   },
   "classification": {
     "additional_assumption": {
-      "rule": "A condition not supported by the source must be visible in the theorem statement and report, must never be silently attributed to the paper, and leaves the original source endpoint partial.",
-      "status_impact": "partially_formalized"
+      "status_impact": "partially_formalized",
+      "rule": "A condition unsupported by the source remains explicit and leaves the unrestricted source endpoint partial. This is a mathematical coverage effect, not a paper-level display label; the separate paper status policy considers placement and impact. Reporting distinguishes additional assumptions from unfinished source-to-model implications."
     },
     "approved_corrected_target": {
-      "rule": "A statement repair requires explicit approval and defect pins and never claims archival equivalence. A repair preserving the substantive endpoint is a formalized note; a material central correction is formalized with caveat only after the corrected endpoint is proved; an unresolved repair is partial.",
-      "status_impact": "classify_by_substantive_endpoint_impact"
+      "status_impact": "classify_by_substantive_endpoint_impact",
+      "rule": "A statement repair requires explicit approval and defect pins and never claims archival equivalence. Mathematical coverage follows its substantive endpoint impact. Reader comparison labels are defined in config/result_classification_policy.json; the paper display follows its paper-local status and does not grant source coverage."
     },
     "empirical_or_computational_material": {
-      "rule": "Simulations, numerical examples, figures, captions, and implementation measurements are deep-only unless needed to interpret a selected named theorem.",
-      "status_impact": "out_of_normal_theorem_scope"
+      "status_impact": "out_of_normal_theorem_scope",
+      "rule": "Simulations, numerical examples, figures, captions, and implementation measurements are deep-only unless needed to interpret a selected named theorem."
     },
     "minor_source_typo_or_proof_repair": {
-      "rule": "A correction that preserves the advertised endpoint is a source-proof note, not a caveat.",
-      "status_impact": "formalized_note"
+      "status_impact": "formalized_note",
+      "rule": "A correction that preserves the advertised endpoint is a source-proof note, not a caveat."
     },
     "source_condition_or_refinement": {
-      "rule": "An implicit source model condition made explicit in Lean is recorded in the post-formalization report and statement premises; it is not automatically a caveat.",
-      "status_impact": "formalized_note"
+      "status_impact": "formalized_note",
+      "rule": "An implicit source model condition made explicit in Lean is recorded in the post-formalization report and statement premises; it is not automatically a caveat."
     }
   },
   "coverage": {
@@ -221,5 +221,30 @@
     ],
     "rule": "Reuse never follows names or raw pretty-printed declaration spelling and never survives a change in an imported definition body or other transitive semantic dependency. Raw Lean text remains trace evidence and may be refreshed only after a unique elaborated semantic match. Whole review-module artifacts, unrelated declarations, and theorem proof bodies are not statement-semantic identities; replacing sorry with a proof does not reopen an unchanged statement judgment."
   },
-  "schema": 1
+  "schema": 1,
+  "paper_status": {
+    "formalized_allows": [
+      "disclosed_very_minor_main_text_gap",
+      "disclosed_appendix_result_gap",
+      "disclosed_other_gap_after_paper_scope_assessment"
+    ],
+    "fidelity_ledger_basis_field": "formalized_open_gap_basis",
+    "assumption_open_gap_fields": [
+      "status_impact",
+      "formalized_open_gap_basis",
+      "status_impact_rationale"
+    ],
+    "material_main_text_gap": "assess_paper_scope_case_by_case",
+    "rule": "Any formalization gap may remain unproved and must be retained in structured records and disclosed regardless of the paper label. Assess downgrades in context, including the importance and coverage of named main-text results; honor explicit human decisions. Determine placement from the result statement, not its proof or a mention. A paper label does not grant proof or semantic-review acceptance. A recorded human status decision may support the paper label, but does not grant strict proof closeout; do not misstate a gap or bypass proof checks."
+  },
+  "result_comparison_exact_reuse": {
+    "version": "exact-statement-evidence-v1",
+    "requires": [
+      "authenticated_current_evidence_item_exact_match",
+      "original_managed_issuance_and_policy",
+      "no_proof_scoped_findings",
+      "no_separately_selected_lean_evidence"
+    ],
+    "grants": "unchanged_result_opinion_only"
+  }
 }

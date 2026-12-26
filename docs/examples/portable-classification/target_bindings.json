@@ -1,0 +1,24 @@
+[
+  {
+    "paper": "SyntheticPaper",
+    "source_map_sha256": "9f404ac3996f76eb598ca3938f67ba48a708b178f6f577d3ac94e5fb07124c13",
+    "source_item_id": "theorem_1",
+    "source_claim_atom_ids": [
+      "t1.claim"
+    ],
+    "target_id": "zero",
+    "lean_declaration": "Synthetic.zero",
+    "target_sha256": "13775de48fce6bf5466e242f403894fe0cb613c7b53c0a2e990359f0121f341b"
+  },
+  {
+    "paper": "SyntheticPaper",
+    "source_map_sha256": "9f404ac3996f76eb598ca3938f67ba48a708b178f6f577d3ac94e5fb07124c13",
+    "source_item_id": "lemma_a",
+    "source_claim_atom_ids": [
+      "la.claim"
+    ],
+    "target_id": "zero",
+    "lean_declaration": "Synthetic.zero",
+    "target_sha256": "13775de48fce6bf5466e242f403894fe0cb613c7b53c0a2e990359f0121f341b"
+  }
+]

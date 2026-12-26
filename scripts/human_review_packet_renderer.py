@@ -387,9 +387,9 @@ def _prerequisites_tex(
                 + str(entry.get("lean_name") or "unnamed declaration")
             )
         reviewer_label = (
-            "Matches formalized target"
+            "Review whether the current declaration matches the approved review target"
             if correction_target
-            else "Matches source input"
+            else "Review whether the current declaration matches the source input"
         )
         rendered.extend(
             [
@@ -479,11 +479,11 @@ def _prerequisites_tex(
             [
                 "\\paragraph{Recorded source-to-library screening}",
                 "\\textbf{Verdict:} \\texttt{"
-                + _tex_escape(entry.get("semantic_judgment") or "not recorded")
+                + _tex_escape((entry.get("semantic_judgment") if entry.get("semantic_current") else None) or "not recorded")
                 + "}",
             ]
         )
-        reason = _neutral_review_prose(entry.get("semantic_reason")).strip()
+        reason = _neutral_review_prose(entry.get("semantic_reason") if entry.get("semantic_current") else "").strip()
         if reason:
             rendered.append("\\\\\n{\\raggedright\n\\textbf{Reason:} " + _tex_breakable_text(reason) + "\n\\par}")
         rendered.extend(
@@ -516,9 +516,9 @@ def _paper_prerequisites_tex(entries: Iterable[Mapping[str, Any]]) -> str:
                 + str(entry.get("lean_name") or "unnamed declaration")
             )
         reviewer_label = (
-            "Matches formalized target"
+            "Review whether the current declaration matches the approved review target"
             if correction_target
-            else "Matches source input"
+            else "Review whether the current declaration matches the source input"
         )
         rendered.extend(
             [
@@ -588,11 +588,11 @@ def _paper_prerequisites_tex(entries: Iterable[Mapping[str, Any]]) -> str:
                 ),
                 "\\paragraph{Recorded source-to-declaration screening}",
                 "\\textbf{Verdict:} \\texttt{"
-                + _tex_escape(entry.get("semantic_judgment") or "not recorded")
+                + _tex_escape((entry.get("semantic_judgment") if entry.get("semantic_current") else None) or "not recorded")
                 + "}",
             ]
         )
-        reason = _neutral_review_prose(entry.get("semantic_reason")).strip()
+        reason = _neutral_review_prose(entry.get("semantic_reason") if entry.get("semantic_current") else "").strip()
         if reason:
             rendered.append("\\\\\n{\\raggedright\n\\textbf{Reason:} " + _tex_breakable_text(reason) + "\n\\par}")
         rendered.extend(
@@ -739,15 +739,15 @@ def _approved_corrected_target_tex(records: Iterable[Mapping[str, Any]]) -> str:
         return ""
     if len(corrected) != 1:
         return (
-            "\\paragraph{Formalized review target}\\textbf{Error:} "
+            "\\paragraph{Approved review target}\\textbf{Error:} "
             "multiple corrected targets are routed to one source claim."
         )
     target = corrected[0]
     archival_locator = str(target.get("archival_source_locator") or "not recorded")
     return "\n".join(
         [
-            "\\paragraph{Formalized review target}",
-            "The archival source above is not asserted equivalent to this formalized target.",
+            "\\paragraph{Approved review target}",
+            "The archival source above is not asserted equivalent to this approved review target.",
             _verbatim(_neutral_review_prose(target.get("statement"))),
             "\\textbf{Archival source anchor:} " + _tex_locator(archival_locator),
         ]
@@ -817,15 +817,15 @@ def _row_tex(
     presentation_section: str = "",
     presentation_section_anchor: str = "",
 ) -> str:
-    verdict = str(item.get("llm_match_judgment") or "not recorded")
+    verdict = str((item.get("llm_match_judgment") if item.get("llm_match_current") else None) or "not recorded")
     reason = _neutral_review_prose(
-        item.get("llm_match_reason") or "not recorded"
+        (item.get("llm_match_reason") if item.get("llm_match_current") else None) or "not recorded"
     )
     correction_target = _approved_corrected_target_tex(records)
     reviewer_label = (
-        "Matches formalized target"
+        "Review whether the current declaration matches the approved review target"
         if correction_target
-        else "Matches source input"
+        else "Review whether the current declaration matches the source input"
     )
     claim_atoms = item.get("review_claim_atoms")
     claim_roles = (
@@ -865,6 +865,14 @@ def _row_tex(
                 item.get("approved_review_context_presentation"),
             ),
             correction_target,
+            (
+                "\\paragraph{Source scope note}\n"
+                "\\begin{sloppypar}\n"
+                + _tex_breakable_text(_neutral_review_prose(item.get("source_note")))
+                + "\n\\end{sloppypar}"
+                if str(item.get("source_note") or "").strip()
+                else ""
+            ),
             (
                 "\\paragraph{Lean definition declaration}"
                 if item.get("semantic_target_kind")
@@ -911,26 +919,31 @@ def _review_readiness_notice(
     """
 
     categories = (
-        ("source-claim screens", list(claim_rows), "llm_match_current"),
+        ("source-claim screens", list(claim_rows), "llm_match_current", "llm_match_judgment"),
         (
             "paper-prerequisite screens",
             list(paper_prerequisites),
-            "semantic_current",
+            "semantic_current", "semantic_judgment",
         ),
-        ("library prerequisite screens", list(library_prerequisites), "semantic_current"),
+        ("library prerequisite screens", list(library_prerequisites), "semantic_current", "semantic_judgment"),
     )
+    def positive(row, current_field, judgment_field):
+        return bool(row.get(current_field)) and row.get(judgment_field) in {
+            "matches", APPROVED_CORRECTED_TARGET_MATCH
+        }
+
     pending = [
-        f"{sum(bool(row.get(field)) for row in rows)}/{len(rows)} {label}"
-        for label, rows, field in categories
-        if rows and not all(bool(row.get(field)) for row in rows)
+        f"{sum(positive(row, current_field, judgment_field) for row in rows)}/{len(rows)} {label}"
+        for label, rows, current_field, judgment_field in categories
+        if rows and not all(positive(row, current_field, judgment_field) for row in rows)
     ]
     if not pending:
         return ""
     return (
         "\\noindent\\fbox{\\parbox{0.96\\linewidth}{\\textbf{Review status:} "
         + _tex_escape("; ".join(pending))
-        + ". This is a review worksheet while those direct checks remain pending; "
-        "it is not a final validation receipt.}}\\par"
+        + ". This is a review worksheet; not all direct checks are current and positive. "
+        "It is not a final validation receipt.}}\\par"
     )
 
 
@@ -1038,6 +1051,33 @@ def _contents_tex(
     return "\n".join(rendered)
 
 
+def _source_facsimile_tex(reference: Mapping[str, Any]) -> str:
+    if (reference.get("path") != "docs/SOURCE_EXCERPTS.pdf"
+            or not isinstance(reference.get("sha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", reference["sha256"])
+            or type(reference.get("byte_length")) is not int
+            or reference["byte_length"] <= 0):
+        raise ValueError("source facsimile needs its exact prepared PDF reference")
+    return "\n".join((
+        "% Source facsimile SHA256: " + reference["sha256"],
+        r"\clearpage\section*{Source facsimiles}",
+        r"The following pages reproduce the original typeset source. "
+        r"Use them to inspect mathematical notation and layout alongside the "
+        r"source locators and expanded specifications in the review cards.",
+        r"\begingroup",
+        r'\edef\SourceFacsimilePages{\the\XeTeXpdfpagecount "SOURCE_EXCERPTS.pdf" }',
+        r"\ifnum\SourceFacsimilePages<1\relax\errmessage{Source facsimile PDF has no pages}\fi",
+        r"\typeout{SOURCE-FACSIMILE-PAGES=\SourceFacsimilePages}",
+        r"\newcount\SourceFacsimilePage\SourceFacsimilePage=0",
+        r"\loop\advance\SourceFacsimilePage by 1",
+        r"\clearpage\thispagestyle{empty}\noindent",
+        r"\includegraphics[page=\the\SourceFacsimilePage,width=\linewidth,"
+        r"height=0.98\textheight,keepaspectratio]{SOURCE_EXCERPTS.pdf}\par",
+        r"\ifnum\SourceFacsimilePage<\SourceFacsimilePages\repeat",
+        r"\endgroup",
+    ))
+
+
 def render_packet(
     surface: Any,
     *,
@@ -1046,6 +1086,7 @@ def render_packet(
 ) -> str:
     """Return deterministic TeX for one current dashboard review surface."""
 
+    source_facsimile = getattr(surface, "source_facsimile", None)
     paper = surface.paper_dir.name
     paper_dir = surface.paper_dir
     source_map = surface.source_map
@@ -1108,6 +1149,30 @@ def render_packet(
             + source_url.replace("%", r"\%")
             + "}{official source}"
         )
+    source_license = status.get("source_license")
+    if source_license is not None:
+        if not isinstance(source_license, Mapping):
+            raise ValueError("source license must provide a name and public URL")
+        license_name = source_license.get("name")
+        license_url = _reader_source_url(source_license.get("url"))
+        authors, title = status.get("authors"), status.get("title")
+        if (not all(isinstance(value, str) and value.strip() for value in
+                    (license_name, authors, title)) or not license_url
+                or any(char in license_url for char in "{}\\\r\n")):
+            raise ValueError("source credit needs authors, title, license name and public URL")
+        metadata[-1] += "\\\\"
+        metadata.append(
+            "\\textbf{Source credit:} \\parbox[t]{0.76\\linewidth}{\\raggedright "
+            + _tex_escape(authors) + ", \\emph{" + _tex_escape(title)
+            + "}; excerpts are reproduced alongside added review material.}\\\\"
+        )
+        metadata.append("\\textbf{Source license:} \\href{" + license_url.replace("%", r"\%")
+                        + "}{" + _tex_escape(license_name) + "}")
+    if source_facsimile is not None:
+        metadata.append(
+            r"\par\noindent Original typeset source pages are included in the "
+            r"source-facsimile appendix for mathematical notation and layout.\par"
+        )
     draft_notice = (
         "\\noindent\\fbox{\\parbox{0.96\\linewidth}{\\textbf{Draft diagnostic only.} "
         + _tex_escape(surface_error)
@@ -1153,4 +1218,17 @@ def render_packet(
         )
         .replace("@@ROWS@@", "\n".join(rows))
     )
-    return _public_packet_presentation_tex(rendered, paper=paper)
+    # Project prose before adding the fixed PDF include: resource filenames
+    # must reach TeX unchanged, and the prepared reference is checked below.
+    rendered = _public_packet_presentation_tex(rendered, paper=paper)
+    if source_facsimile is not None:
+        if not isinstance(source_facsimile, Mapping):
+            raise ValueError("source facsimile needs a prepared PDF reference")
+        if rendered.count(r"\begin{document}") != 1 or rendered.count(r"\end{document}") != 1:
+            raise ValueError("source facsimile needs one complete TeX document")
+        rendered = rendered.replace(
+            r"\begin{document}", r"\usepackage{graphicx}" + "\n" + r"\begin{document}", 1,
+        ).replace(
+            r"\end{document}", _source_facsimile_tex(source_facsimile) + "\n" + r"\end{document}", 1,
+        )
+    return rendered

@@ -14,6 +14,14 @@ and Appendices B.1–B.2, C.2.
   This makes its two compensating latent incident rates positive. The
   zero-detection process is covered separately by Lemma 1.
 
+## Proposition 1 checked scope
+
+The checked Proposition 1 comparison assumes a positive observed rate and a
+common duration law with a density. The general-duration-law and zero observed-
+rate branches remain unproved; the necessity of these conditions for the source
+conclusion is not established. Lemma 1 separately covers zero detection, which
+does not by itself establish Proposition 1's omitted branch.
+
 ## Appendix B.2: likelihood-factorization algebra
 
 - **Condition 1: point probability → conditional density.** In continuous

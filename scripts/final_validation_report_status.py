@@ -9,7 +9,6 @@ the underlying mathematical status and evidence are unchanged.
 from __future__ import annotations
 
 import json
-import os
 import re
 from collections.abc import Mapping
 from pathlib import Path
@@ -52,25 +51,80 @@ def normalized_paper_status(value: object) -> str:
     return value.strip().lower() if isinstance(value, str) else ""
 
 
-def public_display_status(
-    status: str, *, paper_id: str | None = None, preserve_partial_status: object = ()
-) -> str:
-    """Return the public reader label without changing technical disposition."""
+def public_display_status(status: str) -> str:
+    """Display the paper-owned status without inferring coverage."""
 
-    if not isinstance(preserve_partial_status, (list, tuple)) or any(
-        not isinstance(value, str) or not value.strip()
-        for value in preserve_partial_status
-    ):
-        raise ValueError("preserve_partial_status must list paper IDs")
-    if paper_id in preserve_partial_status and status in {
-        "partially formalized", "conditional"
-    }:
-        return "partially formalized"
-    if status in {
-        "formalized", "formalized with caveat", "partially formalized", "conditional"
-    }:
+    if status == "formalized with caveat":
         return "formalized"
+    if status == "conditional":
+        return "partially formalized"
     return status
+
+
+def public_reader_status(payload: Mapping) -> tuple[str, str | None]:
+    """Return the reader label and any human-approved open-gap disclosure.
+
+    A recorded decision governs presentation only; this check neither
+    authenticates its attribution nor grants proof or closeout credit.
+    """
+    technical = normalized_paper_status(payload.get("status"))
+    decision = payload.get("reader_status_decision")
+    if decision is None:
+        return public_display_status(technical), None
+    if payload.get("repository_visibility") != "public" or technical != "partially formalized":
+        raise ValueError("reader_status_decision requires a public, partially formalized technical status")
+    fields = {"label", "human_decision_ref", "finding_ids", "gap_disclosure"}
+    if not isinstance(decision, Mapping) or set(decision) != fields:
+        raise ValueError("reader_status_decision must contain exactly " + ", ".join(sorted(fields)))
+    items = decision["finding_ids"]
+    if (decision["label"] != "formalized"
+            or not isinstance(decision["human_decision_ref"], str)
+            or not decision["human_decision_ref"].strip()
+            or not isinstance(decision["gap_disclosure"], str)
+            or not decision["gap_disclosure"].strip()
+            or not isinstance(items, list) or not items
+            or any(not isinstance(item, str) or not item.strip() or item != item.strip() for item in items)
+            or len(set(items)) != len(items)):
+        raise ValueError("reader_status_decision needs a Formalized label, human decision reference, unique gap findings, and gap disclosure")
+    return "formalized", decision["gap_disclosure"].strip()
+
+
+def reader_status_finding_errors(folder: Path, payload: Mapping) -> tuple[str, ...]:
+    """Check decision links against existing scoped gap findings, without adopting them."""
+    if payload.get("reader_status_decision") is None:
+        return ()
+    try:
+        public_reader_status(payload)
+        intake = json.loads((folder / "audit/result_classification_intake.json").read_text())
+        if not isinstance(intake, Mapping):
+            raise ValueError("intake must be an object")
+        findings = intake["findings"]
+        if not isinstance(findings, list) or intake.get("paper") != folder.name:
+            raise ValueError("intake has no matching paper and findings")
+        source_map = json.loads((folder / "audit/paper_statement_map.json").read_text())
+        if (not isinstance(source_map, Mapping) or source_map.get("paper") != folder.name
+                or not isinstance(source_map.get("items"), Mapping)):
+            raise ValueError("source map has no matching paper and items")
+        source_items = source_map["items"]
+        for finding_id in payload["reader_status_decision"]["finding_ids"]:
+            matches = [row for row in findings if isinstance(row, Mapping) and row.get("id") == finding_id]
+            if len(matches) != 1:
+                raise ValueError(f"finding {finding_id!r} must occur exactly once in the paper intake")
+            finding = matches[0]
+            scopes = finding.get("affected_scopes")
+            if (finding.get("kind") not in {"unproved_obligation", "formalization_mismatch"}
+                    or finding.get("consequence") not in {"possible_formalization_mismatch", "possible_proof_gap"}
+                    or not isinstance(scopes, list)
+                    or not any(isinstance(scope, Mapping) and scope.get("paper") == folder.name
+                               and isinstance(scope.get("source_item_ids"), list)
+                               and scope["source_item_ids"]
+                               and all(isinstance(item, str) and item in source_items
+                                       for item in scope["source_item_ids"])
+                               for scope in scopes)):
+                raise ValueError(f"finding {finding_id!r} must identify a scoped formalization gap")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return (f"reader-status gap linkage: {exc}",)
+    return ()
 
 
 def _report_expected_status(status: object) -> str:
@@ -79,17 +133,7 @@ def _report_expected_status(status: object) -> str:
     technical_status = normalized_paper_status(status.get("status"))
     if status.get("repository_visibility") != "public":
         return technical_status
-    root = Path(os.environ.get(
-        "APPLIEDMODELINGLIB_REPO_ROOT", Path(__file__).resolve().parents[1]
-    ))
-    catalog = json.loads((root / "papers" / "catalog.json").read_text(encoding="utf-8"))
-    if not isinstance(catalog, dict) or catalog.get("schema") != 1:
-        raise ValueError("papers/catalog.json must be a schema-1 object")
-    return public_display_status(
-        technical_status,
-        paper_id=status.get("id"),
-        preserve_partial_status=catalog.get("preserve_partial_status", []),
-    )
+    return public_reader_status(status)[0]
 
 
 def final_report_declared_statuses(report_text: str) -> set[str]:
@@ -137,12 +181,15 @@ def final_report_declared_statuses(report_text: str) -> set[str]:
 def report_status_alignment_errors(status: object, report_text: str) -> tuple[str, ...]:
     """Check the reader label from a status payload, or a legacy status string.
 
-    Public payloads use the canonical catalog's display exceptions. Private
-    payloads and string-only callers retain exact technical-status comparison.
+    Public payloads use the shared reader labels. Private payloads and
+    string-only callers retain exact technical-status comparison.
     """
 
     try:
         normalized_status = _report_expected_status(status)
+        gap = (public_reader_status(status)[1]
+               if isinstance(status, Mapping) and status.get("repository_visibility") == "public"
+               else None)
     except (OSError, ValueError) as exc:
         return (f"final validation report display policy is unreadable: {exc}",)
     declared = final_report_declared_statuses(report_text)
@@ -153,6 +200,13 @@ def report_status_alignment_errors(status: object, report_text: str) -> tuple[st
             "declarations in its Closeout Status section: "
             + ", ".join(sorted(declared))
         )
+    if gap:
+        def normalize(value: str) -> str:
+            return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", value)).strip().casefold()
+        visible = re.sub(r"<!--.*?-->", "", report_text, flags=re.DOTALL)
+        visible = re.sub(r"(?ms)^\s*(```|~~~).*?^\s*\1\s*$", "", visible)
+        if normalize(gap) not in normalize(visible):
+            errors.append("final validation report must disclose the recorded reader-status gap")
     if normalized_status not in CONTROLLED_PAPER_STATUSES:
         return tuple(errors)
     if not declared:

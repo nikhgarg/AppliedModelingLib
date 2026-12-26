@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private append-only judge feedback event",
+  "oneOf": [
+    { "$ref": "#/$defs/feedback" },
+    { "$ref": "#/$defs/adjudication" },
+    { "$ref": "#/$defs/supersession" }
+  ],
+  "$defs": {
+    "lane": {
+      "enum": ["semantic_match", "result_relationship", "presentation"]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "nonemptyStringList": {
+      "allOf": [
+        { "$ref": "#/$defs/stringList" },
+        { "minItems": 1 }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_kind",
+        "paper_family",
+        "paper",
+        "source_item_ids",
+        "source_claim_atom_ids",
+        "component_ids",
+        "evidence_snapshot_sha256",
+        "scope_note"
+      ],
+      "properties": {
+        "scope_kind": {
+          "enum": ["source_component", "paper", "cross_paper"]
+        },
+        "paper_family": { "type": "string", "minLength": 1 },
+        "paper": { "type": "string" },
+        "source_item_ids": { "$ref": "#/$defs/stringList" },
+        "source_claim_atom_ids": { "$ref": "#/$defs/stringList" },
+        "component_ids": { "$ref": "#/$defs/stringList" },
+        "evidence_snapshot_sha256": {
+          "oneOf": [
+            { "$ref": "#/$defs/sha256" },
+            { "type": "null" }
+          ]
+        },
+        "scope_note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "reference", "generalization_scope"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "semantic_adjudication",
+            "approved_review_context",
+            "approved_corrected_target",
+            "statement_endorsement",
+            "relationship_adjudication",
+            "presentation_adjudication",
+            "general_rule_authority"
+          ]
+        },
+        "reference": { "type": "string", "minLength": 1 },
+        "generalization_scope": {
+          "enum": ["case_only", "candidate_lesson"]
+        }
+      }
+    },
+    "actor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "identity_assurance"],
+      "properties": {
+        "kind": {"enum": ["human", "agent", "unknown"]},
+        "identity_assurance": {"enum": ["session_message", "retained_record_attribution", "self_declared", "unknown"]}
+      },
+      "allOf": [{
+        "if": {"properties": {"identity_assurance": {"const": "session_message"}}},
+        "then": {"properties": {"kind": {"const": "human"}}}
+      }]
+    },
+    "classificationLabels": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["exact", "source_clarification", "typos", "additional_assumptions", "corrected_result", "formalization_gap", "incorrect"]}
+    },
+    "impactFeedback": {
+      "description": "An attributed impact assessment or correction, separate from issue type and canonical acceptance. Null grade means unassessed.",
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "prior_grade", "proposed_grade", "subject_record_ref", "unit_origin_pointer"],
+      "properties": {
+        "kind": {"enum": ["statement", "proof", "formalization_gap"]},
+        "prior_grade": {"enum": ["very_minor", "minor", "substantive", null]},
+        "proposed_grade": {"enum": ["very_minor", "minor", "substantive", null]},
+        "grade_confidence": {"enum": ["tentative", "firm", null], "description": "The assessor's confidence in the proposed grade; absent or null is unrecorded, not acceptance."},
+        "subject_record_ref": {
+          "oneOf": [{"type": "null"}, {
+            "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+            "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+          }]
+        },
+        "unit_origin_pointer": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^/(?:[^~]|~[01])*$"}]}
+      },
+      "allOf": [{
+        "if": {"required": ["grade_confidence"], "properties": {"grade_confidence": {"enum": ["tentative", "firm"]}}},
+        "then": {"properties": {"proposed_grade": {"type": "string"}}}
+      }],
+      "oneOf": [
+        {"properties": {"subject_record_ref": {"type": "null"}, "unit_origin_pointer": {"type": "null"}}},
+        {"properties": {"subject_record_ref": {"type": "object"}, "unit_origin_pointer": {"type": "string"}}}
+      ]
+    },
+    "labelCorrection": {
+      "description": "Human/agent label feedback is separate from mathematical repairs. Null subject coordinates preserve unbound historical feedback.",
+      "type": "object", "additionalProperties": false,
+      "required": ["prior_labels", "proposed_labels", "subject_record_ref", "unit_origin_pointer"],
+      "properties": {
+        "prior_labels": {"$ref": "#/$defs/classificationLabels"},
+        "proposed_labels": {"$ref": "#/$defs/classificationLabels"},
+        "subject_record_ref": {
+          "oneOf": [{"type": "null"}, {
+            "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+            "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+          }]
+        },
+        "unit_origin_pointer": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^/(?:[^~]|~[01])*$"}]}
+      },
+      "oneOf": [
+        {"properties": {"subject_record_ref": {"type": "null"}, "unit_origin_pointer": {"type": "null"}}},
+        {"properties": {"subject_record_ref": {"type": "object"}, "unit_origin_pointer": {"type": "string"}}}
+      ]
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "schema",
+        "id",
+        "recorded_at",
+        "acceptance_credential",
+        "event_kind",
+        "lane"
+      ],
+      "properties": {
+        "schema": { "enum": [1, 2] },
+        "id": {
+          "type": "string",
+          "pattern": "^judge-feedback-[0-9a-f]{64}$"
+        },
+        "recorded_at": { "type": "string", "minLength": 1 },
+        "acceptance_credential": { "const": false },
+        "event_kind": {
+          "enum": ["feedback", "adjudication", "supersession"]
+        },
+        "lane": { "$ref": "#/$defs/lane" },
+        "actor": { "$ref": "#/$defs/actor" }
+      },
+      "allOf": [{
+        "if": {"properties": {"schema": {"const": 2}}},
+        "then": {"required": ["actor"]},
+        "else": {"not": {"anyOf": [{"required": ["actor"]}, {"required": ["label_correction"]}, {"required": ["impact_feedback"]}]}}
+      }]
+    },
+    "feedback": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "id",
+            "recorded_at",
+            "acceptance_credential",
+            "event_kind",
+            "lane",
+            "feedback_kind",
+            "scope",
+            "prior_decision",
+            "proposed_decision",
+            "reason",
+            "evidence_refs",
+            "reviewer",
+            "candidate_lesson_ids"
+          ],
+          "properties": {
+            "schema": { "enum": [1, 2] },
+            "id": { "type": "string" },
+            "recorded_at": { "type": "string" },
+            "acceptance_credential": { "const": false },
+            "event_kind": { "const": "feedback" },
+            "lane": { "$ref": "#/$defs/lane" },
+            "actor": { "$ref": "#/$defs/actor" },
+            "feedback_kind": {
+              "enum": [
+                "editorial",
+                "general_rule",
+                "source_interpretation",
+                "statement_endorsement",
+                "judge_adjudication"
+              ]
+            },
+            "scope": { "$ref": "#/$defs/scope" },
+            "prior_decision": { "type": "object", "minProperties": 1 },
+            "proposed_decision": { "type": "object", "minProperties": 1 },
+            "reason": { "type": "string", "minLength": 1 },
+            "evidence_refs": { "$ref": "#/$defs/nonemptyStringList" },
+            "reviewer": { "type": "string", "minLength": 1 },
+            "candidate_lesson_ids": { "$ref": "#/$defs/stringList" },
+            "label_correction": { "$ref": "#/$defs/labelCorrection" },
+            "impact_feedback": { "$ref": "#/$defs/impactFeedback" }
+          }
+        },
+        {
+          "if": {
+            "required": ["schema", "lane", "prior_decision"],
+            "properties": {
+              "schema": {"const": 2}, "lane": {"const": "result_relationship"},
+              "prior_decision": {"required": ["classification"], "properties": {"classification": {"const": "unresolved"}}}
+            },
+            "not": {"required": ["impact_feedback"], "properties": {"impact_feedback": {"required": ["kind"], "properties": {"kind": {"const": "proof"}}}}}
+          },
+          "then": {"properties": {"proposed_decision": {"required": ["classification"], "properties": {"classification": {"$ref": "#/$defs/classificationLabels/items"}}}}}
+        }
+      ]
+    },
+    "adjudication": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "id",
+            "recorded_at",
+            "acceptance_credential",
+            "event_kind",
+            "lane",
+            "subject_feedback_id",
+            "disposition",
+            "adjudicated_decision",
+            "authority",
+            "reason",
+            "evidence_refs",
+            "adjudicator",
+            "evaluation_split"
+          ],
+          "properties": {
+            "schema": { "enum": [1, 2] },
+            "id": { "type": "string" },
+            "recorded_at": { "type": "string" },
+            "acceptance_credential": { "const": false },
+            "event_kind": { "const": "adjudication" },
+            "lane": { "$ref": "#/$defs/lane" },
+            "actor": { "$ref": "#/$defs/actor" },
+            "subject_feedback_id": { "type": "string", "minLength": 1 },
+            "disposition": {
+              "enum": ["accepted", "pending", "rejected"]
+            },
+            "adjudicated_decision": {
+              "oneOf": [{ "type": "object" }, { "type": "null" }]
+            },
+            "authority": { "$ref": "#/$defs/authority" },
+            "reason": { "type": "string", "minLength": 1 },
+            "evidence_refs": { "$ref": "#/$defs/nonemptyStringList" },
+            "adjudicator": { "type": "string", "minLength": 1 },
+            "evaluation_split": {
+              "enum": ["not_evaluation", "development", "regression"]
+            }
+          }
+        }
+      ]
+    },
+    "supersession": {
+      "allOf": [
+        { "$ref": "#/$defs/base" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "id",
+            "recorded_at",
+            "acceptance_credential",
+            "event_kind",
+            "lane",
+            "subject_event_id",
+            "replacement_event_id",
+            "reason",
+            "reviewer"
+          ],
+          "properties": {
+            "schema": { "enum": [1, 2] },
+            "id": { "type": "string" },
+            "recorded_at": { "type": "string" },
+            "acceptance_credential": { "const": false },
+            "event_kind": { "const": "supersession" },
+            "lane": { "$ref": "#/$defs/lane" },
+            "actor": { "$ref": "#/$defs/actor" },
+            "subject_event_id": { "type": "string", "minLength": 1 },
+            "replacement_event_id": { "type": "string", "minLength": 1 },
+            "reason": { "type": "string", "minLength": 1 },
+            "reviewer": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    }
+  }
+}

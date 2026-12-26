@@ -11,6 +11,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from scripts import lean_signature_manifest as manifest
+from scripts import lean_import_closure
 from scripts import lean_review_surface as review_surface
 from scripts.current_closeout.declarations import declaration_index_from_inventory
 
@@ -1916,7 +1917,7 @@ class LeanDeclarationInventorySubprocessDiagnosticTests(unittest.TestCase):
             manifest, "_parse_declaration_inventory_output", return_value=None
         ))
         self.terminate = stack.enter_context(mock.patch.object(
-            manifest, "_terminate_semantic_contract_closure_process"
+            lean_import_closure, "terminate_owned_lean_process", return_value=None
         ))
         self.launch = stack.enter_context(mock.patch.object(
             manifest.subprocess, "Popen", return_value=self.process

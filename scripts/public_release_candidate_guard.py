@@ -4,8 +4,9 @@
 from __future__ import annotations
 
 import argparse
-from html import unescape as html_unescape
+import gzip
 import hashlib
+import io
 import json
 import os
 import pwd
@@ -15,105 +16,52 @@ import stat
 import subprocess
 import sys
 import tempfile
-from urllib.parse import unquote
+import zlib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-try:
-    from lean_import_closure import ImportClosureIssue, dependency_closure_issues
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.lean_import_closure import ImportClosureIssue, dependency_closure_issues
-try:
-    from tomllib_compat import tomllib
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.tomllib_compat import tomllib
-try:
-    from check_formalization_engine_revision import (
-        EngineRevisionError,
-        validate_revision_ledger,
-    )
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.check_formalization_engine_revision import (
-        EngineRevisionError,
-        validate_revision_ledger,
-    )
-try:
-    from strict_closeout_authority import (
-        StrictCloseoutAuthorityError,
-        recorded_strict_closeout_authority,
-    )
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.strict_closeout_authority import (
-        StrictCloseoutAuthorityError,
-        recorded_strict_closeout_authority,
-    )
-try:
-    from corrected_target_identity import (
-        CORRECTED_TARGET_RECORD_SHA256_FIELD,
-        CORRECTED_TARGET_REVIEW_SHA256_FIELD,
-        corrected_target_review_digest,
-        source_requires_approved_corrected_target,
-    )
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.corrected_target_identity import (
-        CORRECTED_TARGET_RECORD_SHA256_FIELD,
-        CORRECTED_TARGET_REVIEW_SHA256_FIELD,
-        corrected_target_review_digest,
-        source_requires_approved_corrected_target,
-    )
-try:
-    from public_release_artifact_policy import public_release_artifact_issues
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.public_release_artifact_policy import public_release_artifact_issues
-try:
-    from public_source_role_projection import (
-        PUBLIC_SOURCE_ROLE_PROJECTION_FILE,
-        PublicSourceRoleProjectionError,
-        accepted_source_role_sha256s_by_source_item,
-        validate_public_source_role_projection_envelope,
-        validate_runtime_public_source_role_projection,
-    )
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.public_source_role_projection import (
-        PUBLIC_SOURCE_ROLE_PROJECTION_FILE,
-        PublicSourceRoleProjectionError,
-        accepted_source_role_sha256s_by_source_item,
-        validate_public_source_role_projection_envelope,
-        validate_runtime_public_source_role_projection,
-    )
-try:
-    from public_release_projection import (
-        PUBLIC_CONTRIBUTOR_WORKFLOW_PATHS,
-        PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD,
-        PUBLIC_CORRECTED_TARGET_PROJECTION_SCHEMA,
-        PUBLIC_WITHHELD_APPROVAL_REFERENCE,
-        PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE,
-        PUBLIC_PROJECTION_GENERATOR,
-        PUBLIC_SOURCE_DISPLAY_PROJECTION_FIELD,
-        PUBLIC_SOURCE_DISPLAY_PROJECTION_MANIFEST,
-        PUBLIC_SOURCE_DISPLAY_PROJECTION_SCHEMA,
-        ProjectionError,
-        project_bytes,
-        public_source_excerpt_route_is_permitted,
-        source_excerpt_field_is_bound,
-        source_excerpt_safety_issue,
-    )
-except ModuleNotFoundError:  # pragma: no cover - module-style import.
-    from scripts.public_release_projection import (
-        PUBLIC_CONTRIBUTOR_WORKFLOW_PATHS,
-        PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD,
-        PUBLIC_CORRECTED_TARGET_PROJECTION_SCHEMA,
-        PUBLIC_WITHHELD_APPROVAL_REFERENCE,
-        PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE,
-        PUBLIC_PROJECTION_GENERATOR,
-        PUBLIC_SOURCE_DISPLAY_PROJECTION_FIELD,
-        PUBLIC_SOURCE_DISPLAY_PROJECTION_MANIFEST,
-        PUBLIC_SOURCE_DISPLAY_PROJECTION_SCHEMA,
-        ProjectionError,
-        project_bytes,
-        public_source_excerpt_route_is_permitted,
-        source_excerpt_field_is_bound,
-        source_excerpt_safety_issue,
-    )
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.lean_import_closure import ImportClosureIssue, dependency_closure_issues
+from scripts.tomllib_compat import tomllib
+from scripts.check_formalization_engine_revision import (
+    EngineRevisionError,
+    validate_revision_ledger,
+)
+from scripts.strict_closeout_authority import (
+    StrictCloseoutAuthorityError,
+    recorded_strict_closeout_authority,
+)
+from scripts.corrected_target_identity import (
+    CORRECTED_TARGET_RECORD_SHA256_FIELD,
+    CORRECTED_TARGET_REVIEW_SHA256_FIELD,
+    corrected_target_review_digest,
+    source_requires_approved_corrected_target,
+)
+from scripts.public_release_artifact_policy import public_release_artifact_issues
+from scripts.public_source_role_projection import (
+    PUBLIC_SOURCE_ROLE_PROJECTION_FILE,
+    PublicSourceRoleProjectionError,
+    accepted_source_role_sha256s_by_source_item,
+    validate_public_source_role_projection_envelope,
+    validate_runtime_public_source_role_projection,
+)
+from scripts.public_release_projection import (
+    _decode_for_policy,
+    PUBLIC_CONTRIBUTOR_WORKFLOW_PATHS,
+    PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD,
+    PUBLIC_CORRECTED_TARGET_PROJECTION_SCHEMA,
+    PUBLIC_WITHHELD_APPROVAL_REFERENCE,
+    PUBLIC_PROJECTION_GENERATOR,
+    PUBLIC_SOURCE_DISPLAY_PROJECTION_FIELD,
+    PUBLIC_SOURCE_DISPLAY_PROJECTION_MANIFEST,
+    PUBLIC_SOURCE_DISPLAY_PROJECTION_SCHEMA,
+    project_bytes,
+    public_source_excerpt_route_is_permitted,
+    source_excerpt_field_is_bound,
+    source_excerpt_safety_issue,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -122,8 +70,6 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PUBLIC_REMOTE = "origin"
 PUBLIC_BASE_REF = "origin/main"
 PUBLIC_BRANCH_PREFIX = "release/"
-PRIVATE_REMOTE = "origin"
-PRIVATE_BASE_REF = "origin/main"
 REVIEWER_APPROVAL_PATH = (
     Path(pwd.getpwuid(os.getuid()).pw_dir)
     / ".config"
@@ -133,11 +79,6 @@ REVIEWER_APPROVAL_PATH = (
 PUBLIC_REMOTE_RE = re.compile(
     r"^(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)"
     r"nikhgarg/(?:AppliedModelingLib|EconCSLib)(?:\.git)?$",
-    re.IGNORECASE,
-)
-PRIVATE_REMOTE_RE = re.compile(
-    r"^(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)"
-    r"nikhgarg/EconCSLib-private(?:\.git)?$",
     re.IGNORECASE,
 )
 FORBIDDEN_PUBLIC_PATH_RE = re.compile(
@@ -184,14 +125,6 @@ PUBLIC_SESSION_INSIGHTS_PATHS = frozenset(
 # The projector owns the exact reviewed contributor-document set. Sharing it
 # prevents a new public stage guide from being preserved by projection but
 # rejected by the candidate check under an older duplicate list.
-# The landing page may give this one concrete, contributor-facing recommendation
-# without exposing a private checkout, source cache, or session archive.  This
-# is deliberately an exact path-and-text exception, not a site-wide exemption.
-PUBLIC_SITE_PRIVATE_WORKFLOW_GUIDANCE = (
-    "New paper formalizations should start in a private workflow and be\n"
-    "            proposed to enter the library through a pull request when ready."
-)
-PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL = "__APPROVED_PUBLIC_WORKFLOW_GUIDANCE__"
 # The rendered overview is the PDF form of the explicitly approved contributor
 # workflow guide.  It may use the same private-draft terminology as its TeX
 # source, but still undergoes every source-artifact, local-path, and URL check.
@@ -223,12 +156,13 @@ class AllowlistEntry:
     path: str
     kind: str
     provenance: str
-    source_commit: str | None
+    private_source_path: str | None
     reason: str
     generator: str | None
     public_base_blob_sha256: str | None = None
     candidate_blob_sha256: str | None = None
     private_source_blob_sha256: str | None = None
+    private_source_mode: str | None = None
 
 
 @dataclass(frozen=True)
@@ -258,7 +192,6 @@ class ReleaseApproval:
     allowlist_sha256: str
     guard_sha256: str
     trusted_tooling_sha256: str
-    private_source_commits: tuple[str, ...]
 
 
 def _git_environment() -> dict[str, str]:
@@ -454,15 +387,14 @@ def load_release_approval(path: Path) -> ReleaseApproval:
         "allowlist_sha256",
         "guard_sha256",
         "trusted_tooling_sha256",
-        "private_source_commits",
     }
     if not isinstance(payload, dict) or set(payload) != required_fields:
         raise ValueError(
-            "reviewer approval must be a schema-2 object with exactly: "
+            "reviewer approval must be a schema-3 object with exactly: "
             + ", ".join(sorted(required_fields))
         )
-    if payload.get("schema") != 2:
-        raise ValueError("reviewer approval must use schema 2")
+    if type(payload.get("schema")) is not int or payload.get("schema") != 3:
+        raise ValueError("reviewer approval must use schema 3")
     candidate_commit = str(payload.get("candidate_commit") or "").strip().lower()
     public_base_commit = str(payload.get("public_base_commit") or "").strip().lower()
     allowlist_sha256 = str(payload.get("allowlist_sha256") or "").strip().lower()
@@ -470,7 +402,6 @@ def load_release_approval(path: Path) -> ReleaseApproval:
     trusted_tooling_sha256 = (
         str(payload.get("trusted_tooling_sha256") or "").strip().lower()
     )
-    raw_source_commits = payload.get("private_source_commits")
     if not SHA1_RE.fullmatch(candidate_commit):
         raise ValueError("reviewer approval candidate_commit must be 40 lowercase hex")
     if not SHA1_RE.fullmatch(public_base_commit):
@@ -483,26 +414,12 @@ def load_release_approval(path: Path) -> ReleaseApproval:
         raise ValueError(
             "reviewer approval trusted_tooling_sha256 must be 64 lowercase hex"
         )
-    if not isinstance(raw_source_commits, list):
-        raise ValueError("reviewer approval private_source_commits must be a list")
-    source_commits = tuple(
-        str(commit).strip().lower() for commit in raw_source_commits
-    )
-    if any(not SHA1_RE.fullmatch(commit) for commit in source_commits):
-        raise ValueError(
-            "reviewer approval private_source_commits entries must be 40 lowercase hex"
-        )
-    if tuple(sorted(set(source_commits))) != source_commits:
-        raise ValueError(
-            "reviewer approval private_source_commits must be sorted and duplicate-free"
-        )
     return ReleaseApproval(
         candidate_commit=candidate_commit,
         public_base_commit=public_base_commit,
         allowlist_sha256=allowlist_sha256,
         guard_sha256=guard_sha256,
         trusted_tooling_sha256=trusted_tooling_sha256,
-        private_source_commits=source_commits,
     )
 
 
@@ -548,40 +465,23 @@ def _git_storage_path(repo: Path, arguments: list[str]) -> Path:
     ).resolve()
 
 
-def shared_git_storage_issues(candidate_repo: Path, private_repo: Path) -> list[str]:
-    """Reject worktrees or repositories that expose the same Git object store."""
-
+def standalone_public_git_issues(candidate_repo: Path, private_repo: Path) -> list[str]:
+    """Require public Git storage inside its own tree, with no alternates."""
     issues: list[str] = []
-    for arguments, label in (
-        (["--git-common-dir"], "Git common directory"),
-        (["--git-path", "objects"], "Git object directory"),
-    ):
-        candidate_path = _git_storage_path(candidate_repo, arguments)
-        private_path = _git_storage_path(private_repo, arguments)
-        if candidate_path == private_path:
-            issues.append(
-                f"public candidate and private repository share the same {label}: "
-                f"{candidate_path}"
-            )
-    candidate_objects = _git_storage_path(
-        candidate_repo, ["--git-path", "objects"]
-    )
-    alternates = candidate_objects / "info" / "alternates"
+    if _path_is_within(candidate_repo, private_repo) or _path_is_within(private_repo, candidate_repo):
+        issues.append("public candidate and selected private root must not overlap")
+    for arguments, label in ((["--git-common-dir"], "Git common directory"), (["--git-path", "objects"], "Git object directory")):
+        path = _git_storage_path(candidate_repo, arguments)
+        if not _path_is_within(path, candidate_repo):
+            issues.append(f"public {label} must remain inside the standalone candidate: {path}")
+    objects = _git_storage_path(candidate_repo, ["--git-path", "objects"])
+    alternates = objects / "info" / "alternates"
     if alternates.exists():
         try:
-            configured = [
-                line.strip()
-                for line in alternates.read_text(encoding="utf-8").splitlines()
-                if line.strip()
-            ]
+            if alternates.read_text(encoding="utf-8").strip():
+                issues.append("public candidate must use a standalone Git object database without alternates")
         except (OSError, UnicodeDecodeError) as exc:
             issues.append(f"cannot inspect public candidate object alternates: {exc}")
-        else:
-            if configured:
-                issues.append(
-                    "public candidate must use a standalone Git object database; "
-                    f"found alternates in {alternates}"
-                )
     return issues
 
 
@@ -625,12 +525,13 @@ def load_allowlist(path: Path) -> list[AllowlistEntry]:
 
 
 def parse_allowlist(raw: bytes, *, source: str) -> list[AllowlistEntry]:
+    """Parse the reviewed, content-pinned release selection."""
     try:
         payload = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"cannot read public export allowlist {source}: {exc}") from exc
-    if not isinstance(payload, dict) or payload.get("schema") != 1:
-        raise ValueError("public export allowlist must be a schema-1 object")
+    if not isinstance(payload, dict) or type(payload.get("schema")) is not int or payload.get("schema") != 2:
+        raise ValueError("public export allowlist must be a schema-2 object")
     raw_entries = payload.get("entries")
     if not isinstance(raw_entries, list) or not raw_entries:
         raise ValueError("public export allowlist entries must be a nonempty list")
@@ -639,211 +540,70 @@ def parse_allowlist(raw: bytes, *, source: str) -> list[AllowlistEntry]:
     for index, raw in enumerate(raw_entries):
         if not isinstance(raw, dict):
             raise ValueError(f"allowlist entry {index} must be an object")
+        if "source_commit" in raw:
+            raise ValueError("historical source_commit provenance is not supported")
         candidate = _safe_relative_path(raw.get("path"))
-        kind = raw.get("kind")
-        provenance = str(raw.get("provenance") or "").strip()
-        raw_source_commit = raw.get("source_commit")
-        source_commit = (
-            str(raw_source_commit).strip().lower()
-            if raw_source_commit is not None
-            else None
-        )
-        reason = str(raw.get("reason") or "").strip()
-        raw_generator = raw.get("generator")
-        generator = str(raw_generator).strip() if raw_generator is not None else None
-        raw_public_base_blob_sha256 = raw.get("public_base_blob_sha256")
-        public_base_blob_sha256 = (
-            str(raw_public_base_blob_sha256).strip().lower()
-            if raw_public_base_blob_sha256 is not None
-            else None
-        )
-        raw_private_source_blob_sha256 = raw.get("private_source_blob_sha256")
-        private_source_blob_sha256 = (
-            str(raw_private_source_blob_sha256).strip().lower()
-            if raw_private_source_blob_sha256 is not None
-            else None
-        )
-        raw_candidate_blob_sha256 = raw.get("candidate_blob_sha256")
-        candidate_blob_sha256 = (
-            str(raw_candidate_blob_sha256).strip().lower()
-            if raw_candidate_blob_sha256 is not None
-            else None
-        )
-        if candidate is None:
+        if candidate is None or candidate != raw.get("path"):
             raise ValueError(f"allowlist entry {index} has an unsafe path")
         if candidate in seen:
             raise ValueError(f"allowlist path is duplicated: {candidate}")
-        if kind != "file":
-            raise ValueError(
-                f"allowlist entry {candidate} kind must be file; directory entries "
-                "cannot authorize an unreviewed descendant"
-            )
-        if provenance not in {
-            "private_blob",
-            "private_projection",
-            "public_generated",
-            "public_base_deletion",
-            "public_base_edit",
-            "public_base_addition",
-        }:
-            raise ValueError(
-                f"allowlist entry {candidate} provenance must be private_blob, "
-                "private_projection, public_generated, public_base_deletion, public_base_edit, or "
-                "public_base_addition"
-            )
-        if provenance == "private_blob":
-            if source_commit is None or not SHA1_RE.fullmatch(source_commit):
-                raise ValueError(
-                    f"allowlist entry {candidate} needs a 40-hex source_commit"
-                )
-            if generator is not None:
-                raise ValueError(
-                    f"private_blob allowlist entry {candidate} cannot declare a generator"
-                )
-            if (
-                public_base_blob_sha256 is not None
-                or private_source_blob_sha256 is not None
-                or candidate_blob_sha256 is not None
-            ):
-                raise ValueError(
-                    f"private_blob allowlist entry {candidate} cannot declare "
-                    "public-base edit digests"
-                )
-        elif provenance == "private_projection":
-            if source_commit is None or not SHA1_RE.fullmatch(source_commit):
-                raise ValueError(
-                    f"private_projection entry {candidate} needs a 40-hex source_commit"
-                )
-            if generator != PUBLIC_PROJECTION_GENERATOR:
-                raise ValueError(
-                    f"private_projection entry {candidate} must declare generator "
-                    f"{PUBLIC_PROJECTION_GENERATOR!r}"
-                )
-            if public_base_blob_sha256 is not None:
-                raise ValueError(
-                    f"private_projection entry {candidate} cannot declare a "
-                    "public_base_blob_sha256"
-                )
-            if not SHA256_RE.fullmatch(private_source_blob_sha256 or ""):
-                raise ValueError(
-                    f"private_projection entry {candidate} needs a 64-hex "
-                    "private_source_blob_sha256"
-                )
-            if not SHA256_RE.fullmatch(candidate_blob_sha256 or ""):
-                raise ValueError(
-                    f"private_projection entry {candidate} needs a 64-hex "
-                    "candidate_blob_sha256"
-                )
-            if private_source_blob_sha256 == candidate_blob_sha256:
-                raise ValueError(
-                    f"private_projection entry {candidate} must pin distinct private "
-                    "source and candidate blob digests"
-                )
-        elif provenance == "public_generated":
-            if kind != "file" or candidate not in GENERATED_PUBLIC_STATUS_PATHS:
-                raise ValueError(
-                    f"public_generated entry {candidate} must be one exact generated status path"
-                )
-            if source_commit is not None:
-                raise ValueError(
-                    f"public_generated entry {candidate} must not claim a source_commit"
-                )
-            if generator != PUBLIC_STATUS_GENERATOR:
-                raise ValueError(
-                    f"public_generated entry {candidate} must declare generator "
-                    f"{PUBLIC_STATUS_GENERATOR!r}"
-                )
-            if (
-                public_base_blob_sha256 is not None
-                or private_source_blob_sha256 is not None
-                or candidate_blob_sha256 is not None
-            ):
-                raise ValueError(
-                    f"public_generated entry {candidate} cannot declare "
-                    "public-base edit digests"
-                )
-        elif provenance == "public_base_deletion":
-            if (
-                source_commit is not None
-                or generator is not None
-                or private_source_blob_sha256 is not None
-            ):
-                raise ValueError(
-                    f"public_base_deletion entry {candidate} cannot declare source_commit or generator"
-                )
-            if (
-                public_base_blob_sha256 is not None
-                or private_source_blob_sha256 is not None
-                or candidate_blob_sha256 is not None
-            ):
-                raise ValueError(
-                    f"public_base_deletion entry {candidate} cannot declare "
-                    "public-base edit digests"
-                )
-        elif provenance == "public_base_edit":
-            if (
-                source_commit is not None
-                or generator is not None
-                or private_source_blob_sha256 is not None
-            ):
-                raise ValueError(
-                    f"public_base_edit entry {candidate} cannot declare source_commit or generator"
-                )
-            if not SHA256_RE.fullmatch(public_base_blob_sha256 or ""):
-                raise ValueError(
-                    f"public_base_edit entry {candidate} needs a 64-hex "
-                    "public_base_blob_sha256"
-                )
-            if not SHA256_RE.fullmatch(candidate_blob_sha256 or ""):
-                raise ValueError(
-                    f"public_base_edit entry {candidate} needs a 64-hex "
-                    "candidate_blob_sha256"
-                )
-            if public_base_blob_sha256 == candidate_blob_sha256:
-                raise ValueError(
-                    f"public_base_edit entry {candidate} must pin distinct base and "
-                    "candidate blob digests"
-                )
-        else:
-            if (
-                source_commit is not None
-                or generator is not None
-                or private_source_blob_sha256 is not None
-            ):
-                raise ValueError(
-                    f"public_base_addition entry {candidate} cannot declare "
-                    "source_commit or generator"
-                )
-            if public_base_blob_sha256 is not None:
-                raise ValueError(
-                    f"public_base_addition entry {candidate} cannot declare a "
-                    "public_base_blob_sha256"
-                )
-            if not SHA256_RE.fullmatch(candidate_blob_sha256 or ""):
-                raise ValueError(
-                    f"public_base_addition entry {candidate} needs a 64-hex "
-                    "candidate_blob_sha256"
-                )
-        if not reason:
+        if raw.get("kind") != "file":
+            raise ValueError(f"allowlist entry {candidate} kind must be file")
+        provenance = raw.get("provenance")
+        if provenance not in {"private_blob", "private_projection", "public_generated", "public_base_deletion", "public_base_edit", "public_base_addition"}:
+            raise ValueError(f"allowlist entry {candidate} has invalid provenance")
+        reason = raw.get("reason")
+        if not isinstance(reason, str) or not reason.strip():
             raise ValueError(f"allowlist entry {candidate} needs a review reason")
         if raw.get("public_safety_reviewed") is not True:
-            raise ValueError(
-                f"allowlist entry {candidate} must set public_safety_reviewed=true"
-            )
+            raise ValueError(f"allowlist entry {candidate} must set public_safety_reviewed=true")
+        source_path = raw.get("private_source_path")
+        source_mode = raw.get("private_source_mode")
+        source_hash = raw.get("private_source_blob_sha256")
+        candidate_hash = raw.get("candidate_blob_sha256")
+        base_hash = raw.get("public_base_blob_sha256")
+        generator = raw.get("generator")
+        if provenance in {"private_blob", "private_projection"}:
+            if (
+                _safe_relative_path(source_path) != source_path
+                or not source_path
+                or ".git" in PurePosixPath(source_path).parts
+            ):
+                raise ValueError(f"allowlist entry {candidate} needs a non-Git private_source_path")
+            if source_mode not in {"100644", "100755"}:
+                raise ValueError(f"allowlist entry {candidate} needs a regular private_source_mode")
+            if not isinstance(source_hash, str) or not SHA256_RE.fullmatch(source_hash):
+                raise ValueError(f"allowlist entry {candidate} needs a private source SHA256")
+            if not isinstance(candidate_hash, str) or not SHA256_RE.fullmatch(candidate_hash):
+                raise ValueError(f"allowlist entry {candidate} needs a candidate SHA256")
+            if base_hash is not None:
+                raise ValueError(f"allowlist entry {candidate} cannot declare a public base SHA256")
+            if provenance == "private_blob":
+                if generator is not None or source_hash != candidate_hash:
+                    raise ValueError(f"private_blob entry {candidate} must pin identical source and candidate bytes")
+            elif generator != PUBLIC_PROJECTION_GENERATOR or source_hash == candidate_hash:
+                raise ValueError(f"private_projection entry {candidate} needs the trusted generator and distinct source and candidate bytes")
+        else:
+            if source_path is not None or source_mode is not None:
+                raise ValueError(f"allowlist entry {candidate} cannot declare a private source path or mode")
+            if provenance != "public_base_addition" and source_hash is not None:
+                raise ValueError(f"allowlist entry {candidate} cannot declare a private source SHA256")
+            if provenance == "public_generated":
+                if candidate not in GENERATED_PUBLIC_STATUS_PATHS or generator != PUBLIC_STATUS_GENERATOR or base_hash is not None or candidate_hash is not None:
+                    raise ValueError(f"public_generated entry {candidate} is invalid")
+            elif provenance == "public_base_deletion":
+                if generator is not None or base_hash is not None or candidate_hash is not None:
+                    raise ValueError(f"public_base_deletion entry {candidate} is invalid")
+            elif provenance == "public_base_edit":
+                if generator is not None or not isinstance(base_hash, str) or not SHA256_RE.fullmatch(base_hash) or not isinstance(candidate_hash, str) or not SHA256_RE.fullmatch(candidate_hash) or base_hash == candidate_hash:
+                    raise ValueError(f"public_base_edit entry {candidate} needs distinct base and candidate SHA256s")
+            elif provenance == "public_base_addition":
+                if generator is not None or base_hash is not None or not isinstance(candidate_hash, str) or not SHA256_RE.fullmatch(candidate_hash):
+                    raise ValueError(f"public_base_addition entry {candidate} needs a candidate SHA256")
+                if source_hash != "absent" and (not isinstance(source_hash, str) or not SHA256_RE.fullmatch(source_hash)):
+                    raise ValueError(f"public_base_addition entry {candidate} needs the selected private path SHA256 or absent")
         seen.add(candidate)
-        entries.append(
-            AllowlistEntry(
-                candidate,
-                str(kind),
-                provenance,
-                source_commit,
-                reason,
-                generator,
-                public_base_blob_sha256,
-                candidate_blob_sha256,
-                private_source_blob_sha256,
-            )
-        )
+        entries.append(AllowlistEntry(candidate, "file", provenance, source_path, reason.strip(), generator, base_hash, candidate_hash, source_hash, source_mode))
     return entries
 
 
@@ -872,15 +632,19 @@ def status_visibility_issues(
     candidate_ref: str = "HEAD",
     *,
     entries: list[AllowlistEntry] | None = None,
+    public_base_ref: str | None = None,
 ) -> list[str]:
-    """Require public visibility and terminal artifacts for each paper namespace.
+    """Check visibility and preserve selected terminal proof artifacts.
 
-    Credential contents are checked by the existing accepted-graph transport
-    validator. This presence check prevents an absent pointer from skipping
-    that validation, including for a disclosed partial formalization.
+    A newly disclosed partial paper may have no terminal proof artifacts when
+    its existing reader-decision owner validates the scoped gap. Any selected
+    or previously public artifact still requires the pair and normal validation.
+    This release check never issues proof or closeout acceptance.
     """
 
-    paths = set(_git(repo, ["ls-tree", "-r", "--name-only", candidate_ref]).splitlines())
+    paths = set(
+        _git(repo, ["ls-tree", "-r", "--name-only", candidate_ref]).splitlines()
+    )
     paper_names: set[str] = set()
     status_paths: dict[str, str] = {}
     for path in paths:
@@ -922,15 +686,23 @@ def status_visibility_issues(
             continue
         try:
             try:
-                from public_release_external_references import validate_reference, validate_reference_folder
+                from public_release_external_references import (
+                    validate_reference,
+                    validate_reference_folder,
+                )
             except ModuleNotFoundError:
-                from scripts.public_release_external_references import validate_reference, validate_reference_folder
+                from scripts.public_release_external_references import (
+                    validate_reference,
+                    validate_reference_folder,
+                )
             reference = validate_reference(
                 json.loads(_git(repo, ["show", f"{candidate_ref}:{reference_path}"])),
                 paper_name,
             )
             # _git strips trailing whitespace; compare exact candidate bytes here.
-            readme = _git_bytes(repo, ["show", f"{candidate_ref}:papers/{paper_name}/README.md"]).decode()
+            readme = _git_bytes(
+                repo, ["show", f"{candidate_ref}:papers/{paper_name}/README.md"]
+            ).decode()
             validate_reference_folder(reference, paths, readme)
             external_namespaces.add(paper_name)
         except (ValueError, RuntimeError, OSError) as exc:
@@ -938,10 +710,16 @@ def status_visibility_issues(
     support_namespaces: frozenset[str] = frozenset()
     if entries is not None and paper_names - set(status_paths) - external_namespaces - scope_namespaces:
         try:
-            from public_release_support_dependencies import select_public_support_dependencies
+            from public_release_support_dependencies import (
+                select_public_support_dependencies,
+            )
         except ModuleNotFoundError:  # Module-style import.
-            from scripts.public_release_support_dependencies import select_public_support_dependencies
-        support = select_public_support_dependencies(repo, candidate_ref, paths, entries)
+            from scripts.public_release_support_dependencies import (
+                select_public_support_dependencies,
+            )
+        support = select_public_support_dependencies(
+            repo, candidate_ref, paths, entries
+        )
         issues.extend(support.issues)
         support_namespaces = support.eligible_namespaces
     for paper_name in sorted(paper_names):
@@ -959,23 +737,90 @@ def status_visibility_issues(
         except (RuntimeError, json.JSONDecodeError) as exc:
             issues.append(f"{path}: cannot read candidate status: {exc}")
             continue
-        visibility = payload.get("repository_visibility") if isinstance(payload, dict) else None
+        visibility = (
+            payload.get("repository_visibility") if isinstance(payload, dict) else None
+        )
         if visibility != "public":
             issues.append(
                 f"{path}: public candidate requires repository_visibility=`public`, "
                 f"got {visibility!r}"
             )
             continue
-        for artifact in (
-            "audit/obligation_evidence/current_accepted_graph.json",
-            "FINAL_CLOSURE_RECEIPT.md",
+        artifacts = (
+            f"papers/{paper_name}/audit/obligation_evidence/current_accepted_graph.json",
+            f"papers/{paper_name}/FINAL_CLOSURE_RECEIPT.md",
+        )
+        missing = [expected for expected in artifacts if expected not in paths]
+        if (
+            len(missing) == len(artifacts)
+            and public_base_ref is not None
+            and isinstance(payload.get("status"), str)
+            and payload["status"].strip().lower() == "partially formalized"
+            and payload.get("reader_status_decision") is not None
         ):
-            expected = f"papers/{paper_name}/{artifact}"
-            if expected not in paths:
-                issues.append(
-                    f"papers/{paper_name}: public paper is missing terminal "
-                    f"credential artifact `{expected}`"
-                )
+            try:
+                old_artifacts = [
+                    _tree_entry(repo, public_base_ref, name) for name in artifacts
+                ]
+                if not any(old_artifacts):
+                    try:
+                        from final_validation_report_status import (
+                            reader_status_finding_errors,
+                            report_status_alignment_errors,
+                        )
+                    except ModuleNotFoundError:  # Module-style import.
+                        from scripts.final_validation_report_status import (
+                            reader_status_finding_errors,
+                            report_status_alignment_errors,
+                        )
+                    if (
+                        type(payload.get("schema")) is not int
+                        or payload.get("schema") != 1
+                        or payload.get("id") != paper_name
+                    ):
+                        raise ValueError(
+                            "reader gap requires the paper's schema-1 status record"
+                        )
+                    report_path = f"papers/{paper_name}/FINAL_VALIDATION_REPORT.md"
+                    if report_path not in paths:
+                        raise ValueError(f"reader gap report is missing: {report_path}")
+                    report = _git_bytes(
+                        repo, ["show", f"{candidate_ref}:{report_path}"]
+                    ).decode("utf-8")
+                    with tempfile.TemporaryDirectory(
+                        prefix="public-reader-gap-"
+                    ) as temp:
+                        folder = Path(temp) / paper_name
+                        for relative in (
+                            "audit/result_classification_intake.json",
+                            "audit/paper_statement_map.json",
+                        ):
+                            selected = f"papers/{paper_name}/{relative}"
+                            if selected not in paths:
+                                raise ValueError(
+                                    f"reader decision input is missing: {selected}"
+                                )
+                            target = folder / relative
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            target.write_bytes(
+                                _git_bytes(
+                                    repo, ["show", f"{candidate_ref}:{selected}"]
+                                )
+                            )
+                        errors = (
+                            *reader_status_finding_errors(folder, payload),
+                            *report_status_alignment_errors(payload, report),
+                        )
+                    if not errors:
+                        continue
+                    issues.extend(f"{path}: {error}" for error in errors)
+            except (OSError, RuntimeError, UnicodeDecodeError, ValueError) as exc:
+                issues.append(f"{path}: cannot validate reader gap inputs: {exc}")
+        for expected in missing:
+            issues.append(
+                f"papers/{paper_name}: public paper is missing terminal "
+                f"credential artifact `{expected}`"
+            )
     return issues
 
 
@@ -1432,6 +1277,96 @@ def _display_selected_item_issues(
     return errors
 
 
+def _read_private_content(
+    private_repo: Path, relative: str,
+    snapshots: dict[Path, tuple[bytes, int] | None] | None = None,
+) -> bytes:
+    """Read one regular file beneath the selected root without following symlinks."""
+    if (
+        _safe_relative_path(relative) != relative
+        or "\x00" in relative
+        or ".git" in PurePosixPath(relative).parts
+    ):
+        raise ValueError("unsafe private content path")
+    root = private_repo.resolve(strict=True)
+    parts = PurePosixPath(relative).parts
+    directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for part in parts[:-1]:
+            next_directory = os.open(
+                part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=directory
+            )
+            os.close(directory)
+            directory = next_directory
+        descriptor = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+        try:
+            metadata = os.fstat(descriptor)
+            if not stat.S_ISREG(metadata.st_mode):
+                raise ValueError("selected private content must be a regular file")
+            with os.fdopen(descriptor, "rb") as handle:
+                descriptor = -1
+                raw = handle.read()
+        finally:
+            if descriptor >= 0:
+                os.close(descriptor)
+    except OSError as exc:
+        raise ValueError(f"cannot read selected private content: {exc}") from exc
+    finally:
+        os.close(directory)
+    if snapshots is not None:
+        path = root / relative
+        selected = (raw, stat.S_IMODE(metadata.st_mode))
+        if path in snapshots and snapshots[path] != selected:
+            raise ValueError("selected private content or mode changed during validation")
+        snapshots[path] = selected
+    return raw
+
+
+def _read_optional_private_content(
+    private_repo: Path, relative: str,
+    snapshots: dict[Path, tuple[bytes, int] | None] | None,
+) -> bytes | None:
+    """Pin either exact private bytes or actual absence, without following symlinks."""
+    try:
+        return _read_private_content(private_repo, relative, snapshots)
+    except ValueError as exc:
+        if not isinstance(exc.__cause__, FileNotFoundError):
+            raise
+        if snapshots is not None:
+            path = private_repo.resolve() / relative
+            if path in snapshots and snapshots[path] is not None:
+                raise ValueError("selected private content changed during validation")
+            snapshots[path] = None
+        return None
+
+
+def _private_projection_input(
+    private_repo: Path, entry: AllowlistEntry, path: str,
+    snapshots: dict[Path, tuple[bytes, int] | None] | None = None,
+) -> bytes:
+    """Load the exact reviewed source bytes, optionally from a retained gzip."""
+    if entry.private_source_path is None:
+        raise ValueError("private source path is required")
+    selected_snapshots = snapshots if snapshots is not None else {}
+    raw = _read_private_content(private_repo, entry.private_source_path, selected_snapshots)
+    if entry.private_source_path.endswith(".gz"):
+        try:
+            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                raw = stream.read(64 * 1024 * 1024 + 1)
+        except (OSError, EOFError, zlib.error) as exc:
+            raise ValueError("private source gzip is invalid") from exc
+        if len(raw) > 64 * 1024 * 1024:
+            raise ValueError("private source input is too large")
+    else:
+        _, mode = selected_snapshots[private_repo.resolve() / entry.private_source_path]
+        actual_mode = "100755" if mode & 0o111 else "100644"
+        if actual_mode != entry.private_source_mode:
+            raise ValueError("private source mode differs from reviewed mode")
+    if _sha256_bytes(raw) != entry.private_source_blob_sha256:
+        raise ValueError("private source content differs from the allowlisted digest")
+    return raw
+
+
 def _private_source_map_binding_issues(
     *,
     manifest_private_sha256: str,
@@ -1448,31 +1383,10 @@ def _private_source_map_binding_issues(
     """
 
     entry = matching_allowlist_entry(map_path, entries)
-    if entry is None or entry.source_commit is None:
+    if entry is None or entry.provenance not in {"private_projection", "private_blob"}:
         return []
-    if entry.provenance == "private_projection":
-        if entry.private_source_blob_sha256 != manifest_private_sha256:
-            return [
-                f"{map_path}: display manifest private_source_map_sha256 does not match "
-                "the allowlisted private source-map blob"
-            ]
-        return []
-    if entry.provenance != "private_blob" or private_repo is None:
-        return []
-    try:
-        private_blob = _git_bytes(
-            private_repo, ["show", f"{entry.source_commit}:{map_path}"]
-        )
-    except RuntimeError as exc:
-        return [
-            f"{map_path}: cannot bind display manifest private_source_map_sha256 "
-            f"to allowlisted private map: {exc}"
-        ]
-    if _sha256_bytes(private_blob) != manifest_private_sha256:
-        return [
-            f"{map_path}: display manifest private_source_map_sha256 does not match "
-            "the allowlisted private source map"
-        ]
+    if entry.private_source_blob_sha256 != manifest_private_sha256:
+        return [f"{map_path}: display manifest private_source_map_sha256 does not match the reviewed private source map"]
     return []
 
 
@@ -1791,30 +1705,6 @@ _SOURCE_LOCATOR_ROUTE_KEYS = frozenset(
 )
 
 
-def _decoded_url_for_policy(url: str) -> str:
-    """Decode bounded URL escapes before checking an internal route."""
-
-    decoded = url
-    for _ in range(3):
-        next_decoded = html_unescape(unquote(decoded))
-        if next_decoded == decoded:
-            break
-        decoded = next_decoded
-    return decoded
-
-
-def _decoded_text_for_policy(value: str) -> str:
-    """Decode inert HTML/URL encodings before boundary-pattern checks."""
-
-    decoded = value
-    for _ in range(3):
-        next_decoded = html_unescape(unquote(decoded))
-        if next_decoded == decoded:
-            break
-        decoded = next_decoded
-    return decoded
-
-
 def _source_locator_route_has_local_transcript(
     value: str, route: tuple[str, ...]
 ) -> bool:
@@ -1854,7 +1744,7 @@ def _private_public_url_issue(value: str) -> str | None:
     """Return a boundary error for a URL that names a non-public surface."""
 
     for match in _PUBLIC_HTTP_URL_RE.finditer(value):
-        if _PRIVATE_PUBLIC_URL_RE.search(_decoded_url_for_policy(match.group(0))):
+        if _PRIVATE_PUBLIC_URL_RE.search(_decode_for_policy(match.group(0))):
             return "private repository or artifact URL"
     return None
 
@@ -1951,7 +1841,7 @@ def _public_artifact_string_issues(
         if issue is not None:
             issues.append((".".join(route) or "$", issue))
         return issues
-    policy_value = _decoded_text_for_policy(value)
+    policy_value = _decode_for_policy(value)
     permits_internal_transcript_filename = _is_audit_sidecar_path(relative_path)
     if (
         not permits_internal_transcript_filename
@@ -1975,8 +1865,16 @@ def _accepted_source_role_material(
     candidate_ref: str,
     paper: str,
 ) -> tuple[str, dict[str, str], bytes, bytes, str]:
-    """Load exact selected graph bytes and their validated source-role index."""
+    """Load a selected public Git graph and its validated source-role index."""
+    return _accepted_source_role_material_from_reader(
+        paper, lambda path: _git_bytes(repo, ["show", f"{candidate_ref}:{path}"])
+    )
 
+
+def _accepted_source_role_material_from_reader(
+    paper: str, read_bytes,
+) -> tuple[str, dict[str, str], bytes, bytes, str]:
+    """Validate selected graph bytes independently of their storage mechanism."""
     try:
         from scripts.obligation_evidence_graph import build_obligation_graph
         from scripts.obligation_evidence_store import (
@@ -1992,7 +1890,7 @@ def _accepted_source_role_material(
 
     base = f"papers/{paper}/audit/obligation_evidence"
     pointer_path = f"{base}/current_accepted_graph.json"
-    pointer_bytes = _git_bytes(repo, ["show", f"{candidate_ref}:{pointer_path}"])
+    pointer_bytes = read_bytes(pointer_path)
     try:
         pointer = json.loads(pointer_bytes)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -2009,7 +1907,7 @@ def _accepted_source_role_material(
     pack_path = (
         f"{base}/accepted_graphs/sha256/{graph_sha256[:2]}/{graph_sha256}.json"
     )
-    pack_bytes = _git_bytes(repo, ["show", f"{candidate_ref}:{pack_path}"])
+    pack_bytes = read_bytes(pack_path)
     try:
         packed = json.loads(pack_bytes)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -2055,6 +1953,64 @@ def _accepted_source_role_material(
     return graph_sha256, roles, pointer_bytes, pack_bytes, pack_path
 
 
+def _unchanged_public_argument_predecessor(
+    candidate_repo: Path,
+    candidate_ref: str,
+    public_base_ref: str | None,
+    paper: str,
+    public_material: tuple[str, dict[str, str], bytes, bytes, str],
+    private_material: tuple[str, dict[str, str], bytes, bytes, str],
+) -> bool:
+    """Keep an unchanged public graph when the private graph only adds arguments.
+
+    Both graphs are loaded by the normal graph owner. The public proof inputs
+    must remain unchanged, and the private successor must retain the exact
+    semantic graph, index, source roles and other closure assurances.
+    """
+    if public_base_ref is None:
+        return False
+    graph, roles, pointer, pack, pack_path = public_material
+    pointer_path = f"papers/{paper}/audit/obligation_evidence/current_accepted_graph.json"
+    changed_paths = _git(
+        candidate_repo, ["diff", "--no-renames", "--name-only", public_base_ref, candidate_ref]
+    ).splitlines()
+    build_controls = {"lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json"}
+    if any(path.endswith(".lean") or path.startswith("scripts/")
+           or PurePosixPath(path).name in build_controls
+           for path in changed_paths):
+        return False
+    if (
+        _git_bytes(candidate_repo, ["show", f"{public_base_ref}:{pointer_path}"]) != pointer
+        or _git_bytes(candidate_repo, ["show", f"{public_base_ref}:{pack_path}"]) != pack
+    ):
+        return False
+    _, private_roles, _, private_pack, _ = private_material
+    old, new = json.loads(pack), json.loads(private_pack)
+    if roles != private_roles or old["paper_index"] != new["paper_index"]:
+        return False
+    old_root = old["accepted_graph"]["root_leaf_sha256s"][0]
+    new_root = new["accepted_graph"]["root_leaf_sha256s"][0]
+    old_leaf, new_leaf = old["leaves"][old_root], new["leaves"][new_root]
+    old_semantic = {k: v for k, v in old["leaves"].items() if k != old_root}
+    new_semantic = {k: v for k, v in new["leaves"].items() if k != new_root}
+    old_closure, new_closure = old_leaf["semantic_payload"], dict(new_leaf["semantic_payload"])
+    if new_closure.pop("predecessor_accepted_graph_sha256", None) != graph:
+        return False
+    if not new_closure.pop("argument_attachments", None) or not new_closure.pop(
+        "argument_transition_authority", None
+    ):
+        return False
+    # These identities belong to the new argument transition, not the
+    # unchanged source/proof judgments represented by the predecessor.
+    for key in ("terminal_verification_sha256", "terminal_authority_sha256"):
+        new_closure[key] = old_closure.get(key)
+    return (
+        old_semantic == new_semantic
+        and old_leaf["depends_on"] == new_leaf["depends_on"]
+        and old_closure == new_closure
+    )
+
+
 def public_source_role_projection_issues(
     candidate_repo: Path,
     candidate_ref: str,
@@ -2063,6 +2019,7 @@ def public_source_role_projection_issues(
     private_repo: Path,
     public_base_ref: str | None = PUBLIC_BASE_REF,
     used_entries: set[AllowlistEntry] | None = None,
+    content_snapshots: dict[Path, tuple[bytes, int] | None] | None = None,
 ) -> list[str]:
     """Validate guard-issued role bridges or exact trusted-base carryforward."""
 
@@ -2148,14 +2105,14 @@ def public_source_role_projection_issues(
             if (
                 entry is None
                 or entry.provenance != "private_projection"
-                or entry.source_commit is None
+                or entry.private_source_path is None
             ):
                 raise PublicSourceRoleProjectionError(
                     "new or changed role projection requires the source map's exact "
                     "private_projection allowlist provenance"
                 )
-            private_map_bytes = _git_bytes(
-                private_repo, ["show", f"{entry.source_commit}:{map_path}"]
+            private_map_bytes = _private_projection_input(
+                private_repo, entry, map_path, content_snapshots
             )
             if (
                 _sha256_bytes(private_map_bytes) != entry.private_source_blob_sha256
@@ -2164,24 +2121,23 @@ def public_source_role_projection_issues(
                 raise PublicSourceRoleProjectionError(
                     "source map bytes do not match private_projection allowlist digests"
                 )
-            private_pointer_bytes = _git_bytes(
-                private_repo,
-                [
-                    "show",
-                    f"{entry.source_commit}:papers/{paper}/audit/obligation_evidence/"
-                    "current_accepted_graph.json",
-                ],
-            )
-            private_pack_bytes = _git_bytes(
-                private_repo, ["show", f"{entry.source_commit}:{pack_path}"]
-            )
-            if (
-                private_pointer_bytes != pointer_bytes
-                or private_pack_bytes != pack_bytes
-            ):
-                raise PublicSourceRoleProjectionError(
-                    "selected accepted graph differs from the pinned private source commit"
-                )
+            pointer_path = f"papers/{paper}/audit/obligation_evidence/current_accepted_graph.json"
+            read_private = lambda path: _read_private_content(private_repo, path, content_snapshots)
+            private_pointer_bytes = read_private(pointer_path)
+            if private_pointer_bytes == pointer_bytes:
+                private_pack_bytes = read_private(pack_path)
+                if private_pack_bytes != pack_bytes:
+                    raise PublicSourceRoleProjectionError("selected graph pack differs from private content")
+            else:
+                private_material = _accepted_source_role_material_from_reader(paper, read_private)
+                if not _unchanged_public_argument_predecessor(
+                    candidate_repo, candidate_ref, public_base_ref, paper,
+                    (graph_sha256, accepted_roles, pointer_bytes, pack_bytes, pack_path),
+                    private_material,
+                ):
+                    raise PublicSourceRoleProjectionError(
+                        "selected accepted graph differs from the selected private graph content"
+                    )
             validate_public_source_role_projection_envelope(
                 envelope_bytes,
                 paper=paper,
@@ -2202,11 +2158,12 @@ def public_source_role_projection_issues(
                     [CandidateChange(status="M", path=map_path)],
                     [entry],
                     public_base_ref=public_base_ref or candidate_ref,
+                    content_snapshots=content_snapshots,
                 )
                 if provenance_issues:
                     raise PublicSourceRoleProjectionError("; ".join(provenance_issues))
                 used_entries.add(entry)
-        except (RuntimeError, ValueError, PublicSourceRoleProjectionError) as exc:
+        except (OSError, EOFError, RuntimeError, ValueError, PublicSourceRoleProjectionError) as exc:
             issues.append(f"{envelope_path}: {exc}")
     return issues
 
@@ -2314,6 +2271,7 @@ def public_artifact_content_issues(
             path.startswith("papers/")
             or path.startswith("docs/")
             or path.startswith("site/")
+            or path.startswith("templates/")
             or is_human_skill_document
             or is_root_reader_document
             or is_release_configuration
@@ -2332,6 +2290,9 @@ def public_artifact_content_issues(
             except json.JSONDecodeError:
                 issues.append(f"{path}: public JSON artifact is not valid JSON")
                 continue
+            if len(pure.parts) == 4 and pure.parts[0] == "papers" and pure.parts[2:] == ("audit", "result_classification.json"):
+                from scripts.result_classification import public_record_errors
+                issues.extend(f"{path}: {error}" for error in public_record_errors(payload))
             for route, label in _public_artifact_string_issues(
                 _mask_json_source_tex_references(payload, approved_source_tex),
                 relative_path=path,
@@ -2344,19 +2305,9 @@ def public_artifact_content_issues(
             # provenance or reader-facing content; actual artifacts remain
             # forbidden by the independent path policy above.
             continue
-        scan_text = _decoded_text_for_policy(
+        scan_text = _decode_for_policy(
             _mask_approved_source_tex_references(text, approved_source_tex)
         )
-        if path == "site/index.html":
-            scan_text = scan_text.replace(
-                PUBLIC_SITE_PRIVATE_WORKFLOW_GUIDANCE,
-                PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-            )
-        if path == "README.md":
-            scan_text = scan_text.replace(
-                PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE,
-                PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-            )
         url_issue = _private_public_url_issue(scan_text)
         if url_issue is not None:
             issues.append(f"{path}: {url_issue}")
@@ -2444,7 +2395,7 @@ def human_review_packet_pdf_content_issues(
                     f"{pdf_path}: pdftotext produced no readable text output: {exc}"
                 )
                 continue
-        policy_text = _decoded_text_for_policy(text)
+        policy_text = _decode_for_policy(text)
         url_issue = _private_public_url_issue(policy_text)
         if url_issue is not None:
             issues.append(f"{pdf_path}: {url_issue} in committed public PDF text")
@@ -2612,7 +2563,13 @@ def _candidate_corrected_target_artifacts(
             "schema": PUBLIC_CORRECTED_TARGET_PROJECTION_SCHEMA,
             "approval_material_included": False,
         }
-        if marker != expected_marker:
+        if (
+            not isinstance(marker, dict)
+            or set(marker) != set(expected_marker)
+            or type(marker.get("schema")) is not int
+            or marker.get("schema") != PUBLIC_CORRECTED_TARGET_PROJECTION_SCHEMA
+            or marker.get("approval_material_included") is not False
+        ):
             issues.append(
                 f"{map_path}: corrected targets require the exact public projection marker"
             )
@@ -2622,7 +2579,7 @@ def _candidate_corrected_target_artifacts(
             if "approval" in target:
                 issues.append(f"{label} exposes private approval material")
                 continue
-            if target.get("schema") != 1:
+            if type(target.get("schema")) is not int or target.get("schema") != 1:
                 issues.append(f"{label} must use schema 1")
                 continue
             if target.get("archival_equivalence_claimed") is not False:
@@ -3135,6 +3092,67 @@ def _candidate_uses_corrected_target_projection_marker(path: str, blob: bytes) -
     )
 
 
+def _unchanged_public_corrected_targets(base_blob: bytes, candidate_blob: bytes) -> bool:
+    """Recognize unchanged public target objects, not mathematical approval.
+
+    The ordinary public-base pin and independent redaction/display checks still
+    apply. Reject ambiguous JSON rather than inferring an unchanged projection.
+    """
+
+    def unique_object(pairs):
+        value = {}
+        for key, item in pairs:
+            if key in value:
+                raise ValueError("duplicate JSON object key")
+            value[key] = item
+        return value
+
+    def reject_constant(_value):
+        raise ValueError("nonfinite JSON number")
+
+    class JsonFloat(str):
+        """Preserve the exact numeric token instead of rounding it to float."""
+
+    def exactly_equal(left, right):
+        if type(left) is not type(right):
+            return False
+        if isinstance(left, dict):
+            return left.keys() == right.keys() and all(
+                exactly_equal(left[key], right[key]) for key in left
+            )
+        if isinstance(left, list):
+            return len(left) == len(right) and all(
+                exactly_equal(a, b) for a, b in zip(left, right)
+            )
+        return left == right
+
+    def targets(raw):
+        payload = json.loads(raw, object_pairs_hook=unique_object,
+                             parse_constant=reject_constant, parse_float=JsonFloat)
+        if not isinstance(payload, dict):
+            raise ValueError("source map is not an object")
+        marker = payload.get(PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD)
+        if (not isinstance(marker, dict)
+                or set(marker) != {"schema", "approval_material_included"}
+                or type(marker["schema"]) is not int
+                or marker["schema"] != PUBLIC_CORRECTED_TARGET_PROJECTION_SCHEMA
+                or marker["approval_material_included"] is not False):
+            raise ValueError("corrected-target projection marker is malformed")
+        items = payload.get("items")
+        if not isinstance(items, dict) or any(not isinstance(item, dict) for item in items.values()):
+            raise ValueError("source-map items are malformed")
+        selected = {key: item["corrected_target"] for key, item in items.items()
+                    if "corrected_target" in item}
+        if not selected or any(not isinstance(value, dict) for value in selected.values()):
+            raise ValueError("corrected-target objects are missing or malformed")
+        return selected
+
+    try:
+        return exactly_equal(targets(base_blob), targets(candidate_blob))
+    except (UnicodeDecodeError, ValueError, TypeError, RecursionError):
+        return False
+
+
 def source_provenance_issues(
     candidate_repo: Path,
     private_repo: Path,
@@ -3143,6 +3161,7 @@ def source_provenance_issues(
     entries: list[AllowlistEntry],
     *,
     public_base_ref: str = PUBLIC_BASE_REF,
+    content_snapshots: dict[Path, tuple[bytes, int] | None] | None = None,
 ) -> list[str]:
     """Bind each non-generated change to its exact reviewed source bytes."""
 
@@ -3162,9 +3181,19 @@ def source_provenance_issues(
                 )
             except RuntimeError:
                 candidate_blob_for_marker = b""
+            public_base_reuse = False
+            if (entry is not None and entry.provenance == "public_base_edit"
+                    and change.status == "M"):
+                try:
+                    base_blob = _git_bytes(candidate_repo, ["show", f"{public_base_ref}:{change.path}"])
+                    public_base_reuse = _unchanged_public_corrected_targets(
+                        base_blob, candidate_blob_for_marker
+                    )
+                except RuntimeError:
+                    pass  # The public-base provenance check reports unavailable base bytes.
             if _candidate_uses_corrected_target_projection_marker(
                 change.path, candidate_blob_for_marker
-            ) and (entry is None or entry.provenance != "private_projection"):
+            ) and (entry is None or entry.provenance != "private_projection") and not public_base_reuse:
                 issues.append(
                     f"{change.path}: changed corrected-target projection requires "
                     "private_projection provenance"
@@ -3217,40 +3246,21 @@ def source_provenance_issues(
                     f"{change.path}: candidate blob does not match allowlisted "
                     "candidate_blob_sha256"
                 )
-            for source_commit in sorted(
-                {
-                    item.source_commit
-                    for item in entries
-                    if item.provenance in {"private_blob", "private_projection"}
-                    and item.source_commit is not None
-                }
-            ):
-                try:
-                    source_entry = _tree_entry(
-                        private_repo, source_commit, change.path
-                    )
-                    if source_entry is None:
-                        continue
-                    source_blob = _git_bytes(
-                        private_repo, ["show", f"{source_commit}:{change.path}"]
-                    )
-                except RuntimeError as exc:
-                    issues.append(
-                        f"{change.path}: cannot check public-only addition against "
-                        f"reviewed private source commit {source_commit}: {exc}"
-                    )
-                    continue
-                if (
-                    candidate_entry is not None
-                    and candidate_entry.mode == source_entry.mode
-                    and candidate_entry.object_type == source_entry.object_type
-                    and candidate_blob == source_blob
-                ):
-                    issues.append(
-                        f"{change.path}: byte-identical candidate content already "
-                        f"exists at reviewed private source commit {source_commit}; "
-                        "use private_blob provenance"
-                    )
+            selected_snapshots = content_snapshots if content_snapshots is not None else {}
+            try:
+                source_blob = _read_optional_private_content(private_repo, change.path, selected_snapshots)
+            except ValueError as exc:
+                issues.append(f"{change.path}: cannot inspect selected private path: {exc}")
+                continue
+            actual_private = "absent" if source_blob is None else _sha256_bytes(source_blob)
+            if actual_private != entry.private_source_blob_sha256:
+                issues.append(f"{change.path}: selected private path differs from reviewed presence or SHA256")
+            if source_blob is not None and candidate_blob == source_blob:
+                selected = selected_snapshots[private_repo.resolve() / change.path]
+                assert selected is not None
+                private_mode = "100755" if selected[1] & 0o111 else "100644"
+                if candidate_entry is not None and candidate_entry.mode == private_mode:
+                    issues.append(f"{change.path}: candidate is identical to selected private content; use private_blob provenance")
             continue
         if entry.provenance == "public_base_edit":
             if change.status != "M":
@@ -3304,52 +3314,30 @@ def source_provenance_issues(
         if entry.provenance == "private_projection":
             try:
                 candidate_entry = _tree_entry(candidate_repo, candidate_ref, change.path)
-                source_entry = _tree_entry(private_repo, entry.source_commit or "", change.path)
-                candidate_blob = _git_bytes(
-                    candidate_repo, ["show", f"{candidate_ref}:{change.path}"]
-                )
-                source_blob = _git_bytes(
-                    private_repo, ["show", f"{entry.source_commit}:{change.path}"]
-                )
-            except RuntimeError as exc:
-                issues.append(
-                    f"{change.path}: cannot verify private projection provenance: {exc}"
-                )
+                candidate_blob = _git_bytes(candidate_repo, ["show", f"{candidate_ref}:{change.path}"])
+                source_blob = _private_projection_input(private_repo, entry, change.path, content_snapshots)
+            except (OSError, EOFError, ValueError, RuntimeError) as exc:
+                issues.append(f"{change.path}: cannot verify private projection provenance: {exc}")
                 continue
-            if candidate_entry is None or source_entry is None:
-                issues.append(
-                    f"{change.path}: candidate or private source tree entry is missing"
-                )
-                continue
-            if (
-                candidate_entry.mode != source_entry.mode
-                or candidate_entry.object_type != source_entry.object_type
-            ):
-                issues.append(
-                    f"{change.path}: candidate Git mode/type differs from private source "
-                    f"commit {entry.source_commit}"
-                )
-            actual_source_sha256 = _sha256_bytes(source_blob)
-            actual_candidate_sha256 = _sha256_bytes(candidate_blob)
-            if actual_source_sha256 != entry.private_source_blob_sha256:
-                issues.append(
-                    f"{change.path}: private source blob does not match allowlisted "
-                    "private_source_blob_sha256"
-                )
-            if actual_candidate_sha256 != entry.candidate_blob_sha256:
-                issues.append(
-                    f"{change.path}: candidate blob does not match allowlisted "
-                    "candidate_blob_sha256"
-                )
+            if candidate_entry is None or candidate_entry.object_type != "blob" or candidate_entry.mode != entry.private_source_mode:
+                issues.append(f"{change.path}: candidate mode/type differs from reviewed private source mode")
+            if _sha256_bytes(candidate_blob) != entry.candidate_blob_sha256:
+                issues.append(f"{change.path}: candidate blob does not match allowlisted candidate_blob_sha256")
             try:
-                projected_blob = project_bytes(
-                    change.path,
-                    source_blob,
-                    include_source_display_marker=_candidate_uses_public_source_display_marker(
-                        change.path, candidate_blob
-                    ),
-                )
-            except ProjectionError as exc:
+                path = PurePosixPath(change.path)
+                if (len(path.parts) == 4 and path.parts[0] == "papers"
+                        and path.parts[2:] == ("audit", "result_classification.json")):
+                    from scripts.result_classification import checked_public_projection_bytes
+                    projected_blob = checked_public_projection_bytes(change.path, source_blob)
+                else:
+                    projected_blob = project_bytes(
+                        change.path,
+                        source_blob,
+                        include_source_display_marker=_candidate_uses_public_source_display_marker(
+                            change.path, candidate_blob
+                        ),
+                    )
+            except (OSError, ValueError, RuntimeError) as exc:
                 issues.append(
                     f"{change.path}: trusted public projection failed: {exc}"
                 )
@@ -3365,37 +3353,17 @@ def source_provenance_issues(
                     "projection of its private source"
                 )
             continue
-        assert entry.source_commit is not None
         try:
             candidate_entry = _tree_entry(candidate_repo, candidate_ref, change.path)
-            source_entry = _tree_entry(private_repo, entry.source_commit, change.path)
-            candidate_blob = _git_bytes(
-                candidate_repo, ["show", f"{candidate_ref}:{change.path}"]
-            )
-            source_blob = _git_bytes(
-                private_repo, ["show", f"{entry.source_commit}:{change.path}"]
-            )
-        except RuntimeError as exc:
+            candidate_blob = _git_bytes(candidate_repo, ["show", f"{candidate_ref}:{change.path}"])
+            source_blob = _private_projection_input(private_repo, entry, change.path, content_snapshots)
+        except (OSError, EOFError, ValueError, RuntimeError) as exc:
             issues.append(f"{change.path}: cannot verify private blob provenance: {exc}")
             continue
-        if candidate_entry is None or source_entry is None:
-            issues.append(
-                f"{change.path}: candidate or private source tree entry is missing"
-            )
-            continue
-        if (
-            candidate_entry.mode != source_entry.mode
-            or candidate_entry.object_type != source_entry.object_type
-        ):
-            issues.append(
-                f"{change.path}: candidate Git mode/type differs from private source commit "
-                f"{entry.source_commit}"
-            )
-        if candidate_blob != source_blob:
-            issues.append(
-                f"{change.path}: candidate blob differs from private source commit "
-                f"{entry.source_commit}"
-            )
+        if candidate_entry is None or candidate_entry.object_type != "blob" or candidate_entry.mode != entry.private_source_mode:
+            issues.append(f"{change.path}: candidate mode/type differs from reviewed private source mode")
+        if candidate_blob != source_blob or _sha256_bytes(candidate_blob) != entry.candidate_blob_sha256:
+            issues.append(f"{change.path}: candidate blob differs from reviewed private content")
     return issues
 
 
@@ -3430,55 +3398,8 @@ def candidate_tree_entry_issues(
     return issues
 
 
-def private_source_commit_issues(
-    private_repo: Path,
-    entries: list[AllowlistEntry],
-    *,
-    private_base_ref: str = PRIVATE_BASE_REF,
-) -> list[str]:
-    issues: list[str] = []
-    checked: set[str] = set()
-    for entry in entries:
-        if entry.provenance not in {"private_blob", "private_projection"} or entry.source_commit is None:
-            continue
-        if entry.source_commit in checked:
-            continue
-        checked.add(entry.source_commit)
-        exists = subprocess.run(
-            ["git", "cat-file", "-e", f"{entry.source_commit}^{{commit}}"],
-            cwd=private_repo,
-            env=_git_environment(),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        )
-        if exists.returncode != 0:
-            issues.append(f"private source commit does not exist: {entry.source_commit}")
-            continue
-        reachable = subprocess.run(
-            [
-                "git",
-                "merge-base",
-                "--is-ancestor",
-                entry.source_commit,
-                private_base_ref,
-            ],
-            cwd=private_repo,
-            env=_git_environment(),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        )
-        if reachable.returncode != 0:
-            issues.append(
-                f"private source commit is not reachable from canonical "
-                f"{private_base_ref}: {entry.source_commit}"
-            )
-    return issues
-
-
 def generated_status_freshness_issues(
-    candidate_repo: Path, candidate_ref: str = "HEAD"
+    candidate_repo: Path, candidate_ref: str = "HEAD", *, public_base_ref: str | None = None
 ) -> list[str]:
     """Run the trusted status generator against only the committed candidate tree."""
 
@@ -3513,8 +3434,11 @@ def generated_status_freshness_issues(
             environment["APPLIEDMODELINGLIB_REPO_ROOT"] = str(tree_checkout.resolve())
             trusted_status_sync = TRUSTED_STATUS_SYNC.resolve()
             isolated_bootstrap = (
-                "import runpy, sys; "
+                "import runpy, sys, types; "
                 f"sys.path.insert(0, {str(trusted_status_sync.parent)!r}); "
+                "package = types.ModuleType('scripts'); "
+                f"package.__path__ = [{str(trusted_status_sync.parent)!r}]; "
+                "sys.modules['scripts'] = package; "
                 f"runpy.run_path({str(trusted_status_sync)!r}, run_name='__main__')"
             )
             result = subprocess.run(
@@ -3534,6 +3458,74 @@ def generated_status_freshness_issues(
                 text=True,
                 check=False,
             )
+            # A newer trusted generator may change the presentation of papers
+            # that this release does not touch. Preserve an unchanged public
+            # base output only when regeneration produces the same output for
+            # the base and the candidate. A candidate-induced stale output is
+            # still an error, even if the base was already stale.
+            lines = result.stdout.splitlines()
+            stale = re.findall(r"(?m)^- (.+)$", result.stdout)
+            status_only = (result.returncode == 1 and len(lines) == len(stale) + 1
+                           and lines[0].startswith("generated status files are out of sync")
+                           and all(line.startswith("- ") for line in lines[1:]))
+            if public_base_ref and stale and status_only:
+                base_checkout = Path(temp_dir) / "base"
+                base = subprocess.run(
+                    ["git", "worktree", "add", "--detach", str(base_checkout), public_base_ref],
+                    cwd=candidate_repo, env=_git_environment(), stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT, text=True, check=False,
+                )
+                if base.returncode == 0:
+                    try:
+                        def generate(tree: Path) -> subprocess.CompletedProcess[str]:
+                            env = _git_environment()
+                            env["APPLIEDMODELINGLIB_REPO_ROOT"] = str(tree.resolve())
+                            return subprocess.run(
+                                [sys.executable, "-I", "-c", isolated_bootstrap, "--repo", str(tree)],
+                                cwd=tree, env=env, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True, check=False,
+                            )
+
+                        generated_candidate = generate(tree_checkout)
+                        generated_base = generate(base_checkout)
+                        if generated_candidate.returncode == generated_base.returncode == 0:
+                            inherited = []
+                            remaining = []
+                            for raw_path in stale:
+                                path = _safe_relative_path(raw_path)
+                                if path is None:
+                                    remaining.append(raw_path)
+                                    continue
+                                try:
+                                    candidate_path = (tree_checkout / path).resolve()
+                                    base_path = (base_checkout / path).resolve()
+                                    if (not candidate_path.is_relative_to(tree_checkout.resolve())
+                                            or not base_path.is_relative_to(base_checkout.resolve())):
+                                        remaining.append(raw_path)
+                                        continue
+                                    actual_candidate = _git_bytes(candidate_repo, ["show", f"{candidate_ref}:{path}"])
+                                    actual_base = _git_bytes(candidate_repo, ["show", f"{public_base_ref}:{path}"])
+                                    expected_candidate = candidate_path.read_bytes()
+                                    expected_base = base_path.read_bytes()
+                                except (OSError, RuntimeError):
+                                    remaining.append(raw_path)
+                                    continue
+                                if actual_candidate != actual_base or expected_candidate != expected_base:
+                                    remaining.append(raw_path)
+                                    continue
+                                inherited.append(path)
+                            if inherited:
+                                print("NOTE: unchanged public-base status outputs retain existing generator differences: "
+                                      + ", ".join(inherited), file=sys.stderr)
+                                if not remaining:
+                                    return []
+                                result.stdout = "\n".join([lines[0], *(f"- {p}" for p in remaining)])
+                    finally:
+                        subprocess.run(
+                            ["git", "worktree", "remove", "--force", str(base_checkout)],
+                            cwd=candidate_repo, env=_git_environment(),
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+                        )
         finally:
             subprocess.run(
                 ["git", "worktree", "remove", "--force", str(tree_checkout)],
@@ -3741,8 +3733,16 @@ def run_guard(
 
     if not is_git_repository(repo):
         return [f"public release workspace is not a Git repository: {repo}"]
-    if not is_git_repository(private_repo):
-        return [f"canonical private ROOT is not a Git repository: {private_repo}"]
+    if not private_repo.is_dir():
+        return [f"selected private ROOT is not a directory: {private_repo}"]
+    # The reviewer approves the allowlist bytes, including the selected source
+    # root. A copied trusted runtime must not silently substitute another root.
+    reviewed_selection = json.loads(allowlist_bytes)
+    if reviewed_selection.get("private_source_root") != str(private_repo):
+        return ["reviewed allowlist private_source_root does not match the selected private ROOT"]
+    scope = reviewed_selection.get("private_source_scope")
+    if not isinstance(scope, str) or not scope.strip():
+        return ["reviewed allowlist must describe its selected private source scope"]
 
     issues.extend(
         canonical_remote_issues(
@@ -3752,15 +3752,7 @@ def run_guard(
             label="public",
         )
     )
-    issues.extend(
-        canonical_remote_issues(
-            private_repo,
-            remote=PRIVATE_REMOTE,
-            expected=PRIVATE_REMOTE_RE,
-            label="private",
-        )
-    )
-    issues.extend(shared_git_storage_issues(repo, private_repo))
+    issues.extend(standalone_public_git_issues(repo, private_repo))
 
     try:
         trusted_tooling_sha256 = _trusted_tooling_sha256()
@@ -3799,21 +3791,6 @@ def run_guard(
                 f"fixed {PUBLIC_BASE_REF} does not match the reviewer-approved public base commit"
             )
 
-    private_source_commits = tuple(
-        sorted(
-            {
-                entry.source_commit
-                for entry in entries
-                if entry.provenance in {"private_blob", "private_projection"}
-                and entry.source_commit is not None
-            }
-        )
-    )
-    if approval is not None and private_source_commits != approval.private_source_commits:
-        issues.append(
-            "allowlist private source commits do not exactly match the fixed reviewer approval"
-        )
-
     try:
         history, history_issues = candidate_history(
             repo, PUBLIC_BASE_REF, "HEAD"
@@ -3821,13 +3798,19 @@ def run_guard(
     except RuntimeError as exc:
         return [*issues, str(exc)]
     issues.extend(history_issues)
-    issues.extend(
-        private_source_commit_issues(
-            private_repo, entries, private_base_ref=PRIVATE_BASE_REF
-        )
-    )
+    # Invalid publication history cannot pass; avoid expensive projections
+    # and receipt checks until the candidate has a safe release shape.
+    if history_issues:
+        return issues
+    artifact_policy_issues = candidate_public_artifact_policy_issues(repo, candidate_commit)
+    issues.extend(artifact_policy_issues)
+    # A candidate with forbidden or unreferenced artifacts cannot pass. Check
+    # this inexpensive whole-tree policy before the more costly projections.
+    if artifact_policy_issues:
+        return issues
     used_entries: set[AllowlistEntry] = set()
     changed_lean_entrypoints: set[str] = set()
+    content_snapshots: dict[Path, tuple[bytes, int] | None] = {}
     for candidate_history_commit in history:
         issues.extend(
             candidate_tree_entry_issues(
@@ -3872,9 +3855,12 @@ def run_guard(
                 list(candidate_history_commit.changes),
                 entries,
                 public_base_ref=public_base_commit,
+                content_snapshots=content_snapshots,
             )
         )
-    issues.extend(status_visibility_issues(repo, candidate_commit, entries=entries))
+    issues.extend(status_visibility_issues(
+        repo, candidate_commit, entries=entries, public_base_ref=public_base_commit
+    ))
     issues.extend(
         changed_formalized_packet_issues(
             repo,
@@ -3899,6 +3885,7 @@ def run_guard(
             private_repo=private_repo,
             public_base_ref=public_base_commit,
             used_entries=used_entries,
+            content_snapshots=content_snapshots,
         )
     )
     issues.extend(unused_allowlist_issues(entries, used_entries))
@@ -3911,11 +3898,10 @@ def run_guard(
         )
     )
     issues.extend(human_review_packet_pdf_content_issues(repo, candidate_commit))
-    issues.extend(candidate_public_artifact_policy_issues(repo, candidate_commit))
     issues.extend(
         selected_graph_authority_registration_issues(repo, candidate_commit)
     )
-    issues.extend(generated_status_freshness_issues(repo, candidate_commit))
+    issues.extend(generated_status_freshness_issues(repo, candidate_commit, public_base_ref=public_base_commit))
     issues.extend(public_paper_target_issues(repo, candidate_commit))
     for issue in _public_candidate_dependency_closure_issues(
         repo,
@@ -3923,6 +3909,13 @@ def run_guard(
         extra_entrypoints=changed_lean_entrypoints,
     ):
         issues.append("Lean dependency closure: " + issue.format())
+    try:
+        if any(path.is_relative_to(repo) for path in content_snapshots):
+            issues.append("selected private content must remain outside the public candidate")
+        for path in list(content_snapshots):
+            _read_optional_private_content(private_repo, str(path.relative_to(private_repo)), content_snapshots)
+    except (OSError, ValueError):
+        issues.append("selected private content changed during release validation")
     if resolved_commit(repo, "HEAD") != candidate_commit or _git(
         repo, ["status", "--porcelain"]
     ).strip():

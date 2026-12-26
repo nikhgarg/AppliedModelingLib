@@ -16,8 +16,9 @@
 \node[dag_lemma, dag_template_legend] (legTypo) at (4.2,0) {corrected\\source text};
 \node[dag_conditional, dag_template_legend] (legScope) at (8.4,0) {limited-scope\\paper result};
 \node[dag_model, dag_template_legend] (legModel) at (12.6,0) {paper model\\or definition};
+\node[dag_partial, dag_template_legend] (legGap) at (16.8,0) {formalization\\gap};
 }
-\daglegend{(legExact)(legTypo)(legScope)(legModel)}{Reader status}
+\daglegend{(legExact)(legTypo)(legScope)(legModel)(legGap)}{Reader status}
 
 \begin{dagPaperBody}
 
@@ -56,16 +57,16 @@
   tie-aware endpoint
 };
 
-\node[dag_conditional] (single) at (0,-10.9) {
+\node[dag_partial] (single) at (0,-10.9) {
   \textbf{Single-genre results}\\
   Theorem 1; Lemmas 1, 4--8\\
-  Corollaries 2--6
+  Corollaries 2--6; Corollary 3 endpoint gap
 };
 
-\node[dag_conditional] (calculus) at (6.5,-10.9) {
+\node[dag_partial] (calculus) at (6.5,-10.9) {
   \textbf{Two-user score calculus}\\
   Lemmas 9--12\\
-  fibre cost and graph conditions
+  source-scope bridges for Lemmas 10--12 open
 };
 
 \node[dag_result] (closedforms) at (13,-10.9) {
@@ -80,16 +81,16 @@
   expected-profit conclusions
 };
 
-\node[dag_conditional] (phase) at (6.5,-14.3) {
+\node[dag_partial] (phase) at (6.5,-14.3) {
   \textbf{Phase transition}\\
   Theorem 2; Propositions 9--10\\
-  equal-population phase results
+  Proposition 10 general-user bridge open
 };
 
-\node[dag_conditional] (infinite) at (13,-14.3) {
+\node[dag_partial] (infinite) at (13,-14.3) {
   \textbf{Infinite-producer construction}\\
   Theorems 3--4\\
-  corrected strictly acute endpoint
+  Theorem 3 general geometry unproved
 };
 
 \draw[dag_arrow] (market.south) -- (foundations.north);

@@ -1,0 +1,277 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "GKP26LinearRepresentationHypothesis",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "de897dfc9674ba31a548272f0c10da45aea9026e6ca74d6c8d14807d25936e7d",
+    "audit/paper_statement_map.json": "0ebe1d240163e5af7b019c293de6018a9bfba0efdff4e24b63b0ede48635cdd9",
+    "PaperInterface.lean": "20fa410f495eb48b04b374c26e443ddcdc8b0f6cfa7e76ce9fb98e0680d8b57d"
+  },
+  "source_map_item_ids": [
+    "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime",
+    "paper_alon_normalized_rank_bound_external",
+    "paper_alon_scaled_rank_corollary",
+    "paper_compressed_sensing_external_basis_pursuit",
+    "paper_geometry1_correlation_envelope_errors_tend_to_zero",
+    "paper_geometry1_exists_constructed_matrices_with_dimension_envelope",
+    "paper_geometry2_probe_column_correlation_upper_corrected",
+    "paper_geometry2_representation_column_correlation_upper_corrected",
+    "paper_geometry2_self_column_correlation_lower",
+    "paper_linear_compressed_sensing_dimension_value",
+    "paper_linear_recovery_condition_iff",
+    "paper_lower_bound_dimension_isBigO_source_log_source_regime",
+    "paper_mu_incoherent_source_definition",
+    "paper_rademacher_incoherent_dimension_real_bigO_envelope_prose",
+    "paper_random_rademacher_strict_incoherence_probability_high_probability",
+    "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime",
+    "paper_upper_bound_dimension_isBigO_k_sq_log_m"
+  ],
+  "transport_state": "historical_only",
+  "reason": "Earlier source reviews predate the current explicit Alon hypothesis; the current source-role and proof-boundary comparisons remain pending.",
+  "blocker_codes": [
+    "retained_basis_unavailable"
+  ],
+  "resolution_needed": [
+    "Reconcile the retained independent case reviews with the public source roles and current proof boundary."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "GKP26LinearRepresentationHypothesis:reporting-inputs",
+      "kind": "unavailable_evidence",
+      "stage": "intake",
+      "affected_scopes": [
+        {
+          "paper": "GKP26LinearRepresentationHypothesis",
+          "source_item_ids": [
+            "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime",
+            "paper_alon_normalized_rank_bound_external",
+            "paper_alon_scaled_rank_corollary",
+            "paper_compressed_sensing_external_basis_pursuit",
+            "paper_geometry1_correlation_envelope_errors_tend_to_zero",
+            "paper_geometry1_exists_constructed_matrices_with_dimension_envelope",
+            "paper_geometry2_probe_column_correlation_upper_corrected",
+            "paper_geometry2_representation_column_correlation_upper_corrected",
+            "paper_geometry2_self_column_correlation_lower",
+            "paper_linear_compressed_sensing_dimension_value",
+            "paper_linear_recovery_condition_iff",
+            "paper_lower_bound_dimension_isBigO_source_log_source_regime",
+            "paper_mu_incoherent_source_definition",
+            "paper_rademacher_incoherent_dimension_real_bigO_envelope_prose",
+            "paper_random_rademacher_strict_incoherence_probability_high_probability",
+            "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime",
+            "paper_upper_bound_dimension_isBigO_k_sq_log_m"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md",
+            "sha256": "de897dfc9674ba31a548272f0c10da45aea9026e6ca74d6c8d14807d25936e7d"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/audit/paper_statement_map.json",
+            "sha256": "0ebe1d240163e5af7b019c293de6018a9bfba0efdff4e24b63b0ede48635cdd9"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
+            "sha256": "20fa410f495eb48b04b374c26e443ddcdc8b0f6cfa7e76ce9fb98e0680d8b57d"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Earlier source reviews predate the current explicit Alon hypothesis; the current source-role and proof-boundary comparisons remain pending."
+      },
+      "capture_mode": "retrospective_backfill"
+    },
+    {
+      "id": "GKP26LinearRepresentationHypothesis:proposition11-error-domain",
+      "kind": "source_clarification",
+      "stage": "result_relationship",
+      "affected_scopes": [
+        {
+          "paper": "GKP26LinearRepresentationHypothesis",
+          "source_item_ids": [
+            "paper_geometry2_probe_column_correlation_upper_corrected",
+            "paper_geometry2_representation_column_correlation_upper_corrected"
+          ],
+          "clause_ids": [
+            "paper.geometry2.probe.column.correlation.upper.corrected",
+            "paper.geometry2.representation.column.correlation.upper.corrected"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "GKP26LinearRepresentationHypothesis.paper_geometry2_probe_column_correlation_upper_printed_positive_rangeSpec",
+          "target_sha256": null
+        },
+        {
+          "declaration": "GKP26LinearRepresentationHypothesis.paper_geometry2_representation_column_correlation_upper_printed_positive_rangeSpec",
+          "target_sha256": null
+        },
+        {
+          "declaration": "GKP26LinearRepresentationHypothesis.paper_geometry2_unrestricted_tolerance_counterexampleSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/audit/paper_statement_map.json",
+            "sha256": "0ebe1d240163e5af7b019c293de6018a9bfba0efdff4e24b63b0ede48635cdd9"
+          },
+          "selector": "Proposition 11(ii)\u2013(iii) source anchors",
+          "kind": "source"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md",
+            "sha256": "453a1bf467bf49ffdffdf31d78420a9734cf2c7d02531e80c96372a4349c6e49"
+          },
+          "selector": "Proposition 11 error domain and counterexample",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
+            "sha256": "20fa410f495eb48b04b374c26e443ddcdc8b0f6cfa7e76ce9fb98e0680d8b57d"
+          },
+          "selector": "positive-range and unrestricted-tolerance targets",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "source_interpretation",
+      "uncertainty": {
+        "state": "resolved",
+        "reason": ""
+      },
+      "capture_mode": "retrospective_backfill",
+      "source_impact": {
+        "grade": "very_minor",
+        "rationale": "The intended small-error regime restores the printed denominator; the recorded assessment rates the domain qualification very minor."
+      },
+      "reported_facts": {
+        "reported_statement_change": {
+          "id": "proposition11-small-error-regime",
+          "subject": "source_statement",
+          "kind": "domain_restriction",
+          "original": "The printed proposition states epsilon > 0.",
+          "replacement": "Read the error tolerance in the intended range 0 < epsilon < 1.",
+          "basis": "report_text_only",
+          "mathematical_review": "not_issued"
+        }
+      }
+    },
+    {
+      "id": "GKP26LinearRepresentationHypothesis:cited-alon-rank-lemma",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "GKP26LinearRepresentationHypothesis",
+          "source_item_ids": [
+            "paper_alon_normalized_rank_bound_external",
+            "paper_alon_scaled_rank_corollary"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [
+        {
+          "declaration": "GKP26LinearRepresentationHypothesis.paper_alon_normalized_rank_bound_externalSpec",
+          "target_sha256": null
+        },
+        {
+          "declaration": "GKP26LinearRepresentationHypothesis.paper_alon_scaled_rank_corollarySpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md",
+            "sha256": "de897dfc9674ba31a548272f0c10da45aea9026e6ca74d6c8d14807d25936e7d"
+          },
+          "selector": "Section 4, cited Alon rank theorem and Corollary 8",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GKP26LinearRepresentationHypothesis/PaperInterface.lean",
+            "sha256": "20fa410f495eb48b04b374c26e443ddcdc8b0f6cfa7e76ce9fb98e0680d8b57d"
+          },
+          "selector": "paper_alon_normalized_rank_bound_externalSpec_proof and paper_alon_scaled_rank_corollarySpec_proof",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The cited normalized rank theorem is an explicit hypothesis in the Lean restatement; the scaled corollary is proved under the same hypothesis. The checked main lower-bound, threshold and activation endpoints do not use it. No source error is asserted."
+      },
+      "capture_mode": "retrospective_backfill"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "GKP26LinearRepresentationHypothesis:reporting-inputs:request-1",
+      "finding_id": "GKP26LinearRepresentationHypothesis:reporting-inputs",
+      "requested_kind": "retained_graph",
+      "supplier_owner": "retained Lean audit evidence",
+      "selector": {
+        "paper": "GKP26LinearRepresentationHypothesis",
+        "source_item_ids": [
+          "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime",
+          "paper_alon_normalized_rank_bound_external",
+          "paper_alon_scaled_rank_corollary",
+          "paper_compressed_sensing_external_basis_pursuit",
+          "paper_geometry1_correlation_envelope_errors_tend_to_zero",
+          "paper_geometry1_exists_constructed_matrices_with_dimension_envelope",
+          "paper_geometry2_probe_column_correlation_upper_corrected",
+          "paper_geometry2_representation_column_correlation_upper_corrected",
+          "paper_geometry2_self_column_correlation_lower",
+          "paper_linear_compressed_sensing_dimension_value",
+          "paper_linear_recovery_condition_iff",
+          "paper_lower_bound_dimension_isBigO_source_log_source_regime",
+          "paper_mu_incoherent_source_definition",
+          "paper_rademacher_incoherent_dimension_real_bigO_envelope_prose",
+          "paper_random_rademacher_strict_incoherence_probability_high_probability",
+          "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime",
+          "paper_upper_bound_dimension_isBigO_k_sq_log_m"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [],
+        "artifact_path": null,
+        "expected_sha256": null
+      },
+      "reason": "Earlier source reviews predate the current explicit Alon hypothesis; the current source-role and proof-boundary comparisons remain pending."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "papers/GKP26LinearRepresentationHypothesis/docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md",
+      "sha256": "453a1bf467bf49ffdffdf31d78420a9734cf2c7d02531e80c96372a4349c6e49"
+    }
+  ]
+}

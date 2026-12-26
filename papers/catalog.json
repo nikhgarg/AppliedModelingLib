@@ -365,31 +365,26 @@
       "examples": "Single-server and many-server queues; priority service and processor sharing; waiting times, workloads, and stationary distributions; heavy-traffic limits; congestion externalities and pricing."
     }
   ],
-  "preserve_partial_status": [
-    "GKP26LinearRepresentationHypothesis",
-    "LMMS04FairDivision",
-    "LOS02CombinatorialAuctions"
-  ],
   "public_summary_overrides": {
     "GJ19OptimalBinaryRatingSystems": "",
-    "GKGMM19IterativeLocalVoting": "Theorem 3 is proved as a constrained alternative in general and as the original statement under the explicit full-space condition.",
+    "GKGMM19IterativeLocalVoting": "Theorem 3 has a finite-voter constrained alternative and a full-space result with a fixed limit. The general bounded projected-domain zero-field conclusion and its source-to-model bridge remain unproved.",
     "GGSG19TopThree": "",
     "GJ18InformativeRatingSystems": "",
     "LG21TestOptionalPolicies": "Formalization gap: Theorem 3.1 assumes stability against profitable group entry; voluntary Lemma 4.1 assumes maximal participation. Deriving these refinements from the paper’s equilibrium definition remains unproved.",
     "GN21DriverSurgePricing": "",
-    "PG23MonocultureMatching": "",
-    "LBG24SpatialUnderreporting": "",
+    "PG23MonocultureMatching": "Formalization gap: the application-game result assumes independent success events and does not establish the shared-noise monoculture branch.",
+    "LBG24SpatialUnderreporting": "Proposition 1 uses two very minor additional assumptions. The observed first-report rate is positive and the common distribution of incident durations has a density. The other cases remain unproved.",
     "PRPKG24AccuracyDiversity": "",
     "LG24ServiceLevelAgreements": "",
     "GCG24UserItemFairness": "",
     "PKG25NoFreeLunch": "",
-    "DSWG24DiscretizationBias": "",
+    "DSWG24DiscretizationBias": "Theorem 2(i) has a formalization gap for general distributions and randomized rules; a finite case is proved.",
     "MBJG25ProducerFairness": "",
     "DGD26AdmissionsPredictability": "",
     "GGRS26CombattingGerrymanderingRCV": "",
     "PG24NoisyMatchingMarkets": "Appendix polynomial-rate results use the documented lower-tail correction and finite-second-moment condition.",
     "CGGG20SelectiveInformationAcquisition": "",
-    "GKP26LinearRepresentationHypothesis": "Theorem 3, Corollary 8, Theorem 12, and Corollary 13 use the cited Alon rank theorem as an external assumption.",
+    "GKP26LinearRepresentationHypothesis": "The cited Alon rank theorem is an external assumption for its restatement and Corollary 8; comparisons for other lower-bound endpoints remain pending.",
     "LBG22StrategicRanking": "Proposition 3.1’s cutoff monotonicity and Proposition B.2’s optimum use the additional regularity conditions stated in the report."
   }
 }

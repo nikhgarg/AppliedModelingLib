@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scoped human classification example",
+  "description": "A non-accepting calibration record. Source and Lean context may be unknown or reconstructed; a shape check does not establish human exposure or mathematical correctness.",
+  "type": "object",
+  "required": ["example_id", "paper_families", "decision_domain", "context_completeness", "source_context", "lean_context", "human_answers", "shown_questions", "scoped_recorded_interpretations", "related_example_ids", "eligible_as_source_lean_training_gold"],
+  "properties": {
+    "example_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "paper_families": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+    "decision_domain": {"enum": ["result_relationship", "paper_status_or_interpretation", "semantic_match", "proof_relationship", "source_error_review", "presentation"]},
+    "context_completeness": {"type": "string", "minLength": 1},
+    "source_context": {"$ref": "#/$defs/context"},
+    "lean_context": {"$ref": "#/$defs/context"},
+    "human_answers": {"type": "array", "items": {"type": "object", "required": ["text", "wording_basis"], "properties": {"text": {"type": "string", "minLength": 1, "pattern": "\\S"}, "wording_basis": {"type": "string", "minLength": 1}, "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "original_text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "pseudonymized": {"type": "boolean"}}}},
+    "human_inquiries": {"type": "array", "items": {"type": "object", "required": ["text", "wording_basis"], "properties": {"text": {"type": "string", "minLength": 1, "pattern": "\\S"}, "wording_basis": {"type": "string", "minLength": 1}, "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "original_text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "pseudonymized": {"type": "boolean"}}}},
+    "shown_questions": {"type": "array", "items": {"type": "object", "required": ["text", "retention"], "properties": {"text": {"type": "string", "minLength": 1}, "retention": {"type": "string", "minLength": 1}, "text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "original_text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "previous_text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "scoped_recorded_interpretations": {"type": "array", "items": {"type": "object", "required": ["assessment", "attribution"], "properties": {"assessment": {"type": "object"}, "attribution": {"type": "string", "minLength": 1}}}},
+    "related_example_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "eligible_as_source_lean_training_gold": {"type": "boolean"},
+    "reconstructed_context": {"type": ["string", "null"]},
+    "retained_context_examples": {"type": "array", "items": {"type": "object", "required": ["source", "lean"], "properties": {"source": {"type": "object"}, "lean": {"type": "object"}}}},
+    "human_attributed_adjudications": {"type": "array", "items": {"type": "object"}},
+    "attribution_caveat": {"type": "string"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "context": {"type": "object", "required": ["exact_human_shown", "retention"], "properties": {"exact_human_shown": {"type": ["string", "null"]}, "retention": {"type": "string", "minLength": 1}, "summary": {"type": "string"}}, "additionalProperties": false}
+  },
+  "allOf": [{
+    "if": {"properties": {"eligible_as_source_lean_training_gold": {"const": true}}, "required": ["eligible_as_source_lean_training_gold"]},
+    "then": {"properties": {"source_context": {"properties": {"exact_human_shown": {"type": "string", "minLength": 1, "pattern": "\\S"}}}, "lean_context": {"properties": {"exact_human_shown": {"type": "string", "minLength": 1, "pattern": "\\S"}}}, "human_answers": {"minItems": 1}}}
+  }]
+}

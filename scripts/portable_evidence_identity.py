@@ -107,6 +107,7 @@ def portable_semantic_hash_tool_identity(value: object) -> dict[str, str]:
     if (
         projected["command"] != "sha256sum"
         or projected["known_vector"] != "sha256(abc)"
+        or projected["known_vector_sha256"] != hashlib.sha256(b"abc").hexdigest()
         or any(not projected[field] for field in required)
         or any(
             not SHA256_RE.fullmatch(projected[field])

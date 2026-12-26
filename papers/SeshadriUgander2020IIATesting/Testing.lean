@@ -364,9 +364,6 @@ theorem productTestingLowerBound_alternating_cycles
   exact AlternatingCycleWitness.orientedSign_separatedFromIIA
     (D := D) W a ε hε_nonneg hε_le_one
 
-/-- Theorem 1 in the paper's `μ(σ), α(σ), δ` notation. The explicit
-small-separation premise is necessary because the source construction uses
-`ε = 2 μ(σ) δ ∈ [0,1]`. -/
 theorem theorem1_productTestingLowerBound (W : D.AlternatingCycleWitness)
     (δ : ℝ) (hδ_nonneg : 0 ≤ δ)
     (hsmall : 2 * D.cycleMean * δ ≤ 1) (N : ℕ) :

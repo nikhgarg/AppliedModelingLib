@@ -12,6 +12,8 @@ import re
 from collections.abc import Callable, Mapping
 from typing import Any
 
+from scripts.corrected_target_identity import CORRECTED_TARGET_REVIEW_PROTOCOL
+
 
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
 # A correction disposition is a reviewed semantic outcome, not a raw-source
@@ -67,9 +69,6 @@ def reusable_semantic_judgment(
     current_source = str(
         entry.get("source_input_bundle_sha256") or ""
     ).strip().lower()
-    prior_anchor = str(
-        prior.get("source_anchor_bundle_sha256") or ""
-    ).strip().lower()
     current_anchor = str(
         entry.get("source_anchor_bundle_sha256") or ""
     ).strip().lower()
@@ -90,7 +89,12 @@ def reusable_semantic_judgment(
     ) or (
         _SHA256_RE.fullmatch(prior_corrected_target)
         and prior_corrected_target == current_corrected_target
-        and judgment == "matches_approved_corrected_target"
+        and judgment in {"matches_approved_corrected_target", "mismatch", "uncertain"}
+        and (
+            judgment == "matches_approved_corrected_target"
+            or str(prior.get("corrected_target_protocol") or "").strip()
+            == CORRECTED_TARGET_REVIEW_PROTOCOL
+        )
     )
     stable_identity_current = bool(
         _SHA256_RE.fullmatch(prior_signature)
@@ -134,10 +138,9 @@ def reusable_semantic_judgment(
         not source_identity_current
         and _SHA256_RE.fullmatch(current_anchor)
         and current_source != current_anchor
-        and (
-            prior_anchor == current_anchor
-            or (not prior_anchor and prior_source == current_anchor)
-        )
+        # Only an actually context-free prior bundle may gain guidance without
+        # re-review. Equal raw anchors do not authenticate changed prior guidance.
+        and prior_source == current_anchor
     ):
         source_identity_current = True
     if (
@@ -153,6 +156,7 @@ def reusable_semantic_judgment(
             or legacy_exact_code_current
         )
         or not _SHA256_RE.fullmatch(prior_source)
+        or not _SHA256_RE.fullmatch(current_source)
         or not source_identity_current
         or not corrected_target_current
         or not additional_identities_current

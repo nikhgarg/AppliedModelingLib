@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "LBG24SpatialUnderreporting",
-  "report_sha256": "3529a114263c0947a0eb6e929b3561dd140db5719830103745f4a3917e4c127b",
-  "source_items_sha256": "f05be8f6ffff951983d990d067733f29b3fa5e9dec91e73a013cbf299a0fa966",
-  "all_selected_semantic_review_sha256": "99702ddfe96b490b8eb2a332536be353b718aff6226be19fef444eca20029107",
-  "report_inventory_complete": true,
+  "report_sha256": "0f390780ef36a4541b7922136a50761d83bb20d782a4f7df0a45a872d6f409ef",
+  "source_items_sha256": "de2d8565489149f0f09d412bf1edc748048c0eb739325818eaa8c3aafb70c218",
+  "all_selected_semantic_review_sha256": "",
+  "report_inventory_complete": false,
   "items": {
     "defect/LBG24-EQ30-FIRST-GAP-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "1a12fe10bf62f82a0d05a72c2042096281c898537bc865899cb9c729d3ad89c8",
+      "memo_sha256": "a2f182b7c16abbc3ecc790bccb8d6a46549eb2b76875fcf0c30168046e60dead",
       "memo_heading": "Appendix B.2: likelihood-factorization algebra",
       "memo_anchor": "appendix-b2-likelihood-factorization-algebra",
       "report_home": 7
@@ -17,7 +17,7 @@
     "defect/LBG24-EQ31-RESIDUAL-RECIPROCAL-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "1a12fe10bf62f82a0d05a72c2042096281c898537bc865899cb9c729d3ad89c8",
+      "memo_sha256": "a2f182b7c16abbc3ecc790bccb8d6a46549eb2b76875fcf0c30168046e60dead",
       "memo_heading": "Appendix B.2: likelihood-factorization algebra",
       "memo_anchor": "appendix-b2-likelihood-factorization-algebra",
       "report_home": 7
@@ -37,7 +37,7 @@
     "defect/LBG24-LEMMA1-PROP1-STEADY-STATE-SCOPE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "1a12fe10bf62f82a0d05a72c2042096281c898537bc865899cb9c729d3ad89c8",
+      "memo_sha256": "a2f182b7c16abbc3ecc790bccb8d6a46549eb2b76875fcf0c30168046e60dead",
       "memo_heading": "Lemma 1 and Proposition 1: calendar-time first reports",
       "memo_anchor": "lemma-1-and-proposition-1-calendar-time-first-reports"
     },
@@ -56,28 +56,28 @@
     "convention/LBG24-LEMMA1-CALENDAR-FIRST-REPORT-SEMANTICS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "1a12fe10bf62f82a0d05a72c2042096281c898537bc865899cb9c729d3ad89c8",
+      "memo_sha256": "a2f182b7c16abbc3ecc790bccb8d6a46549eb2b76875fcf0c30168046e60dead",
       "memo_heading": "Lemma 1 and Proposition 1: calendar-time first reports",
       "memo_anchor": "lemma-1-and-proposition-1-calendar-time-first-reports"
     },
     "source/proposition1_nonidentifiability/additional_assumptions": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "1a12fe10bf62f82a0d05a72c2042096281c898537bc865899cb9c729d3ad89c8",
+      "memo_sha256": "a2f182b7c16abbc3ecc790bccb8d6a46549eb2b76875fcf0c30168046e60dead",
       "memo_heading": "Lemma 1 and Proposition 1: calendar-time first reports",
       "memo_anchor": "lemma-1-and-proposition-1-calendar-time-first-reports"
     },
     "report/rate-estimation-domain": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "1a12fe10bf62f82a0d05a72c2042096281c898537bc865899cb9c729d3ad89c8",
+      "memo_sha256": "a2f182b7c16abbc3ecc790bccb8d6a46549eb2b76875fcf0c30168046e60dead",
       "memo_heading": "Equation (3): rate-estimation convention",
       "memo_anchor": "equation-3-rate-estimation-convention"
     },
     "report/lemma2-arrival-conditioning": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "1a12fe10bf62f82a0d05a72c2042096281c898537bc865899cb9c729d3ad89c8",
+      "memo_sha256": "a2f182b7c16abbc3ecc790bccb8d6a46549eb2b76875fcf0c30168046e60dead",
       "memo_heading": "Lemma 2: conditioning on an observed first report",
       "memo_anchor": "lemma-2-conditioning-on-an-observed-first-report"
     }
@@ -262,7 +262,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 1",
-            "row_sha256": "3fbddb9847819caf102d08bcb21c39202ddd9502b52992e50d4da93c10a1e8c2"
+            "row_sha256": "0154e4b286fcedd58f96dc86cb63008f2764a2c5ab71255b5d13a954134aeb9a"
           }
         ]
       },
@@ -291,14 +291,6 @@
         ],
         "supplemental_reason": ""
       },
-      "3fbddb9847819caf102d08bcb21c39202ddd9502b52992e50d4da93c10a1e8c2": {
-        "explanation_keys": [
-          "convention/LBG24-LEMMA1-CALENDAR-FIRST-REPORT-SEMANTICS-01",
-          "defect/LBG24-LEMMA1-PROP1-STEADY-STATE-SCOPE-01",
-          "source/proposition1_nonidentifiability/additional_assumptions"
-        ],
-        "supplemental_reason": ""
-      },
       "a1cab0e51965acd2e054d7e81a7d540fb022940bcc236303a14174d573978859": {
         "explanation_keys": [
           "report/lemma2-arrival-conditioning"
@@ -318,6 +310,14 @@
       "8552692dcb326a8066c5551ea23d0d0772393fd9822ae11613da0f39915fecc8": {
         "explanation_keys": [],
         "supplemental_reason": "These source likelihood and regression formulas are supplementary model content."
+      },
+      "0154e4b286fcedd58f96dc86cb63008f2764a2c5ab71255b5d13a954134aeb9a": {
+        "explanation_keys": [
+          "convention/LBG24-LEMMA1-CALENDAR-FIRST-REPORT-SEMANTICS-01",
+          "defect/LBG24-LEMMA1-PROP1-STEADY-STATE-SCOPE-01",
+          "source/proposition1_nonidentifiability/additional_assumptions"
+        ],
+        "supplemental_reason": ""
       }
     }
   }

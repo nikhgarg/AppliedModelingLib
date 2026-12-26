@@ -114,6 +114,7 @@ class HumanReviewPacketRendererTests(TestCase):
                 "LEAN owner-approved DISPLAY: q = 1/2."
             ),
             "llm_match_judgment": "matches_approved_corrected_target",
+            "llm_match_current": True,
             "llm_match_reason": (
                 "Matches the documented formalizer-approved corrected target: "
                 "q = 1/2."
@@ -154,6 +155,7 @@ class HumanReviewPacketRendererTests(TestCase):
                 {
                     "lean_name": "Fixture.library",
                     "library_semantic_target": "LibraryTarget",
+                    "semantic_current": True,
                     "semantic_reason": (
                         "Uses the owner-approved corrected model with q >= 1/2."
                     ),
@@ -165,6 +167,7 @@ class HumanReviewPacketRendererTests(TestCase):
                 {
                     "lean_name": "Fixture.paper",
                     "paper_semantic_target": "PaperTarget",
+                    "semantic_current": True,
                     "semantic_reason": "Uses the author-approved bound q >= 1/2.",
                 },
             )
@@ -345,6 +348,17 @@ class HumanReviewPacketRendererTests(TestCase):
         )
         self.assertEqual(actual.count("\\reviewerbox"), 1)
         self.assertEqual(actual.count("\\reviewmatch{"), 1)
+
+    def test_explicit_source_license_renders_credit_without_assuming_one(self):
+        surface = self._prepared_surface("https://example.org/source")
+        surface.status.update(title="A & B", authors="Ada and Bo", source_license={
+            "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"})
+        actual = renderer.render_packet(surface, template="@@METADATA@@", generated_date="2026-09-05")
+        self.assertIn(r"Ada and Bo, \emph{A \& B}", actual)
+        self.assertIn(r"\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}", actual)
+        surface.status["source_license"]["url"] = "file:///private/license"
+        with self.assertRaisesRegex(ValueError, "source credit needs"):
+            renderer.render_packet(surface, template="@@METADATA@@", generated_date="2026-09-05")
 
     def test_private_git_transport_is_not_rendered_as_official_source(self):
         actual = renderer.render_packet(

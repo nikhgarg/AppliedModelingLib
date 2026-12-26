@@ -1127,6 +1127,7 @@ class ObligationClosureCredentialTests(unittest.TestCase):
             paper_index=SimpleNamespace(
                 prerequisite_leaf_sha256s_by_declaration={"Fixture.Model": {}}
             ),
+            closure_leaf=SimpleNamespace(semantic_payload={}),
         )
         payload = {"schema": 6}
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -1888,6 +1889,7 @@ class ObligationClosureCredentialTests(unittest.TestCase):
             loaded,
             drifted,
             accepted_graph_external_artifact_authority=True,
+            allow_lean_semantic_recovery=True,
         )
         self.assertIs(controls.input_guard, provider)
         self.assertEqual(
@@ -1909,9 +1911,7 @@ class ObligationClosureCredentialTests(unittest.TestCase):
         )
 
         def reject_drift(*_args, **kwargs):
-            self.assertFalse(
-                kwargs["accepted_graph_external_artifact_authority"]
-            )
+            self.assertFalse(kwargs["allow_lean_semantic_recovery"])
             raise credential.ObligationClosureCredentialError(
                 "build leaf Lean import closure is stale"
             )
@@ -2305,6 +2305,7 @@ class ObligationClosureCredentialTests(unittest.TestCase):
             loaded,
             preflight,
             accepted_graph_external_artifact_authority=True,
+            allow_lean_semantic_recovery=True,
         )
         self.assertEqual(controls.terminal_validation_route, "lean_semantic_recovery")
         self.assertEqual(

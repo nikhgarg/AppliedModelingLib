@@ -1,6 +1,6 @@
 # Theorem 12 and Corollary 13: Threshold and Activation Bounds
 
-- **Proof coverage:** the printed Alon–Turan submatrix argument covers only part of $k<\sqrt m$ → supplement it with a trace/Frobenius argument on the remaining range. This preserves the stated lower bound $d=\Omega((k^2/\log k)\log(m/k))$, conditional on the [cited Alon rank theorem](ALON_RANK_COROLLARY_SOURCE_NOTE.md).
+- **Proof coverage:** the printed Alon–Turan submatrix argument covers only part of $k<\sqrt m$. The Lean proof instead combines a symmetric-power submatrix argument with a trace/Frobenius argument on the remaining range. The checked endpoints state the lower bound $d=\Omega((k^2/\log k)\log(m/k))$ along the original-regime filter without using the [cited Alon theorem](ALON_RANK_COROLLARY_SOURCE_NOTE.md). The filter’s correspondence to the source asymptotic statement remains under review.
 
 **Source:** Theorem 12 and Corollary 13. Here $m$ is the number of features, $k$ the sparsity bound, and $d$ the representation dimension.
 
@@ -12,4 +12,4 @@
   \quad(k\geq3,\ m>k^2).
   $$
 
-- **Intermediate range:** when $k^2<m\leq(4(k-1)+1)(k-1)^2$, the source scale satisfies $(k^2/\log k)\log(m/k)\leq4k^2\leq168d$. Combine this with the Alon–Turan branch for larger $m$ to recover the full printed asymptotic regime.
+- **Intermediate range:** when $k^2<m\leq(4(k-1)+1)(k-1)^2$, the source scale satisfies $(k^2/\log k)\log(m/k)\leq4k^2\leq168d$. The Lean argument combines this with the symmetric-power branch for larger $m$ along the original-regime filter.

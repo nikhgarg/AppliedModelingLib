@@ -1,11 +1,12 @@
 # Final Validation Report: Quantifying Spatial Under-reporting Disparities in Resident Crowdsourcing
 
-Updated: 2026-09-09
+Updated: 2026-12-25
 
 ## 1. Human Verdict
 
 The paper’s reporting-process, likelihood, and estimation results are
-formalized, including the first-report and waiting-time arguments.
+formalized, including the first-report and waiting-time arguments. Proposition
+1's general-duration and zero-observed-rate domains remain unproved.
 
 ## 2. Closeout Status
 
@@ -35,7 +36,7 @@ and Chicago administrative timestamps are not mathematical theorem targets.
 | --- | --- |
 | Reporting delay | **Exact.** |
 | Lemma 1 | **Exact with source clarification.** [First reports are counted by their reporting time](docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports), including reports of incidents born before the observation window. |
-| Proposition 1 | **Exact on the positive observed-rate domain.** [Positive observed rate](docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports) permits two distinct positive incident rates to generate the same observed process. |
+| Proposition 1 | **Exact under additional assumptions.** The two models share a distribution of incident durations with a density, and the observed first-report rate is positive. Both restrictions are very minor. The zero-rate case and duration distributions without a density remain unproved. [Source model](docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports); [scope](docs/SOURCE_CLARIFICATIONS.md#proposition-1-checked-scope). |
 | Lemma 2; Appendix D.8.2 | **Exact with source clarification.** [Condition on an observed first report](docs/SOURCE_CLARIFICATIONS.md#lemma-2-conditioning-on-an-observed-first-report) and choose the observation start between that report and the horizon. |
 | Theorem 1; Appendix Theorem 2 | **Exact with source clarification.** The continuous-time [selection probabilities are read as conditional densities](docs/SOURCE_CLARIFICATIONS.md#appendix-b2-likelihood-factorization-algebra). |
 | Equation (3) | **Exact with source clarification.** [Rates may be zero and total exposure must be positive](docs/SOURCE_CLARIFICATIONS.md#equation-3-rate-estimation-convention), so zero observed reports give an attained maximum-likelihood estimate of zero. |
@@ -43,12 +44,17 @@ and Chicago administrative timestamps are not mathematical theorem targets.
 
 ## 5. Remaining Boundaries and Gaps
 
-None for the selected theoretical results.
+Proposition 1's full selected count-rate limit for duration distributions
+without a Lebesgue density, and its zero observed-rate branch, remain unproved.
+The positive-rate density branch proves both count-rate limits and the
+compensated-family observed-process comparison.
 
 ## 6. Additional Assumptions Beyond Paper
 
-Proposition 1’s construction uses a positive observed first-report rate.
-Lemma 1 separately covers zero detection; see the [rate-domain note](docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports).
+Proposition 1’s checked construction uses a positive observed first-report
+rate and a common duration density. Their necessity for the source conclusion
+is unresolved. Lemma 1 separately covers zero detection; this does not prove
+the omitted Proposition 1 branch. See the [scope note](docs/SOURCE_CLARIFICATIONS.md#proposition-1-checked-scope).
 
 ## 7. Proof-Strategy Deviations
 

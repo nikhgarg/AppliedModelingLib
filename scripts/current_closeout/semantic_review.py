@@ -141,8 +141,9 @@ def _all_selected_semantic_review_material(
     direct_items: Mapping[str, Mapping[str, object]],
     paper_prerequisites: tuple[Mapping[str, object], ...],
     library_prerequisites: tuple[Mapping[str, object], ...],
+    allow_direct_status: bool = False,
 ) -> dict[str, object]:
-    """Project the one canonical material shape from validated inputs."""
+    """Project identities; nonpositive direct statuses are documentary only."""
 
     if set(direct_items) != set(semantic_targets):
         raise ValueError(
@@ -180,32 +181,47 @@ def _all_selected_semantic_review_material(
                 "all-selected semantic review direct result disagrees with its "
                 "validated Lean target"
             )
-        basis, correction = _positive_review_basis(
-            row.get("judgment"),
-            row.get("corrected_target_review_sha256"),
-            field=f"direct result {source_item}",
-        )
-        direct_results.append(
-            {
-                "source_item": source_item,
-                "source_input_protocol": source_input_protocol,
-                "source_input_bundle_sha256": _sha256(
-                    row.get("source_input_bundle_sha256"),
-                    field=f"direct result {source_item} source bundle",
-                ),
-                "paper_statement_sha256": _sha256(
-                    row.get("paper_statement_sha256"),
-                    field=f"direct result {source_item} paper statement",
-                ),
-                "lean_target_protocol": lean_target_protocol,
-                "lean_expanded_statement_sha256": _sha256(
-                    row.get("lean_expanded_statement_sha256"),
-                    field=f"direct result {source_item} Lean target",
-                ),
-                "review_basis": basis,
-                "corrected_target_review_sha256": correction,
-            }
-        )
+        status = str(row.get("judgment") or "").strip().lower()
+        if allow_direct_status and status in {"mismatch", "uncertain"}:
+            basis = "source_" + status
+            correction = _sha256(
+                row.get("corrected_target_review_sha256"),
+                field=f"direct result {source_item} corrected-target review",
+                allow_empty=True,
+            )
+        else:
+            basis, correction = _positive_review_basis(
+                row.get("judgment"),
+                row.get("corrected_target_review_sha256"),
+                field=f"direct result {source_item}",
+            )
+        direct_result = {
+            "source_item": source_item,
+            "source_input_protocol": source_input_protocol,
+            "source_input_bundle_sha256": _sha256(
+                row.get("source_input_bundle_sha256"),
+                field=f"direct result {source_item} source bundle",
+            ),
+            "paper_statement_sha256": _sha256(
+                row.get("paper_statement_sha256"),
+                field=f"direct result {source_item} paper statement",
+            ),
+            "lean_target_protocol": lean_target_protocol,
+            "lean_expanded_statement_sha256": _sha256(
+                row.get("lean_expanded_statement_sha256"),
+                field=f"direct result {source_item} Lean target",
+            ),
+            "review_basis": basis,
+            "corrected_target_review_sha256": correction,
+        }
+        if allow_direct_status and status in {"mismatch", "uncertain"}:
+            reason = row.get("reason")
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError(f"direct result {source_item} needs its status reason")
+            direct_result["status_reason_sha256"] = portable_evidence_sha256(
+                {"reason": reason}
+            )
+        direct_results.append(direct_result)
 
     def prerequisite_rows(
         rows: tuple[Mapping[str, object], ...],
@@ -297,6 +313,47 @@ def all_selected_semantic_review_material_sha256(
     """Hash the exact all-selected current semantic-review material."""
 
     return portable_evidence_sha256(all_selected_semantic_review_material(result))
+
+
+def documentary_source_status_material_sha256(
+    repository_root: Path, folder: Path, *, context: V11EvidenceRunContext,
+    result: CurrentV11SemanticReviewResult,
+) -> str:
+    """Hash current direct statuses for document coverage, without source acceptance.
+
+    This identity is not a strict semantic-review or closeout credential. It
+    includes the selected prerequisites and cannot substitute for a positive
+    all-selected identity in the strict transaction.
+    """
+    from scripts.direct_semantic_review_binding import inventory_direct_status_ledger
+
+    current = current_v11_semantic_review_result(
+        repository_root, folder, context=context, require_graph_checkpoint=True)
+    if current is not result:
+        raise ValueError("documentary status needs the current issued semantic transaction")
+    if (result.surface is None or result.selection_error
+            or result.paper_prerequisite_findings or result.library_prerequisite_findings):
+        raise ValueError("documentary status needs a current surface and reviewed prerequisites")
+    screening = context.json_payload(folder / "audit/v11_raw_source_spec_screening.json")
+    if not isinstance(screening, Mapping):
+        raise ValueError("documentary status needs the current source-status ledger")
+    direct = inventory_direct_status_ledger(
+        paper_dir=folder, source_map=context.statement_map, screening=screening,
+        route_set=EvidenceRouteSet.from_source_map(context.statement_map),
+        semantic_targets=result.surface.semantic_targets, repository_root=repository_root,
+        file_bytes_override=context.file_bytes_override())["items"]
+    if not any(str(row.get("judgment") or "").strip().lower() in {"mismatch", "uncertain"}
+               for row in direct.values()):
+        raise ValueError("documentary status cannot bypass an unrelated semantic-review failure")
+    material = _all_selected_semantic_review_material(
+        semantic_targets=result.surface.semantic_targets, direct_items=direct,
+        paper_prerequisites=result.surface.paper_prerequisites,
+        library_prerequisites=result.surface.library_prerequisites, allow_direct_status=True)
+    if context.changed_input_paths():
+        raise ValueError("documentary semantic inputs changed during validation")
+    return portable_evidence_sha256({"schema": 1,
+        "artifact_kind": "documentary_direct_source_status_review",
+        "paper": folder.name, "material": material})
 
 
 def _current_source_review_identity(

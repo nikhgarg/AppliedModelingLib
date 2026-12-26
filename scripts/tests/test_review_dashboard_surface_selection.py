@@ -510,7 +510,8 @@ class ReviewDashboardSurfaceSelectionTests(unittest.TestCase):
             review_dashboard.bind_current_v11_source_spec_screening(
                 folder, [invalid_row]
             )
-            self.assertNotIn("llm_match_judgment", invalid_row)
+            self.assertEqual(invalid_row["llm_match_judgment"], "not recorded")
+            self.assertFalse(invalid_row["llm_match_current"])
 
     def test_v11_screening_binds_current_approved_corrected_target(self) -> None:
         """A map-pinned corrected target is a positive, non-literal v11 match."""

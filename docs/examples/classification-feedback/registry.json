@@ -1,0 +1,28 @@
+{
+  "acceptance_credential": false,
+  "schema": 1,
+  "transitions": [
+    {
+      "actor": "synthetic-fixture",
+      "authorization_ref": "fixture:demonstration",
+      "definition": {
+        "decision_policy_version": "synthetic-policy-v1",
+        "lane": "result_relationship",
+        "lesson_catalog_sha256": "ae59ce3d4e0c846e02523065ca9015cadd55ff90c76c0454c7a40ea596e9ecd9",
+        "lesson_refs": [
+          "statement-gap-impact@1"
+        ],
+        "lesson_set_sha256": "92e7ac907896c1c164f91dd32e89f151557d682a02d0d9a88cf8e3a95a1d0f1a",
+        "max_lessons": 1,
+        "predecessor_version_id": null,
+        "prompt_version": "synthetic-prompt-v1",
+        "selection_rule_version": "judge-lesson-tag-overlap-family-exclusion-v1",
+        "version_id": "synthetic-result-impact-v1"
+      },
+      "kind": "candidate_registered",
+      "recorded_at": "2026-11-07T12:50:47+00:00",
+      "transition_id": "judge-registry-941d56ccfc2d24b90cdd6c285f66a0cdde799882d59c4ec8d93bbb3eb7677086",
+      "version_id": "synthetic-result-impact-v1"
+    }
+  ]
+}

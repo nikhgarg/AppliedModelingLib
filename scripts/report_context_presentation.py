@@ -154,7 +154,8 @@ def report_context_presentation(
         if not isinstance(payload, Mapping):
             return None, f"{REPORT_CONTEXT_SUMMARIES_PATH.as_posix()} is not an object"
         expected_keys = {"schema", "paper", "summaries"}
-        if set(payload) not in (
+        context_keys = set(payload) - {"result_summaries"}
+        if context_keys not in (
             expected_keys,
             expected_keys | {"assumption_summaries"},
             expected_keys | {"omitted_conventions"},
@@ -165,6 +166,12 @@ def report_context_presentation(
                 "schema, paper, and summaries, with optional assumption_summaries "
                 "and omitted_conventions"
             )
+        result_summaries = payload.get("result_summaries", {})
+        if not isinstance(result_summaries, Mapping) or not all(
+            isinstance(key, str) and key.strip() and isinstance(value, str) and value.strip()
+            for key, value in result_summaries.items()
+        ):
+            return None, "result_summaries must map component ids to nonempty explanations"
         if (
             isinstance(payload.get("schema"), bool)
             or payload.get("schema") != REPORT_CONTEXT_SUMMARIES_SCHEMA
@@ -180,7 +187,7 @@ def report_context_presentation(
         if not isinstance(raw_omissions, list):
             return None, "omitted_conventions must be a list"
         if not isinstance(raw_summaries, Mapping) or (
-            not raw_summaries and not raw_assumptions and not raw_omissions
+            not raw_summaries and not raw_assumptions and not raw_omissions and not result_summaries
         ):
             return None, (
                 f"{REPORT_CONTEXT_SUMMARIES_PATH.as_posix()} summaries must be a "

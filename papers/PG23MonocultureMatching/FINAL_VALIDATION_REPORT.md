@@ -8,7 +8,7 @@ The named matching and welfare results are formalized on the domains below.
 ## 2. Closeout Status
 
 - Completion status: formalized.
-- The selected results have completed independent source review and strict closeout; see the [closure receipt](FINAL_CLOSURE_RECEIPT.md).
+- The [closure receipt](FINAL_CLOSURE_RECEIPT.md) records the earlier selected-target review and strict closeout. The Theorem 1–2 successor comparisons and the application-game source gap remain open as described below.
 - Human review status: 0/13 reviewer annotations recorded.
 
 ## 3. Source and Scope
@@ -43,21 +43,21 @@ prose are outside the mathematical formalization scope.
 | [Proposition 8](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments) | **Domain clarified:** positive mass is asserted for nonempty open intervals meeting the support interior. |
 | Corollary 4 | **Current proof conditions:** zero score-boundary mass and nondegenerate noise for strict cutoff comparison. Necessity is unknown. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
 | Theorem 1 | **Source clarification:** integrable values and atomless value/noise laws; the conclusions use literal weak matching events. [Welfare conditions](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game); [cutoff regularity](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Theorem 2 | **Source clarification:** atomless noise identifies the literal matching events; eventual advantage also uses atomless values. The positive-mass comparison regions are retained. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
+| Theorem 2 | **Source clarification:** the strict top-choice comparison uses at least two firms; atomless noise identifies the literal matching events, and eventual advantage also uses atomless values. The positive-mass comparison regions are retained. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
 | Theorem 3 | **Source clarification:** atomless values connect market clearing to equality with unrestricted monoculture matching probability. Polyculture probability increases with applications, strictly on the [support interior](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
 | Differential-access Equal Cutoffs | **Current proof conditions:** score-level nullity for unique equal cutoffs. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Finite application game | **Restricted scope:** ex-ante, same-cardinality deviations; broader deviations remain unproved, and necessity of the restriction is unknown. [Game](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game). |
+| Finite application game | **Formalization gap; restricted scope.** The checked ex-ante, same-cardinality result assumes independent equal-cutoff success events. It does not establish the source's shared-noise monoculture branch; broader deviations also remain unproved. Necessity of the same-cardinality restriction is unknown. [Game](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game). |
 | Lemma 10 | **Exact.** |
 | Uniform maximum example | **Typos fixed:** mean and Chebyshev denominator. [Formulas](docs/SOURCE_CLARIFICATIONS.md#uniform-maximum-concentration-example). |
 
 ## 5. Remaining Boundaries and Gaps
 
-The application-game scope is stated in [Section 6](#6-additional-assumptions-beyond-paper).
+The selected application-game result does not establish the shared-noise monoculture branch. Its scope and remaining deviation restriction are stated in [Section 6](#6-additional-assumptions-beyond-paper).
 
 ## 6. Additional Assumptions Beyond Paper
 
 - [Equal Cutoffs and Corollary 4](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments): zero score-boundary mass; Corollary 4 also uses nondegenerate noise.
-- [Application incentives](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game): restrict the application game to ex-ante, same-cardinality deviations with the stated utility and success laws.
+- [Application incentives](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game): restrict the application game to ex-ante, same-cardinality deviations with ranking-monotone utilities and independent equal-cutoff successes. The source's shared-noise monoculture branch is not established by this target.
 
 ## 7. Proof-Strategy Deviations
 
@@ -141,15 +141,15 @@ paper-numbered conclusion is exported as a reusable assumption or certificate.
 definitions and results in dependency order, including the Appendix
 observations, Theorems 1--3, differential-access Equal Cutoffs, and the finite
 no-deviation result. The [PDF](docs/DependencyDAG.pdf) was compiled and visually
-inspected on 2026-09-06: the coordinatewise lattice conclusion and Theorem 3
+inspected: the coordinatewise lattice conclusion and Theorem 3
 matching probabilities are legible, with separated nodes and visible arrowheads.
 
 ## 17. Validation Checks
 
-The selected source comparisons, complete tracked-paper build, final independent
-audit, and strict closeout pass. This includes coordinatewise lattice closure,
-Theorem 3's choice-event comparisons, and the literal weak-event Theorems 1--2.
-The [closure receipt](FINAL_CLOSURE_RECEIPT.md) identifies the accepted evidence.
+The recorded source comparisons, build, independent audit, and strict closeout
+cover the earlier selected-target surface. The Theorem 1–2 successor comparisons
+and the application-game source bridge remain pending. The [closure receipt](FINAL_CLOSURE_RECEIPT.md)
+identifies the recorded evidence; Sections 4–6 state the current scope.
 
 ## 18. Paper Definitions Checked
 

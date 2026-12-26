@@ -1,0 +1,511 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "DSWG24DiscretizationBias",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "2d23c422be6555b786fc2a4b62806a9eda8775fea5d8487d143c0aa7e8fd3347",
+    "audit/paper_statement_map.json": "c4b16584e9dddb354e8a0fe89ed69ed2f04b927fa07009118e0d512aefc9a9f3",
+    "PaperInterface.lean": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc",
+    "ProofInterface.lean": "df99e74541fcb3f948c5d20726b12313588d9f0822848d04b019d748488063ce"
+  },
+  "source_map_item_ids": [
+    "accuracy",
+    "aggregatePosterior",
+    "assumption_theorem1_argmax_rule_measurable",
+    "assumption_theorem1_calibrated_classifier",
+    "assumption_theorem1_no_information_case",
+    "assumption_theorem1_perfect_classifier",
+    "assumption_theorem1_plurality_argmax_class",
+    "assumption_theorem2_at_least_two_classes",
+    "assumption_theorem2_more_rows_than_classes",
+    "assumption_theorem2_positive_sample_count",
+    "assumption_theorem2_reference_nonnegative",
+    "bayesOptimal",
+    "bias",
+    "calibrated",
+    "classifierMAE",
+    "continuousAggregateBias",
+    "continuousAggregatePosterior",
+    "continuousBias",
+    "continuousClassifierMAE",
+    "continuousJointClassifierMAE",
+    "continuousJointPriorBias",
+    "continuousMarginalLabelShare",
+    "datasetMostLikelyClass",
+    "equation1Objective",
+    "equation2ExpectedAccuracy",
+    "equation3ExpectedObjective",
+    "expectedBiasAt",
+    "expectedFidelityAt",
+    "expectedObjective",
+    "fidelity",
+    "formalIndependentRule",
+    "isArgmaxRule",
+    "isIndependentRule",
+    "isThompsonSamplingRule",
+    "isTieBrokenArgmaxRule",
+    "marginalLabelShare",
+    "maximizesEquation1",
+    "objective",
+    "paretoOptimal",
+    "perfectClassifierOnSupport",
+    "posteriorSimplex",
+    "prior",
+    "proof_equation_04",
+    "proof_equation_05",
+    "proof_equation_06",
+    "proof_equation_07",
+    "proof_equation_08",
+    "proof_equation_09",
+    "proof_equation_10",
+    "proof_equation_11",
+    "proof_equation_12",
+    "proof_equation_13",
+    "proof_equation_14",
+    "proof_equation_15",
+    "proof_equation_16",
+    "proof_equation_17",
+    "proof_equation_18",
+    "proof_equation_19",
+    "proof_equation_20",
+    "proof_equation_21",
+    "proof_equation_22",
+    "proof_equation_23",
+    "proof_equation_24",
+    "proof_equation_25",
+    "proof_equation_26",
+    "proof_equation_27",
+    "proof_equation_28",
+    "proof_equation_29",
+    "proof_equation_30",
+    "proof_equation_31",
+    "proof_equation_32",
+    "proof_equation_33",
+    "referenceDistribution",
+    "sourcePNq",
+    "sourceSa",
+    "sourceSb",
+    "sourceSc",
+    "sourceSd",
+    "sourceSe",
+    "theorem1i_appendix_presentation",
+    "theorem1i_no_information_bias",
+    "theorem1i_nonplurality_bias_formula",
+    "theorem1i_plurality_bias_formula",
+    "theorem1ii_appendix_presentation",
+    "theorem1ii_prior_reference_zero_bias",
+    "theorem1iii_appendix_presentation",
+    "theorem1iii_argmax_bias_le_mae",
+    "theorem1iii_tight_binary_example",
+    "theorem2i_appendix_presentation",
+    "theorem2i_joint_rule_exists",
+    "theorem2ii_appendix_presentation",
+    "theorem2ii_argmax_accuracy_maximizing",
+    "theorem2iii_appendix_presentation",
+    "theorem2iii_non_argmax_not_pareto",
+    "theorem2iii_source_dataset_reference_bridge",
+    "theorem2iii_source_dataset_weighted_bridge",
+    "theorem2iii_strict_disagreement_not_weighted_objective_maximizer",
+    "theorem2iii_weighted_objective_maximizer_agrees_argmax",
+    "thresholdRule"
+  ],
+  "transport_state": "historical_only",
+  "reason": "The recorded source-to-target graph predates the current statement-correction description; the current classification needs its own documented review.",
+  "blocker_codes": [
+    "retained_basis_unavailable"
+  ],
+  "resolution_needed": [
+    "Review the correction and its relationship to the public Lean target."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs",
+      "kind": "unavailable_evidence",
+      "stage": "intake",
+      "affected_scopes": [
+        {
+          "paper": "DSWG24DiscretizationBias",
+          "source_item_ids": [
+            "accuracy",
+            "aggregatePosterior",
+            "assumption_theorem1_argmax_rule_measurable",
+            "assumption_theorem1_calibrated_classifier",
+            "assumption_theorem1_no_information_case",
+            "assumption_theorem1_perfect_classifier",
+            "assumption_theorem1_plurality_argmax_class",
+            "assumption_theorem2_at_least_two_classes",
+            "assumption_theorem2_more_rows_than_classes",
+            "assumption_theorem2_positive_sample_count",
+            "assumption_theorem2_reference_nonnegative",
+            "bayesOptimal",
+            "bias",
+            "calibrated",
+            "classifierMAE",
+            "continuousAggregateBias",
+            "continuousAggregatePosterior",
+            "continuousBias",
+            "continuousClassifierMAE",
+            "continuousJointClassifierMAE",
+            "continuousJointPriorBias",
+            "continuousMarginalLabelShare",
+            "datasetMostLikelyClass",
+            "equation1Objective",
+            "equation2ExpectedAccuracy",
+            "equation3ExpectedObjective",
+            "expectedBiasAt",
+            "expectedFidelityAt",
+            "expectedObjective",
+            "fidelity",
+            "formalIndependentRule",
+            "isArgmaxRule",
+            "isIndependentRule",
+            "isThompsonSamplingRule",
+            "isTieBrokenArgmaxRule",
+            "marginalLabelShare",
+            "maximizesEquation1",
+            "objective",
+            "paretoOptimal",
+            "perfectClassifierOnSupport",
+            "posteriorSimplex",
+            "prior",
+            "proof_equation_04",
+            "proof_equation_05",
+            "proof_equation_06",
+            "proof_equation_07",
+            "proof_equation_08",
+            "proof_equation_09",
+            "proof_equation_10",
+            "proof_equation_11",
+            "proof_equation_12",
+            "proof_equation_13",
+            "proof_equation_14",
+            "proof_equation_15",
+            "proof_equation_16",
+            "proof_equation_17",
+            "proof_equation_18",
+            "proof_equation_19",
+            "proof_equation_20",
+            "proof_equation_21",
+            "proof_equation_22",
+            "proof_equation_23",
+            "proof_equation_24",
+            "proof_equation_25",
+            "proof_equation_26",
+            "proof_equation_27",
+            "proof_equation_28",
+            "proof_equation_29",
+            "proof_equation_30",
+            "proof_equation_31",
+            "proof_equation_32",
+            "proof_equation_33",
+            "referenceDistribution",
+            "sourcePNq",
+            "sourceSa",
+            "sourceSb",
+            "sourceSc",
+            "sourceSd",
+            "sourceSe",
+            "theorem1i_appendix_presentation",
+            "theorem1i_no_information_bias",
+            "theorem1i_nonplurality_bias_formula",
+            "theorem1i_plurality_bias_formula",
+            "theorem1ii_appendix_presentation",
+            "theorem1ii_prior_reference_zero_bias",
+            "theorem1iii_appendix_presentation",
+            "theorem1iii_argmax_bias_le_mae",
+            "theorem1iii_tight_binary_example",
+            "theorem2i_appendix_presentation",
+            "theorem2i_joint_rule_exists",
+            "theorem2ii_appendix_presentation",
+            "theorem2ii_argmax_accuracy_maximizing",
+            "theorem2iii_appendix_presentation",
+            "theorem2iii_non_argmax_not_pareto",
+            "theorem2iii_source_dataset_reference_bridge",
+            "theorem2iii_source_dataset_weighted_bridge",
+            "theorem2iii_strict_disagreement_not_weighted_objective_maximizer",
+            "theorem2iii_weighted_objective_maximizer_agrees_argmax",
+            "thresholdRule"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+            "sha256": "2d23c422be6555b786fc2a4b62806a9eda8775fea5d8487d143c0aa7e8fd3347"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/audit/paper_statement_map.json",
+            "sha256": "c4b16584e9dddb354e8a0fe89ed69ed2f04b927fa07009118e0d512aefc9a9f3"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+            "sha256": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/ProofInterface.lean",
+            "sha256": "df99e74541fcb3f948c5d20726b12313588d9f0822848d04b019d748488063ce"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The recorded source-to-target graph predates the current statement-correction description; the current classification needs its own documented review."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "DSWG24DiscretizationBias:weighted_objective_gamma_correction",
+      "kind": "source_error_claim",
+      "stage": "result_relationship",
+      "affected_scopes": [
+        {
+          "paper": "DSWG24DiscretizationBias",
+          "source_item_ids": [
+            "theorem2iii_weighted_objective_maximizer_agrees_argmax"
+          ],
+          "clause_ids": [
+            "theorem2iii.weighted.objective.maximizer.agrees.argmax"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "DSWG24DiscretizationBias.PaperInterface.theorem2iii_randomized_weighted_objective_maximizer_agrees_argmax",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/audit/paper_statement_map.json",
+            "sha256": "c4b16584e9dddb354e8a0fe89ed69ed2f04b927fa07009118e0d512aefc9a9f3"
+          },
+          "selector": "items/theorem2iii_weighted_objective_maximizer_agrees_argmax/source_anchor_evidence",
+          "kind": "source"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/docs/SOURCE_CLARIFICATIONS.md",
+            "sha256": "1bdfc8e212f8574cb0f2ef1a0cfa56b373c333308ac2ea5b9c7793b9a475cc20"
+          },
+          "selector": "Theorem 2(iii) weighted-objective wording",
+          "kind": "report"
+        }
+      ],
+      "consequence": "possible_source_error",
+      "uncertainty": {
+        "state": "resolved",
+        "reason": ""
+      },
+      "capture_mode": "retrospective_backfill",
+      "source_impact": {
+        "grade": "minor",
+        "rationale": "The correction removes one weight condition; the non-argmax dominance conclusion remains."
+      },
+      "reported_facts": {
+        "reported_statement_change": {
+          "id": "theorem2iii-weight-condition",
+          "subject": "source_statement",
+          "kind": "conclusion_change",
+          "original": "An independent rule can maximize the weighted objective only if gamma=1 and it agrees with argmax.",
+          "replacement": "For 0<gamma<1 an independent maximizer must agree almost surely with argmax; gamma=1 is not necessary.",
+          "basis": "report_text_only",
+          "mathematical_review": "not_issued"
+        }
+      }
+    },
+    {
+      "id": "DSWG24DiscretizationBias:theorem2i-general-law-randomized-bridge",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "DSWG24DiscretizationBias",
+          "source_item_ids": [
+            "theorem2i_joint_rule_exists"
+          ],
+          "clause_ids": [
+            "theorem2i.joint.rule.exists"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "DSWG24DiscretizationBias.PaperInterface.theorem2i_joint_rule_existsSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+            "sha256": "2d23c422be6555b786fc2a4b62806a9eda8775fea5d8487d143c0aa7e8fd3347"
+          },
+          "selector": "Sections 4\u20136",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+            "sha256": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc"
+          },
+          "selector": "theorem2i_joint_rule_existsSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The checked optimizer uses supplied linear expectation and Bayes identity; the general population-law bridge and comparison with randomized rules remain unproved. No source error is asserted."
+      },
+      "capture_mode": "retrospective_backfill"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-1",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "classification reviewer",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "accuracy",
+          "aggregatePosterior",
+          "assumption_theorem1_argmax_rule_measurable",
+          "assumption_theorem1_calibrated_classifier",
+          "assumption_theorem1_no_information_case",
+          "assumption_theorem1_perfect_classifier",
+          "assumption_theorem1_plurality_argmax_class",
+          "assumption_theorem2_at_least_two_classes",
+          "assumption_theorem2_more_rows_than_classes",
+          "assumption_theorem2_positive_sample_count",
+          "assumption_theorem2_reference_nonnegative",
+          "bayesOptimal",
+          "bias",
+          "calibrated",
+          "classifierMAE",
+          "continuousAggregateBias",
+          "continuousAggregatePosterior",
+          "continuousBias",
+          "continuousClassifierMAE",
+          "continuousJointClassifierMAE",
+          "continuousJointPriorBias",
+          "continuousMarginalLabelShare",
+          "datasetMostLikelyClass",
+          "equation1Objective",
+          "equation2ExpectedAccuracy",
+          "equation3ExpectedObjective",
+          "expectedBiasAt",
+          "expectedFidelityAt",
+          "expectedObjective",
+          "fidelity",
+          "formalIndependentRule",
+          "isArgmaxRule",
+          "isIndependentRule",
+          "isThompsonSamplingRule",
+          "isTieBrokenArgmaxRule",
+          "marginalLabelShare",
+          "maximizesEquation1",
+          "objective",
+          "paretoOptimal",
+          "perfectClassifierOnSupport",
+          "posteriorSimplex",
+          "prior",
+          "proof_equation_04",
+          "proof_equation_05",
+          "proof_equation_06",
+          "proof_equation_07",
+          "proof_equation_08",
+          "proof_equation_09",
+          "proof_equation_10",
+          "proof_equation_11",
+          "proof_equation_12",
+          "proof_equation_13",
+          "proof_equation_14",
+          "proof_equation_15",
+          "proof_equation_16",
+          "proof_equation_17",
+          "proof_equation_18",
+          "proof_equation_19",
+          "proof_equation_20",
+          "proof_equation_21",
+          "proof_equation_22",
+          "proof_equation_23",
+          "proof_equation_24",
+          "proof_equation_25",
+          "proof_equation_26",
+          "proof_equation_27",
+          "proof_equation_28",
+          "proof_equation_29",
+          "proof_equation_30",
+          "proof_equation_31",
+          "proof_equation_32",
+          "proof_equation_33",
+          "referenceDistribution",
+          "sourcePNq",
+          "sourceSa",
+          "sourceSb",
+          "sourceSc",
+          "sourceSd",
+          "sourceSe",
+          "theorem1i_appendix_presentation",
+          "theorem1i_no_information_bias",
+          "theorem1i_nonplurality_bias_formula",
+          "theorem1i_plurality_bias_formula",
+          "theorem1ii_appendix_presentation",
+          "theorem1ii_prior_reference_zero_bias",
+          "theorem1iii_appendix_presentation",
+          "theorem1iii_argmax_bias_le_mae",
+          "theorem1iii_tight_binary_example",
+          "theorem2i_appendix_presentation",
+          "theorem2i_joint_rule_exists",
+          "theorem2ii_appendix_presentation",
+          "theorem2ii_argmax_accuracy_maximizing",
+          "theorem2iii_appendix_presentation",
+          "theorem2iii_non_argmax_not_pareto",
+          "theorem2iii_source_dataset_reference_bridge",
+          "theorem2iii_source_dataset_weighted_bridge",
+          "theorem2iii_strict_disagreement_not_weighted_objective_maximizer",
+          "theorem2iii_weighted_objective_maximizer_agrees_argmax",
+          "thresholdRule"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [],
+        "artifact_path": null,
+        "expected_sha256": null
+      },
+      "reason": "The recorded source-to-target graph predates the current statement-correction description; the current classification needs its own documented review."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "papers/DSWG24DiscretizationBias/docs/SOURCE_CLARIFICATIONS.md",
+      "sha256": "1bdfc8e212f8574cb0f2ef1a0cfa56b373c333308ac2ea5b9c7793b9a475cc20"
+    }
+  ]
+}

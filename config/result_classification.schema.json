@@ -1,0 +1,898 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "paper",
+    "policy_version",
+    "policy_sha256",
+    "state",
+    "components",
+    "report_rows",
+    "supplements",
+    "supplement_inventory_review",
+    "history",
+    "presentation_review"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "paper": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "accepted"
+      ]
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/component"
+      }
+    },
+    "report_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "result",
+          "component_ids"
+        ],
+        "properties": {
+          "result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "supplements": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "proof_status",
+          "parent_components",
+          "summary",
+          "evidence_refs",
+          "report_home",
+          "memo",
+          "proof_basis"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "finite_bound",
+              "broader_domain",
+              "alternative_conclusion",
+              "conjecture",
+              "proof_deviation"
+            ]
+          },
+          "proof_status": {
+            "enum": [
+              "proved",
+              "unproved"
+            ]
+          },
+          "parent_components": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "report_home": {
+            "enum": [
+              7,
+              9
+            ]
+          },
+          "memo": {
+            "type": "string"
+          },
+          "proof_basis": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_item_id",
+                    "proof_endpoint_sha256",
+                    "proof_realization_sha256"
+                  ],
+                  "properties": {
+                    "source_item_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "proof_endpoint_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "proof_realization_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "declaration",
+                    "declaration_sha256",
+                    "closure_environment_sha256",
+                    "axiom_closure"
+                  ],
+                  "properties": {
+                    "declaration": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "declaration_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "closure_environment_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "axiom_closure": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "supplement_inventory_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "reviewer",
+        "evidence_refs",
+        "supplements_sha256",
+        "reason"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "supplements_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "component_ids",
+          "old_decision",
+          "new_decision",
+          "reason",
+          "basis_sha256",
+          "reviewer"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "editorial",
+              "mathematical_interpretation",
+              "statement_endorsement",
+              "classification_adjudication"
+            ]
+          },
+          "component_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "old_decision": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "new_decision": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "presentation_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reviewer",
+        "display_sha256",
+        "exact_cells_have_no_unnecessary_description",
+        "non_exact_assessments"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "pending",
+            "accepted",
+            "disputed"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "display_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "exact_cells_have_no_unnecessary_description": {
+          "type": "boolean"
+        },
+        "non_exact_assessments": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "concise",
+              "understandable",
+              "necessary",
+              "detail_sufficient",
+              "rationale"
+            ],
+            "properties": {
+              "concise": {
+                "type": "boolean"
+              },
+              "understandable": {
+                "type": "boolean"
+              },
+              "necessary": {
+                "type": "boolean"
+              },
+              "detail_sufficient": {
+                "type": "boolean"
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reviewed result classification (nonaccepting document product)",
+  "definitions": {
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationship",
+        "proof_coverage",
+        "premise_findings",
+        "material_differences",
+        "unresolved_obligations"
+      ],
+      "properties": {
+        "relationship": {
+          "enum": [
+            "equivalent",
+            "strengthening",
+            "clarified_interpretation",
+            "local_typo",
+            "additional_assumptions",
+            "changed_conclusion",
+            "unresolved"
+          ]
+        },
+        "proof_coverage": {
+          "enum": [
+            "proved",
+            "partial",
+            "assumed_external",
+            "not_started"
+          ]
+        },
+        "premise_findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "condition",
+              "provenance",
+              "necessity",
+              "evidence_refs",
+              "reason"
+            ],
+            "properties": {
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "provenance": {
+                "enum": [
+                  "stated_in_result",
+                  "stated_elsewhere_in_source",
+                  "derived",
+                  "equivalent_convention",
+                  "supported_interpretation",
+                  "additional",
+                  "unresolved_source_implication",
+                  "conclusion_equivalent"
+                ]
+              },
+              "necessity": {
+                "enum": [
+                  "necessary",
+                  "sufficient",
+                  "unknown",
+                  "not_applicable"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "material_differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "scope",
+              "source",
+              "formalized",
+              "evidence_refs",
+              "source_refuted"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "hypothesis",
+                  "quantifier",
+                  "formula",
+                  "domain",
+                  "constant",
+                  "rate",
+                  "conclusion",
+                  "proof"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "statement",
+                  "proof"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "formalized": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "source_refuted": {
+                "type": "boolean"
+              },
+              "proof_change": {
+                "$ref": "#/definitions/proof_change"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "proof_change"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "scope": {
+                      "const": "proof"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "unresolved_obligations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rate_comparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_bound",
+            "proved_bound",
+            "varying_parameters",
+            "fixed_parameters",
+            "specialization_evidence_refs",
+            "verified"
+          ],
+          "properties": {
+            "source_bound": {
+              "type": "string",
+              "minLength": 1
+            },
+            "proved_bound": {
+              "type": "string",
+              "minLength": 1
+            },
+            "varying_parameters": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "fixed_parameters": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "specialization_evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "verified": {
+              "const": true
+            }
+          }
+        },
+        "logical_specialization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "argument",
+            "evidence_refs",
+            "verified"
+          ],
+          "properties": {
+            "argument": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_refs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "verified": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_item_id",
+        "source_claim_atom_ids",
+        "basis",
+        "facts",
+        "review"
+      ],
+      "properties": {
+        "source_item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_claim_atom_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "basis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_bundle_sha256",
+            "expanded_target_sha256",
+            "material_dependencies_sha256",
+            "governing_context_sha256",
+            "proof_evidence"
+          ],
+          "properties": {
+            "source_bundle_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "expanded_target_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "material_dependencies_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "governing_context_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "proof_evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "proof_endpoint_sha256",
+                "proof_realization_sha256",
+                "relation",
+                "coverage",
+                "axiom_closure",
+                "realization_record"
+              ],
+              "properties": {
+                "proof_endpoint_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "proof_realization_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "relation": {
+                  "enum": [
+                    "proves",
+                    "definitionally_realizes",
+                    "refutes"
+                  ]
+                },
+                "coverage": {
+                  "enum": [
+                    "proved",
+                    "partial",
+                    "assumed_external",
+                    "not_started"
+                  ]
+                },
+                "axiom_closure": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "realization_record": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "authority",
+                    "source_item_key",
+                    "spec_declaration",
+                    "evidence_declaration",
+                    "evidence_mode",
+                    "semantic_shape",
+                    "source_atoms_sha256",
+                    "item_identity_sha256",
+                    "spec_closure_sha256",
+                    "spec_surface_sha256",
+                    "closure_environment_sha256"
+                  ],
+                  "properties": {
+                    "authority": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_item_key": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "spec_declaration": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidence_declaration": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidence_mode": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "semantic_shape": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_atoms_sha256": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "item_identity_sha256": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "spec_closure_sha256": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "spec_surface_sha256": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "closure_environment_sha256": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "facts": {
+          "$ref": "#/definitions/facts"
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reviewer",
+            "rationale",
+            "evidence_refs",
+            "facts_sha256",
+            "proposed_label",
+            "public_attribution"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "pending",
+                "accepted",
+                "disputed"
+              ]
+            },
+            "reviewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "facts_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "proposed_label": {
+              "enum": [
+                "exact",
+                "source_clarification",
+                "typos",
+                "additional_assumptions",
+                "corrected_result",
+                "formalization_gap"
+              ]
+            },
+            "public_attribution": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "proof_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "kind",
+        "origin_record_ref",
+        "origin_pointer"
+      ],
+      "properties": {
+        "subject": {
+          "enum": [
+            "source_proof",
+            "lean_proof",
+            "unknown"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "defect_repair",
+            "omitted_argument_completion",
+            "alternative_proof",
+            "unknown"
+          ]
+        },
+        "origin_record_ref": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          ]
+        },
+        "origin_pointer": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^/(?:[^~]|~[01])*$"
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "origin_record_ref": {
+              "type": "null"
+            },
+            "origin_pointer": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "origin_record_ref": {
+              "type": "object"
+            },
+            "origin_pointer": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

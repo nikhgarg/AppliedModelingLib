@@ -3170,6 +3170,47 @@ theorem norm_integral_sub_le_lipschitz_wassersteinOneReal
       (L : ℝ) * wassersteinOneReal μ ν hfinite :=
   norm_integral_sub_le_lipschitz_sInf_expectedDistance hL hμ hν hfinite
 
+/-- Finiteness of the actual ENNReal transport infimum is equivalent to the
+existence of a genuinely integrable nonnegative real-cost coupling. -/
+theorem transportCost_ofReal_lt_top_iff
+    (c : α × β → ℝ) (hc : Measurable c) (hnonneg : ∀ pair, 0 ≤ c pair) :
+    transportCost (fun pair => ENNReal.ofReal (c pair)) μ ν < ∞ ↔
+      Nonempty (FiniteRealCostCoupling c μ ν) := by
+  constructor
+  · intro hfinite
+    obtain ⟨cost, ⟨π, rfl⟩, hπ⟩ := sInf_lt_iff.mp hfinite
+    refine ⟨⟨π, ?_⟩⟩
+    exact (lintegral_ofReal_ne_top_iff_integrable hc.aestronglyMeasurable
+      (ae_of_all _ hnonneg)).mp hπ.ne
+  · rintro ⟨π, hπ⟩
+    exact (transportCost_le_cost _ π).trans_lt hπ.lintegral_lt_top
+
+/-- Finite transport infima have finite-cost approximate plans at every
+positive real tolerance, without compactness or attainment. -/
+theorem exists_finiteCostCoupling_lt_transportCost_toReal_add
+    (c : α × β → ℝ) (hc : Measurable c) (hnonneg : ∀ pair, 0 ≤ c pair)
+    (hfinite : transportCost (fun pair => ENNReal.ofReal (c pair)) μ ν ≠ ∞)
+    (epsilon : ℝ) (hepsilon : 0 < epsilon) :
+    ∃ π : FiniteRealCostCoupling c μ ν,
+      (∫ pair, c pair ∂(π.1.joint : Measure (α × β))) <
+        (transportCost (fun pair => ENNReal.ofReal (c pair)) μ ν).toReal + epsilon := by
+  let value := transportCost (fun pair => ENNReal.ofReal (c pair)) μ ν
+  have hvaluefinite : value ≠ ∞ := hfinite
+  have htol : value < ENNReal.ofReal (value.toReal + epsilon) := by
+    nth_rw 1 [← ENNReal.ofReal_toReal hvaluefinite]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
+  obtain ⟨cost, ⟨π, rfl⟩, hπ⟩ := sInf_lt_iff.mp htol
+  have hπfinite : π.cost (fun pair => ENNReal.ofReal (c pair)) ≠ ∞ :=
+    ne_top_of_lt hπ
+  have hint : Integrable c (π.joint : Measure (α × β)) :=
+    (lintegral_ofReal_ne_top_iff_integrable hc.aestronglyMeasurable
+      (ae_of_all _ hnonneg)).mp hπfinite
+  refine ⟨⟨π, hint⟩, ?_⟩
+  change (∫⁻ pair, ENNReal.ofReal (c pair) ∂(π.joint : Measure (α × β))) < _ at hπ
+  rw [← ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ hnonneg)] at hπ
+  exact (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mp hπ
+
+
 end ProbabilityCoupling
 
 end AppliedModelingLib

@@ -129,8 +129,16 @@ def paper_obligation_terminal_verification_sha256(
     *,
     final_holistic_audit_surface_sha256: str | None = None,
     source_assurance_sha256: str | None = None,
+    predecessor_accepted_graph_sha256: str | None = None,
+    argument_attachment_sha256s: Iterable[str] | None = None,
+    argument_transition_authority_sha256: str | None = None,
 ) -> str:
-    """Return the stable evidence-record identity for terminal verification."""
+    """Return the terminal record identity; this hash issues no authority.
+
+    Argument successors also bind the full retained index projection. Its
+    semantic index digest deliberately excludes navigation, so that digest
+    alone cannot establish exact preservation across a terminal transition.
+    """
 
     assurance_fields = (
         final_holistic_audit_surface_sha256,
@@ -141,6 +149,57 @@ def paper_obligation_terminal_verification_sha256(
     ):
         raise PaperObligationBundleError(
             "terminal verification requires every semantic assurance identity"
+        )
+    argument_fields = (
+        predecessor_accepted_graph_sha256,
+        argument_attachment_sha256s,
+        argument_transition_authority_sha256,
+    )
+    if any(value is not None for value in argument_fields):
+        if any(value is None for value in argument_fields) or any(
+            value is None for value in assurance_fields
+        ):
+            raise PaperObligationBundleError(
+                "argument terminal verification requires predecessor, attachments, "
+                "transition authority and both inherited semantic assurances"
+            )
+        assert argument_attachment_sha256s is not None
+        attachments = tuple(
+            _sha256(value, "argument attachment")
+            for value in argument_attachment_sha256s
+        )
+        if not attachments or len(set(attachments)) != len(attachments):
+            raise PaperObligationBundleError(
+                "argument terminal verification requires a nonempty unique attachment set"
+            )
+        from scripts.obligation_evidence_contracts import (
+            TERMINAL_ARGUMENT_ATTACHMENT_TRANSITION_CONTRACT,
+        )
+        return portable_evidence_sha256(
+            {
+                "schema": 3,
+                "contract_sha256": (
+                    TERMINAL_ARGUMENT_ATTACHMENT_TRANSITION_CONTRACT.contract_sha256
+                ),
+                "paper_index_sha256": paper_index.index_sha256,
+                "paper_index_projection_sha256": portable_evidence_sha256(
+                    paper_index.projection()
+                ),
+                "graph_sha256": graph.graph_sha256,
+                "final_holistic_audit_surface_sha256": _sha256(
+                    final_holistic_audit_surface_sha256, "final holistic audit surface"
+                ),
+                "source_assurance_sha256": _sha256(
+                    source_assurance_sha256, "source assurance"
+                ),
+                "predecessor_accepted_graph_sha256": _sha256(
+                    predecessor_accepted_graph_sha256, "accepted predecessor"
+                ),
+                "argument_attachment_sha256s": sorted(attachments),
+                "argument_transition_authority_sha256": _sha256(
+                    argument_transition_authority_sha256, "argument transition authority"
+                ),
+            }
         )
     if final_holistic_audit_surface_sha256 is not None:
         return portable_evidence_sha256(

@@ -39,6 +39,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.check_formalization_engine_revision import (
+    ENGINE_ROOT,
     EngineRevisionError,
     validate_runtime_engine_registration,
     validated_runtime_engine_revision_ledger,
@@ -642,6 +643,7 @@ def validate_final_closure_receipt(
     *,
     required_lane: str | None = None,
     allow_missing_source_bytes: bool = False,
+    trusted_public_source_role_sha256: str | None = None,
     closure_provider_factory: Callable[[Path], Any] | None = None,
 ) -> FinalClosureReceipt:
     """Fail closed unless the one paper-local receipt binds every current input.
@@ -664,7 +666,9 @@ def validate_final_closure_receipt(
                     ObligationClosureCredentialError,
                     validate_public_recorded_graph_inputs,
                 )
-                validate_public_recorded_graph_inputs(root, paper, payload)
+                options = ({"trusted_public_source_role_sha256": trusted_public_source_role_sha256}
+                           if trusted_public_source_role_sha256 is not None else {})
+                validate_public_recorded_graph_inputs(root, paper, payload, **options)
             except (ObligationClosureCredentialError, ValueError, RuntimeError, OSError) as exc:
                 raise FinalClosureReceiptError(str(exc)) from exc
             return FinalClosureReceipt(
@@ -676,6 +680,10 @@ def validate_final_closure_receipt(
                     "private review records are withheld. No new acceptance is issued."
                 ),
             )
+    if trusted_public_source_role_sha256 is not None:
+        raise FinalClosureReceiptError(
+            "external source-role trust is only for public recorded-graph validation"
+        )
     if schema in OBLIGATION_RECEIPT_SCHEMAS:
         try:
             from scripts.obligation_closure_credential import (
@@ -757,7 +765,7 @@ def validate_final_closure_receipt(
             engine, "formalization_review_protocol_sha256"
         )
         try:
-            ledger = validated_runtime_engine_revision_ledger(root)
+            ledger = validated_runtime_engine_revision_ledger(ENGINE_ROOT)
         except EngineRevisionError as exc:
             raise FinalClosureReceiptError(
                 "formalization engine registration is unavailable: " + str(exc)
@@ -957,6 +965,7 @@ def final_closure_receipt_error(
     *,
     required_lane: str | None = None,
     allow_missing_source_bytes: bool = False,
+    trusted_public_source_role_sha256: str | None = None,
 ) -> str:
     """Return one concise error instead of raising for audit-gate composition."""
 
@@ -966,6 +975,8 @@ def final_closure_receipt_error(
             paper,
             required_lane=required_lane,
             allow_missing_source_bytes=allow_missing_source_bytes,
+            **({"trusted_public_source_role_sha256": trusted_public_source_role_sha256}
+               if trusted_public_source_role_sha256 is not None else {}),
         )
     except FinalClosureReceiptError as exc:
         return str(exc)
@@ -1195,6 +1206,9 @@ def record_focused_build_receipt(
     set ``run_build=False`` only after authenticating the current
     ``focused_build`` stage receipt produced inside the frozen strict
     transaction; that path avoids compiling the same paper twice.
+    An already current native receipt is retained byte-for-byte when the
+    observed build has the same command and Lean closure. Documentation-only
+    commits must not invalidate reader references to that build evidence.
     """
 
     status, _status_path = _current_focused_build_status(root, paper)
@@ -1251,6 +1265,26 @@ def record_focused_build_receipt(
             }
         )
     path = focused_build_receipt_path(root, paper)
+    if not run_build and authenticated_lean_import_closure_receipt is not None:
+        try:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            previous = None
+        if isinstance(previous, Mapping) and {
+            key: value for key, value in previous.items() if key != "commit"
+        } == {key: value for key, value in payload.items() if key != "commit"}:
+            try:
+                validate_focused_build_receipt(
+                    root,
+                    paper,
+                    authenticated_lean_import_closure_receipt=(
+                        authenticated_lean_import_closure_receipt
+                    ),
+                )
+            except FinalClosureReceiptError:
+                pass
+            else:
+                return path
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -1445,6 +1479,12 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument("--allow-missing-source-bytes", action="store_true")
+    parser.add_argument(
+        "--trusted-source-role-sha256",
+        help=("independently obtained trusted source-role envelope digest for a "
+              "single public recorded-graph check; a digest from the candidate "
+              "itself does not establish independent authority"),
+    )
     return parser
 
 
@@ -1473,6 +1513,12 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(
             "--allow-missing-source-bytes is valid only with --check"
         )
+    if args.trusted_source_role_sha256 is not None and not (
+        args.check and args.allow_missing_source_bytes
+    ):
+        raise SystemExit(
+            "--trusted-source-role-sha256 requires --check and --allow-missing-source-bytes"
+        )
     try:
         if args.diagnose_import_closure_accelerators:
             print(
@@ -1500,6 +1546,8 @@ def main(argv: list[str] | None = None) -> int:
                 ROOT,
                 args.paper,
                 allow_missing_source_bytes=args.allow_missing_source_bytes,
+                **({"trusted_public_source_role_sha256": args.trusted_source_role_sha256}
+                   if args.trusted_source_role_sha256 is not None else {}),
             )
             if current.terminal_validation_route == "lean_semantic_recovery":
                 detail = (

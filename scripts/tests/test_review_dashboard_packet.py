@@ -2480,7 +2480,7 @@ class ReviewDashboardPacketTests(unittest.TestCase):
                 [{"llm_match_current": False}, {"llm_match_current": False}],
                 [{"semantic_current": False}],
                 [
-                    {"semantic_current": True},
+                    {"semantic_current": True, "semantic_judgment": "matches"},
                     {"semantic_current": False},
                     {"semantic_current": False},
                 ],
@@ -2488,9 +2488,9 @@ class ReviewDashboardPacketTests(unittest.TestCase):
         )
         self.assertEqual(
             renderer._review_readiness_notice(
-                [{"llm_match_current": True}],
-                [{"semantic_current": True}],
-                [{"semantic_current": True}],
+                [{"llm_match_current": True, "llm_match_judgment": "matches"}],
+                [{"semantic_current": True, "semantic_judgment": "matches"}],
+                [{"semantic_current": True, "semantic_judgment": "matches"}],
             ),
             "",
         )
@@ -2969,11 +2969,12 @@ class ReviewDashboardPacketTests(unittest.TestCase):
             "lean_name": "Packet.Model",
             "label": "Model",
             "semantic_judgment": "matches",
+            "semantic_current": True,
             "semantic_reason": reason,
         }
         rendered_routes = {
             "result": renderer._row_tex(
-                {"llm_match_judgment": "matches", "llm_match_reason": reason},
+                {"llm_match_judgment": "matches", "llm_match_reason": reason, "llm_match_current": True},
                 [], "Packet.claim", 1,
             ),
             "paper prerequisite": renderer._paper_prerequisites_tex([prerequisite]),
@@ -3252,12 +3253,12 @@ class ReviewDashboardPacketTests(unittest.TestCase):
             "Paper.claim",
             1,
         )
-        self.assertIn("Formalized review target", row)
+        self.assertIn("Approved review target", row)
         self.assertIn("The approved corrected proposition.", row)
         self.assertNotIn("Recorded basis", row)
         self.assertNotIn("Repository user approved", row)
         self.assertNotIn("PRIVATE_APPROVAL_RECORD", row)
-        self.assertIn("Matches formalized target", row)
+        self.assertIn("Review whether the current declaration matches the approved review target", row)
         self.assertNotIn("\\reviewmatch{Matches source input}", row)
 
     def test_corrected_library_prerequisite_context_is_identity_bound(self) -> None:
@@ -3294,10 +3295,10 @@ class ReviewDashboardPacketTests(unittest.TestCase):
             [entry], source_items
         )
         rendered = renderer._prerequisites_tex(Path("Fixture"), [entry])
-        self.assertIn("Formalized review target", rendered)
+        self.assertIn("Approved review target", rendered)
         self.assertIn(corrected_target["statement"], rendered)
         self.assertIn("matches\\_approved\\_corrected\\_target", rendered)
-        self.assertIn("Matches formalized target", rendered)
+        self.assertIn("Review whether the current declaration matches the approved review target", rendered)
         self.assertIn("Exact Lean library declaration", rendered)
 
         accepted_only = {key: value for key, value in entry.items()}

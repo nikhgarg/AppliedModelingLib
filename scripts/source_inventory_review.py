@@ -706,6 +706,7 @@ def _complete_source_named_result_inventory_review(
         presentations = extract_named_result_presentations(
             source_text,
             source_format=source_format,
+            source_path=source_path,
             environment_kinds=review.get("environment_kinds"),
             heading_kinds=review.get("heading_kinds"),
             include_review_candidates=candidate_plan_present,

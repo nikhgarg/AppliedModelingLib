@@ -77,6 +77,7 @@
     }
   ],
   "artifacts": {
+    "pending_result_classification_intake": "papers/PRPKG24AccuracyDiversity/audit/result_classification_intake.json",
     "assumptions": "papers/PRPKG24AccuracyDiversity/Assumptions.lean",
     "dependency_dag_pdf": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.pdf",
     "dependency_dag_tex": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.tex",

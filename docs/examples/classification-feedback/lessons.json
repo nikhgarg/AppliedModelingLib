@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "catalog_id": "synthetic-only",
+  "privacy": "private",
+  "lessons": [
+    {
+      "schema": 1,
+      "id": "statement-gap-impact",
+      "version": 1,
+      "lane": "result_relationship",
+      "title": "Keep source and gap impact separate",
+      "rule": "Assess source-statement and formalization-gap impact separately; do not infer one from the other.",
+      "applicability_tags": [
+        "source-gap-impact"
+      ],
+      "exclusion_tags": [],
+      "exclusion_rule": "Do not infer the severity of a different finding from this example.",
+      "source_feedback_ids": [
+        "judge-feedback-2f071d72062b47b97f394e602ff3dfbeb2aab8789526ee6d5b1602a70f064cbd"
+      ],
+      "adjudication_event_ids": [
+        "judge-feedback-d2664dbd02e5f49c64e91bd57319405f63b820133d0bc901178374161e67977e"
+      ],
+      "positive_examples": [
+        {
+          "id": "positive-a",
+          "paper_family": "SyntheticFamilyA",
+          "split": "regression",
+          "input": {
+            "source_statement": "Synthetic source theorem with a local notation typo.",
+            "lean_statement": "Synthetic target with a separate missing probability bridge."
+          },
+          "reviewed_decision": {
+            "impact": {
+              "kind": "statement",
+              "grade": "minor"
+            }
+          },
+          "reason": "Synthetic illustration only; this is not an assessed paper case.",
+          "evidence_refs": [
+            "fixture:positive-a"
+          ]
+        }
+      ],
+      "negative_examples": [
+        {
+          "id": "negative-a",
+          "paper_family": "SyntheticFamilyC",
+          "split": "regression",
+          "input": {
+            "source_statement": "Synthetic source assertion with a separate consequential error affecting its main conclusion.",
+            "lean_statement": "Synthetic target with a missing probability bridge."
+          },
+          "reviewed_decision": {
+            "impact": {
+              "kind": "statement",
+              "grade": "substantive"
+            }
+          },
+          "reason": "Synthetic neighboring case only: the separate consequential source issue is assessed substantive.",
+          "evidence_refs": [
+            "fixture:negative-a"
+          ]
+        }
+      ],
+      "state": "adjudicated",
+      "privacy": "private"
+    }
+  ]
+}

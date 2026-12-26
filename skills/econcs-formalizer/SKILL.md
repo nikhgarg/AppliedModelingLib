@@ -125,6 +125,16 @@ long-form handbook.
 - Do not publish, change paper visibility, or push a private commit graph to
   public without explicit user authorization.
 
+## Comparing claims and reporting findings
+
+Read [classification and reporting](references/classification-and-reporting.md)
+before comparing a claim or writing a report. Use the [record examples](../../docs/CLASSIFICATION_RECORDS.md)
+and [feedback workflow](references/judge-feedback-learning.md) for calibration.
+Keep proof findings separate from statement changes. Preserve unassessed items.
+Check `config/public_documentation.json` before preparing public material.
+For results-only papers, publish numbered results and Lean statements. Keep
+reports, findings and review records out of the public tree and site.
+
 ## Lifecycle routing
 
 | Stage or task | Read completely | Then use |

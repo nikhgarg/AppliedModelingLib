@@ -4,12 +4,13 @@ Updated: 2026-09-09
 
 ## 1. Human Verdict
 
-The paper’s results on producer equilibria, specialization, and profits are
-formalized on the domains listed below.
+The checked results cover producer equilibria, specialization, and profits on
+the domains listed below. Six source-relative formalization gaps remain, as
+described in Sections 4–5.
 
 ## 2. Closeout Status
 
-- Completion status: formalized
+- Completion status: formalized, with the source-relative gaps below
 - One-sentence recap: The formalization covers finite-market equilibria,
   specialization thresholds, two-user geometry, and the infinite-producer limit.
 
@@ -27,15 +28,17 @@ formalized on the domains listed below.
 | Paper results | Comparison with the paper |
 | --- | --- |
 | [Theorem 1](docs/SOURCE_CLARIFICATIONS.md#one-dimensional-law-and-genre-convention) | **Exact.** |
-| [Theorem 2 and Propositions 9--10](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Exact with source clarification.** The phase transition holds in arbitrary dimension under the source score-law and conditional radial-law regularity; Section 7 explains the dimension-reduction proof. |
-| [Definition 1 and Theorems 3--4](docs/SOURCE_CLARIFICATIONS.md#infinite-producer-limit) | **Exact construction after formula corrections, on a restricted angle domain.** Genre weights and the quality cap are corrected; the checked two-genre construction uses canonical users with a strictly acute angle. |
+| [Theorem 2 and Proposition 9](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Exact with source clarification.** The phase transition holds in arbitrary dimension under the stated score-law and conditional radial-law regularity; Section 7 explains the dimension-reduction proof. |
+| [Proposition 10](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Formalization gap.** The checked finite-genre exclusion uses a canonical two-dimensional market; general-user geometry remains unproved. |
+| [Definition 1 and Theorem 4](docs/SOURCE_CLARIFICATIONS.md#infinite-producer-limit) | **Exact construction after formula corrections, on a restricted angle domain.** Genre weights and the quality cap are corrected; the checked two-genre construction uses canonical users with a strictly acute angle. |
+| [Theorem 3](docs/SOURCE_CLARIFICATIONS.md#infinite-producer-limit) | **Formalization gap.** The checked infinite-producer construction uses canonical strictly acute users; general user geometries and the orthogonal endpoint remain unproved. |
 | Propositions 1--3 | **Exact.** |
 | [Corollary 1 and Lemma 3](docs/SOURCE_CLARIFICATIONS.md#one-dimensional-law-and-genre-convention) | **Exact after correcting the CDF typo.** |
 | [Example 1](docs/SOURCE_CLARIFICATIONS.md#one-dimensional-law-and-genre-convention) | **Exact.** |
 | [Lemma 4](docs/SOURCE_CLARIFICATIONS.md#one-dimensional-law-and-genre-convention) | **Positive-score conclusion exact; span assertion corrected.** The positive-score result used by the later argument is proved directly; a source-domain counterexample rules out the printed span assertion. See the [potential generalization](#9-generalizations-conjectures-and-extensions). |
 | [Lemmas 1 and 5--8](docs/SOURCE_CLARIFICATIONS.md#single-genre-optimization-and-thresholds) | **Exact with regularity made explicit for the source score sets.** Ratios use positive coordinates and an attained product maximum. Lemma 8's arbitrary-set wording needs a boundedness qualification. |
 | [Corollary 2](docs/SOURCE_CLARIFICATIONS.md#single-genre-optimization-and-thresholds) | **Exact.** |
-| [Corollary 3](docs/SOURCE_CLARIFICATIONS.md#single-genre-optimization-and-thresholds) | **Exact with a dimension clarification.** The threshold is at least $q$, with equality for at least two standard-basis users. The one-user basis threshold is unbounded. |
+| [Corollary 3](docs/SOURCE_CLARIFICATIONS.md#single-genre-optimization-and-thresholds) | **Formalization gap; dimension clarification.** The threshold is at least $q$, with the stated standard-basis equality for at least two users; the one-user threshold is unbounded. The source's infinity-norm endpoint remains unproved. |
 | [Corollary 5](docs/SOURCE_CLARIFICATIONS.md#single-genre-optimization-and-thresholds) | **Exact on the finite-formula domain.** The bound and singleton-equilibrium exclusion hold for $Z=1$ and $1<Z<N$; $Z=N$ uses a separate extended-real convention. |
 | [Corollary 4](docs/SOURCE_CLARIFICATIONS.md#single-genre-optimization-and-thresholds) | **Exact.** |
 | [Corollary 6](docs/SOURCE_CLARIFICATIONS.md#single-genre-optimization-and-thresholds) | **Exact.** |
@@ -43,22 +46,22 @@ formalized on the domains listed below.
 | Propositions 5--6, Corollary 7, and Lemma 13 | **Exact.** |
 | [Lemma 2](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Exact with an atomless score-law clarification.** |
 | [Lemma 9](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Exact on equilibrium support; global formula corrected.** The cost formula holds at equilibrium in any dimension, but can fail for other feasible score pairs. |
-| [Lemma 10](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Exact on the smooth interior domain.** The canonical derivative calculation applies after dimension reduction; boundary points require one-sided conditions. |
-| Lemma 11 | **Exact.** |
-| [Lemma 12](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Exact in the canonical calculation.** The slope inequality follows from equilibrium optimality; Theorem 2 transfers arbitrary-dimensional equilibria to this setting. |
+| [Lemma 10](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Formalization gap.** The checked first-order calculation is canonical and two-dimensional; its general-dimensional source bridge remains unproved. |
+| Lemma 11 | **Formalization gap.** The target factors an algebraic expression but does not prove its equality with the source's induced-cost mixed derivative. |
+| [Lemma 12](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Formalization gap.** The slope inequality is checked in canonical two-dimensional coordinates; its general-dimensional source scope remains unproved. |
 | [Propositions 7--8](docs/SOURCE_CLARIFICATIONS.md#two-user-characterization-phase-results-and-profit) | **Exact.** |
 
 Theorem 3 is the main-text infinite-producer result; Theorem 4 is its formal
-appendix version. They are grouped with Definition 1 above.
+appendix version. Their checked scopes are stated separately above.
 
 ## 5. Remaining Boundaries and Gaps
 
-The standalone versions of Lemmas 9–12 are stated in canonical
-two-dimensional coordinates. Theorem 2 nevertheless covers arbitrary-dimensional
-users through the [equilibrium reduction in Section 7](#7-proof-strategy-deviations).
-The infinite-producer construction in Theorems 3–4 remains checked for the
-canonical strictly acute case; its broader dimension and angle extensions
-are outside that construction.
+Corollary 3's infinity-norm endpoint is unproved. Lemmas 10 and 12 retain
+canonical two-dimensional scope; Lemma 11 lacks the source derivative bridge.
+Proposition 10's general-user geometry is unproved. Theorem 3's general-user
+and orthogonal-endpoint construction is unproved. Theorem 2's equilibrium
+reduction does not by itself establish those standalone claims. The [reduction
+in Section 7](#7-proof-strategy-deviations) covers its own phase result.
 
 ## 6. Additional Assumptions Beyond Paper
 
@@ -70,7 +73,7 @@ angle restrictions; their necessity for broader results is not claimed.
 
 ## 7. Proof-Strategy Deviations
 
-**Theorem 2 (and Propositions 9–10):** first reduce an arbitrary-dimensional
+**Theorem 2 (and Proposition 9):** first reduce an arbitrary-dimensional
 equilibrium to the canonical two-dimensional model, preserving scores, costs,
 and the relevant genre conclusions. Apply Lemmas 9–12 there; this avoids
 using Lemma 9's cost formula away from equilibrium in the original space.
@@ -117,15 +120,15 @@ give the result-level details.
 
 ## 11. Paper Issues or Caveats
 
-None.
+The source corrections and scope limitations are described in Sections 4–5.
 
 ## 12. Detailed Formalization Evidence
 
 [PaperInterface.lean](PaperInterface.lean) exposes 36 source-facing result
 specifications, and [ProofInterface.lean](ProofInterface.lean) supplies their
-checked endpoints. The current source-to-Spec and prerequisite ledgers cover
-the complete selected result and model surface summarized in Sections 4 and
-18--21.
+checked endpoints. The recorded source-to-Spec and prerequisite ledgers cover
+the selected targets and model surface summarized in Sections 4 and 18--21;
+their historical judgments predate the source-scope gaps in Sections 4--5.
 
 ## 13. Paper Assumption Provenance
 
@@ -161,10 +164,12 @@ labels, arrow direction, and node overlap.
 ## 17. Validation Checks
 
 The refreshed [import-closure receipt](FINAL_CLOSURE_RECEIPT.md),
-source-to-Spec review, prerequisite review, and focused proof check cover the
-current source and Lean surface. The [review packet](docs/HUMAN_REVIEW_PACKET.pdf)
-was regenerated and compiled from that surface. Report structure, memo coverage,
-and rendered links were checked before the pending terminal validation.
+source-to-Spec review, prerequisite review, and focused proof check record
+the historical checked surface. The later source-relative gap assessment is
+described in Sections 4–5. The [review packet](docs/HUMAN_REVIEW_PACKET.pdf)
+was regenerated and compiled from that surface. The retained report-to-memo
+assessment predates this report and is not complete under the current closeout
+checks.
 
 ## 18. Paper Definitions Checked
 
@@ -186,13 +191,12 @@ states every material difference.
 ## 20. Paper-Facing Statement Validator Ledger
 
 The [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md) contains
-one current source-to-Spec comparison for each of the 36 selected results.
-Section 4 and the clarification memo give the reader-facing interpretation of
-the exact and corrected-target rows.
+historical source-to-Spec comparisons for the 36 selected results. Section 4
+gives the current source-relative gap and comparison boundaries.
 
 ## 21. Source-Coverage Audit Ledger
 
 The [statement map](audit/paper_statement_map.json) inventories 47 source
 items: 36 selected results and 11 prerequisite model or definition items. The
-result and prerequisite comparisons account for this selected inventory.
-Coverage is composed from those source-bound result and prerequisite reviews.
+result and prerequisite comparisons account for this selected inventory; the
+historical coverage record predates the gaps described in Sections 4–5.

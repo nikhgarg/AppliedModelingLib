@@ -156,30 +156,21 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
             self.assertEqual(len(findings), 1)
             self.assertEqual(findings[0].severity, "ERROR")
 
-    def test_report_reader_status_uses_public_catalog_and_preserves_private_status(self) -> None:
+    def test_report_reader_status_follows_paper_owned_status(self) -> None:
         cases = [
-            ("GJ19", "public", "partially formalized", "formalized", True),
-            ("MSVV07", "public", "conditional", "formalized", True),
-            ("GJ19", "public", "partially formalized", "partially formalized", False),
-            ("LOS02", "public", "partially formalized", "partially formalized", True),
-            ("LMMS04", "public", "conditional", "partially formalized", True),
-            ("LOS02", "public", "formalized", "formalized", True),
-            ("SNVD17", "private_only", "partially formalized", "partially formalized", True),
-            ("SNVD17", "private_only", "partially formalized", "formalized", False),
-            ("Draft", "public", "paper draft", "formalized", False),
+            ("public", "partially formalized", "formalized", False),
+            ("public", "partially formalized", "partially formalized", True),
+            ("public", "conditional", "partially formalized", True),
+            ("public", "formalized", "formalized", True),
+            ("private_only", "partially formalized", "partially formalized", True),
         ]
         with tempfile.TemporaryDirectory() as temp_dir:
-            root = Path(temp_dir)
-            (root / "papers").mkdir()
-            (root / "papers/catalog.json").write_text(json.dumps({
-                "schema": 1, "preserve_partial_status": ["LOS02", "LMMS04"],
-            }), encoding="utf-8")
-            for paper, visibility, technical, reader, passes in cases:
-                with self.subTest(paper=paper, technical=technical, reader=reader):
-                    folder = root / "papers" / paper
-                    folder.mkdir(exist_ok=True)
+            folder = Path(temp_dir) / "Example"
+            folder.mkdir()
+            for visibility, technical, reader, passes in cases:
+                with self.subTest(visibility=visibility, technical=technical, reader=reader):
                     status_text = json.dumps({
-                        "id": paper, "repository_visibility": visibility, "status": technical,
+                        "id": "Example", "repository_visibility": visibility, "status": technical,
                     })
                     status_file = folder / "status.json"
                     status_file.write_text(status_text, encoding="utf-8")
@@ -188,12 +179,11 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
                         encoding="utf-8",
                     )
                     with (
-                        mock.patch.dict(os.environ, {"APPLIEDMODELINGLIB_REPO_ROOT": str(root)}),
                         mock.patch.object(audit_repository, "paper_dirs", return_value=[folder]),
                         mock.patch.object(audit_repository, "ACTIVE_PAPERS", set()),
                     ):
                         findings = audit_repository.check_final_report_status_alignment(
-                            include_active=True, paper_filter=paper
+                            include_active=True, paper_filter=folder.name
                         )
                     self.assertEqual(not findings, passes, findings)
                     self.assertEqual(status_file.read_text(encoding="utf-8"), status_text)
@@ -225,6 +215,34 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
                     include_active=True, paper_filter=folder.name
                 )
             self.assertEqual(findings, [])
+
+    def test_human_reader_label_requires_a_scoped_gap_finding(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir) / "Example"
+            folder.mkdir()
+            (folder / "status.json").write_text(json.dumps({
+                "id": "Example", "repository_visibility": "public", "status": "partially formalized",
+                "reader_status_decision": {"label": "formalized", "human_decision_ref": "human decision",
+                                           "finding_ids": ["Example:gap"],
+                                           "gap_disclosure": "The uniqueness claim remains unproved."},
+            }))
+            (folder / "FINAL_VALIDATION_REPORT.md").write_text(
+                "## Closeout Status\nCompletion status: Formalized\n"
+                "The uniqueness claim remains unproved.\n"
+            )
+            with (mock.patch.object(audit_repository, "paper_dirs", return_value=[folder]),
+                  mock.patch.object(audit_repository, "ACTIVE_PAPERS", set())):
+                self.assertTrue(audit_repository.check_final_report_status_alignment(True))
+                (folder / "audit").mkdir()
+                (folder / "audit/paper_statement_map.json").write_text(json.dumps({
+                    "paper": "Example", "items": {"theorem_8": {}},
+                }))
+                (folder / "audit/result_classification_intake.json").write_text(json.dumps({
+                    "paper": "Example", "findings": [{"id": "Example:gap", "kind": "unproved_obligation",
+                    "consequence": "possible_formalization_mismatch",
+                    "affected_scopes": [{"paper": "Example", "source_item_ids": ["theorem_8"]}]}],
+                }))
+                self.assertEqual(audit_repository.check_final_report_status_alignment(True), [])
 
     def test_status_alignment_ignores_fenced_fake_closeout_section(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

@@ -1,0 +1,483 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "JGS23SupplySideRecommenderSystems",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52",
+    "audit/paper_statement_map.json": "b7048140852bffb4bfb2f36f76b472ec80bb4713b9511918f409ca2c75b658fc",
+    "PaperInterface.lean": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417",
+    "ProofInterface.lean": "c17bf36ba77dfd355a817db53dc08729cca16fadc7f0c46f2ec609e0d3959261"
+  },
+  "source_map_item_ids": [
+    "beta_star_definition",
+    "claim_equivalence",
+    "claim_necessarysuff",
+    "corollary_beta",
+    "corollary_betaone",
+    "corollary_betap",
+    "corollary_onepopulation",
+    "corollary_singlegenrestructure",
+    "corollary_twousers",
+    "corollary_twousersprofit",
+    "definition_infinitegenre",
+    "equilibrium_profit_model",
+    "example_one_dimensional_setup",
+    "global_market_model",
+    "infinite_producer_model",
+    "lemma_cdf",
+    "lemma_conditiongen",
+    "lemma_foc",
+    "lemma_inducedcost",
+    "lemma_nonzero",
+    "lemma_optimizationprogram",
+    "lemma_optimizationprogramrestated",
+    "lemma_optsingledirection",
+    "lemma_regionscolor",
+    "lemma_secondderiv",
+    "lemma_standardbasismax",
+    "lemma_supinf",
+    "powered_score_geometry",
+    "proposition_atom",
+    "proposition_existence",
+    "proposition_finitegenre",
+    "proposition_finitep",
+    "proposition_ptwo",
+    "proposition_pure",
+    "proposition_supportrestriction",
+    "proposition_uniqueness",
+    "proposition_utility",
+    "proposition_zeroutilitysinglegenre",
+    "quality_and_genre_model",
+    "reparameterized_equilibrium_model",
+    "single_and_multi_genre_regimes",
+    "symmetric_mixed_nash_model",
+    "theorem_infinitegenre",
+    "theorem_infinitegenreformal",
+    "theorem_phasetransition",
+    "theorem_singlegenre",
+    "two_population_model"
+  ],
+  "transport_state": "historical_only",
+  "reason": "The earlier classification has not been authenticated against the current public proof graph; this source-scoped record is pending and grants no acceptance.",
+  "blocker_codes": [
+    "retained_basis_unavailable"
+  ],
+  "resolution_needed": [
+    "Review each selected source scope against the exact public proof surface and current graph."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "JGS23SupplySideRecommenderSystems:corollary_betap:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "JGS23SupplySideRecommenderSystems",
+          "source_item_ids": [
+            "corollary_betap"
+          ],
+          "clause_ids": [
+            "corollary.betap"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "JGS23SupplySideRecommenderSystems.corollaryBetaPSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
+            "sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+          },
+          "selector": "corollaryBetaPSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Corollary 3's infinity-norm endpoint remains unproved. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:lemma_foc:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "JGS23SupplySideRecommenderSystems",
+          "source_item_ids": [
+            "lemma_foc"
+          ],
+          "clause_ids": [
+            "lemma.foc"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "JGS23SupplySideRecommenderSystems.lemmaFocSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
+            "sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+          },
+          "selector": "lemmaFocSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Lemma 10's general-dimensional first-order source bridge remains unproved. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:lemma_secondderiv:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "JGS23SupplySideRecommenderSystems",
+          "source_item_ids": [
+            "lemma_secondderiv"
+          ],
+          "clause_ids": [
+            "lemma.secondderiv"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "JGS23SupplySideRecommenderSystems.lemmaSecondDerivativeSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
+            "sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+          },
+          "selector": "lemmaSecondDerivativeSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Lemma 11's equality with the source induced-cost mixed derivative remains unproved. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:lemma_regionscolor:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "JGS23SupplySideRecommenderSystems",
+          "source_item_ids": [
+            "lemma_regionscolor"
+          ],
+          "clause_ids": [
+            "lemma.regionscolor"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "JGS23SupplySideRecommenderSystems.lemmaRegionsColorSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
+            "sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+          },
+          "selector": "lemmaRegionsColorSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Lemma 12's general-dimensional slope bridge remains unproved. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:proposition_finitegenre:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "JGS23SupplySideRecommenderSystems",
+          "source_item_ids": [
+            "proposition_finitegenre"
+          ],
+          "clause_ids": [
+            "proposition.finitegenre"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "JGS23SupplySideRecommenderSystems.propositionFiniteGenreSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
+            "sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+          },
+          "selector": "propositionFiniteGenreSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Proposition 10's general-user finite-genre geometry remains unproved. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:theorem_infinitegenre:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "JGS23SupplySideRecommenderSystems",
+          "source_item_ids": [
+            "theorem_infinitegenre"
+          ],
+          "clause_ids": [
+            "theorem.infinitegenre"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "JGS23SupplySideRecommenderSystems.theoremInfiniteGenreInformalSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
+            "sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+          },
+          "selector": "theoremInfiniteGenreInformalSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Theorem 3's general-user geometry and orthogonal endpoint remain unproved. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "JGS23SupplySideRecommenderSystems:corollary_betap:approved-gap-intake:request",
+      "finding_id": "JGS23SupplySideRecommenderSystems:corollary_betap:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "corollary_betap"
+        ],
+        "clause_ids": [
+          "corollary.betap"
+        ],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.corollaryBetaPSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+      },
+      "reason": "Corollary 3's infinity-norm endpoint remains unproved."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:lemma_foc:approved-gap-intake:request",
+      "finding_id": "JGS23SupplySideRecommenderSystems:lemma_foc:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "lemma_foc"
+        ],
+        "clause_ids": [
+          "lemma.foc"
+        ],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.lemmaFocSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+      },
+      "reason": "Lemma 10's general-dimensional first-order source bridge remains unproved."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:lemma_secondderiv:approved-gap-intake:request",
+      "finding_id": "JGS23SupplySideRecommenderSystems:lemma_secondderiv:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "lemma_secondderiv"
+        ],
+        "clause_ids": [
+          "lemma.secondderiv"
+        ],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.lemmaSecondDerivativeSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+      },
+      "reason": "Lemma 11's equality with the source induced-cost mixed derivative remains unproved."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:lemma_regionscolor:approved-gap-intake:request",
+      "finding_id": "JGS23SupplySideRecommenderSystems:lemma_regionscolor:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "lemma_regionscolor"
+        ],
+        "clause_ids": [
+          "lemma.regionscolor"
+        ],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.lemmaRegionsColorSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+      },
+      "reason": "Lemma 12's general-dimensional slope bridge remains unproved."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:proposition_finitegenre:approved-gap-intake:request",
+      "finding_id": "JGS23SupplySideRecommenderSystems:proposition_finitegenre:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_finitegenre"
+        ],
+        "clause_ids": [
+          "proposition.finitegenre"
+        ],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.propositionFiniteGenreSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+      },
+      "reason": "Proposition 10's general-user finite-genre geometry remains unproved."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:theorem_infinitegenre:approved-gap-intake:request",
+      "finding_id": "JGS23SupplySideRecommenderSystems:theorem_infinitegenre:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "theorem_infinitegenre"
+        ],
+        "clause_ids": [
+          "theorem.infinitegenre"
+        ],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.theoremInfiniteGenreInformalSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+      },
+      "reason": "Theorem 3's general-user geometry and orthogonal endpoint remain unproved."
+    }
+  ]
+}

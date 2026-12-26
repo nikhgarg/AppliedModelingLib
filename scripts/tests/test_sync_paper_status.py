@@ -1155,6 +1155,114 @@ class ScopedDashboardAuditTests(unittest.TestCase):
         self.assertIn("GOVERNING.md", rendered)
         self.assertIn("contract.json", rendered)
 
+    def test_readme_does_not_publish_raw_internal_caveat(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            folder = root / "papers" / "ExamplePaper"
+            folder.mkdir(parents=True)
+            (folder / "FINAL_VALIDATION_REPORT.md").write_text("Current scope and gaps.\n")
+            payload = paper_status(folder.name)
+            payload.update({
+                "status": "formalized",
+                "review_entrypoint": f"papers/{folder.name}/FINAL_VALIDATION_REPORT.md",
+                "main_caveat": (
+                    "Theorem 3: source clearing | scalar baseline clearing\n"
+                    "and conditional-probability identification remain unproved."
+                ),
+                "human_summary": "Draft wording must not become approved copy.",
+                "human_summary_review": {"status": "draft"},
+            })
+            for public_copy in ("Exact maintainer-approved note.", ""):
+                with (
+                    self.subTest(public_copy=public_copy),
+                    mock.patch.object(sync_paper_status, "ROOT", root),
+                    mock.patch.dict(sync_paper_status.CATALOG_PAYLOAD, {
+                        "public_summary_overrides": {folder.name: public_copy},
+                    }),
+                ):
+                    rendered = sync_paper_status.render_paper_readme(
+                        folder, payload, lean_line_count=7
+                    )
+                    self.assertEqual(sync_paper_status.human_note(payload), public_copy)
+                    self.assertIn("| Final status | Formalized |", rendered)
+                    self.assertNotIn("source clearing", rendered)
+                    self.assertIn("FINAL_VALIDATION_REPORT", rendered)
+                    self.assertNotIn("Exact maintainer-approved note.", rendered)
+                    self.assertNotIn("Draft wording must not", rendered)
+
+    def test_readme_replaces_only_generated_block_and_is_idempotent(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            folder = root / "papers" / "Fixture"
+            folder.mkdir(parents=True)
+            prefix = "Human introduction.  \r\n\r\n"
+            suffix = "\r\n\r\nHuman footer with exact spacing.  \r\n"
+            current = (
+                prefix + sync_paper_status.PAPER_README_BEGIN + "\nold generated copy\n"
+                + sync_paper_status.PAPER_README_END + suffix
+            )
+            readme = folder / "README.md"
+            readme.write_bytes(current.encode("utf-8"))
+            with mock.patch.object(sync_paper_status, "ROOT", root):
+                rendered = sync_paper_status.render_paper_readme(
+                    folder, paper_status(folder.name), lean_line_count=7
+                )
+                self.assertTrue(rendered.startswith(prefix))
+                self.assertTrue(rendered.endswith(suffix))
+                self.assertNotIn("old generated copy", rendered)
+                readme.write_bytes(rendered.encode("utf-8"))
+                self.assertFalse(sync_paper_status.write_output_if_changed(readme, rendered))
+                with mock.patch.object(
+                    sync_paper_status, "one_paper_local_status_outputs",
+                    return_value=({readme: rendered}, []),
+                ):
+                    self.assertEqual(sync_paper_status.check_one_paper_generated_status(folder.name), [])
+                self.assertEqual(
+                    sync_paper_status.render_paper_readme(
+                        folder, paper_status(folder.name), lean_line_count=7
+                    ),
+                    rendered,
+                )
+
+    def test_readme_without_markers_preserves_human_body(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            folder = root / "papers" / "Fixture"
+            folder.mkdir(parents=True)
+            original = "# Human notes\n\nPreserve this wording and spacing.  \n"
+            readme = folder / "README.md"
+            readme.write_text(original, encoding="utf-8")
+            with mock.patch.object(sync_paper_status, "ROOT", root):
+                rendered = sync_paper_status.render_paper_readme(
+                    folder, paper_status(folder.name), lean_line_count=7
+                )
+                self.assertTrue(rendered.endswith(original))
+                readme.write_text(rendered, encoding="utf-8")
+                self.assertEqual(
+                    sync_paper_status.render_paper_readme(
+                        folder, paper_status(folder.name), lean_line_count=7
+                    ),
+                    rendered,
+                )
+
+    def test_readme_rejects_ambiguous_generated_markers(self) -> None:
+        begin = sync_paper_status.PAPER_README_BEGIN
+        end = sync_paper_status.PAPER_README_END
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            folder = root / "papers" / "Fixture"
+            folder.mkdir(parents=True)
+            for current in (begin, end, end + begin, begin + begin + end, begin + end + end):
+                (folder / "README.md").write_text(current, encoding="utf-8")
+                with (
+                    self.subTest(current=current),
+                    mock.patch.object(sync_paper_status, "ROOT", root),
+                    self.assertRaisesRegex(ValueError, "malformed generated README markers"),
+                ):
+                    sync_paper_status.render_paper_readme(
+                        folder, paper_status(folder.name), lean_line_count=7
+                    )
+
     def test_corrected_readme_prefers_explicit_reader_clarification(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -2290,14 +2398,20 @@ class AggregateSidecarFreshnessTests(unittest.TestCase):
         ) as v11_counts:
             self.assertEqual(
                 sync_paper_status.llm_translation_label(folder, payload),
-                "2/2 raw-source-to-Spec match",
+                "2/2 source-to-Spec judgments matched; see current report for scope",
             )
             self.assertEqual(
                 sync_paper_status.llm_paper_coverage_label(folder, payload),
-                "2/2 source claims covered",
+                "2/2 selected target judgments matched; see current report for scope",
             )
 
         self.assertEqual(v11_counts.call_count, 2)
+
+    def test_source_spec_route_counts_do_not_claim_full_source_coverage(self) -> None:
+        counts = {"total": 2, "matches": 1, "mismatch": 1, "uncertain": 0, "unknown": 0}
+        with mock.patch.object(sync_paper_status, "current_v11_source_spec_counts", return_value=(counts, "")):
+            label = sync_paper_status.current_v11_source_spec_label(Path("/tmp/Fixture"), {}, coverage=True)
+        self.assertEqual(label, "1/2 selected target judgments matched; 1 mismatch; see current report for scope")
 
     def test_all_current_protocol_opt_ins_use_graph_status_without_legacy_reads(self) -> None:
         cases = (
@@ -2330,8 +2444,8 @@ class AggregateSidecarFreshnessTests(unittest.TestCase):
                         mock.patch.object(sync_paper_status, "saved_sidecar_reuse_authorization", side_effect=AssertionError("selected v11 consulted legacy reuse")),
                         mock.patch.object(sync_paper_status, "load_llm_statement_judgments", side_effect=AssertionError("selected v11 read legacy judgments")),
                     ):
-                        self.assertEqual(sync_paper_status.llm_translation_label(folder, payload), "accepted closeout: 1/1 raw-source-to-Spec match")
-                        self.assertEqual(sync_paper_status.llm_paper_coverage_label(folder, payload), "accepted closeout: 1/1 source claims covered")
+                        self.assertEqual(sync_paper_status.llm_translation_label(folder, payload), "recorded review: 1/1 source-to-Spec judgments matched; see current report for scope")
+                        self.assertEqual(sync_paper_status.llm_paper_coverage_label(folder, payload), "recorded review: 1/1 selected target judgments matched; see current report for scope")
 
     def test_correspondence_only_failed_graph_stays_in_current_status_lane(self) -> None:
         payload = paper_status("Fixture")
@@ -2616,46 +2730,107 @@ class AggregateSidecarFreshnessTests(unittest.TestCase):
         self.assertIsNone(counts)
         self.assertIn("selection does not equal total_rows", problem)
 
-    def test_public_display_preserves_internal_coverage_dispositions(self) -> None:
-        for status in ("formalized", "formalized with caveat", "partially formalized", "conditional"):
-            with self.subTest(status=status):
-                payload = paper_status("LimitedScope")
-                payload["status"] = status
-                payload["human_summary"] = (
-                    "Limited scope: Theorem 3 proves the forward implication; "
-                    "the reverse implication remains unproved."
-                )
-                original = dict(payload)
-                self.assertEqual(sync_paper_status.human_status_label(status), "Formalized")
-                self.assertEqual(sync_paper_status.human_note(payload), payload["human_summary"])
-                self.assertEqual(payload, original)
-        self.assertEqual(sync_paper_status.status_label("partially formalized"), "Partially formalized")
-        for status in ("not started", "not formalized", "paper draft", "scaffold"):
-            with self.subTest(status=status):
-                self.assertEqual(
-                    sync_paper_status.human_status_label(status),
-                    sync_paper_status.status_label(status),
-                )
+    def test_incomplete_paper_tree_cannot_render_aggregate(self) -> None:
+        for entry in ("S papers/Missing/status.json", "H papers/Missing/status.json"):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as temp_dir:
+                if entry.startswith("S "):
+                    path = Path(temp_dir) / entry[2:]
+                    path.parent.mkdir(parents=True)
+                    path.write_text("{}", encoding="utf-8")
+                result = SimpleNamespace(stdout=entry + "\0")
+                with (mock.patch.object(sync_paper_status, "ROOT", Path(temp_dir)),
+                      mock.patch.object(sync_paper_status.subprocess, "run", return_value=result)):
+                    with self.assertRaisesRegex(ValueError, "complete papers checkout"):
+                        sync_paper_status.paper_records()
 
-    def test_designated_unfinished_papers_retain_partial_display_and_count(self) -> None:
-        with mock.patch.object(sync_paper_status, "CATALOG_PAYLOAD", {
-            "preserve_partial_status": ["Unfinished"],
-        }):
-            labels = [
-                sync_paper_status.human_status_label(status, paper_id=paper)
-                for paper, status in [
-                    ("Unfinished", "partially formalized"),
-                    ("Other", "partially formalized"),
-                    ("Unfinished", "formalized"),
-                ]
-            ]
-        self.assertEqual(labels, ["Partially formalized", "Formalized", "Formalized"])
+    def test_public_display_follows_paper_owned_coverage(self) -> None:
+        for status, expected in (
+            ("formalized", "Formalized"),
+            ("formalized with caveat", "Formalized"),
+            ("partially formalized", "Partially formalized"),
+            ("conditional", "Partially formalized"),
+        ):
+            with self.subTest(status=status):
+                self.assertEqual(sync_paper_status.human_status_label(status), expected)
+
         with mock.patch.object(sync_paper_status, "component_loc", return_value=0):
             rendered = sync_paper_status.render_site_stats_block({"papers": [
-                {"id": str(i), "status": label, "lean_loc": 0}
-                for i, label in enumerate(labels)
+                {"id": "MainComplete", "status": "Formalized", "lean_loc": 0},
+                {"id": "MainGap", "status": "Partially formalized", "lean_loc": 0},
             ]})
-        self.assertIn("2 formalized papers and 1 partially formalized paper", rendered)
+        self.assertIn("1 formalized papers and 1 partially formalized paper", rendered)
+
+    def test_human_reader_decision_preserves_open_technical_status(self) -> None:
+        from scripts.final_validation_report_status import report_status_alignment_errors
+        payload = paper_status("ScopedGap")
+        payload["status"] = "partially formalized"
+        payload["reader_status_decision"] = {
+            "label": "formalized",
+            "human_decision_ref": "human decision on the paper label",
+            "finding_ids": ["ScopedGap:theorem_8:gap"],
+            "gap_disclosure": "The general uniqueness claim remains unproved.",
+        }
+        self.assertEqual(sync_paper_status.human_status_label(payload), "Formalized")
+        self.assertIn("The general uniqueness claim remains unproved.", sync_paper_status.human_note(payload))
+        report = ("## Closeout Status\nCompletion status: Formalized\n\n"
+                  "The general uniqueness claim remains unproved.\n")
+        self.assertEqual(report_status_alignment_errors(payload, report), ())
+        self.assertTrue(any("disclose" in error for error in report_status_alignment_errors(
+            payload, "## Closeout Status\nCompletion status: Formalized\n")))
+        fenced = ("## Closeout Status\nCompletion status: Formalized\n"
+                  "```text\nThe general uniqueness claim remains unproved.\n```\n")
+        self.assertTrue(any("disclose" in error for error in report_status_alignment_errors(payload, fenced)))
+        self.assertEqual(payload["status"], "partially formalized")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            folder = root / "papers" / payload["id"]
+            folder.mkdir(parents=True)
+            with mock.patch.object(sync_paper_status, "ROOT", root):
+                readme = sync_paper_status.generated_paper_readme_block(folder, payload, lean_line_count=0)
+            self.assertIn("| Final status | Formalized |", readme)
+            self.assertIn("| Open gap | The general uniqueness claim remains unproved. |", readme)
+            payload["schema"] = 1
+            write_json(folder / "status.json", payload)
+            with self.assertRaisesRegex(ValueError, "gap linkage"):
+                sync_paper_status.load_paper_status(folder)
+            audit = folder / "audit"
+            audit.mkdir()
+            write_json(audit / "paper_statement_map.json", {"paper": folder.name, "items": {"theorem_8": {}}})
+            intake = {"paper": folder.name, "findings": [{
+                "id": "ScopedGap:theorem_8:gap", "kind": "unproved_obligation",
+                "consequence": "possible_formalization_mismatch",
+                "affected_scopes": [{"paper": folder.name, "source_item_ids": ["theorem_8"]}],
+            }]}
+            write_json(audit / "result_classification_intake.json", intake)
+            self.assertEqual(sync_paper_status.load_paper_status(folder), payload)
+            write_json(audit / "paper_statement_map.json", {"paper": folder.name, "items": {"different": {}}})
+            with self.assertRaisesRegex(ValueError, "scoped formalization gap"):
+                sync_paper_status.load_paper_status(folder)
+            write_json(audit / "paper_statement_map.json", {"paper": folder.name, "items": {"theorem_8": {}}})
+            intake["findings"][0]["consequence"] = "review_blocked"
+            write_json(audit / "result_classification_intake.json", intake)
+            with self.assertRaisesRegex(ValueError, "scoped formalization gap"):
+                sync_paper_status.load_paper_status(folder)
+            intake["findings"][0]["consequence"] = "possible_formalization_mismatch"
+            intake["findings"][0]["kind"] = "source_error_claim"
+            write_json(audit / "result_classification_intake.json", intake)
+            with self.assertRaisesRegex(ValueError, "scoped formalization gap"):
+                sync_paper_status.load_paper_status(folder)
+
+        for bad in (None, "", [], ["gap", "gap"], [" gap"]):
+            with self.subTest(finding_ids=bad):
+                invalid = dict(payload)
+                invalid["reader_status_decision"] = dict(payload["reader_status_decision"], finding_ids=bad)
+                with self.assertRaises(ValueError):
+                    sync_paper_status.human_status_label(invalid)
+        invalid = dict(payload)
+        invalid["reader_status_decision"] = dict(payload["reader_status_decision"], human_decision_ref=" ")
+        self.assertTrue(report_status_alignment_errors(invalid, report))
+        unapproved = dict(payload)
+        del unapproved["reader_status_decision"]
+        self.assertEqual(sync_paper_status.human_status_label(unapproved), "Partially formalized")
+        self.assertTrue(report_status_alignment_errors(unapproved, report))
 
     def test_draft_human_summary_is_not_projected_as_public_note(self) -> None:
         payload = paper_status("DraftSummary")
@@ -2689,6 +2864,35 @@ class AggregateSidecarFreshnessTests(unittest.TestCase):
                 for status in ("formalized", "partially formalized"):
                     payload["status"] = status
                     self.assertEqual(sync_paper_status.human_note(payload), preserved)
+
+    def test_explicit_limited_scope_fills_empty_public_note(self) -> None:
+        payload = paper_status("ScopeFixture")
+        payload.update(status="formalized", main_caveat="Limited scope: Theorem 1's reverse direction remains unproved.")
+        with mock.patch.dict(sync_paper_status.CATALOG_PAYLOAD, {"public_summary_overrides": {"ScopeFixture": ""}}):
+            self.assertEqual(sync_paper_status.human_note(payload), payload["main_caveat"])
+            payload["main_caveat"] = "Internal workflow detail."
+            self.assertEqual(sync_paper_status.human_note(payload), "")
+
+    def test_public_copy_review_has_its_own_provenance(self) -> None:
+        payload = paper_status("ProtectedCopy")
+        payload["human_summary_review"] = {"status": "human_written", "note": "Old paper summary."}
+        with mock.patch.dict(sync_paper_status.CATALOG_PAYLOAD, {
+            "public_summary_overrides": {"ProtectedCopy": "A revised public note."},
+            "public_summary_review_overrides": {"ProtectedCopy": {"status": "agent_draft"}},
+        }):
+            self.assertEqual(sync_paper_status.public_note_review(payload), {"status": "agent_draft"})
+            self.assertEqual(sync_paper_status.human_summary_review(payload)["status"], "human_written")
+        with mock.patch.dict(sync_paper_status.CATALOG_PAYLOAD, {
+            "public_summary_overrides": {"ProtectedCopy": "A revised public note."},
+            "public_summary_review_overrides": {},
+        }):
+            self.assertIsNone(sync_paper_status.public_note_review(payload))
+        with mock.patch.dict(sync_paper_status.CATALOG_PAYLOAD, {
+            "public_summary_overrides": {},
+            "public_summary_review_overrides": {"ProtectedCopy": {"status": "agent_draft"}},
+        }):
+            with self.assertRaisesRegex(ValueError, "existing summary"):
+                sync_paper_status.public_note_review(payload)
 
     def test_malformed_public_copy_never_falls_back_to_paper_draft(self) -> None:
         with mock.patch.dict(sync_paper_status.CATALOG_PAYLOAD, {

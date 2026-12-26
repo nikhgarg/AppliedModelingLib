@@ -67,6 +67,7 @@ try:  # Supports direct execution and package imports in focused tests.
         source_record_obligation_descriptor,
     )
     from scripts.source_record_integrity import (
+        source_record_payload_is_non_evidence as _payload_is_non_evidence,
         canonical_digest_payload,
         source_record_audit_receipt_error,
         source_record_item_reuse_eligible,
@@ -101,6 +102,7 @@ except ModuleNotFoundError:  # pragma: no cover - direct-script fallback.
         source_record_obligation_descriptor,
     )
     from source_record_integrity import (
+        source_record_payload_is_non_evidence as _payload_is_non_evidence,
         canonical_digest_payload,
         source_record_audit_receipt_error,
         source_record_item_reuse_eligible,
@@ -345,32 +347,6 @@ def _file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _payload_is_non_evidence(payload: Mapping[str, Any]) -> bool:
-    """Match the differential transport's explicit non-evidence policy.
-
-    Filenames are navigation only.  A payload is excluded solely by its own
-    explicit scaffold/candidate markers or candidate/proposal artifact and
-    validator classifications.
-    """
-
-    if any(
-        bool(payload.get(marker))
-        for marker in (
-            "candidate_only",
-            "not_evidence",
-            "must_not_be_written_to_repository_sidecar",
-            "non_evidence_scaffold",
-        )
-    ):
-        return True
-    artifact_kind = str(payload.get("artifact_kind") or "").strip().lower()
-    validator_type = str(payload.get("validator_type") or "").strip().lower()
-    return (
-        "candidate" in artifact_kind
-        or "proposal" in artifact_kind
-        or "candidate" in validator_type
-        or "proposal" in validator_type
-    )
 
 
 def _read_json_object(path: Path, *, label: str) -> dict[str, Any]:

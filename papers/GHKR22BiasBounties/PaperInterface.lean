@@ -111,7 +111,7 @@ def observation4_null_point_exampleSpec : Prop :=
     ¬ PointwiseBayesOnSupport observation4UniformFeatureLaw
       observation4NullSpikeModel
 
-/-- Repaired arbitrary-distribution Observation 4.  Given a Markov kernel for
+/-- Observation 4 for arbitrary distributions.  Given a Markov kernel for
 the conditional label law, almost-everywhere optimality against every
 integrable alternative model is equivalent to optimality on every measurable
 group.  This modelwise form allows an arbitrary label space; for countable
@@ -526,15 +526,15 @@ def theorem23_coordinate_ascentSpec : Prop :=
 
 /-- Theorem 23. Local optimality at zero objective value. -/
 def theorem23_zero_objective_exampleSpec : Prop :=
-  EpsilonCoordinatewiseLocal theorem23CounterexampleLaw
-      theorem23CounterexampleModel
-      ({theorem23CounterexampleGroup} : Set (Group Unit))
-      ({theorem23CounterexampleModel} : Set (Model Unit Bool))
-      (1 / 2 : ℝ) theorem23CounterexamplePair ∧
+  EpsilonCoordinatewiseLocal zeroObjectiveExampleLaw
+      zeroObjectiveExampleModel
+      ({zeroObjectiveExampleGroup} : Set (Group Unit))
+      ({zeroObjectiveExampleModel} : Set (Model Unit Bool))
+      (1 / 2 : ℝ) zeroObjectiveExamplePair ∧
     ¬ ∃ mu Delta,
-      CertificateOfSuboptimality theorem23CounterexampleLaw binaryZeroOneLoss
-        theorem23CounterexampleModel theorem23CounterexampleGroup
-        theorem23CounterexampleModel mu Delta
+      CertificateOfSuboptimality zeroObjectiveExampleLaw binaryZeroOneLoss
+        zeroObjectiveExampleModel zeroObjectiveExampleGroup
+        zeroObjectiveExampleModel mu Delta
 
 /-! ## Canonical source-result surface
 
@@ -744,7 +744,7 @@ def source_lemma22Spec : Prop :=
       MeasureBinaryCertificateObjective law current g replacement ≤
         MeasureBinaryCertificateObjective law current gStar replacement
 
-/-- Algorithm 6's repaired two-gap coordinate transition on an arbitrary
+/-- Algorithm 6's two-gap coordinate transition on an arbitrary
 population. -/
 def source_algorithm6_twoGapCoordinateAscentSpec : Prop :=
   ∀ {X : Type*} [MeasurableSpace X]

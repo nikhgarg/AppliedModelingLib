@@ -10,6 +10,7 @@ current compiled context, signature, and semantic-dependency closure.
 from __future__ import annotations
 
 import fcntl
+import copy
 import hashlib
 import json
 import os
@@ -613,6 +614,7 @@ def publish_authenticated_manifest_store(
         candidates=candidates,
     )
     with _authenticated_manifest_store_lock(paper_dir):
+        _preserve_portable_authority(_load_json(authenticated_manifest_authority_path(paper_dir)), authority)
         _atomic_write_json(authenticated_manifest_carrier_path(paper_dir), carrier)
         _atomic_write_json(authenticated_manifest_authority_path(paper_dir), authority)
     return accepted
@@ -941,6 +943,7 @@ def merge_authenticated_manifest_store(
             "paper": paper_id,
             "entries": carrier_entries,
         }
+        _preserve_portable_authority(_load_json(authenticated_manifest_authority_path(paper_dir)), authority)
         _atomic_write_json(authenticated_manifest_carrier_path(paper_dir), carrier)
         _atomic_write_json(authenticated_manifest_authority_path(paper_dir), authority)
     return set(authority_entries_by_name)
@@ -2258,3 +2261,544 @@ def migrate_legacy_schema20_manifest_store(
         paper=paper,
         candidates=candidates,
     )
+
+
+# Portable generations extend this owner's schema-1 store additively. Existing
+# schema-1 cache entries retain their original reader and publication contracts.
+PORTABLE_GENERATION_SCHEMA = 1
+PORTABLE_ENGINE_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _portable_require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def _read_portable_ref(root, ref, *, json_value=True):
+    from scripts.retained_artifact_bytes import read_literal_artifact
+    raw = read_literal_artifact(root, ref)
+    return json.loads(raw) if json_value else raw
+
+
+def _portable_same_content(left, right, read_ref):
+    """Authenticate both literal refs; phase paths only navigate equal content."""
+    return (left["sha256"] == right["sha256"]
+        and read_ref(left, json_value=False) == read_ref(right, json_value=False))
+
+
+def _portable_successful_terminal(terminal):
+    return (terminal.get("exit_code") == 0 and terminal.get("reaped") is True
+        and not terminal.get("reason") and not terminal.get("remaining_owned"))
+
+
+def _portable_finalized_root(finalization, row, side, context, manifest, read_ref):
+    """Validate actual single-root or batch receipts, without inventing fields.
+
+    These are corroborating records of the independently selected genuine run.
+    Neither receipt shape nor a successful finalization authenticates an unknown
+    process. The trusted publication/selected canonical authority owns origin.
+    """
+    from scripts import lean_signature_manifest as lean
+    signature = lean.signature_manifest_digest(manifest)
+    dependency = lean.semantic_dependency_manifest(manifest)
+    _portable_require(finalization.get("provider_finalized_unchanged") is True,
+        "normal generation provider did not finalize unchanged")
+    if "completed_roots" in finalization:
+        completed = finalization["completed_roots"]
+        from scripts.retained_artifact_bytes import literal_artifact_path
+        _portable_require(isinstance(completed, list) and bool(completed),
+            "normal batch completed-root roster is malformed")
+        for item in completed:
+            _portable_require(isinstance(item, Mapping)
+                and set(item) == {"root", "signature_sha256", "semantic_dependency_sha256",
+                    "realization_dependency_sha256", "manifest_ref"}
+                and isinstance(item["root"], str) and bool(item["root"])
+                and item["root"] == item["root"].strip()
+                and all(isinstance(item[key], str) and SHA256_RE.fullmatch(item[key])
+                    for key in ("signature_sha256", "semantic_dependency_sha256", "realization_dependency_sha256")),
+                "normal batch completed-root row is malformed")
+            reference = item["manifest_ref"]
+            _portable_require(isinstance(reference, Mapping)
+                and set(reference) in ({"path", "sha256"}, {"path", "sha256", "byte_length"})
+                and isinstance(reference["sha256"], str) and SHA256_RE.fullmatch(reference["sha256"])
+                and ("byte_length" not in reference or type(reference["byte_length"]) is int and reference["byte_length"] >= 0),
+                "normal batch completed-root manifest reference is malformed")
+            literal_artifact_path(reference["path"])
+        _portable_require(len({item["root"] for item in completed}) == len(completed)
+            and finalization.get("profile_label") == side["profile_label"]
+            and finalization.get("refused_root") is None and finalization.get("error") is None,
+            "normal batch finalization is incomplete or ambiguous")
+        _portable_require(_portable_same_content(finalization["context_ref"], row["generation_context_ref"], read_ref),
+            "normal batch finalization context binding changed")
+        selected = [item for item in completed if item["root"] == side["declaration"]]
+        _portable_require(len(selected) == 1, "normal batch finalization omits selected root")
+        item = selected[0]
+        _portable_require(_portable_same_content(item["manifest_ref"], row["manifest_payload_ref"], read_ref)
+            and item["signature_sha256"] == signature
+            and all(item[key] == dependency[key] for key in
+                ("semantic_dependency_sha256", "realization_dependency_sha256")),
+            "normal batch selected root output differs")
+    else:
+        _portable_require(finalization.get("source_inputs_unchanged") is True,
+            "normal generation source guard did not finalize unchanged")
+        _portable_require(finalization["context_sha256"] == lean.signature_manifest_cache_context_sha256(context),
+            "normal finalization context binding changed")
+        _portable_require(finalization["root"] == side["declaration"]
+            and finalization["signature_sha256"] == signature and finalization["dependency"] == dependency,
+            "normal single-root finalization output differs")
+    return signature, dependency
+
+
+def validate_portable_generation_side(root, side, *, expected_binding, read_ref, read_source_content=None):
+    """Validate source/guard corroboration; this function grants no output authority."""
+    import hashlib
+    from scripts import lean_signature_manifest as lean
+    from scripts.closeout_content_store import load_closeout_object
+    from scripts.lean_import_closure import validated_lean_import_closure_payload
+    _portable_require(set(side) == {"profile_label", "declaration", "index_ref", "profile_links_ref", "source_catalog_ref", "external_artifacts_ref"},
+            "portable native side has missing or unknown fields")
+    _portable_require(side["declaration"] == expected_binding["declaration"], "native declaration binding changed")
+    graph = read_ref(expected_binding["native_graph_ref"])
+    index = read_ref(side["index_ref"])
+    rows = [r for r in index["rows"] if r["profile_label"] == side["profile_label"]
+            and r["declaration"] == side["declaration"]]
+    _portable_require(len(rows) == 1, "one actual completed native output required")
+    row = rows[0]
+    links = read_ref(side["profile_links_ref"])
+    profiles = [p for p in links["profiles"] if p["profile_label"] == side["profile_label"]]
+    _portable_require(len(profiles) == 1, "portable generation profile link is ambiguous")
+    profile = profiles[0]
+    _portable_require(profile["original_request_bound_closure_wrapper_ref"]["sha256"] == expected_binding["native_closure_ref"]["sha256"],
+            "generation sources do not bind the independently authenticated native closure")
+    _portable_require(profile["original_native_graph_ref"]["sha256"] == expected_binding["native_graph_ref"]["sha256"],
+        "generation does not bind original issued/current native graph")
+    original = validated_lean_import_closure_payload(read_ref(expected_binding["native_closure_ref"])["lean_import_closure"])
+    from scripts.lean_import_closure import lean_import_closure_payload_sha256
+    _portable_require(lean_import_closure_payload_sha256(original) == graph["graph_request"]["lean_import_closure_sha256"],
+        "original graph request source/environment binding differs")
+    actual = validated_lean_import_closure_payload(read_ref(row["generation_closure_ref"]))
+    _portable_require(_portable_same_content(row["generation_closure_ref"], profile["actual_generation_closure_ref"], read_ref), "generation closure link changed")
+    original_sources = {r["module"]: r for r in original["sources"]}
+    _portable_require(all(r == original_sources.get(r["module"]) for r in actual["sources"]),
+            "actual generated source differs from authenticated original native source")
+    for key in ("external_import_modules", "external_module_artifacts_sha256", "build_controls"):
+        _portable_require(actual[key] == original[key], "native external artifact/environment binding changed: " + key)
+    catalog = read_ref(side["source_catalog_ref"])
+    store_rel = Path(catalog["store_root"])
+    _portable_require(not store_rel.is_absolute() and ".." not in store_rel.parts, "portable content store path escapes repository")
+    _portable_require(links["portable_source_catalog_ref"]["sha256"] == side["source_catalog_ref"]["sha256"],
+        "generation source catalog link changed")
+    sources = {}
+    for source in [*catalog["profiles"][side["profile_label"]]["sources"], *catalog["producer_sources"]]:
+        body = (read_source_content(source["content_ref"]) if read_source_content is not None
+            else load_closeout_object(root / store_rel, source["content_ref"], expected_kind="repository_source_content"))
+        raw = body["utf8_content"].encode("utf-8")
+        _portable_require(len(raw) == body["byte_length"] == source["byte_length"]
+            and hashlib.sha256(raw).hexdigest() == body["sha256"] == source["sha256"], "portable source content mismatch")
+        if source["path"] in sources:
+            _portable_require(sources[source["path"]] == (source["sha256"], source["byte_length"]), "conflicting source content")
+        sources[source["path"]] = (source["sha256"], source["byte_length"])
+    for source in [*original["sources"], *original["build_controls"], *catalog["native_producer_identity"]["sources"]]:
+        _portable_require(sources.get(source["path"]) == (source["sha256"], source["byte_length"]), "native source/control body missing")
+    external = read_ref(side["external_artifacts_ref"])
+    from scripts.lean_import_closure import external_module_artifacts_sha256
+    external_rows = external["records"]
+    _portable_require(external_module_artifacts_sha256(external_rows) == original["external_module_artifacts_sha256"]
+        and [r["module"] for r in external_rows] == original["external_import_modules"],
+        "full portable foreign mapping differs from original graph-bound artifact aggregate")
+    _portable_require(len({r["module"] for r in external_rows}) == len(external_rows), "duplicate foreign module identity")
+    foreign = {r["module"]: r for r in external_rows}
+    context = read_ref(row["generation_context_ref"])
+    compiled = read_ref(profile["actual_compiled_input_binding_ref"])
+    _portable_require(compiled["actual_compiled_context_fingerprints_replayed"] is True,
+        "actual compiled generation verification did not complete")
+    _portable_require(_portable_same_content(compiled["context_ref"], row["generation_context_ref"], read_ref),
+        "compiled generation context content changed")
+    # The retained compiled snapshot can be shared by later genuine runs with
+    # exactly the same compiled/source context. Its own original guard remains
+    # mandatory; the selected run's distinct terminal/finalization is checked
+    # below rather than falsely attributing the old guard to a new root.
+    compiled_terminal = read_ref(compiled["native_terminal_ref"])
+    compiled_finalization = read_ref(compiled["native_signature_replay_ref"])
+    _portable_require(_portable_successful_terminal(compiled_terminal)
+        and compiled_finalization.get("provider_finalized_unchanged") is True
+        and compiled_finalization.get("source_inputs_unchanged") is True
+        and compiled_finalization["context_sha256"] == lean.signature_manifest_cache_context_sha256(context),
+        "shared compiled snapshot original finalization changed")
+    _portable_require(context["import_module"] == actual["entry_module"]
+        and context["audit_modules"] == sorted(set(expected_binding["semantic_dependency_modules"]) | {actual["entry_module"]}),
+        "normal generation audit scope differs from native graph")
+    _portable_require([[r["module"], r["fingerprint"]] for r in compiled["semantic_modules"]]
+        == context["semantic_module_fingerprints"], "compiled generation fingerprint roster changed")
+    fingerprints = dict(context["semantic_module_fingerprints"])
+    _portable_require(fingerprints.get(actual["entry_module"]) == context["olean_fingerprint"]
+        and all(fingerprints.get(source["module"]) is not None for source in actual["sources"]), "compiled generation context is incomplete")
+    _portable_require(context["audit_scope_fingerprint"] == lean._audit_scope_fingerprint(
+        context["import_module"], tuple(context["olean_fingerprint"]), tuple(context["audit_modules"])),
+        "normal generation audit fingerprint changed")
+    helper = compiled["helper_source_ref"]
+    _portable_require(sources.get(helper["path"]) == tuple(context["helper_fingerprint"])
+        and helper["sha256"] == context["helper_fingerprint"][0], "normal helper source binding changed")
+    _portable_require(context["semantic_hash_tool_identity"] == catalog["native_producer_identity"]["semantic_hash_tool_identity"]
+        and compiled["semantic_hash_executable"]["sha256"] == context["semantic_hash_tool_identity"]["executable_sha256"],
+        "actual native hash tool binding changed")
+    expected_helpers = {"lean_signature_manifest_helper", "AppliedModelingLib.Audit.SignatureManifest", "AppliedModelingLib.Audit.DeclarationGraph"}
+    _portable_require({r["module"] for r in compiled["compiled_helper_artifacts"]} == expected_helpers
+        and len(compiled["compiled_helper_artifacts"]) == len(expected_helpers)
+        and all(SHA256_RE.fullmatch(r["artifact_ref"]["sha256"]) and r["artifact_ref"]["byte_length"] > 0
+            for r in compiled["compiled_helper_artifacts"]), "actual compiled helper generation binding is incomplete")
+    materialization = read_ref(compiled["materialization_ref"])
+    _portable_require(compiled["materialization_ref"]["sha256"] == catalog["profiles"][side["profile_label"]]["profile_materialization_sha256"],
+        "source materialization link changed")
+    _portable_require({(r["path"], r["sha256"], r["byte_length"]) for r in compiled["exact_owned_source_refs"]} == {
+        ((Path(compiled["profile_root"]) / r["path"]).as_posix(), r["sha256"], r["byte_length"])
+        for r in materialization["source_inputs"]}, "actual compiled guard source roster changed")
+    _portable_require(all(sources.get(r["path"]) == (r["sha256"], r["byte_length"]) for r in materialization["source_inputs"]),
+        "actual materialized source does not match portable source bytes")
+    invocation = read_ref(row["actual_invocation_ref"])
+    terminal = read_ref(row["actual_terminal_ref"])
+    read_ref(row["actual_release_ref"])
+    profile_parts = Path(compiled["profile_root"]).parts
+    _portable_require(bool(profile_parts) and Path(invocation["cwd"]).parts[-len(profile_parts):] == profile_parts
+        and terminal["exit_code"] == row["phase_exit_code"] == 0
+        and terminal["reaped"] is True and not terminal["reason"] and not terminal["remaining_owned"],
+        "actual normal native invocation did not close successfully")
+    finalization = read_ref(row["normal_finalization_ref"])
+    manifest = read_ref(row["manifest_payload_ref"])[side["declaration"]]
+    for module in manifest["semantic_dependency_module_identities"]:
+        if module["artifact_scope"] == "external":
+            _portable_require(module["module_origin"] in foreign
+                and module["artifact_sha256"] == foreign[module["module_origin"]]["sha256"],
+                "reached external/opaque module differs from original artifact identity")
+    _portable_require(manifest["semantic_dependency_environment_identities"] == [
+        {"path": control["path"], "sha256": control["sha256"]} for control in original["build_controls"]],
+        "full manifest environment does not bind authenticated original controls")
+    signature, dependency = _portable_finalized_root(finalization, row, side, context, manifest, read_ref)
+    _portable_require(signature == row["compact_signature_sha256"] == expected_binding["compact_signature_sha256"],
+        "full output fails original native compact signature replay")
+    _portable_require(dependency is not None and dependency["complete"] is True
+        and dependency["semantic_dependency_sha256"] == row["semantic_dependency_sha256"]
+        and dependency["realization_dependency_sha256"] == row["realization_dependency_sha256"], "normal full dependency output changed")
+    return copy.deepcopy(manifest)
+
+
+def _preserve_portable_authority(previous, replacement):
+    if "portable_generation_schema" not in previous:
+        return
+    entries = previous.get("portable_generations")
+    if (previous.get("paper") != replacement.get("paper")
+            or previous.get("portable_generation_schema") != PORTABLE_GENERATION_SCHEMA
+            or not isinstance(entries, list)
+            or previous.get("portable_generations_sha256") != canonical_json_sha256(entries)):
+        raise ValueError("normal publication cannot discard malformed portable authority")
+    for field in ("portable_generation_schema", "portable_generations", "portable_generations_sha256"):
+        replacement[field] = copy.deepcopy(previous[field])
+
+
+def _portable_paper_dir(paper: str) -> Path:
+    if not re.fullmatch(r"[A-Za-z0-9_]+", paper):
+        raise ValueError("invalid portable generation paper")
+    return PORTABLE_ENGINE_ROOT / "papers" / paper
+
+
+def _portable_generation_key(root: Path, binding: Mapping[str, Any]) -> dict[str, str]:
+    from scripts.lean_import_closure import lean_import_closure_payload_sha256
+    graph = _read_portable_ref(root, binding["native_graph_ref"])
+    closure = _read_portable_ref(root, binding["native_closure_ref"])["lean_import_closure"]
+    closure_sha = lean_import_closure_payload_sha256(closure)
+    if (graph["paper"] != binding["paper"]
+            or graph["graph_request"]["lean_import_closure_sha256"] != closure_sha):
+        raise ValueError("portable generation source/graph binding differs")
+    return {"native_graph_sha256": binding["native_graph_ref"]["sha256"],
+        "native_closure_sha256": closure_sha, "declaration": binding["declaration"],
+        "native_context_sha256": graph["context_input_sha256"]}
+
+
+def _portable_parse_native_output(input_text: str, stdout: str, foundation) -> dict[str, Any]:
+    from scripts import lean_signature_manifest as tools
+    lines = [line for line in input_text.splitlines()
+        if line.startswith("#econcslib_declaration_inventory ")]
+    if len(lines) != 1:
+        raise ValueError("retained normal native request is missing or ambiguous")
+    request = json.loads(json.loads(lines[0].split(" ", 1)[1]))
+    if (request["foundation_modules"] != list(foundation.module_roots)
+            or request["foundation_policy_id"] != foundation.policy_id
+            or request["foundation_registry_sha256"] != foundation.sha256):
+        raise ValueError("retained normal foundation boundary differs")
+    parsed = tools._parse_declaration_inventory_output(stdout,
+        **{key: tuple(request[key]) for key in (
+            "inventory_modules", "paper_modules", "workspace_modules", "specifications",
+            "semantic_declarations", "axiom_roots", "semantic_signature_declarations",
+            "semantic_review_claim_declarations", "semantic_manifest_declarations",
+            "root_semantic_manifest_declarations", "semantic_revalidation_declarations",
+            "promoted_foundation_declarations", "proof_material_declarations")},
+        proof_pairs=tuple((row["specification"], row["proof"]) for row in request["proof_pairs"]),
+        semantic_contracts=tuple((row["specification"], row["evidence"], row["mode"])
+            for row in request["semantic_contracts"]),
+        foundation_registry=foundation, include_semantic_displays=request["include_semantic_displays"],
+        include_axiom_closure=request["include_axiom_closure"])
+    if parsed is None:
+        raise ValueError("retained normal native output fails its original typed request")
+    return {"request": request, "inventory": parsed}
+
+
+def _portable_generation_foundation(root, binding, body):
+    from scripts.closeout_content_store import load_closeout_object
+    from scripts.foundation_registry import foundation_registry_from_bytes
+    content = load_closeout_object(PORTABLE_ENGINE_ROOT, body["foundation_registry_ref"],
+        expected_kind="native_generation_text")
+    raw = content["utf8_content"].encode("utf-8")
+    if hashlib.sha256(raw).hexdigest() != content["sha256"] or len(raw) != content["byte_length"]:
+        raise ValueError("retained generation foundation body differs")
+    foundation = foundation_registry_from_bytes(raw)
+    graph = _read_portable_ref(root, binding["native_graph_ref"])
+    frontier = graph["inventory"]["foundation_frontier_preview"]
+    if (list(foundation.module_roots) != frontier["foundation_module_roots"]
+            or foundation.policy_id != frontier["foundation_policy_id"]
+            or foundation.sha256 != frontier["foundation_registry_sha256"]):
+        raise ValueError("retained foundation policy differs from independently selected native graph")
+    return foundation
+
+
+def _validate_portable_generation_body(root, binding, body, read_ref, read_source_content=None):
+    """Replay retained content; origin is the separately selected owning capture."""
+    from scripts import lean_signature_manifest as tools
+    selection = body["generation_selection"]
+    required = {"manifest_ref", "phase_stdout_ref", "phase_terminal_ref", "native_stdout_ref",
+        "native_input_ref", "native_invocation_ref", "native_terminal_ref"}
+    if set(selection) != required:
+        raise ValueError("retained generation selection has missing or unknown fields")
+    side = body["side"]
+    index = read_ref(side["index_ref"])
+    rows = [row for row in index["rows"] if row["profile_label"] == side["profile_label"]
+        and row["declaration"] == binding["declaration"]]
+    if (len(rows) != 1 or rows[0]["manifest_payload_ref"] != selection["manifest_ref"]
+            or rows[0]["actual_terminal_ref"] != selection["phase_terminal_ref"]):
+        raise ValueError("selected completed generation differs from locator index")
+    manifest = validate_portable_generation_side(root, side, expected_binding=binding, read_ref=read_ref,
+        read_source_content=read_source_content)
+    phase_terminal = read_ref(selection["phase_terminal_ref"])
+    phase_stdout = read_ref(selection["phase_stdout_ref"], json_value=False)
+    if hashlib.sha256(phase_stdout).hexdigest() != phase_terminal["stdout_sha256"]:
+        raise ValueError("retained guarded phase stdout hash differs")
+    native_terminal = read_ref(selection["native_terminal_ref"])
+    invocation = read_ref(selection["native_invocation_ref"])
+    if native_terminal.get("exit_code") != 0 or native_terminal.get("reaped") is not True:
+        raise ValueError("retained native invocation did not terminate successfully")
+    raw_stdout = read_ref(selection["native_stdout_ref"], json_value=False)
+    if ("stdout_sha256" in native_terminal
+            and native_terminal["stdout_sha256"] != hashlib.sha256(raw_stdout).hexdigest()):
+        raise ValueError("retained native terminal stdout hash differs")
+    input_raw = read_ref(selection["native_input_ref"], json_value=False)
+    if (not invocation.get("argv") or Path(invocation["argv"][-1]).name != "declaration_inventory.lean"
+            or not any(Path(str(arg)).name == "lean" for arg in invocation["argv"])
+            or invocation["cwd"] != read_ref(rows[0]["actual_invocation_ref"])["cwd"]
+            or not Path(selection["native_input_ref"]["path"]).name.endswith("-declaration_inventory.lean")):
+        raise ValueError("retained native invocation/input binding differs")
+    foundation = _portable_generation_foundation(root, binding, body)
+    parsed = _portable_parse_native_output(input_raw.decode("utf-8"), raw_stdout.decode("utf-8"), foundation)
+    request = parsed["request"]
+    if (request["semantic_manifest_declarations"] != [binding["declaration"]]
+            or request["semantic_manifest_modules"] != read_ref(rows[0]["generation_context_ref"])["audit_modules"]):
+        raise ValueError("retained native root/context request differs")
+    section = parsed["inventory"]["semantic_manifests"]
+    if section["errors"] or len(section["items"]) != 1:
+        raise ValueError("retained native full manifest is incomplete")
+    core = section["items"][0]["manifest"]
+    if tools.normalize_signature_manifest(dict(manifest)) != core:
+        raise ValueError("saved full manifest differs from actual retained native output")
+    dependency = tools.semantic_dependency_manifest(manifest)
+    try:
+        summary = json.loads(phase_stdout)
+    except (ValueError, UnicodeError):
+        summary = None
+    finalization = read_ref(rows[0]["normal_finalization_ref"])
+    if "completed_roots" in finalization:
+        if (not isinstance(summary, Mapping) or summary.get("profile") != side["profile_label"]
+                or summary.get("completed") != len(finalization["completed_roots"])
+                or summary.get("refused_root") is not None or summary.get("error") is not None
+                or summary.get("finalized") is not True):
+            raise ValueError("retained batch finalization differs from guarded phase summary")
+    elif isinstance(summary, Mapping) and summary.get("result") == "normal_full_manifest_verified":
+        if (summary.get("signature_sha256") != tools.signature_manifest_digest(manifest)
+                or any(summary.get(key) != dependency[key] for key in
+                    ("semantic_dependency_sha256", "realization_dependency_sha256"))):
+            raise ValueError("full output differs from guarded normal phase summary")
+    else:
+        raise ValueError("retained normal phase summary is unsupported")
+    return manifest, read_ref(rows[0]["generation_context_ref"])
+
+
+def portable_manifest_carrier_path(paper_dir: Path) -> Path:
+    """Durable carrier for historical reads, separate from the schema-1 cache."""
+    return paper_dir / "audit" / CARRIER_FILENAME
+
+
+def _portable_store_payloads(paper):
+    folder = _portable_paper_dir(paper)
+    authority_path = authenticated_manifest_authority_path(folder)
+    carrier_path = portable_manifest_carrier_path(folder)
+    if not authority_path.exists() and not carrier_path.exists():
+        authority, carrier, _ = build_authenticated_manifest_store_payloads(paper=paper, candidates=[])
+        return authority, carrier
+    authority = _load_json(authority_path)
+    if (authority.get("schema") != AUTHENTICATED_MANIFEST_AUTHORITY_SCHEMA
+            or authority.get("paper") != paper
+            or authority.get("contexts_sha256") != canonical_json_sha256(authority.get("contexts"))
+            or authority.get("entries_sha256") != canonical_json_sha256(authority.get("entries"))):
+        raise ValueError("canonical normal manifest authority is malformed")
+    # Existing schema-1 cache payloads grant no portable authority and are not
+    # opened here. The new durable carrier is selected solely by this owner.
+    if not carrier_path.exists():
+        carrier = {"schema": AUTHENTICATED_MANIFEST_CARRIER_SCHEMA, "paper": paper, "entries": []}
+    else:
+        carrier = _load_json(carrier_path)
+    if carrier.get("schema") != AUTHENTICATED_MANIFEST_CARRIER_SCHEMA or carrier.get("paper") != paper:
+        raise ValueError("canonical portable manifest carrier is malformed")
+    return authority, carrier
+
+
+def _portable_authority_entry(key, manifest, context, body):
+    prepared = _manifest_entry(qualified_declaration=key["declaration"], manifest=manifest,
+        context=context, authority_binding=key)
+    if prepared is None:
+        raise ValueError("portable generation has incomplete normal full identities")
+    return {"key": dict(key), "manifest_authority": prepared[1],
+        "manifest_context_sha256": signature_manifest_cache_context_sha256(context),
+        "generation_payload_sha256": canonical_json_sha256(body),
+        "capture_mode": body["capture_mode"]}
+
+
+def capture_retained_manifest_generation(root: Path, *, expected_binding, side,
+        generation_selection, capture_mode="retrospective_retained_generation", build_input_provider=None,
+        foundation_registry_bytes=None):
+    """Publish a new engineering capture of an owner-selected genuine run.
+
+    This explicit publication entry point is never called by composition or by
+    its pair reader. The engineering owner selects the actual retained run
+    independently. Retrospective capture does not claim that its new pins were
+    present in the original review or original native terminal.
+    """
+    from datetime import datetime, timezone
+    from scripts import lean_signature_manifest as tools
+    if capture_mode not in {"normal_generation", "retrospective_retained_generation"}:
+        raise ValueError("unknown normal generation capture mode")
+    if capture_mode == "normal_generation" and not isinstance(
+            build_input_provider, tools.RepositoryBuildInputSnapshotProvider):
+        raise ValueError("normal manifest publication requires actual finalized producer inputs")
+    capture_source_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    key = _portable_generation_key(root, expected_binding)
+    from scripts.closeout_content_store import store_closeout_object, load_closeout_object
+    retained = {}
+    source_objects = {}
+    source_catalog = _read_portable_ref(root, side["source_catalog_ref"])
+    source_store = root / source_catalog["store_root"]
+    def read_source(ref):
+        value = load_closeout_object(source_store, ref, expected_kind="repository_source_content")
+        source_objects[ref["sha256"]] = store_closeout_object(PORTABLE_ENGINE_ROOT, value,
+            kind="repository_source_content", retained=True)
+        return value
+    independent = {expected_binding[name]["sha256"] for name in ("native_graph_ref", "native_closure_ref")}
+    def read(ref, *, json_value=True):
+        raw = _read_portable_ref(root, ref, json_value=False)
+        if ref["sha256"] not in independent:
+            content = store_closeout_object(PORTABLE_ENGINE_ROOT,
+                {"utf8_content": raw.decode("utf-8"), "sha256": ref["sha256"], "byte_length": len(raw)},
+                kind="native_generation_text", retained=True)
+            previous = retained.get(ref["sha256"], {})
+            paths = previous.get("paths", [previous["path"]] if "path" in previous else [])
+            retained[ref["sha256"]] = {"paths": sorted(set(paths) | {ref["path"]}), "content_ref": content}
+        return json.loads(raw) if json_value else raw
+    from scripts.foundation_registry import REGISTRY_RELATIVE_PATH
+    foundation_raw = (foundation_registry_bytes if foundation_registry_bytes is not None
+        else (root / REGISTRY_RELATIVE_PATH).read_bytes())
+    foundation_ref = store_closeout_object(PORTABLE_ENGINE_ROOT,
+        {"utf8_content": foundation_raw.decode("utf-8"), "sha256": hashlib.sha256(foundation_raw).hexdigest(),
+         "byte_length": len(foundation_raw)}, kind="native_generation_text", retained=True)
+    body = {"capture_mode": capture_mode, "captured_at": datetime.now(timezone.utc).isoformat(),
+        "foundation_registry_ref": foundation_ref,
+        "original_stdout_pin_claimed": False, "capture_engine_source_sha256": capture_source_sha,
+        "side": dict(side),
+        "generation_selection": dict(generation_selection), "retained_bodies": retained,
+        "source_content_objects": source_objects}
+    manifest, context = _validate_portable_generation_body(root, expected_binding, body, read, read_source)
+    if capture_mode == "normal_generation":
+        index = read(side["index_ref"])
+        row = next(row for row in index["rows"] if row["profile_label"] == side["profile_label"]
+            and row["declaration"] == expected_binding["declaration"])
+        closure = read(row["generation_closure_ref"])
+        if (build_input_provider._closure_receipts.get(context["import_module"]) != closure
+                or not build_input_provider._snapshots.get(context["import_module"])
+                or not build_input_provider.finalize_unchanged()):
+            raise ValueError("normal publication lacks this generation's actual finalized source guard")
+    if hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != capture_source_sha:
+        raise ValueError("normal capture owner changed during publication")
+    body["manifest_ref"] = store_closeout_object(PORTABLE_ENGINE_ROOT, manifest,
+        kind="lean_signature_manifest", retained=True)
+    generation_ref = store_closeout_object(PORTABLE_ENGINE_ROOT, body,
+        kind="authenticated_manifest_generation", retained=True)
+    entry = _portable_authority_entry(key, manifest, context, body)
+    folder = _portable_paper_dir(expected_binding["paper"])
+    with _authenticated_manifest_store_lock(folder):
+        authority, carrier = _portable_store_payloads(expected_binding["paper"])
+        entries = authority.get("portable_generations", [])
+        bodies = carrier.get("portable_generations", [])
+        if any(item["key"] == key for item in entries):
+            raise ValueError("normal owner already selected this exact generation context/root")
+        authority["portable_generation_schema"] = carrier["portable_generation_schema"] = PORTABLE_GENERATION_SCHEMA
+        authority["portable_generations"] = sorted([*entries, entry], key=lambda item: canonical_json_sha256(item["key"]))
+        authority["portable_generations_sha256"] = canonical_json_sha256(authority["portable_generations"])
+        carrier["portable_generations"] = [*bodies, {"key": key, "generation_ref": generation_ref}]
+        _atomic_write_json(portable_manifest_carrier_path(folder), carrier)
+        _atomic_write_json(authenticated_manifest_authority_path(folder), authority)
+    return entry
+
+
+def read_portable_manifest_generation(root: Path, *, expected_binding):
+    """Select canonical owner authority, never a pair-supplied store reference."""
+    key = _portable_generation_key(root, expected_binding)
+    authority, carrier = _portable_store_payloads(expected_binding["paper"])
+    entries = authority.get("portable_generations")
+    bodies = carrier.get("portable_generations")
+    if (authority.get("portable_generation_schema") != PORTABLE_GENERATION_SCHEMA
+            or carrier.get("portable_generation_schema") != PORTABLE_GENERATION_SCHEMA
+            or not isinstance(entries, list) or not isinstance(bodies, list)
+            or authority.get("portable_generations_sha256") != canonical_json_sha256(entries)
+            or len({canonical_json_sha256(item["key"]) for item in entries}) != len(entries)
+            or len({canonical_json_sha256(item["key"]) for item in bodies}) != len(bodies)):
+        raise ValueError("independently selected full native output binding unavailable; carry unavailable")
+    selected = [item for item in entries if item["key"] == key]
+    supplied = [item["generation_ref"] for item in bodies if item["key"] == key]
+    if len(selected) != 1 or len(supplied) != 1:
+        raise ValueError("independently selected full native generation is missing or ambiguous")
+    from scripts.closeout_content_store import load_closeout_object
+    entry = selected[0]
+    body = load_closeout_object(PORTABLE_ENGINE_ROOT, supplied[0], expected_kind="authenticated_manifest_generation")
+    if canonical_json_sha256(body) != entry["generation_payload_sha256"]:
+        raise ValueError("retained generation carrier differs from canonical owner authority")
+    independent = {expected_binding[name]["sha256"] for name in ("native_graph_ref", "native_closure_ref")}
+    def read(ref, *, json_value=True):
+        if ref["sha256"] in independent:
+            return _read_portable_ref(root, ref, json_value=json_value)
+        retained = body["retained_bodies"].get(ref["sha256"])
+        if (not isinstance(retained, Mapping)
+                or ref["path"] not in retained.get("paths", [retained.get("path")])):
+            raise ValueError("retained generation body is missing")
+        content = load_closeout_object(PORTABLE_ENGINE_ROOT, retained["content_ref"], expected_kind="native_generation_text")
+        raw = content["utf8_content"].encode("utf-8")
+        if content["sha256"] != ref["sha256"] or content["byte_length"] != len(raw):
+            raise ValueError("retained generation text identity differs")
+        if (hashlib.sha256(raw).hexdigest() != ref["sha256"]
+                or ("byte_length" in ref and len(raw) != ref["byte_length"])):
+            raise ValueError("retained generation body differs from its original pin")
+        return json.loads(raw) if json_value else raw
+    def read_source(ref):
+        selected_ref = body["source_content_objects"].get(ref["sha256"])
+        if selected_ref is None:
+            raise ValueError("retained generation source content is missing")
+        return load_closeout_object(PORTABLE_ENGINE_ROOT, selected_ref, expected_kind="repository_source_content")
+    manifest, context = _validate_portable_generation_body(root, expected_binding, body, read, read_source)
+    if (manifest != load_closeout_object(PORTABLE_ENGINE_ROOT, body["manifest_ref"], expected_kind="lean_signature_manifest")
+            or _portable_authority_entry(key, manifest, context, body) != entry):
+        raise ValueError("retained generation full identity differs from canonical owner authority")
+    return {**body, "manifest": manifest}

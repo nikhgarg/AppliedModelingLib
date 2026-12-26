@@ -25,7 +25,11 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from scripts.formalization_protocol import resolve_closeout_review_policy
+from scripts.lean_source_text import mask_lean_comments_and_strings as _mask_lean_comments_and_strings
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT / "papers"
@@ -338,7 +342,8 @@ def validate_scaffold_cli_inputs(
 
 def normalize_pdf_url(url: str) -> str:
     parsed = urllib.parse.urlparse(url)
-    if parsed.netloc.endswith("arxiv.org"):
+    host = parsed.hostname or ""
+    if host == "arxiv.org" or host.endswith(".arxiv.org"):
         if parsed.path.startswith("/abs/"):
             arxiv_id = parsed.path.removeprefix("/abs/")
             return urllib.parse.urlunparse(
@@ -414,70 +419,6 @@ def _validate_lean_type_fragment(value: str, index: int) -> None:
         raise ValueError(
             f"statement target {index} Lean type has an unterminated literal or delimiter"
         )
-
-
-def _mask_lean_comments_and_strings(source: str) -> str:
-    """Mask non-code while preserving offsets/newlines for scaffold assertions."""
-
-    out = list(source)
-    cursor = 0
-    block_depth = 0
-    in_line_comment = False
-    in_string = False
-    escaped = False
-    while cursor < len(source):
-        if in_line_comment:
-            if source[cursor] == "\n":
-                in_line_comment = False
-            else:
-                out[cursor] = " "
-            cursor += 1
-            continue
-        if block_depth:
-            if source.startswith("/-", cursor):
-                out[cursor] = out[cursor + 1] = " "
-                block_depth += 1
-                cursor += 2
-                continue
-            if source.startswith("-/", cursor):
-                out[cursor] = out[cursor + 1] = " "
-                block_depth -= 1
-                cursor += 2
-                continue
-            if source[cursor] != "\n":
-                out[cursor] = " "
-            cursor += 1
-            continue
-        if in_string:
-            if source[cursor] != "\n":
-                out[cursor] = " "
-            if escaped:
-                escaped = False
-            elif source[cursor] == "\\":
-                escaped = True
-            elif source[cursor] == '"':
-                in_string = False
-            cursor += 1
-            continue
-        if source.startswith("--", cursor):
-            out[cursor] = out[cursor + 1] = " "
-            in_line_comment = True
-            cursor += 2
-            continue
-        if source.startswith("/-", cursor):
-            out[cursor] = out[cursor + 1] = " "
-            block_depth = 1
-            cursor += 2
-            continue
-        if source[cursor] == '"':
-            out[cursor] = " "
-            in_string = True
-        cursor += 1
-    if block_depth or in_string:
-        raise ValueError(
-            "rendered statement interface has an unterminated comment or string"
-        )
-    return "".join(out)
 
 
 def validate_rendered_statement_interface(

@@ -14,11 +14,11 @@ Source: [*Wisdom and Foolishness of Noisy Matching Markets*](https://arxiv.org/a
 
 ## Appendix Propositions 3 and 4: the high-cutoff block at the pivot
 
-- **What changes:** the initially defined open block `C((P*, infinity))` → the closed block `C([P*, infinity))` used by the dense-cluster proof. At a cutoff tie, the two sets differ. The proof's dense cluster begins at `P*`, and its subsequent integral argument also uses the closed block. The formalization retains Proposition 3's two displayed rates, Proposition 4's lower-tail integral rate, and the strict low-side separation; this is a boundary convention, not a change to the market primitives.
+- **What changes:** the initially defined open block `C((P*, infinity))` → the closed block `C([P*, infinity))` used by the dense-cluster proof. At a cutoff tie, the two sets differ. The proof's dense cluster begins at `P*`, and its subsequent integral argument also uses the closed block. The formalization retains Proposition 3's two displayed rates and Proposition 4's lower-tail integral rate. Proposition 4 additionally assumes eventual strict separation between the dense-group center plus deviation radius and the pivot minus `vS`; the supplied source comparison does not establish that this assumption is necessary.
 
 ## Appendix Propositions 10, 14, and 15: actual affordance probabilities and local inputs
 
-- **What changes:** an informal use of `p_mu(v,F_i)` with immediately preceding calculations left implicit → the actual iid cutoff-affordance probability together with precisely the endpoint, capacity, and tail-ratio estimates used in the local derivation. Proposition 10 retains its positive `sigma` witness, positive `epsilon`, and strict open interval. Proposition 14 retains its strict large-firm probability-difference bound. Proposition 15 retains the `eta((v*,v_+)) = sqrt(epsilon)` selection and its small-firm bound below `v*`. These are explicit proof-context inputs rather than additional economic assumptions.
+- **What changes:** an informal use of `p_mu(v,F_i)` with immediately preceding calculations left implicit → the actual iid cutoff-affordance probability together with precisely the endpoint, capacity, and tail-ratio estimates used in the local derivation. Proposition 10 retains its positive `sigma` witness, positive `epsilon`, and strict open interval. Proposition 14 retains its strict large-firm probability-difference bound. Proposition 15 retains the `eta((v*,v_+)) = sqrt(epsilon)` selection and its small-firm bound below `v*`. These are explicit hypotheses in the checked targets. For Propositions 10 and 15, related source-model derivations exist, but their exact connection to the printed statements remains under review. For Proposition 14, the bridge from every source stable matching to the supplied cutoff data, including cutoff sorting, remains unproved.
 
 ## Other appendix proof corrections
 
@@ -30,3 +30,11 @@ Source: [*Wisdom and Foolishness of Noisy Matching Markets*](https://arxiv.org/a
 ## Coalition conditional laws
 
 - **What changes:** a conditional-noise description stated for every value vector → a conditional law on the student-law support, almost everywhere. This is the measure-theoretic reading needed for the affordability probabilities and integrals in Theorems 3 and 4.
+
+## Appendix Proposition 9: epsilon order and upper endpoint
+
+- **Very minor typos:** choose $\epsilon$ before the sufficiently large
+  market threshold, as in the main theorem and the argument immediately
+  following the proposition. The checked result uses this order.
+- In the upper-tail equation, the endpoint is $v_\epsilon^+$, matching
+  the upper endpoint of the displayed central interval.

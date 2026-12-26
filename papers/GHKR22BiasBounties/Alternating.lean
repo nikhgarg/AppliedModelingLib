@@ -1,6 +1,7 @@
 import GHKR22BiasBounties.TernaryCSC
 import Mathlib.Tactic.Linarith
 
+/-! # Alternating -/
 
 namespace GHKR22BiasBounties
 
@@ -153,7 +154,7 @@ def PairAdmissible {X : Type*} (G : Set (Group X))
     (H : Set (Model X Bool)) (pair : CertificatePair X) : Prop :=
   pair.group ∈ G ∧ pair.replacement ∈ H
 
-/-- The repaired Theorem 23 local-optimality predicate. -/
+/-- Theorem 23. Local optimality. -/
 def EpsilonCoordinatewiseLocal {X : Type*} [Fintype X] [DecidableEq X]
     (law : Distribution X Bool) (current : Model X Bool)
     (G : Set (Group X)) (H : Set (Model X Bool))
@@ -259,7 +260,6 @@ theorem coordinateAscentStep_improves
       exact hgroup
     next _ => contradiction
 
-/-- Algorithm 6. -/
 def coordinateAscentLoop {X : Type*} [Fintype X] [DecidableEq X]
     (law : Distribution X Bool) (current : Model X Bool)
     (epsilon : ℝ) {G : Set (Group X)} {H : Set (Model X Bool)}
@@ -274,7 +274,6 @@ def coordinateAscentLoop {X : Type*} [Fintype X] [DecidableEq X]
       | none => some pair
       | some next => coordinateAscentLoop law current epsilon oracle fuel next
 
-/-- Algorithm 6. -/
 theorem theorem23_coordinateAscentLoop_local
     {X : Type*} [Fintype X] [DecidableEq X]
     (law : Distribution X Bool) (current : Model X Bool)
@@ -309,7 +308,6 @@ theorem theorem23_coordinateAscentLoop_local
               oracle initial next hinitial hstep)
             houtput
 
-/-- Algorithm 6. -/
 theorem coordinateAscentLoop_objective_mono
     {X : Type*} [Fintype X] [DecidableEq X]
     (law : Distribution X Bool) (current : Model X Bool)
@@ -407,7 +405,6 @@ theorem binaryCertificateObjective_mem_Icc
         { current := current, group := pair.group,
           replacement := pair.replacement } datum).2)
 
-/-- Algorithm 6. -/
 theorem coordinateAscentLoop_terminates_of_budget
     {X : Type*} [Fintype X] [DecidableEq X]
     (law : Distribution X Bool) (current : Model X Bool)
@@ -430,7 +427,6 @@ theorem coordinateAscentLoop_terminates_of_budget
       exfalso
       nlinarith
 
-/-- Theorem 23. -/
 theorem theorem23_coordinateAscentLoop_total
     {X : Type*} [Fintype X] [DecidableEq X]
     (law : Distribution X Bool) (current : Model X Bool)
@@ -448,10 +444,9 @@ theorem theorem23_coordinateAscentLoop_total
     theorem23_coordinateAscentLoop_local law current epsilon oracle fuel
       initial output hinitial houtput⟩
 
-/-- Source-shaped positive-certificate conclusion for the repaired algorithm.
-If the arbitrary initial pair in Algorithm 6 is a genuine positive
-certificate, coordinate ascent preserves positivity and returns a positive
-certificate satisfying the advertised two-sided local guarantee. -/
+/-- Positive-certificate conclusion for the two-gap algorithm.
+Starting from a positive certificate, coordinate ascent preserves positivity
+and returns a positive certificate with the two-sided local guarantee. -/
 theorem theorem23_coordinateAscentLoop_positive_certificate
     {X : Type*} [Fintype X] [DecidableEq X]
     (law : Distribution X Bool) (current : Model X Bool)
@@ -549,44 +544,46 @@ theorem local_pair_certificate_of_positive_objective
         groupLoss law binaryZeroOneLoss pair.replacement pair.group) := by
   exact canonical_certificate_of_positive_score hpositive
 
+/-! ## Local optimality without a positive certificate -/
 
-/-- Theorem 23. -/
-def theorem23CounterexampleLaw : Distribution Unit Bool :=
+def zeroObjectiveExampleLaw : Distribution Unit Bool :=
   PMF.pure ((), false)
 
-/-- The Bayes-optimal constant model in the one-point counterexample. -/
-def theorem23CounterexampleModel : Model Unit Bool := fun _ => false
+/-- The Bayes-optimal constant model in the one-point example. -/
+def zeroObjectiveExampleModel : Model Unit Bool := fun _ => false
 
-/-- The full population group in the one-point counterexample. -/
-def theorem23CounterexampleGroup : Group Unit := fun _ => true
+/-- The full population group in the one-point example. -/
+def zeroObjectiveExampleGroup : Group Unit := fun _ => true
 
-/-- The unique candidate pair in the one-point counterexample classes. -/
-def theorem23CounterexamplePair : CertificatePair Unit :=
-  { group := theorem23CounterexampleGroup
-    replacement := theorem23CounterexampleModel }
+/-- The unique candidate pair in the one-point example classes. -/
+def zeroObjectiveExamplePair : CertificatePair Unit :=
+  { group := zeroObjectiveExampleGroup
+    replacement := zeroObjectiveExampleModel }
 
-/-- Theorem 23. -/
+/-- The unique pair is coordinatewise locally optimal for a positive tolerance
+while no positive `(mu, Delta)` certificate exists. This example does not
+satisfy the source algorithm’s initial-certificate condition. -/
 theorem theorem23_local_optimum_without_positive_certificate :
-    EpsilonCoordinatewiseLocal theorem23CounterexampleLaw
-        theorem23CounterexampleModel
-        ({theorem23CounterexampleGroup} : Set (Group Unit))
-        ({theorem23CounterexampleModel} : Set (Model Unit Bool))
-        (1 / 2 : ℝ) theorem23CounterexamplePair ∧
+    EpsilonCoordinatewiseLocal zeroObjectiveExampleLaw
+        zeroObjectiveExampleModel
+        ({zeroObjectiveExampleGroup} : Set (Group Unit))
+        ({zeroObjectiveExampleModel} : Set (Model Unit Bool))
+        (1 / 2 : ℝ) zeroObjectiveExamplePair ∧
       ¬ ∃ mu Delta,
-        CertificateOfSuboptimality theorem23CounterexampleLaw binaryZeroOneLoss
-          theorem23CounterexampleModel theorem23CounterexampleGroup
-          theorem23CounterexampleModel mu Delta := by
+        CertificateOfSuboptimality zeroObjectiveExampleLaw binaryZeroOneLoss
+          zeroObjectiveExampleModel zeroObjectiveExampleGroup
+          zeroObjectiveExampleModel mu Delta := by
   constructor
   · refine ⟨?_, ?_, ?_⟩
-    · simp [PairAdmissible, theorem23CounterexamplePair]
+    · simp [PairAdmissible, zeroObjectiveExamplePair]
     · intro h hh
-      have heq : h = theorem23CounterexampleModel := by simpa using hh
+      have heq : h = zeroObjectiveExampleModel := by simpa using hh
       subst h
-      simp [theorem23CounterexamplePair]
+      simp [zeroObjectiveExamplePair]
     · intro g hg
-      have heq : g = theorem23CounterexampleGroup := by simpa using hg
+      have heq : g = zeroObjectiveExampleGroup := by simpa using hg
       subst g
-      simp [theorem23CounterexamplePair]
+      simp [zeroObjectiveExamplePair]
   · rintro ⟨mu, Delta, hcert⟩
     rcases hcert with ⟨_, hDelta, _, hgap⟩
     linarith

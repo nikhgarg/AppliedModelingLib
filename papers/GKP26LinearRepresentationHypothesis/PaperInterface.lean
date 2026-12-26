@@ -1,5 +1,6 @@
 import GKP26LinearRepresentationHypothesis.MainTheorems
 import GKP26LinearRepresentationHypothesis.Assumptions
+import GKP26LinearRepresentationHypothesis.SourceGeometryCorrelationRecovery
 
 /-!
 # Human-Facing Paper Interface: Linear Representation Hypothesis Capacity
@@ -1347,12 +1348,11 @@ theorem paper_geometry2_self_column_correlation_lower
     hk hepsilon_lt_one (by linarith) hrec hAnorm hBnorm i
 
 /--
-Geometry Proposition 2(ii), finite deterministic corrected form: bounded norms
+Geometry Proposition 2(ii), weaker finite deterministic bound: bounded norms
 and linear recovery upper-bound same-family representation correlations.
 
-Source status: corrected finite statement. The printed proposition has
-denominator `1 - epsilon` in the first term; the proof and norm hypotheses
-yield `(1 - epsilon)^2`.
+This older estimate uses denominator `(1 - epsilon)^2`. The sharper printed
+denominator `1 - epsilon` is proved on the same positive range below.
 -/
 theorem paper_geometry2_representation_column_correlation_upper_corrected
     {m d k : ℕ} {epsilon gamma : ℝ} {A B : paper_feature_matrix m d}
@@ -1369,12 +1369,11 @@ theorem paper_geometry2_representation_column_correlation_upper_corrected
     hk hepsilon_pos hepsilon_lt_one (by linarith) hrec hAnorm hBnorm hij
 
 /--
-Geometry Proposition 2(iii), finite deterministic corrected form: bounded
+Geometry Proposition 2(iii), weaker finite deterministic bound: bounded
 norms and linear recovery upper-bound same-family probe correlations.
 
-Source status: corrected finite statement. The printed proposition has
-denominator `1 - epsilon` in the first term; the proof and norm hypotheses
-yield `(1 - epsilon)^2`.
+This older estimate uses denominator `(1 - epsilon)^2`. The sharper printed
+denominator `1 - epsilon` is proved on the same positive range below.
 -/
 theorem paper_geometry2_probe_column_correlation_upper_corrected
     {m d k : ℕ} {epsilon gamma : ℝ} {A B : paper_feature_matrix m d}
@@ -2162,6 +2161,8 @@ theorem paper_compressed_sensing_external_basis_pursuitSpec_proof :
     paper_compressed_sensing_external_basis_pursuitSpec :=
   paper_compressed_sensing_external_basis_pursuit
 
+universe uAlon
+
 /-- Source Lemma `lem:alon`, quoted from Alon (2003), Theorem 9.3. -/
 def paper_alon_normalized_rank_bound_externalSpec : Prop :=
   ∃ c : ℝ, 0 < c ∧
@@ -2173,9 +2174,10 @@ def paper_alon_normalized_rank_bound_externalSpec : Prop :=
       (∀ ⦃i j⦄, i ≠ j → |D i j| < epsilon) →
       alonNormalizedRankBound (Fintype.card ι) epsilon c ≤ (D.rank : ℝ)
 
-theorem paper_alon_normalized_rank_bound_externalSpec_proof :
-    paper_alon_normalized_rank_bound_externalSpec := by
-  rcases assumption_alon_normalized_rank_bound with ⟨c, hc, hbound⟩
+theorem paper_alon_normalized_rank_bound_externalSpec_proof
+    (hAlon : assumption_alon_normalized_rank_bound.{uAlon}) :
+    paper_alon_normalized_rank_bound_externalSpec.{uAlon} := by
+  rcases hAlon with ⟨c, hc, hbound⟩
   refine ⟨c, hc, ?_⟩
   intro ι _ _ D epsilon hepsilon_low hepsilon_high hdiag hoff
   exact hbound D hepsilon_low hepsilon_high hdiag hoff
@@ -2193,9 +2195,10 @@ def paper_alon_scaled_rank_corollarySpec : Prop :=
       (∀ ⦃i j⦄, i ≠ j → |C i j| < eta) →
       alonScaledRankBound (Fintype.card ι) gamma eta c ≤ (C.rank : ℝ)
 
-theorem paper_alon_scaled_rank_corollarySpec_proof :
-    paper_alon_scaled_rank_corollarySpec := by
-  rcases assumption_alon_normalized_rank_bound with ⟨c, hc, hnormalized⟩
+theorem paper_alon_scaled_rank_corollarySpec_proof
+    (hAlon : assumption_alon_normalized_rank_bound.{uAlon}) :
+    paper_alon_scaled_rank_corollarySpec.{uAlon} := by
+  rcases hAlon with ⟨c, hc, hnormalized⟩
   refine ⟨c, hc, ?_⟩
   intro ι _ _ C gamma eta hgamma_pos hgamma_le_one heta_low heta_high hdiag hoff
   exact scaledRankBound_of_strict_normalizedRankBound
@@ -2509,5 +2512,74 @@ def paper_activation_separation_dimension_isBigO_lower_source_log_original_regim
 theorem paper_activation_separation_dimension_isBigO_lower_source_log_original_regimeSpec_proof :
     paper_activation_separation_dimension_isBigO_lower_source_log_original_regimeSpec :=
   paper_activation_separation_dimension_isBigO_lower_source_log_original_regime
+
+/-- Proposition 11(ii)'s printed bound on the positive normalization range. -/
+def paper_geometry2_representation_column_correlation_upper_printed_positive_rangeSpec
+    {m d k : ℕ} {epsilon gamma : ℝ} {A B : paper_feature_matrix m d}
+    (hk : 1 ≤ k) (hepsilon_pos : 0 < epsilon)
+    (hepsilon_lt_one : epsilon < 1) (hgamma_one : 1 ≤ gamma)
+    (hrec : linearRecoveryCondition A B k epsilon)
+    (hAnorm : ∀ i : Fin m, paper_column_norm (A i) ≤ gamma)
+    (hBnorm : ∀ i : Fin m, paper_column_norm (B i) ≤ gamma)
+    {i j : Fin m} (hij : i ≠ j) : Prop :=
+  paper_column_correlation (A i) (A j) ≤
+    epsilon * gamma ^ 2 / (1 - epsilon) +
+      Real.sqrt (1 - ((1 - epsilon) / gamma ^ 2) ^ 2)
+
+theorem paper_geometry2_representation_column_correlation_upper_printed_positive_range
+    {m d k : ℕ} {epsilon gamma : ℝ} {A B : paper_feature_matrix m d}
+    (hk : 1 ≤ k) (hepsilon_pos : 0 < epsilon)
+    (hepsilon_lt_one : epsilon < 1) (hgamma_one : 1 ≤ gamma)
+    (hrec : linearRecoveryCondition A B k epsilon)
+    (hAnorm : ∀ i : Fin m, paper_column_norm (A i) ≤ gamma)
+    (hBnorm : ∀ i : Fin m, paper_column_norm (B i) ≤ gamma)
+    {i j : Fin m} (hij : i ≠ j) :
+    paper_geometry2_representation_column_correlation_upper_printed_positive_rangeSpec
+      hk hepsilon_pos hepsilon_lt_one hgamma_one hrec hAnorm hBnorm hij :=
+  SourceGeometryCorrelationRecovery.proposition11_representation_printed_bound
+    hk hepsilon_pos hepsilon_lt_one hgamma_one hrec hAnorm hBnorm hij
+
+/-- Proposition 11(iii)'s printed bound on the positive normalization range. -/
+def paper_geometry2_probe_column_correlation_upper_printed_positive_rangeSpec
+    {m d k : ℕ} {epsilon gamma : ℝ} {A B : paper_feature_matrix m d}
+    (hk : 1 ≤ k) (hepsilon_pos : 0 < epsilon)
+    (hepsilon_lt_one : epsilon < 1) (hgamma_one : 1 ≤ gamma)
+    (hrec : linearRecoveryCondition A B k epsilon)
+    (hAnorm : ∀ i : Fin m, paper_column_norm (A i) ≤ gamma)
+    (hBnorm : ∀ i : Fin m, paper_column_norm (B i) ≤ gamma)
+    {i j : Fin m} (hij : i ≠ j) : Prop :=
+  paper_column_correlation (B i) (B j) ≤
+    epsilon * gamma ^ 2 / (1 - epsilon) +
+      Real.sqrt (1 - ((1 - epsilon) / gamma ^ 2) ^ 2)
+
+theorem paper_geometry2_probe_column_correlation_upper_printed_positive_range
+    {m d k : ℕ} {epsilon gamma : ℝ} {A B : paper_feature_matrix m d}
+    (hk : 1 ≤ k) (hepsilon_pos : 0 < epsilon)
+    (hepsilon_lt_one : epsilon < 1) (hgamma_one : 1 ≤ gamma)
+    (hrec : linearRecoveryCondition A B k epsilon)
+    (hAnorm : ∀ i : Fin m, paper_column_norm (A i) ≤ gamma)
+    (hBnorm : ∀ i : Fin m, paper_column_norm (B i) ≤ gamma)
+    {i j : Fin m} (hij : i ≠ j) :
+    paper_geometry2_probe_column_correlation_upper_printed_positive_rangeSpec
+      hk hepsilon_pos hepsilon_lt_one hgamma_one hrec hAnorm hBnorm hij :=
+  SourceGeometryCorrelationRecovery.proposition11_probe_printed_bound
+    hk hepsilon_pos hepsilon_lt_one hgamma_one hrec hAnorm hBnorm hij
+
+/-- The unrestricted printed tolerance domain includes a failing identity example. -/
+def paper_geometry2_unrestricted_tolerance_counterexampleSpec : Prop :=
+  ∃ (epsilon gamma : ℝ) (A B : paper_feature_matrix 2 2),
+    0 < epsilon ∧ 1 ≤ gamma ∧ linearRecoveryCondition A B 1 epsilon ∧
+    (∀ i, paper_column_norm (A i) ≤ gamma) ∧
+    (∀ i, paper_column_norm (B i) ≤ gamma) ∧
+    ¬ (paper_column_correlation (A 0) (A 1) ≤
+      epsilon * gamma ^ 2 / (1 - epsilon) +
+        Real.sqrt (1 - ((1 - epsilon) / gamma ^ 2) ^ 2)) ∧
+    ¬ (paper_column_correlation (B 0) (B 1) ≤
+      epsilon * gamma ^ 2 / (1 - epsilon) +
+        Real.sqrt (1 - ((1 - epsilon) / gamma ^ 2) ^ 2))
+
+theorem paper_geometry2_unrestricted_tolerance_counterexample :
+    paper_geometry2_unrestricted_tolerance_counterexampleSpec :=
+  SourceGeometryCorrelationRecovery.unrestricted_tolerance_counterexample
 
 end GKP26LinearRepresentationHypothesis

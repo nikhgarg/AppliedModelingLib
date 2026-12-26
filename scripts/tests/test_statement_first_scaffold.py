@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -27,6 +28,20 @@ SPEC.loader.exec_module(NEW_PAPER)
 
 
 class StatementFirstScaffoldTests(unittest.TestCase):
+    def test_arxiv_url_normalization_uses_hostname_boundaries(self) -> None:
+        other = "https://notarxiv.org/abs/123"
+        self.assertEqual(NEW_PAPER.normalize_pdf_url(other), other)
+        self.assertEqual(
+            NEW_PAPER.normalize_pdf_url("https://ARXIV.ORG:443/abs/123?tracking=1"),
+            "https://ARXIV.ORG:443/pdf/123.pdf",
+        )
+
+    def test_direct_cli_does_not_require_pythonpath(self) -> None:
+        env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+        result = subprocess.run([sys.executable, "scripts/new_paper.py", "--help"],
+                                cwd=ROOT, env=env, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def install_status_sync_fixture(self, root: Path) -> None:
         config = root / "config"
         config.mkdir()
@@ -541,6 +556,18 @@ class StatementFirstScaffoldTests(unittest.TestCase):
             NEW_PAPER.validate_rendered_proof_interface(
                 "EX00Example", spec.targets, changed_proof
             )
+
+    def test_scaffold_preserves_character_literals_and_rejects_changed_type(self) -> None:
+        target = NEW_PAPER.StatementTarget(
+            source_item="Lemma 1", source_kind="lemma", source_location="p. 1",
+            source_statement="The quotation mark is not alphabetic.",
+            lean_name="quote_not_alpha", lean_type="'\"'.isAlpha = false", kind="lemma",
+        )
+        rendered = NEW_PAPER.paper_interface_text("Example", "EX00Example", "EX00Example", [target])
+        NEW_PAPER.validate_rendered_statement_interface("EX00Example", [target], rendered)
+        changed = rendered.replace("'\"'.isAlpha", "'a'.isAlpha")
+        with self.assertRaisesRegex(ValueError, "transparent `...Spec : Prop`"):
+            NEW_PAPER.validate_rendered_statement_interface("EX00Example", [target], changed)
 
     def test_spec_rejects_generated_spec_name_collision(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

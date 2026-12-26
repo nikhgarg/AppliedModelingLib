@@ -24,7 +24,7 @@ from datetime import date
 from contextlib import nullcontext
 from enum import Enum
 from pathlib import Path
-from typing import Any, Callable, Mapping, MutableMapping
+from typing import Any, Callable, Iterable, Mapping, MutableMapping
 
 # Direct-file and package execution share one canonical import namespace. This
 # replaces per-import fallback branches while preserving the issuer alias below.
@@ -88,6 +88,7 @@ from scripts.final_validation_report_status import (
     FINAL_REPORT_CLOSEOUT_STATUS_RE as SHARED_FINAL_REPORT_CLOSEOUT_STATUS_RE,
     FINAL_REPORT_STATUS_LINE_RE as SHARED_FINAL_REPORT_STATUS_LINE_RE,
     final_report_declared_statuses as shared_final_report_declared_statuses,
+    reader_status_finding_errors,
     report_status_alignment_errors,
 )
 
@@ -1697,7 +1698,8 @@ def check_final_report_status_alignment(
         except json.JSONDecodeError:
             continue
         report_text = report.read_text(encoding="utf-8")
-        for error in report_status_alignment_errors(payload, report_text):
+        for error in (*report_status_alignment_errors(payload, report_text),
+                      *reader_status_finding_errors(folder, payload)):
             findings.append(
                 Finding(
                     "ERROR",

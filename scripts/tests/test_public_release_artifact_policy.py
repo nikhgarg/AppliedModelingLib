@@ -21,6 +21,7 @@ class PublicReleaseArtifactPolicyTests(unittest.TestCase):
     def test_canonical_current_audit_artifacts_are_allowed(self) -> None:
         paths = [
             "papers/Fixture/audit/paper_statement_map.json",
+            "papers/Fixture/audit/result_classification_intake.json",
             "papers/Fixture/audit/public_source_role_projection.json",
             "papers/Fixture/audit/source_record_audit.json",
             "papers/Fixture/audit/source_record_match_llm.json",
@@ -34,6 +35,15 @@ class PublicReleaseArtifactPolicyTests(unittest.TestCase):
         ]
 
         self.assertEqual(public_release_artifact_issues(paths), [])
+
+    def test_pending_result_intake_exception_is_exact_and_paper_local(self) -> None:
+        paths = [
+            "papers/Fixture/audit/nested/result_classification_intake.json",
+            "papers/Fixture/audit/result_classification_intake-old.json",
+        ]
+        issues = public_release_artifact_issues(paths)
+        self.assertTrue(any(paths[0] in issue for issue in issues), issues)
+        self.assertTrue(any(paths[1] in issue for issue in issues), issues)
 
     def test_exact_status_referenced_supplement_is_allowed(self) -> None:
         receipt = (

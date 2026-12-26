@@ -85,9 +85,14 @@ def load_foundation_registry(root: Path) -> FoundationRegistry:
 
     path = root / REGISTRY_RELATIVE_PATH
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        return foundation_registry_from_bytes(path.read_bytes())
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"could not read trusted-foundation registry: {exc}") from exc
+
+
+def foundation_registry_from_bytes(content: bytes) -> FoundationRegistry:
+    """Apply the same policy to an immutable registry snapshot."""
+    raw = json.loads(content.decode("utf-8"))
     if not isinstance(raw, dict) or set(raw) != {
         "schema",
         "policy_id",

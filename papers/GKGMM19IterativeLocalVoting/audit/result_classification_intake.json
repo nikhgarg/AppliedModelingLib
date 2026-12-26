@@ -1,0 +1,126 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "GKGMM19IterativeLocalVoting",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "ff712b3fd9cd61fa42afe79fba145a7ad60cac671b0d8cfa43ca67d5975d0f2a",
+    "audit/paper_statement_map.json": "7aa078430563137f70b40d7494c490a0eda03cdfeabb49caf4da81e5fe7402ce",
+    "PaperInterface.lean": "053daa0c20412be405b1743574ea48bfd974544c12349ea9aafc4e8aca6c762a",
+    "ProofInterface.lean": "5d87e69cee3f45518f3e719d39c6c69931239015f5bd990c7a8c870eb07d9d3d"
+  },
+  "source_map_item_ids": [
+    "algorithm1_ilv",
+    "appendix_lemma1_proof_restatement",
+    "appendix_lemma4_proof_restatement",
+    "appendix_proposition1_restatement",
+    "appendix_proposition2_restatement",
+    "appendix_theorem1_restatement",
+    "appendix_theorem2_restatement",
+    "appendix_theorem3_restatement",
+    "conditions_c123_formula",
+    "definition1_lp_normed_utilities_formula",
+    "definition2_weighted_euclidean_utilities_formula",
+    "definition3_decomposable_utilities_formula",
+    "finite_c123_execution_model",
+    "ilv_background_geometry_and_bounded_utility_formula",
+    "lemma3_finite_holder_dual_gradient_candidate_norm_formula",
+    "modelA_response_formula",
+    "modelB_finite_response_formula",
+    "proposition1_weighted_euclidean_l2",
+    "proposition2_decomposable_linf_medians",
+    "raw_utility_query_domain",
+    "source_appendix_lemma1_uniform_direction_error",
+    "source_appendix_lemma2_bad_event_linear_rate",
+    "source_appendix_lemma4_weighted_bad_event_linear_rate",
+    "source_appendix_theorem4_expected_subgradient",
+    "source_appendix_theorem5_ssgm_convergence",
+    "source_definition4_dlcd",
+    "theorem1_lp_normed_dual_cases",
+    "theorem2_modelB_holder_dual_norms",
+    "theorem3_convergent_l2_modelB_is_directional_equilibrium",
+    "theorem3_projected_source_model"
+  ],
+  "transport_state": "historical_only",
+  "reason": "The earlier classification has not been authenticated against the current public proof graph; this source-scoped record is pending and grants no acceptance.",
+  "blocker_codes": [
+    "retained_basis_unavailable"
+  ],
+  "resolution_needed": [
+    "Review each selected source scope against the exact public proof surface and current graph."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "GKGMM19IterativeLocalVoting:theorem3_convergent_l2_modelB_is_directional_equilibrium:approved-gap-intake",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "GKGMM19IterativeLocalVoting",
+          "source_item_ids": [
+            "theorem3_convergent_l2_modelB_is_directional_equilibrium"
+          ],
+          "clause_ids": [
+            "theorem3.convergent.l2.modelB.is.directional.equilibrium"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "GKGMM19IterativeLocalVoting.theorem3_population_fullspaceSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GKGMM19IterativeLocalVoting/FINAL_VALIDATION_REPORT.md",
+            "sha256": "ff712b3fd9cd61fa42afe79fba145a7ad60cac671b0d8cfa43ca67d5975d0f2a"
+          },
+          "selector": "Section 4 and Section 5 gap disclosure",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GKGMM19IterativeLocalVoting/PaperInterface.lean",
+            "sha256": "053daa0c20412be405b1743574ea48bfd974544c12349ea9aafc4e8aca6c762a"
+          },
+          "selector": "theorem3_population_fullspaceSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The general bounded projected-domain zero-field conclusion and its source-to-model bridge remain unproved; the public full-space target fixes its limit before the almost-sure convergence premise. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "GKGMM19IterativeLocalVoting:theorem3_convergent_l2_modelB_is_directional_equilibrium:approved-gap-intake:request",
+      "finding_id": "GKGMM19IterativeLocalVoting:theorem3_convergent_l2_modelB_is_directional_equilibrium:approved-gap-intake",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "GKGMM19IterativeLocalVoting",
+        "source_item_ids": [
+          "theorem3_convergent_l2_modelB_is_directional_equilibrium"
+        ],
+        "clause_ids": [
+          "theorem3.convergent.l2.modelB.is.directional.equilibrium"
+        ],
+        "lean_declarations": [
+          "GKGMM19IterativeLocalVoting.theorem3_population_fullspaceSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "053daa0c20412be405b1743574ea48bfd974544c12349ea9aafc4e8aca6c762a"
+      },
+      "reason": "The general bounded projected-domain zero-field conclusion and its source-to-model bridge remain unproved; the public full-space target fixes its limit before the almost-sure convergence premise."
+    }
+  ]
+}

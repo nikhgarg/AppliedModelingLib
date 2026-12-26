@@ -33,8 +33,9 @@ Collaboration*, AAAI 2025. The public source is the
 [AAAI proceedings article](https://ojs.aaai.org/index.php/AAAI/article/view/33574).
 The selected scope contains the probability model and collaboration strategy,
 Definitions 1--4, Proposition 6, Proposition 7, Lemma 8, Proposition 9, and
-Theorem 1. Expository examples and proof-local calculations remain visible in
-the source inventory without becoming duplicate paper claims.
+Theorem 1. The summary also includes two proof-section statements whose
+corrected readings are explained below. Other expository examples and
+proof-local calculations remain visible in the source inventory.
 
 ## 4. Researcher Summary of Checked Results
 
@@ -45,6 +46,8 @@ the source inventory without becoming duplicate paper claims.
 | Lemma 8 | **Exact.** |
 | Proposition 7 | **Exact.** |
 | Proposition 9 | **Normalization corrected; witness explicit:** summed odds define the second setting, and mixture weights 7/8 and 1/8 prove fixed labeling on the half slice. [Construction](docs/SOURCE_CLARIFICATIONS.md#proposition-9s-two-settings). |
+| Strict-correctness observation after Definition 5 | **Very minor proof correction.** A correct/incorrect disagreement at a conditional half-tie need not make the accuracy comparison strict. The checked pointwise strict comparison assumes the conditional label probability differs from 1/2. [Example](docs/SOURCE_CLARIFICATIONS.md#strict-correctness-and-half-ties). |
+| Later proof-section restatement | **Very minor proof correction.** The displayed converse omits boundary behavior; the checked replacement is the forward implication of Theorem 1. [Example](docs/SOURCE_CLARIFICATIONS.md#proof-section-restatement-and-boundary-predictions). |
 
 ## 5. Remaining Boundaries and Gaps
 

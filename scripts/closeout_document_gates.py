@@ -164,6 +164,7 @@ def closeout_document_hard_errors(
     all_selected_semantic_review_sha256: str | None = None,
     final_holistic_review_policy_assurance: Mapping[str, object] | None = None,
     post_formalization_audit: Path | None = None,
+    require_result_classification: bool = False,
 ) -> list[CloseoutDocumentHardError]:
     """Return strict ERROR-class document failures for one paper.
 
@@ -187,6 +188,12 @@ def closeout_document_hard_errors(
     """
 
     errors: list[CloseoutDocumentHardError] = []
+    if require_result_classification:
+        # Explicit final reader/release selection only. Incomplete private
+        # papers and historical accepted graphs do not acquire a new CI gate.
+        from scripts.result_classification import CLASSIFICATION_PATH, document_errors
+        errors.extend(CloseoutDocumentHardError(folder / CLASSIFICATION_PATH, message)
+                      for message in document_errors(folder, required=True))
     report = folder / FINAL_VALIDATION_REPORT_NAME
     post_audit = post_formalization_audit or (
         folder / POST_FORMALIZATION_AUDIT_RELATIVE_PATH

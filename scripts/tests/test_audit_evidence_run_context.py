@@ -1220,11 +1220,14 @@ if loaded:
                 self.audit_dir / "library_semantic_review.json",
                 {"schema": 1, "items": {}},
             )
-            worker_context = (
-                evidence.build_evidence_run_context_with_v11_graph_checkpoint(
-                    self.paper
+            with mock.patch.object(
+                graph_contract, "_current_checkpoint_graph_request", return_value=request
+            ):
+                worker_context = (
+                    evidence.build_evidence_run_context_with_v11_graph_checkpoint(
+                        self.paper
+                    )
                 )
-            )
             self.assertEqual(
                 graph_contract.validated_graph_carrier_inventory(
                     self.paper,
@@ -1337,6 +1340,7 @@ if loaded:
             self.paper,
             base_context,
             repository_root=evidence.ROOT,
+            selector_snapshot=snapshot_root.transaction.snapshot,
         )
         self.assertEqual(
             snapshot_root.build_v11.call_args_list,
@@ -1373,7 +1377,22 @@ if loaded:
             )
 
         self.assertIs(actual, base_context)
-        self.assertEqual(snapshot_root.build_v11.call_args_list, [mock.call(None)])
+        self.assertEqual(snapshot_root.build_v11.call_args_list, [mock.call(None), mock.call(None)])
+
+    def test_absent_checkpoint_selector_remains_watched(self) -> None:
+        self._select_v11()
+        audit_config = self.root / "papers" / "audit_config.json"
+        self._write_json(audit_config, {"schema": 1})
+        with (
+            mock.patch.object(evidence, "ROOT", self.root),
+            mock.patch.object(evidence, "AUDIT_CONFIG", audit_config),
+            mock.patch.object(graph_contract, "graph_engine_projection", return_value={"schema": 1}),
+        ):
+            context = evidence.build_evidence_run_context_with_v11_graph_checkpoint(self.paper)
+            checkpoint = graph_contract._v11_graph_checkpoint_index_path(self.root, self.paper)
+            self._write_json(checkpoint, {"new": "checkpoint"})
+            findings = evidence.evidence_run_context_mutation_findings(context)
+        self.assertTrue(any("changed during the paper audit transaction" in item.message for item in findings))
 
     def test_v11_checkpoint_loader_never_builds_a_legacy_context(self) -> None:
         snapshot_root = mock.Mock(v11_selected=False)

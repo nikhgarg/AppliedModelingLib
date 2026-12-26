@@ -10,12 +10,12 @@ anchored by source location metadata or by an exact byte-pinned quote.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import posixpath
 import re
-from typing import Any, Iterable, Mapping
+from typing import Any, Callable, Iterable, Mapping
 
 
 NAMED_RESULT_KINDS = frozenset(
@@ -271,16 +271,20 @@ _TEXT_PROOF_NARRATIVE_RE = re.compile(
 # narrow: standalone closing/back-matter titles and visibly numbered/lettered
 # title lines are source-presentation boundaries, while ordinary narrative
 # prose (including blank lines inside a displayed conclusion) is not guessed
-# to be a boundary.
+# to be a boundary. Explicit ATX headings also delimit retained Markdown
+# transcripts; their page/model sections are not part of the preceding result.
+_MARKDOWN_SECTION_BOUNDARY_RE = re.compile(r"^[ ]{0,3}\#{1,6}[ \t]+\S[^\n]*$")
 _TEXT_SECTION_BOUNDARY_RE = re.compile(
     r"""
-    ^\s*(?:
+    ^(?:
+        \s*(?:
         (?i:abstract|introduction|background|conclusion(?:s)?|references|
             acknowledg(?:e)?ments|appendix(?:\s+[A-Z])?)
       |
         (?:\d+(?:\.\d+)*|[A-Z])(?:\s*[.:])?\s+
         (?-i:[A-Z])[A-Za-z0-9][A-Za-z0-9 &'(),/\-]{0,100}
-    )\s*$
+        )\s*
+    )$
     """,
     re.VERBOSE,
 )
@@ -309,6 +313,9 @@ _TEXT_PRIOR_NAMED_REFERENCE_LEAD_RE = re.compile(
             follow(?:s|ed)?\s+from|
             (?:defined|described|introduced)\s+(?:above|earlier|before))
       | \b(?:in|from|by)
+      # A possessive at the line end still needs its object, including in a
+      # bibliography title wrapped before ``Proposition 209``.
+      | \b\S+['\N{RIGHT SINGLE QUOTATION MARK}]s
     )\s*$
     """,
     re.IGNORECASE | re.VERBOSE,
@@ -393,6 +400,7 @@ class NamedResultPresentation:
     line_start: int
     line_end: int
     presentation: str
+    parent: NamedResultPresentation | None = None
 
 
 @dataclass(frozen=True)
@@ -1124,7 +1132,15 @@ def _text_heading_is_sentence_continuation(line: str, match: re.Match[str]) -> b
     connective is source grammar; no map or Lean identifier participates.
     """
 
-    return bool(_TEXT_REFERENCE_CONTINUATION_RE.match(line[match.end() :]))
+    suffix = line[match.end() :]
+    if match.group("label").strip() in {"that", "of", "which"} and not re.match(
+        r"\s*[.:)\]\-\N{EN DASH}\N{EM DASH}(]", suffix
+    ):
+        # Lowercase grammatical links are not labels unless the source
+        # supplies an explicit declaration delimiter or subtitle. Preserve
+        # formal acronyms (``Assumption OF``) and labelled ``Definition of.``.
+        return True
+    return bool(_TEXT_REFERENCE_CONTINUATION_RE.match(suffix))
 
 
 def _text_heading_is_parallel_layout_header(
@@ -1162,23 +1178,40 @@ def _text_heading_is_parallel_layout_header(
 
 
 def _text_heading_continues_prior_reference(
-    lines: list[str], line_number: int
+    lines: list[str], line_number: int, *, heading_column: int | None = None
 ) -> bool:
     """Reject a heading-shaped line that completes unfinished reference prose."""
 
     if line_number <= 1:
         return False
     current_raw = _clean_text_heading_line(lines[line_number - 1])
-    current_indent = len(current_raw) - len(current_raw.lstrip())
+    current_indent = (
+        heading_column if heading_column is not None
+        else len(current_raw) - len(current_raw.lstrip())
+    )
     # A layout-preserving PDF transcript can interleave the right column
     # between two consecutive left-column lines.  Look through at most two
     # such far-indented lines, but never cross a blank/source boundary.
-    for offset in range(1, 4):
+    for offset in range(1, min(4, line_number)):
         prior_raw = _clean_text_heading_line(lines[line_number - 1 - offset])
         if not prior_raw.strip():
             return False
         prior_indent = len(prior_raw) - len(prior_raw.lstrip())
-        if current_indent <= 16 and prior_indent >= current_indent + 24:
+        # A preceding transcript line may contain both columns. Inspect the
+        # text in the heading's column, rather than skipping the whole line
+        # or using a reference lead from its unrelated parallel column.
+        for gap in re.finditer(r"\s{8,}(?=\S)", prior_raw):
+            if (
+                current_indent >= 24
+                and abs(gap.end() - current_indent) < 24
+            ):
+                prior_indent = gap.end()
+                prior_raw = prior_raw[prior_indent:]
+                break
+            if current_indent <= 16 and gap.end() >= 24 and prior_raw[:gap.start()].strip():
+                prior_raw = prior_raw[:gap.start()]
+                break
+        if min(current_indent, prior_indent) <= 16 and abs(prior_indent - current_indent) >= 24:
             continue
         prior = prior_raw.strip()
         if _SOURCE_STATEMENT_TERMINAL_RE.search(prior):
@@ -1252,6 +1285,17 @@ def _text_heading_matches(
         for match in _TEXT_OCR_SPACED_HEADING_RE.finditer(
             _strip_tex_comment(raw_line)
         ):
+            if _text_heading_continues_prior_reference(
+                lines, line_number, heading_column=match.start()
+            ):
+                continue
+            # Line-leading OCR headings must also respect the ordinary
+            # pass's sentence-continuation filter.
+            if not raw_line[:match.start()].strip():
+                cleaned = _clean_text_heading_line(raw_line)
+                leading = _TEXT_HEADING_RE.match(cleaned)
+                if leading is not None and _text_heading_is_sentence_continuation(cleaned, leading):
+                    continue
             collapsed = re.sub(r"\s+", "", match.group("title")).lower()
             title = _TEXT_OCR_SPACED_TITLE_CANONICAL[collapsed]
             kind = _visible_title_result_kind(title)
@@ -1267,7 +1311,11 @@ def _text_heading_matches(
             # A start-of-line presentation was already handled by the strict
             # heading matcher above.  This path is only for column-interleaved
             # PDF transcripts.
-            if match.start() == 0:
+            if not cleaned[:match.start()].strip():
+                continue
+            if _text_heading_continues_prior_reference(
+                lines, line_number, heading_column=match.start()
+            ):
                 continue
             title = match.group("title").strip()
             title_key = _normalized_visible_title(title)
@@ -1460,6 +1508,14 @@ def _text_subpart_markers(
             marker = _TEXT_SUBPART_MARKER_RE.match(candidate)
             if marker is None:
                 continue
+            if re.match(
+                r"\s*(?:[-\N{EN DASH}\N{EM DASH}]\s*\(\s*[ivxlcdm]+\s*\)\s*)?\)",
+                candidate[marker.end():], re.IGNORECASE,
+            ):
+                # A part/range closing an outer prose parenthesis, as in
+                # ``(iii)-(iv)), we show``, is a reference. A standalone
+                # mathematical body such as ``-(v) < 0`` remains eligible.
+                continue
             label = marker.group("label").strip().lower()
             expected_index = len(markers)
             if (
@@ -1557,6 +1613,7 @@ def extract_text_named_result_presentations(
     *,
     heading_kinds: Mapping[str, str] | None = None,
     include_review_candidates: bool = False,
+    markdown_headings: bool = True,
 ) -> list[NamedResultPresentation]:
     """Extract visible text/PDF-transcript heading presentations by line.
 
@@ -1602,6 +1659,7 @@ def extract_text_named_result_presentations(
         ):
             subparts = None
         if subparts:
+            parts: list[NamedResultPresentation] = []
             for subpart_index, (subpart_start, subpart_label) in enumerate(subparts):
                 next_subpart_start = (
                     subparts[subpart_index + 1][0]
@@ -1623,6 +1681,7 @@ def extract_text_named_result_presentations(
                         or _PROOF_START_RE.match(candidate)
                         or _TEXT_PROOF_NARRATIVE_RE.match(candidate)
                         or _TEXT_SECTION_BOUNDARY_RE.match(candidate)
+                        or (markdown_headings and _MARKDOWN_SECTION_BOUNDARY_RE.match(candidate))
                         or _text_two_line_section_boundary(lines, line_number)
                         or _TEXT_NONRESULT_PRESENTATION_BOUNDARY_RE.match(candidate)
                     ):
@@ -1632,7 +1691,7 @@ def extract_text_named_result_presentations(
                 # transcript lines that carry no part of the visible result.
                 while subpart_end > subpart_start and not lines[subpart_end - 1].strip():
                     subpart_end -= 1
-                presentations.append(
+                parts.append(
                     NamedResultPresentation(
                         kind=kind,
                         label=f"{_text_heading_presentation_label(title, label)}({subpart_label})",
@@ -1641,6 +1700,14 @@ def extract_text_named_result_presentations(
                         presentation="text_heading_subpart",
                     )
                 )
+            parent = NamedResultPresentation(
+                kind=kind,
+                label=_text_heading_presentation_label(title, label),
+                line_start=line_start,
+                line_end=max(part.line_end for part in parts),
+                presentation="text_heading",
+            )
+            presentations.extend(replace(part, parent=parent) for part in parts)
             continue
         line_end = line_start
         for line_number in range(line_start + 1, len(lines) + 1):
@@ -1658,6 +1725,7 @@ def extract_text_named_result_presentations(
                 _PROOF_START_RE.match(candidate)
                 or _TEXT_PROOF_NARRATIVE_RE.match(candidate)
                 or _TEXT_SECTION_BOUNDARY_RE.match(candidate)
+                or (markdown_headings and _MARKDOWN_SECTION_BOUNDARY_RE.match(candidate))
                 or _text_two_line_section_boundary(lines, line_number)
                 or _TEXT_NONRESULT_PRESENTATION_BOUNDARY_RE.match(candidate)
             ):
@@ -1721,6 +1789,7 @@ def extract_named_result_presentations(
     source_text: str,
     *,
     source_format: str = "auto",
+    source_path: str = "",
     environment_kinds: Mapping[str, str] | None = None,
     heading_kinds: Mapping[str, str] | None = None,
     include_review_candidates: bool = False,
@@ -1733,15 +1802,20 @@ def extract_named_result_presentations(
     ``environment_kinds`` classifies document-class/local TeX environments;
     ``heading_kinds`` classifies visible transcript heading titles.  Both are
     declarative source-presentation mappings, never Lean aliases or map keys.
+    A declared source path enables Markdown section syntax only for ``.md``;
+    raw PDF text can use a hash glyph inside a displayed mathematical domain.
+    Path-less callers preserve the legacy text/Markdown parser surface.
     """
 
     if source_format not in {"auto", "text", "tex"}:
         raise ValueError("source_format must be one of: auto, text, tex")
+    markdown_headings = not source_path or source_path.lower().endswith(".md")
     if source_format == "text":
         return extract_text_named_result_presentations(
             source_text,
             heading_kinds=heading_kinds,
             include_review_candidates=include_review_candidates,
+            markdown_headings=markdown_headings,
         )
     return _deduplicate_presentations(
         [
@@ -1754,6 +1828,7 @@ def extract_named_result_presentations(
                 source_text,
                 heading_kinds=heading_kinds,
                 include_review_candidates=include_review_candidates,
+                markdown_headings=markdown_headings,
             ),
         ]
     )
@@ -2020,6 +2095,7 @@ def reviewed_source_presentation_inventory(
     discovered = extract_named_result_presentations(
         source_text,
         source_format=source_format,
+        source_path=source_path,
         environment_kinds=environment_kinds,
         heading_kinds=heading_kinds,
         include_review_candidates=candidate_dispositions is not None,
@@ -2054,7 +2130,13 @@ def source_line_spans(source_location: object) -> tuple[SourceLineSpan, ...]:
 
 
 def _normalized_path(path: str) -> str:
-    return posixpath.normpath(path.replace("\\", "/").strip()).lstrip("./")
+    cleaned = path.replace("\\", "/").strip()
+    if not cleaned:
+        return ""
+    normalized = posixpath.normpath(cleaned)
+    # normpath removes an actual './' prefix. Character stripping would also
+    # erase hidden-directory names and leading traversal or absolute markers.
+    return "" if normalized == "." else normalized
 
 
 def source_paths_match(declared_path: object, source_path: object) -> bool:
@@ -2234,7 +2316,9 @@ def source_presentation_reconciliation_errors(
     reconciliation remains exclusive to its declared presentation, while the
     ordinary coverage gate still requires the interleaved presentation to be
     matched independently.  It never reads an item key, map summary, or Lean
-    route.
+    route. A complete enumerated parent may own its discovered leaves without
+    dropping the heading's common hypotheses or introducing duplicate claims.
+    Such a parent core must pin its entire independently extracted span.
     """
 
     if not isinstance(item, Mapping):
@@ -2313,9 +2397,13 @@ def source_presentation_reconciliation_errors(
     core_start, core_end = core_span
     lines = _source_lines(source_text)
     current_presentations = tuple(presentations)
+    source_candidates = tuple(dict.fromkeys(
+        (*current_presentations,
+         *(part.parent for part in current_presentations if part.parent is not None))
+    ))
     candidates = [
         presentation
-        for presentation in current_presentations
+        for presentation in source_candidates
         if presentation.line_start == core_start
         and presentation.kind == str(kind or "").strip()
         and presentation.label == str(label or "").strip()
@@ -2327,6 +2415,14 @@ def source_presentation_reconciliation_errors(
         )
     else:
         candidate = candidates[0]
+        if (
+            any(part.parent == candidate for part in current_presentations)
+            and boundary_reason != "complete_indexed_presentation"
+        ):
+            errors.append(
+                f"{SOURCE_PRESENTATION_RECONCILIATION_FIELD}: an enumerated parent "
+                "requires complete_indexed_presentation, including its prelude and all parts"
+            )
         if core_end > candidate.line_end:
             errors.append(
                 f"{SOURCE_PRESENTATION_RECONCILIATION_FIELD}.core_anchor must remain inside the independently extracted presentation span"
@@ -2403,6 +2499,45 @@ def source_presentation_reconciliation_errors(
     return tuple(errors)
 
 
+def source_presentation_reconciliation_target(
+    item: object,
+    presentations: Iterable[NamedResultPresentation],
+    *,
+    source_text: str,
+    source_path: str = "",
+) -> NamedResultPresentation | None:
+    """Return the validated visible statement or complete enumerated parent."""
+
+    if not isinstance(item, Mapping) or item.get(
+        SOURCE_PRESENTATION_RECONCILIATION_FIELD
+    ) is None:
+        return None
+    presentations = tuple(presentations)
+    if source_presentation_reconciliation_errors(
+        item,
+        presentations,
+        source_text=source_text,
+        source_path=source_path,
+    ):
+        return None
+    relation = item[SOURCE_PRESENTATION_RECONCILIATION_FIELD]
+    assert isinstance(relation, Mapping)
+    core_anchor = relation[SOURCE_PRESENTATION_RECONCILIATION_CORE_ANCHOR_FIELD]
+    # The validator above checked this exact anchor against the source bytes.
+    key = (
+        relation["presentation_kind"].strip(),
+        relation["presentation_label"].strip(),
+        core_anchor["line_start"],
+    )
+    return next(
+        candidate
+        for part in presentations
+        for candidate in (part, part.parent)
+        if candidate is not None
+        and (candidate.kind, candidate.label, candidate.line_start) == key
+    )
+
+
 def source_presentation_reconciliation_covers_presentation(
     item: object,
     presentation: NamedResultPresentation,
@@ -2413,29 +2548,62 @@ def source_presentation_reconciliation_covers_presentation(
 ) -> bool:
     """Whether a valid curated source core is this visible presentation."""
 
-    if not isinstance(item, Mapping) or item.get(
-        SOURCE_PRESENTATION_RECONCILIATION_FIELD
-    ) is None:
-        return False
-    if source_presentation_reconciliation_errors(
-        item,
-        presentations,
-        source_text=source_text,
-        source_path=source_path,
-    ):
-        return False
-    relation = item[SOURCE_PRESENTATION_RECONCILIATION_FIELD]
-    assert isinstance(relation, Mapping)
-    core_anchor = relation[SOURCE_PRESENTATION_RECONCILIATION_CORE_ANCHOR_FIELD]
-    core_span = _byte_pinned_anchor_line_span(
-        core_anchor, source_text=source_text, source_path=source_path
+    target = source_presentation_reconciliation_target(
+        item, presentations, source_text=source_text, source_path=source_path
     )
-    assert core_span is not None
-    return (
-        presentation.kind == relation["presentation_kind"].strip()
-        and presentation.label == relation["presentation_label"].strip()
-        and presentation.line_start == core_span[0]
+    return target is not None and target in (presentation, presentation.parent)
+
+
+def _map_item_coverage_matcher(
+    item: object,
+    *,
+    source_text: str,
+    source_path: str,
+    presentations: Iterable[NamedResultPresentation] | None,
+) -> Callable[[NamedResultPresentation], tuple[str, ...]]:
+    """Check one item's anchors once, then match its immutable source spans."""
+
+    if not isinstance(item, Mapping):
+        return lambda presentation: ()
+    # A dedicated statement-core reconciliation is intentionally exclusive.
+    # Its purpose is to keep a broad context/proof anchor from being mistaken
+    # for every named heading it happens to contain.  Maps without that opt-in
+    # record retain the established exact-full-span behavior below.
+    if item.get(SOURCE_PRESENTATION_RECONCILIATION_FIELD) is not None:
+        if presentations is None:
+            return lambda presentation: ()
+        target = source_presentation_reconciliation_target(
+            item, presentations, source_text=source_text, source_path=source_path
+        )
+        return lambda presentation: (
+            (SOURCE_PRESENTATION_RECONCILIATION_FIELD,)
+            if target is not None and target in (presentation, presentation.parent)
+            else ()
+        )
+    location_spans = tuple(
+        (span.line_start, span.line_end)
+        for span in source_line_spans(item.get("source_location"))
+        if source_paths_match(span.path, source_path)
     )
+    anchor_spans = []
+    anchors = item.get("source_anchor_evidence")
+    if isinstance(anchors, list):
+        for index, anchor in enumerate(anchors):
+            span = _byte_pinned_anchor_line_span(
+                anchor, source_text=source_text, source_path=source_path
+            )
+            if span is not None:
+                anchor_spans.append((f"source_anchor_evidence[{index}]", span))
+
+    def match(presentation: NamedResultPresentation) -> tuple[str, ...]:
+        evidence = ["source_location"] if any(
+            _span_contains_presentation(*span, presentation) for span in location_spans
+        ) else []
+        evidence.extend(field for field, span in anchor_spans
+                        if _span_contains_presentation(*span, presentation))
+        return tuple(evidence)
+
+    return match
 
 
 def map_item_coverage_match(
@@ -2448,42 +2616,10 @@ def map_item_coverage_match(
 ) -> tuple[str, ...]:
     """Return source-only evidence fields by which one map item covers a result."""
 
-    if not isinstance(item, Mapping):
-        return ()
-    # A dedicated statement-core reconciliation is intentionally exclusive.
-    # Its purpose is to keep a broad context/proof anchor from being mistaken
-    # for every named heading it happens to contain.  Maps without that opt-in
-    # record retain the established exact-full-span behavior below.
-    if item.get(SOURCE_PRESENTATION_RECONCILIATION_FIELD) is not None:
-        if presentations is None:
-            return ()
-        return (
-            (SOURCE_PRESENTATION_RECONCILIATION_FIELD,)
-            if source_presentation_reconciliation_covers_presentation(
-                item,
-                presentation,
-                presentations,
-                source_text=source_text,
-                source_path=source_path,
-            )
-            else ()
-        )
-    evidence: list[str] = []
-    if source_location_covers_presentation(
-        item.get("source_location"), presentation, source_path=source_path
-    ):
-        evidence.append("source_location")
-    anchors = item.get("source_anchor_evidence")
-    if isinstance(anchors, list):
-        for index, anchor in enumerate(anchors):
-            if byte_pinned_anchor_covers_presentation(
-                anchor,
-                presentation,
-                source_text=source_text,
-                source_path=source_path,
-            ):
-                evidence.append(f"source_anchor_evidence[{index}]")
-    return tuple(evidence)
+    return _map_item_coverage_matcher(
+        item, source_text=source_text, source_path=source_path,
+        presentations=presentations,
+    )(presentation)
 
 
 def reconcile_named_result_presentations(
@@ -2502,17 +2638,17 @@ def reconcile_named_result_presentations(
 
     items = source_items if isinstance(source_items, Mapping) else {}
     current_presentations = tuple(presentations)
+    if not current_presentations:
+        return []
+    matchers = tuple((raw_item_id, _map_item_coverage_matcher(
+        item, source_text=source_text, source_path=source_path,
+        presentations=current_presentations,
+    )) for raw_item_id, item in items.items())
     reconciliations: list[NamedResultReconciliation] = []
     for presentation in current_presentations:
         matches: list[NamedResultCoverageMatch] = []
-        for raw_item_id, item in items.items():
-            evidence = map_item_coverage_match(
-                item,
-                presentation,
-                source_text=source_text,
-                source_path=source_path,
-                presentations=current_presentations,
-            )
+        for raw_item_id, match in matchers:
+            evidence = match(presentation)
             if evidence:
                 matches.append(
                     NamedResultCoverageMatch(
@@ -2614,6 +2750,7 @@ __all__ = [
     "reviewed_source_presentation_inventory",
     "source_presentation_reconciliation_covers_presentation",
     "source_presentation_reconciliation_errors",
+    "source_presentation_reconciliation_target",
     "source_line_spans",
     "source_location_covers_presentation",
     "source_paths_match",

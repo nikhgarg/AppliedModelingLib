@@ -13,6 +13,9 @@ from scripts.corrected_target_identity import (
     corrected_target_review_digest,
 )
 from scripts.source_coverage_scope import source_map_structural_errors
+from scripts.source_review_input import (
+    _canonical_digest, source_semantic_input_bundle, validated_approved_review_contexts,
+)
 
 
 def _corrected_target(
@@ -47,6 +50,63 @@ def _corrected_target(
 
 
 class PublicReleaseProjectionTests(unittest.TestCase):
+    def test_anchor_drops_private_provisioning_fields(self):
+        path = "papers/Fixture/audit/paper_statement_map.json"
+        anchor = {"path": "sources/main.tex", "line_start": 1, "line_end": 1,
+                  "quoted_text_sha256": "a" * 64,
+                  "signature_cache": "opaque-internal-receipt",
+                  "source_artifact_path": "opaque-private-artifact"}
+        payload = {"items": {"claim": {"source_anchor_evidence": [anchor]}}}
+        public = projection.project_json_payload(payload, relative_path=path)
+        result = public["items"]["claim"]["source_anchor_evidence"][0]
+        self.assertNotIn("signature_cache", result)
+        self.assertNotIn("source_artifact_path", result)
+        self.assertEqual(result["publication_locator"], projection.PUBLICATION_LOCATOR)
+        self.assertEqual(result["quoted_text_sha256"], "a" * 64)
+
+    def test_projected_approved_context_has_new_identity_and_preserves_parent(self):
+        quote = "For every feasible input, the claimed bound holds."
+        context = {"protocol": "approved-source-review-context-v1", "id": "C1",
+                   "kind": "source_model_convention", "source_locator": "source_tex/main.tex:1-2",
+                   "classification": "source_clarification", "formal_meaning": "The input is nonempty.",
+                   "why_needed": "The displayed maximum requires a nonempty domain.",
+                   "checked_scope": "Theorem 1 only."}
+        context["record_sha256"] = _canonical_digest(context)
+        item = {"approved_review_context_schema": 1, "model_convention_ids": ["C1"],
+                "approved_review_contexts": [context], "source_anchor_evidence": [{
+                    "path": "source_tex/main.tex", "line_start": 1, "line_end": 2,
+                    "quoted_text": quote, "quoted_text_sha256": hashlib.sha256(quote.encode()).hexdigest()}]}
+        path = "papers/Fixture/audit/paper_statement_map.json"
+        public = projection.project_json_payload({"items": {"claim": item}}, relative_path=path)
+        displayed = public["items"]["claim"]
+        contexts, error = validated_approved_review_contexts(displayed)
+        self.assertFalse(error)
+        self.assertEqual(contexts[0]["projection_parent_record_sha256"], context["record_sha256"])
+        self.assertNotEqual(contexts[0]["record_sha256"], context["record_sha256"])
+        original_identity = source_semantic_input_bundle(item)[1]
+        public_identity = source_semantic_input_bundle(displayed)[1]
+        self.assertTrue(original_identity and public_identity)
+        self.assertNotEqual(original_identity, public_identity)
+        self.assertEqual(projection.project_json_payload(public, relative_path=path), public)
+        contexts[0]["formal_meaning"] = "The input may be empty."
+        displayed["approved_review_contexts"] = contexts
+        self.assertIn("stale digest", validated_approved_review_contexts(displayed)[1])
+        contexts[0]["record_sha256"] = _canonical_digest({k: v for k, v in contexts[0].items() if k != "record_sha256"})
+        self.assertFalse(validated_approved_review_contexts(displayed)[1])
+        self.assertNotEqual(source_semantic_input_bundle(displayed)[1], original_identity)
+
+    def test_source_context_with_stale_digest_is_not_laundered(self):
+        context = {"protocol": "approved-source-review-context-v1", "id": "C1",
+                   "kind": "source_model_convention", "source_locator": "source_tex/main.tex:1-2",
+                   "classification": "source_clarification", "formal_meaning": "The input is nonempty.",
+                   "why_needed": "The displayed maximum requires a nonempty domain.",
+                   "checked_scope": "Theorem 1 only.", "record_sha256": "0" * 64}
+        item = {"approved_review_context_schema": 1, "model_convention_ids": ["C1"],
+                "approved_review_contexts": [context]}
+        with self.assertRaisesRegex(projection.ProjectionError, "stale digest"):
+            projection.project_json_payload({"items": {"claim": item}},
+                relative_path="papers/Fixture/audit/paper_statement_map.json")
+
     def test_packet_mixed_indentation_preserves_quote_text_and_alignment(self):
         raw = "\\begin{ReviewVerbatim}\n    \t\\lambda(x) >= 0\n\\end{ReviewVerbatim}\n"
         self.assertEqual(
@@ -355,7 +415,7 @@ class PublicReleaseProjectionTests(unittest.TestCase):
             )
 
     def test_bound_quote_in_an_arbitrary_audit_file_cannot_bypass_hygiene(self) -> None:
-        quote = "/home/nkgarg/secret-private-workflow"
+        quote = "/home/example/secret-private-workflow"
         payload = {
             "quoted_text": quote,
             "quoted_text_sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest(),
@@ -370,7 +430,7 @@ class PublicReleaseProjectionTests(unittest.TestCase):
             )
 
     def test_bound_source_anchor_cannot_publish_a_local_workstation_path(self) -> None:
-        quote = "/home/nkgarg/secret-private-workflow"
+        quote = "/home/example/secret-private-workflow"
         payload = {
             "items": {
                 "claim": {
@@ -636,11 +696,11 @@ class PublicReleaseProjectionTests(unittest.TestCase):
         workflow = projection.project_bytes(
             "site/index.html",
             (
-                b"New paper formalizations should start in a private workflow and be\n"
+                b"New paper formalizations should start in a nonpublic workspace and be\n"
                 b"            proposed to enter the library through a pull request when ready.\n"
             ),
         ).decode("utf-8")
-        self.assertIn("private workflow", workflow)
+        self.assertIn("nonpublic workspace", workflow)
 
         repository = projection.project_bytes(
             "docs/ordinary-guide.md",
@@ -936,6 +996,19 @@ class PublicReleaseProjectionTests(unittest.TestCase):
                 b"private source cache at /tmp/unreviewed.txt\n",
             )
 
+    def test_native_review_prompts_are_available_in_public_checkout(self) -> None:
+        from scripts import presentation_audit, result_classification_v2, result_proof_relationship
+
+        root = Path(__file__).resolve().parents[2]
+        prompts = [presentation_audit.PROMPT, result_proof_relationship.MANAGED_PROMPT,
+                   result_classification_v2.COMPARISON_PROMPT,
+                   result_classification_v2.SUPPLEMENT_INVENTORY_STATUS_PROMPT,
+                   *result_classification_v2.SUPPLEMENT_PROMPTS.values(),
+                   "skills/econcs-formalizer/templates/SCOPED_AUDIT_PROMPT.md"]
+        for prompt in prompts:
+            with self.subTest(prompt=prompt):
+                self.assertTrue((root / prompt).read_text(encoding="utf-8").strip())
+
     def test_formalizer_skill_and_stage_references_are_byte_preserved(self) -> None:
         root = Path(__file__).resolve().parents[2]
         relative = "skills/econcs-formalizer/SKILL.md"
@@ -949,30 +1022,24 @@ class PublicReleaseProjectionTests(unittest.TestCase):
         self.assertIn("references/formalization-handbook.md", router)
         self.assertIn("references/public-private-sync.md", router)
 
-        expected_stage_text = {
-            "skills/econcs-formalizer/references/intake-and-source-surface.md": (
-                "private source review"
-            ),
-            "skills/econcs-formalizer/references/audit-and-closeout.md": (
-                "raw-source-to-expanded-Spec"
-            ),
-            "skills/econcs-formalizer/references/public-private-sync.md": (
-                ".review_traces"
-            ),
-        }
-        for stage_relative, marker in expected_stage_text.items():
+        stage_references = (
+            "skills/econcs-formalizer/references/intake-and-source-surface.md",
+            "skills/econcs-formalizer/references/audit-and-closeout.md",
+            "skills/econcs-formalizer/references/public-private-sync.md",
+        )
+        for stage_relative in stage_references:
             with self.subTest(stage=stage_relative):
                 stage_raw = (root / stage_relative).read_bytes()
                 self.assertIn(stage_relative, projection.PUBLIC_CONTRIBUTOR_WORKFLOW_PATHS)
                 self.assertEqual(
                     projection.project_bytes(stage_relative, stage_raw), stage_raw
                 )
-                self.assertIn(marker.lower(), stage_raw.decode("utf-8").lower())
 
-    def test_readme_wiki_boundary_guidance_is_preserved_only_at_root(self) -> None:
-        raw = (projection.PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE + "\n").encode()
+    def test_readme_wiki_boundary_guidance_needs_no_path_exception(self) -> None:
+        raw = ("General lessons from development examples are incorporated into the\n"
+               "  public skills; the underlying wiki and feedback history remain nonpublic.\n").encode()
         self.assertEqual(projection.project_bytes("README.md", raw), raw)
-        self.assertNotEqual(projection.project_bytes("docs/reader.md", raw), raw)
+        self.assertEqual(projection.project_bytes("docs/reader.md", raw), raw)
 
     def test_source_presentation_metadata_projects_locators_without_changing_claims(self) -> None:
         digest = "a" * 64

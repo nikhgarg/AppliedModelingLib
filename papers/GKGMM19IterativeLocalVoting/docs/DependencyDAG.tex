@@ -56,9 +56,9 @@
   Feasible expected-$L^1$ minimizer convergence;\\
   ordinary medians on product domains
 };
-\node[dag_result, text width=5.3cm] (Theorem3Constrained) at (12.6,-16.4) {
+\node[dag_partial, text width=5.3cm] (Theorem3Constrained) at (12.6,-16.4) {
   \textbf{Theorem 3} \\
-  Constrained-space alternative
+  Finite-voter alternative; general bounded-domain bridge unproved
 };
 \node[dag_result, text width=4.6cm] (Theorem3Full) at (18.8,-16.4) {
   \textbf{Theorem 3} \\
@@ -67,25 +67,25 @@
 
 \node[dag_result, text width=7.6cm, minimum width=8.0cm] (PaperStatus) at (9.4,-25.2) {
   \textbf{Paper status} \\
-  Formalized: selected results are proved;\\
-  C1 repair: Proposition 2; source clarification: Theorem 3.
+  Formalized; Theorem 3 source-scope gap disclosed;\\
+  C1 repair: Proposition 2.
 };
 
 \draw[dag_arrow] (C123) -- (Theorem1);
 \draw[dag_arrow] (C123) -- (Theorem2);
-\draw[dag_arrow] (C123.east) -- (Proposition1.west);
+\draw[dag_arrow] (C123.south) -- ++(0,-1.0) -| (Proposition1.north west);
 \draw[dag_arrow] (Definitions.south west) -- (Theorem1.north east);
 \draw[dag_arrow] (Definitions) -- (Theorem2);
 \draw[dag_arrow] (Definitions.south east) -- (Proposition1.north west);
-\draw[dag_arrow] (Definitions.south) -- (Proposition2.north east);
+\draw[dag_arrow] (Definitions.west) -- ++(-1.0,0) |- ([yshift=1.0cm]Proposition2.north) -- (Proposition2.north);
 \draw[dag_arrow] (Appendix.south west) -- (Theorem2.north east);
 \draw[dag_arrow] (Appendix) -- (Proposition1);
-\draw[dag_arrow] (C123.south east) -- (Theorem3Constrained.north west);
-\draw[dag_arrow] (Definitions.south east) -- (Theorem3Constrained.north west);
+\draw[dag_arrow] (C123.west) -- ++(-4.0,0) |- ([yshift=1.5cm]Theorem3Constrained.north) -- (Theorem3Constrained.north);
+\draw[dag_arrow] (Definitions.north) -- ++(0,1.5) -| ([xshift=-0.7cm]Theorem3Constrained.north);
 \draw[dag_arrow] (Theorem3Constrained) -- (Theorem3Full);
-\draw[dag_dashed_arrow] (Theorem1) -- (PaperStatus.north west);
-\draw[dag_dashed_arrow] (Theorem2) -- (PaperStatus.north);
-\draw[dag_dashed_arrow] (Proposition1) -- (PaperStatus.north east);
+\draw[dag_dashed_arrow] (Theorem1.south) -- ++(0,-12.0) -| (PaperStatus.north west);
+\draw[dag_dashed_arrow] (Theorem2.south) -- ++(0,-12.0) -| (PaperStatus.north);
+\draw[dag_dashed_arrow] (Proposition1.east) -- ++(5.5,0) |- (PaperStatus.east);
 \draw[dag_dashed_arrow] (Proposition2) -- (PaperStatus.west);
 \draw[dag_dashed_arrow] (Theorem3Constrained.south) -- (PaperStatus.north east);
 \draw[dag_dashed_arrow] (Theorem3Full.south west) -- (PaperStatus.east);

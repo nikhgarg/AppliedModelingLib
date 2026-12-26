@@ -326,7 +326,13 @@ class ReportMemoCoverageTests(unittest.TestCase):
     def test_symlink_cycle_is_a_document_finding(self) -> None:
         self.memo.unlink()
         self.memo.symlink_to(self.memo.name)
-        self.assertTrue(any("escapes" in e for e in report_memo_coverage_errors(self.folder)))
+        errors = report_memo_coverage_errors(self.folder)
+        self.assertTrue(any(
+            "docs/SOURCE_CLARIFICATIONS.md" in error
+            and ("memo escapes the paper docs directory" in error
+                 or "missing or unreadable clarification memo" in error)
+            for error in errors
+        ), errors)
 
     def test_changed_explanation_requires_reassessment(self) -> None:
         self.memo.write_text(self.memo.read_text().replace("positive-mass", "arbitrary"))

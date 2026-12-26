@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "paper": "SyntheticPaper",
+  "title": "Synthetic example",
+  "items": {
+    "theorem_1": {
+      "statement": "Zero equals zero.",
+      "source_kind": "theorem",
+      "statement_placement": "main_text",
+      "source_claim_atoms": [
+        {
+          "id": "t1.claim"
+        }
+      ]
+    },
+    "lemma_a": {
+      "statement": "Zero equals zero.",
+      "source_kind": "lemma",
+      "statement_placement": "appendix",
+      "source_claim_atoms": [
+        {
+          "id": "la.claim"
+        }
+      ]
+    },
+    "unformalized": {
+      "statement": "Another selected result.",
+      "source_kind": "proposition",
+      "statement_placement": "main_text",
+      "source_claim_atoms": [
+        {
+          "id": "u.claim"
+        }
+      ]
+    }
+  }
+}

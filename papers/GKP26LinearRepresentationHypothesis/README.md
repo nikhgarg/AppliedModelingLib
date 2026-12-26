@@ -3,9 +3,9 @@
 
 | Field | Value |
 |---|---|
-| Final status | Partially formalized |
+| Final status | Formalized |
 | Paper reference | [How Many Features Can a Language Model Store Under the Linear Representation Hypothesis?](https://arxiv.org/abs/2602.11246v1) by Nikhil Garg, Jon Kleinberg, Kenny Peng; arXiv:2602.11246v1, 2026. |
-| Lines of Code | 11,528 |
+| Lines of Code | 11,857 |
 
 ## Key Links
 

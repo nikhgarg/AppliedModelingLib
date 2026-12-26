@@ -140,6 +140,10 @@ def validate_strict_closeout_authority(
                 raise StrictCloseoutAuthorityError(
                     f"strict closeout {field} is not SHA-256"
                 )
+        if authority.closeout_contract_sha256 != CURRENT_STRICT_CLOSEOUT_CONTRACT_SHA256:
+            raise StrictCloseoutAuthorityError(
+                "strict closeout authority uses an unsupported current closeout contract"
+            )
         material = {
             "schema": CURRENT_STRICT_CLOSEOUT_AUTHORITY_SCHEMA,
             "acceptance_credential": False,

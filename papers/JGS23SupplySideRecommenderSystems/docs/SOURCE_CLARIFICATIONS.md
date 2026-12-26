@@ -6,6 +6,12 @@ material differences between the numbered source statements and the
 formalized statements. A restriction is not claimed to be necessary without a
 counterexample in the source domain.
 
+The [current report](../FINAL_VALIDATION_REPORT.md#5-remaining-boundaries-and-gaps)
+and [pending findings](../audit/result_classification_intake.json) identify
+six source-relative gaps. The source map and recorded graph retain earlier
+selected-target descriptions; they do not by themselves establish those full
+source claims.
+
 Here $N$ is the number of users, $P$ the number of producers, and
 $\beta$ the cost exponent.
 
@@ -87,7 +93,7 @@ conclusion or its domain.
   regularity, as well as yielding the explicit single-ray equilibrium at
   $\beta=1$.
 
-- **Corollary 3 — Exact with a dimension clarification.**
+- **Corollary 3 — Finite-q result with a dimension clarification.**
   Original: $\beta^*\ge q$ for $\ell_q$ cost, with equality for standard
   basis users. Formalized: $q$ belongs to the source product-condition
   exponent set, so $\beta^*\ge q$, and the construction gives the stated
@@ -96,7 +102,7 @@ conclusion or its domain.
   the exact equality $\beta^*=q$. The source should state that nontrivial
   dimension: with only one basis user, the powered score image remains an
   interval for every exponent and the threshold is unbounded rather than
-  equal to finite $q$.
+  equal to finite $q$. The source's infinity-norm endpoint remains unproved.
 
 - **Corollary 5 — Exact with regularity conditions.** For the normalized
   finite cases, the formalization proves the source product-condition bounds
@@ -144,7 +150,7 @@ conclusion or its domain.
   qualification for atomic candidate laws; it does not challenge the
   atomless application.
 
-- **Theorem 2 and Propositions 9--10 — Regularity clarification.** Original: the
+- **Theorem 2 and Proposition 9 — Regularity clarification.** Original: the
   two-user phase statement is presented for arbitrary nonnegative,
   linearly independent equal-population user vectors. Formalized: the same
   arbitrary-user equal-population market, with its angle written explicitly as
@@ -160,6 +166,10 @@ conclusion or its domain.
   independence condition; the representation makes the phrase “conditional
   distribution of $\lVert p\rVert$ along each genre” mathematically
   definite.
+
+- **Proposition 10 — Formalization gap.** The checked finite-genre exclusion
+  uses a canonical two-dimensional market; the standalone general-user
+  geometry remains unproved.
 
 - **Lemma 9 — Cost formula on equilibrium support.** The displayed squared
   cost is
@@ -183,7 +193,12 @@ conclusion or its domain.
   assumptions. Absolute continuity alone gives these identities almost
   everywhere, rather than selecting a pointwise density at every support
   point. Boundary optimality uses one-sided conditions. The canonical
-  calculation is applied after Theorem 2's dimension reduction.
+  calculation is applied after Theorem 2's dimension reduction. The standalone
+  general-dimensional source bridge remains unproved.
+
+- **Lemma 11 — Formalization gap.** The target checks an algebraic
+  factorization; its equality with the source induced-cost mixed derivative
+  remains unproved.
 
 - **Lemma 12 — Slope inequality by support optimality.** In canonical
   coordinates, the formalization proves the displayed inequality
@@ -195,7 +210,8 @@ conclusion or its domain.
   determines the graph's monotonicity from the sign of the cost's mixed
   partial derivative. This proves the slope condition without the printed
   density-differentiation argument. The standalone lemma uses canonical
-  coordinates; the reduction below supplies this setting for Theorem 2.
+  coordinates; the reduction below supplies this setting for Theorem 2. The
+  standalone general-dimensional source bridge remains unproved.
 
 - **Propositions 7--8 — Exact.** Original: positive
   and zero expected producer profit. Formalized: the corrected source-facing
@@ -241,7 +257,7 @@ dimensions or change its phase threshold.
   on the positive-denominator domain. Reason: the corrected indexing matches
   the genre mixture described by Definition 1.
 
-- **Theorems 3--4 — Corrected source statements.** Original: Theorem 3 states the
+- **Theorem 3 — Formalization gap; Theorem 4 — Source correction.** Original: Theorem 3 states the
   two-genre construction for any two linearly independent nonnegative user
   vectors, while Theorem 4 defines
   $$
@@ -254,7 +270,8 @@ dimensions or change its phase threshold.
   on the source domain, so the printed strict-negative hypothesis has no
   instance. The checked corrected result is the strictly acute construction;
   it does not claim that this angle restriction is necessary for every
-  coherent infinite-producer formulation.
+  coherent infinite-producer formulation. Theorem 3's general-user and
+  orthogonal-endpoint construction remains unproved.
 
 - **Theorems 3--4 genre witnesses — Explicit construction.** The corrected
   canonical endpoint identifies the two genres as

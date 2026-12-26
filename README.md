@@ -49,6 +49,10 @@ When using a coding agent, give it the paper URL, exact source version, and
 folder name, and ask it to follow the repository's paper-formalization skill
 through source inventory, proofs, and paper-scoped closeout.
 
+To compare a source claim with a Lean target, try the
+[synthetic example](docs/CLASSIFICATION_RECORDS.md). It also shows how to
+join the records in a dataframe.
+
 ## How The Repository Is Organized
 
 - `AppliedModelingLib/` contains reusable mathematics and modeling tools shared

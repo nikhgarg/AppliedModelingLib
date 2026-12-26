@@ -27,6 +27,8 @@ try:
         AcceptedObligationGraphError,
         build_accepted_obligation_graph,
         validate_accepted_obligation_graph,
+        validate_closure_paper_index,
+        _semantic_subgraph,
     )
     from scripts.obligation_evidence_graph import (
         ObligationEvidenceError,
@@ -66,6 +68,8 @@ except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
         AcceptedObligationGraphError,
         build_accepted_obligation_graph,
         validate_accepted_obligation_graph,
+        validate_closure_paper_index,
+        _semantic_subgraph,
     )
     from obligation_evidence_graph import (
         ObligationEvidenceError,
@@ -900,11 +904,30 @@ def _load_packed_accepted_graph_material(
 
     digest = str(graph_sha256 or "").strip().lower()
     if not SHA256_RE.fullmatch(digest):
+        raise ObligationEvidenceStoreError("packed accepted graph identity is not SHA-256")
+    path = _accepted_graph_pack_path(root, paper, digest)
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise ObligationEvidenceStoreError(f"packed accepted obligation graph is unavailable: {exc}") from exc
+    return validate_packed_accepted_graph_material(raw, paper, digest)
+
+
+def validate_packed_accepted_graph_material(
+    raw: bytes, paper: str, graph_sha256: str,
+) -> tuple[ObligationEvidenceGraph, Mapping[str, Any]]:
+    """Authenticate exact packed transport bytes without granting acceptance."""
+    digest = str(graph_sha256 or "").strip().lower()
+    if not SHA256_RE.fullmatch(digest):
         raise ObligationEvidenceStoreError(
             "packed accepted graph identity is not SHA-256"
         )
-    path = _accepted_graph_pack_path(root, paper, digest)
-    value = _load_json_object(path, "packed accepted obligation graph")
+    try:
+        value = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ObligationEvidenceStoreError(f"packed accepted obligation graph is unavailable: {exc}") from exc
+    if not isinstance(value, Mapping):
+        raise ObligationEvidenceStoreError("packed accepted obligation graph is not an object")
     required = {"schema", "paper", "accepted_graph", "leaves", "paper_index"}
     if (
         set(value) != required
@@ -954,10 +977,19 @@ def _load_packed_accepted_graph_material(
         },
         "paper_index": dict(raw_index),
     }
-    if _encoded(canonical) != path.read_bytes():
+    if _encoded(canonical) != raw:
         raise ObligationEvidenceStoreError(
             "packed accepted obligation graph is not canonical JSON"
         )
+    try:
+        semantic, closure = _semantic_subgraph(graph)
+        index = validate_paper_obligation_index(
+            raw_index, graph=semantic, require_complete=True,
+            require_current_aggregate_identity=False,
+        )
+        validate_closure_paper_index(closure, index)
+    except (AcceptedObligationGraphError, PaperObligationIndexError) as exc:
+        raise ObligationEvidenceStoreError(str(exc)) from exc
     return graph, raw_index
 
 
@@ -968,18 +1000,31 @@ def _current_accepted_graph_selection(
     """Load the canonical current selector for either storage representation."""
 
     pointer_path = current_accepted_graph_path(root, paper)
-    pointer = _load_json_object(
-        pointer_path, "current accepted obligation graph pointer"
-    )
+    try:
+        raw = pointer_path.read_bytes()
+    except OSError as exc:
+        raise ObligationEvidenceStoreError(f"current accepted obligation graph pointer is unavailable: {exc}") from exc
+    return validate_current_accepted_graph_selection(raw)
+
+
+def validate_current_accepted_graph_selection(raw: bytes) -> tuple[int, str]:
+    """Validate the exact bytes of a current graph selector without accepting it."""
+    try:
+        pointer = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ObligationEvidenceStoreError(f"current accepted obligation graph pointer is unavailable: {exc}") from exc
+    if not isinstance(pointer, Mapping):
+        raise ObligationEvidenceStoreError("current accepted obligation graph pointer is not an object")
     if (
         set(pointer) != {"schema", "graph_sha256"}
+        or type(pointer.get("schema")) is not int
         or pointer.get("schema")
         not in {1, PACKED_ACCEPTED_GRAPH_POINTER_SCHEMA}
     ):
         raise ObligationEvidenceStoreError(
             "current accepted obligation graph pointer is malformed"
         )
-    if _encoded(pointer) != pointer_path.read_bytes():
+    if _encoded(pointer) != raw:
         raise ObligationEvidenceStoreError(
             "current accepted obligation graph pointer is not canonical JSON"
         )
@@ -1035,6 +1080,7 @@ def load_accepted_obligation_graph(
     authenticated_authority_sha256s: Iterable[str],
     graph_sha256: str | None = None,
     require_current_aggregate_identity: bool = True,
+    _seen_graph_sha256s: frozenset[str] = frozenset(),
 ) -> AcceptedObligationGraphCredential:
     """Authenticate the selected accepted graph and its complete paper index.
 
@@ -1053,6 +1099,9 @@ def load_accepted_obligation_graph(
         raise ObligationEvidenceStoreError(
             "accepted obligation graph identity is not SHA-256"
         )
+    if graph_sha256 in _seen_graph_sha256s:
+        raise ObligationEvidenceStoreError("accepted argument predecessor chain is cyclic")
+    authenticated_authority_sha256s = tuple(authenticated_authority_sha256s)
     pack_path = _accepted_graph_pack_path(root, paper, graph_sha256)
     packed = (
         pointer_schema == PACKED_ACCEPTED_GRAPH_POINTER_SCHEMA
@@ -1082,6 +1131,16 @@ def load_accepted_obligation_graph(
     if index_value is None:
         index_path = _paper_index_path(root, paper, raw_index_sha256)
         index_value = _load_json_object(index_path, "paper obligation index")
+    predecessor = None
+    predecessor_digest = closure.semantic_payload.get("predecessor_accepted_graph_sha256")
+    if predecessor_digest is not None:
+        predecessor = load_accepted_obligation_graph(
+            root, paper, preflight=preflight,
+            authenticated_authority_sha256s=authenticated_authority_sha256s,
+            graph_sha256=predecessor_digest,
+            require_current_aggregate_identity=require_current_aggregate_identity,
+            _seen_graph_sha256s=_seen_graph_sha256s | {graph_sha256},
+        )
     try:
         paper_index = validate_paper_obligation_index(
             index_value,
@@ -1107,6 +1166,7 @@ def load_accepted_obligation_graph(
             require_current_aggregate_identity=(
                 require_current_aggregate_identity
             ),
+            predecessor=predecessor,
         )
     except (
         AcceptedObligationGraphError,
@@ -1129,6 +1189,22 @@ def load_accepted_obligation_graph(
             "packed paper obligation index is not canonical"
         )
     return credential
+
+
+def _store_accepted_graph_candidate(root, paper, credential, *, preflight, authenticated_authority_sha256s):
+    """Retain and round-trip an immutable candidate; do not change selection."""
+
+    pack_path = _accepted_graph_pack_path(root, paper, credential.graph_sha256)
+    _store_immutable_object(pack_path, _packed_accepted_graph_payload(paper, credential),
+                            "packed accepted obligation graph")
+    loaded = load_accepted_obligation_graph(
+        root, paper, preflight=preflight,
+        authenticated_authority_sha256s=authenticated_authority_sha256s,
+        graph_sha256=credential.graph_sha256, require_current_aggregate_identity=False,
+    )
+    if loaded != credential:
+        raise ObligationEvidenceStoreError("accepted graph candidate did not round-trip")
+    return pack_path
 
 
 def store_accepted_obligation_graph(

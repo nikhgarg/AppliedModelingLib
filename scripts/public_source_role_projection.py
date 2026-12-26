@@ -343,13 +343,24 @@ def _validate_public_map_and_display(
         "manifest": PUBLIC_SOURCE_DISPLAY_PROJECTION_MANIFEST,
         "raw_source_bytes_included": False,
     }
-    if marker != expected_marker:
+    if (
+        not isinstance(marker, Mapping)
+        or set(marker) != set(expected_marker)
+        or type(marker.get("schema")) is not int
+        or marker.get("schema") != PUBLIC_SOURCE_DISPLAY_PROJECTION_SCHEMA
+        or marker.get("manifest") != PUBLIC_SOURCE_DISPLAY_PROJECTION_MANIFEST
+        or marker.get("raw_source_bytes_included") is not False
+    ):
         raise PublicSourceRoleProjectionError(
             "public source map lacks the exact display-projection marker"
         )
-    if public_source_map.get(PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD) not in (
-        None,
-        {"schema": 1, "approval_material_included": False},
+    corrected_marker = public_source_map.get(PUBLIC_CORRECTED_TARGET_PROJECTION_FIELD)
+    if corrected_marker is not None and (
+        not isinstance(corrected_marker, Mapping)
+        or set(corrected_marker) != {"schema", "approval_material_included"}
+        or type(corrected_marker.get("schema")) is not int
+        or corrected_marker.get("schema") != 1
+        or corrected_marker.get("approval_material_included") is not False
     ):
         raise PublicSourceRoleProjectionError(
             "public corrected-target projection marker is malformed"
@@ -362,6 +373,10 @@ def _validate_public_map_and_display(
         "public_manifest_path": expected_path,
         "public_source_map_sha256": _sha256_bytes(public_source_map_bytes),
     }
+    if type(public_display_manifest.get("schema")) is not int:
+        raise PublicSourceRoleProjectionError(
+            "public display manifest schema does not match current public material"
+        )
     for field, expected in checks.items():
         if public_display_manifest.get(field) != expected:
             raise PublicSourceRoleProjectionError(
@@ -578,7 +593,8 @@ def validate_runtime_public_source_role_projection(
     if set(envelope) != expected_top_fields:
         raise PublicSourceRoleProjectionError("trusted source-role envelope fields are malformed")
     if (
-        envelope.get("schema") != PUBLIC_SOURCE_ROLE_PROJECTION_SCHEMA
+        type(envelope.get("schema")) is not int
+        or envelope.get("schema") != PUBLIC_SOURCE_ROLE_PROJECTION_SCHEMA
         or envelope.get("acceptance_credential") is not False
         or envelope.get("paper") != paper
         or envelope.get("accepted_graph_sha256") != graph_sha256
@@ -646,6 +662,7 @@ def validate_runtime_public_source_role_projection(
         paths = binding.get("withheld_field_paths")
         if (
             set(binding) != expected_binding_fields
+            or type(binding.get("schema")) is not int
             or binding.get("schema") != PUBLIC_SOURCE_ROLE_PROJECTION_BINDING_SCHEMA
             or binding.get("accepted_source_role_contract_sha256") != accepted_role
             or not isinstance(paths, list)

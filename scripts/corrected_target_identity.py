@@ -44,7 +44,7 @@ def _canonical_digest(value: object) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
-def _statement_sha256(value: object) -> str:
+def statement_sha256(value: object) -> str:
     normalized = re.sub(r"\s+", " ", str(value or "").strip())
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
@@ -224,7 +224,7 @@ def corrected_target_review_projection(raw: object) -> object:
         return raw
     return {
         "protocol": CORRECTED_TARGET_REVIEW_PROTOCOL,
-        "statement_sha256": _statement_sha256(raw.get("statement")),
+        "statement_sha256": statement_sha256(raw.get("statement")),
         "archival_equivalence_claimed": raw.get("archival_equivalence_claimed"),
     }
 
@@ -314,6 +314,8 @@ def current_approved_corrected_target_metadata(
         ).strip().lower()
         != current_digest
         or reviewed_target.get("archival_equivalence_claimed") is not False
+        or statement_sha256(reviewed_target.get("statement"))
+        != statement_sha256(target.get("statement"))
     ):
         raise ValueError(
             "approved corrected target changed or was not present in the "

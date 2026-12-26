@@ -35,11 +35,20 @@ else:  # pragma: no cover - direct script entrypoint
 
 if __package__:
     from .lean_import_closure import (
-        run_owned_lean_process, single_threaded_lean_build_environment,
+        run_owned_lean_process, single_threaded_lean_build_environment, terminate_owned_lean_process,
     )
 else:  # pragma: no cover - direct script entrypoint
     from lean_import_closure import (
-        run_owned_lean_process, single_threaded_lean_build_environment,
+        run_owned_lean_process, single_threaded_lean_build_environment, terminate_owned_lean_process,
+    )
+
+if __package__:
+    from .lean_declaration_graph_producer import (
+        lean_declaration_graph_producer_identity,
+    )
+else:  # pragma: no cover - direct script entrypoint
+    from lean_declaration_graph_producer import (
+        lean_declaration_graph_producer_identity,
     )
 
 if __package__:
@@ -56,6 +65,7 @@ if __package__:
         TRANSPARENT_PAPER_SPEC_DISPLAY_SCHEMA,
         TRANSPARENT_PAPER_SPEC_DISPLAY_SENTINEL,
         lean_source_range_text,
+        project_lean_proof_material_section,
         project_transparent_library_declaration_display_section,
         project_transparent_paper_declaration_display_section,
         project_transparent_paper_spec_display_section,
@@ -69,6 +79,7 @@ else:  # pragma: no cover - direct script entrypoint
         TRANSPARENT_PAPER_SPEC_DISPLAY_SCHEMA,
         TRANSPARENT_PAPER_SPEC_DISPLAY_SENTINEL,
         lean_source_range_text,
+        project_lean_proof_material_section,
         project_transparent_library_declaration_display_section,
         project_transparent_paper_declaration_display_section,
         project_transparent_paper_spec_display_section,
@@ -112,6 +123,7 @@ DIRECT_LIBRARY_DEPENDENCY_SURFACE_SENTINEL = (
 DIRECT_LIBRARY_DEPENDENCY_SURFACE_SCHEMA = 1
 DECLARATION_INVENTORY_SENTINEL = "LEAN_ECONCSLIB_DECLARATION_INVENTORY:"
 DECLARATION_INVENTORY_SCHEMA = 4
+PROOF_MATERIAL_DECLARATION_INVENTORY_SCHEMA = 5
 # Some proof-interface imports transitively load substantially more compiled
 # proof implementation than their paper-facing interface.  A 4 GiB Lean
 # allocation cap fails before any graph query on those modules (Naor is the
@@ -1589,6 +1601,100 @@ def normalize_signature_manifest(manifest: dict[str, Any]) -> dict[str, Any] | N
     return normalized
 
 
+def normalize_review_coordinates(value: object, presentation: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Validate native occurrence topology against its exact telescope roots.
+
+    This validates the emitted receipt, not Lean expression derivation in Python.
+    Native acquisition authenticates that derivation. Node hashes bind the owner,
+    root canonical expression, occurrence path, local context and exact body;
+    equal bodies in different occurrences must never share a coordinate.
+    """
+    if (not isinstance(value, Mapping) or set(value) != {"schema", "declaration", "nodes"}
+            or str(value["schema"]) != "1" or not isinstance(value["declaration"], str)
+            or not value["declaration"] or value["declaration"] != value["declaration"].strip()
+            or not isinstance(value["nodes"], list)
+            or not 0 < len(value["nodes"]) <= 4096):
+        return None
+    roots = {atom["ref"]: atom for atom in presentation["atoms"]}
+    nodes: dict[str, dict[str, Any]] = {}
+    children: dict[str, list[str]] = {}
+    base = {"ref", "root_ref", "parent_ref", "edge", "kind", "bound_context", "canonical", "display"}
+    expected_edges = {"atom": (), "conjunction": ("left", "right"), "iff": ("left", "right"),
+                      "forall": ("domain", "body"), "exists": ("domain", "body"),
+                      "implication": ("antecedent", "consequent"),
+                      "transparent_wrapper": ("expanded_body",)}
+    for raw in value["nodes"]:
+        if not isinstance(raw, Mapping):
+            return None
+        ref, root, parent, edge, kind = (raw.get(k) for k in
+                                        ("ref", "root_ref", "parent_ref", "edge", "kind"))
+        if (any(not isinstance(s, str) for s in (ref, root, parent, edge, kind))
+                or not ref or ref in nodes or root not in roots or kind not in {*expected_edges, "structure"}
+                or not isinstance(raw.get("display"), str) or not raw["display"].strip()
+                or not isinstance(raw.get("canonical"), Mapping)
+                or not isinstance(raw.get("bound_context"), list)):
+            return None
+        extra = ({"field_count"} if kind == "structure" else set())
+        if edge.startswith("field/"):
+            extra |= {"field_index", "projection"}
+        if set(raw) != base | extra:
+            return None
+        canonical = _compact_canonical(raw["canonical"])
+        if not parent:
+            if (edge != "root" or ref != root or raw["bound_context"]
+                    or canonical != roots[root]["canonical"] or raw["display"] != roots[root]["display"]):
+                return None
+        else:
+            if parent not in nodes or ref != parent + "/" + edge:
+                return None
+            p = nodes[parent]
+            if root != p["root_ref"]:
+                return None
+            context = p["bound_context"]
+            if p["kind"] in {"forall", "exists", "implication"} and edge in {"body", "consequent"}:
+                domain = parent + ("/antecedent" if p["kind"] == "implication" else "/domain")
+                if domain not in nodes:
+                    return None
+                context = [*context, domain]
+            if p["kind"] == "structure":
+                if (not re.fullmatch(r"field/(0|[1-9][0-9]*)", edge)
+                        or type(raw.get("field_index")) is not int
+                        or edge != "field/" + str(raw["field_index"])
+                        or not isinstance(raw.get("projection"), str) or not raw["projection"]):
+                    return None
+                # A transparent wrapper preserves its binder value; the
+                # original domain/antecedent introduces that binder, rather
+                # than any intervening expanded_body occurrence.
+                origin = parent
+                while nodes[origin]["edge"] == "expanded_body":
+                    origin = nodes[origin]["parent_ref"]
+                if nodes[origin]["edge"] in {"domain", "antecedent"}:
+                    context = [*context, origin]
+            elif edge not in expected_edges.get(p["kind"], ()):
+                return None
+            if raw["bound_context"] != context:
+                return None
+            children.setdefault(parent, []).append(edge)
+        if kind == "structure" and (type(raw["field_count"]) is not int
+                                    or not 0 <= raw["field_count"] <= 4096):
+            return None
+        node = {**raw, "canonical": canonical}
+        node["root_sha256"] = _semantic_json_sha256(roots[root]["canonical"])
+        node["semantic_sha256"] = _semantic_json_sha256({
+            "declaration": value["declaration"],
+            **{key: item for key, item in node.items() if key != "display"}})
+        nodes[ref] = node
+    if {ref for ref, node in nodes.items() if not node["parent_ref"]} != set(roots):
+        return None
+    for ref, node in nodes.items():
+        expected = ([f"field/{i}" for i in range(node["field_count"])] if node["kind"] == "structure"
+                    else expected_edges[node["kind"]])
+        if set(children.get(ref, ())) != set(expected):
+            return None
+    material = {"schema": 1, "declaration": value["declaration"], "nodes": list(nodes.values())}
+    return {**material, "sha256": _semantic_json_sha256(material)}
+
+
 def normalize_semantic_review_claim(
     claim: Mapping[str, Any],
 ) -> dict[str, Any] | None:
@@ -1603,11 +1709,12 @@ def normalize_semantic_review_claim(
     import closure.
     """
 
+    schema = str(claim.get("schema") or "")
     if set(claim) != {
         "schema",
         "signature",
         "transparent_value_presentation_telescope",
-    } or str(claim.get("schema") or "") != "1":
+    } | ({"review_coordinates"} if schema == "2" else set()) or schema not in {"1", "2"}:
         return None
     raw_signature = claim.get("signature")
     if not isinstance(raw_signature, Mapping) or set(raw_signature) != {
@@ -1643,11 +1750,17 @@ def normalize_semantic_review_claim(
     )
     if presentation is None:
         return None
-    return {
-        "schema": 1,
+    normalized = {
+        "schema": int(schema),
         "signature": signature,
         "transparent_value_presentation_telescope": presentation,
     }
+    if schema == "2":
+        coordinates = normalize_review_coordinates(claim["review_coordinates"], presentation)
+        if coordinates is None:
+            return None
+        normalized["review_coordinates"] = coordinates
+    return normalized
 
 
 def _review_claim_atom_surface_from_normalized(
@@ -1704,7 +1817,10 @@ def review_claim_atom_surface_from_claim(
     presentation = normalized.get("transparent_value_presentation_telescope")
     if not isinstance(signature, Mapping) or not isinstance(presentation, Mapping):
         return None
-    return _review_claim_atom_surface_from_normalized(signature, presentation)
+    surface = _review_claim_atom_surface_from_normalized(signature, presentation)
+    if surface is not None and "review_coordinates" in normalized:
+        surface["review_coordinates"] = normalized["review_coordinates"]
+    return surface
 
 
 def review_claim_atom_surface(manifest: Mapping[str, Any]) -> dict[str, Any] | None:
@@ -3229,7 +3345,7 @@ def _build_compiled_audit_module(
         return False
     try:
         proc = run_owned_lean_process(
-            ["lake", "build", f"+{module}"],
+            ["lake", "build", module],
             cwd=root,
             env=single_threaded_lean_build_environment(),
             timeout=timeout_seconds,
@@ -3340,22 +3456,24 @@ def _run_manifest_script(
             )
             stdout_bytes, _stderr = proc.communicate(timeout=timeout_seconds)
         except OSError:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
             return {}
         except subprocess.TimeoutExpired:
             timed_out = True
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            try:
-                stdout_bytes, _stderr = proc.communicate(timeout=1)
-            except (OSError, subprocess.TimeoutExpired):
+            captured = _terminate_semantic_contract_closure_process(proc)
+            if captured is None:
                 _emit_manifest_timeout_diagnostic(
                     declaration_names,
                     timeout_seconds=timeout_seconds,
                     completed_declarations=(),
                 )
                 return {}
+            stdout_bytes, _stderr = captured
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     stdout = stdout_bytes.decode("utf-8", errors="replace")
     if proc.returncode != 0 and not timed_out:
         diagnostic = _stderr.decode("utf-8", errors="replace")
@@ -3418,15 +3536,12 @@ def _run_proposition_spec_proof_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     return parse_proposition_spec_proof_output(stdout)
@@ -3461,15 +3576,12 @@ def _run_semantic_contract_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     return parse_semantic_contract_output(stdout)
@@ -3516,30 +3628,20 @@ def _run_semantic_contract_transparency_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     return parse_semantic_contract_transparency_output(stdout)
 
 
-def _terminate_semantic_contract_closure_process(proc: Any) -> None:
-    """Best-effort termination that remains usable in restricted runtimes."""
-
-    try:
-        os.killpg(proc.pid, signal.SIGKILL)
-    except OSError:
-        try:
-            proc.kill()
-        except (AttributeError, OSError):
-            pass
+def _terminate_semantic_contract_closure_process(proc: Any):
+    """Reuse the shared kill-and-reap owner, retaining partial native output."""
+    return terminate_owned_lean_process(proc)
 
 
 def _run_semantic_contract_closure_script(
@@ -3687,11 +3789,8 @@ def _run_semantic_contract_closure_script(
         try:
             stdout, stderr = proc.communicate(timeout=timeout_seconds)
         except subprocess.TimeoutExpired:
-            _terminate_semantic_contract_closure_process(proc)
-            try:
-                stdout, stderr = proc.communicate(timeout=1)
-            except (OSError, subprocess.TimeoutExpired):
-                stdout, stderr = "", ""
+            captured = _terminate_semantic_contract_closure_process(proc)
+            stdout, stderr = captured if captured is not None else ("", "")
             emit_runner_failure("wall_timeout")
             if stderr.strip():
                 print(stderr[:8000], file=sys.stderr)
@@ -3700,6 +3799,10 @@ def _run_semantic_contract_closure_script(
             _terminate_semantic_contract_closure_process(proc)
             emit_runner_failure("communication_error", detail=str(error))
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         diagnostic_stream = stderr if stderr.strip() else stdout
         preview = diagnostic_stream[:8000]
@@ -3904,15 +4007,12 @@ def _run_source_premise_false_scan_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     return parse_source_premise_false_scan_output(stdout)
@@ -3969,15 +4069,12 @@ def _run_constructor_result_type_match_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     return parse_constructor_result_type_match_output(stdout)
@@ -4044,15 +4141,12 @@ def _run_recursive_field_proposition_sort_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     parsed = parse_recursive_field_proposition_sort_output(stdout)
@@ -4145,15 +4239,12 @@ def _run_constructor_field_slot_count_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     return parse_constructor_field_slot_count_output(stdout)
@@ -4190,15 +4281,12 @@ def _run_inductive_constructor_field_slot_count_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     return parse_inductive_constructor_field_slot_count_output(stdout)
@@ -4235,15 +4323,12 @@ def _run_type_witness_payload_safety_script(
             stdout, _stderr = proc.communicate(timeout=timeout_seconds)
         except (OSError, subprocess.TimeoutExpired):
             if "proc" in locals():
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                try:
-                    proc.communicate(timeout=1)
-                except (OSError, subprocess.TimeoutExpired):
-                    pass
+                _terminate_semantic_contract_closure_process(proc)
             return {}
+        except BaseException:
+            if "proc" in locals():
+                _terminate_semantic_contract_closure_process(proc)
+            raise
     if proc.returncode != 0:
         return {}
     parsed = parse_type_witness_payload_safety_output(stdout)
@@ -5813,6 +5898,31 @@ class RepositoryBuildInputSnapshotProvider:
 
         return self._resolved_paths.get(module)
 
+    def external_module_artifact_records(
+        self, import_module: str
+    ) -> tuple[Mapping[str, object], ...]:
+        """Expose exact external artifacts already frozen by this provider.
+
+        This does not discover imports or authenticate an argument attachment.
+        Diagnostic source-only and semantic-reuse providers cannot supply this
+        snapshot. The transaction owner must still finalize unchanged inputs.
+        """
+
+        receipt = self._closure_receipts.get(import_module)
+        snapshot = self._external_artifact_snapshots.get(import_module)
+        if (receipt is None or snapshot is None
+                or import_module in self._semantic_authority_entries):
+            raise ValueError("no frozen external artifact snapshot for argument material")
+        records = snapshot.records()
+        if (
+            [record["module"] for record in records]
+            != receipt["external_import_modules"]
+            or self._closure_module().external_module_artifacts_sha256(records)
+            != receipt["external_module_artifacts_sha256"]
+        ):
+            raise ValueError("external artifacts differ from the frozen import closure")
+        return tuple(MappingProxyType(dict(record)) for record in records)
+
     def snapshot(self, import_module: str) -> str | None:
         """Return one memoized digest of a Lean-owned closure and controls."""
 
@@ -5842,38 +5952,7 @@ class RepositoryBuildInputSnapshotProvider:
                 else "<missing>"
             )
             identities.append(("control", relative, digest))
-        raw_controls = receipt.get("build_controls")
-        assert isinstance(raw_controls, list)
-        for raw in raw_controls:
-            assert isinstance(raw, Mapping)
-            relative = str(raw["path"])
-            if relative not in self._CONTROL_PATHS:
-                # The payload validator permits only the exact historical
-                # control tuple. Its recorded digest preserves the old build
-                # snapshot without rereading retired operational tooling.
-                identities.append(("control", relative, str(raw["sha256"])))
-        identities.append(
-            (
-                "lean_import_closure",
-                import_module,
-                hashlib.sha256(
-                    json.dumps(
-                        receipt,
-                        ensure_ascii=True,
-                        sort_keys=True,
-                        separators=(",", ":"),
-                    ).encode("utf-8")
-                ).hexdigest(),
-            )
-        )
-        value = hashlib.sha256(
-            json.dumps(
-                identities,
-                ensure_ascii=True,
-                sort_keys=True,
-                separators=(",", ":"),
-            ).encode("utf-8")
-        ).hexdigest()
+        value = _recorded_repository_build_input_sha256(import_module, receipt, identities, self._CONTROL_PATHS)
         self._snapshots[import_module] = value
         return value
 
@@ -5916,6 +5995,21 @@ class RepositoryBuildInputSnapshotProvider:
         return dict(self._diagnostics)
 
 
+def _recorded_repository_build_input_sha256(import_module, receipt, identities, control_paths):
+    """Shared identity tail for fresh snapshots and accepted-graph replay."""
+
+    identities = list(identities)
+    for raw in receipt["build_controls"]:
+        if raw["path"] not in control_paths:
+            # Historical controls remain issuance provenance; no retired-tool read.
+            identities.append(("control", raw["path"], raw["sha256"]))
+    closure_sha = hashlib.sha256(json.dumps(receipt, ensure_ascii=True, sort_keys=True,
+        separators=(",", ":")).encode("utf-8")).hexdigest()
+    identities.append(("lean_import_closure", import_module, closure_sha))
+    return hashlib.sha256(json.dumps(identities, ensure_ascii=True, sort_keys=True,
+        separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 @dataclass(frozen=True)
 class _GraphAuthenticatedLeanImportClosureGuard:
     """Mutation guard for repository inputs bound by an accepted graph.
@@ -5928,6 +6022,20 @@ class _GraphAuthenticatedLeanImportClosureGuard:
 
     provider: RepositoryBuildInputSnapshotProvider
     receipt: Mapping[str, object]
+
+    def recorded_build_input_sha256(self) -> str:
+        """Replay the recorded identity after current-source checks; issue no evidence."""
+
+        validated, sources, _ = self.provider._validated_current_receipt(
+            self.receipt, reuse_cached_sources=False, validate_current_external_artifacts=False)
+        identities = [("module", module, hashlib.sha256(raw).hexdigest())
+                      for module, (_path, raw) in sorted(sources.items())]
+        identities.extend(("control", relative,
+                           hashlib.sha256(raw).hexdigest() if raw is not None else "<missing>")
+                          for relative in self.provider._CONTROL_PATHS
+                          for raw in (self.provider._control_bytes[relative],))
+        return _recorded_repository_build_input_sha256(validated["entry_module"], validated,
+                                                       identities, self.provider._CONTROL_PATHS)
 
     def finalize_unchanged(self) -> bool:
         try:
@@ -6104,26 +6212,12 @@ def _build_import_target(
             return True
 
     try:
-        proc = subprocess.Popen(
-            ["lake", "build", f"+{import_module}"],
-            cwd=str(root),
-            env=single_threaded_lean_build_environment(),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+        proc = run_owned_lean_process(
+            ["lake", "build", import_module], cwd=root,
+            env=single_threaded_lean_build_environment(), timeout=timeout_seconds,
             text=True,
-            start_new_session=True,
         )
-        proc.communicate(timeout=timeout_seconds)
     except (OSError, subprocess.TimeoutExpired):
-        if "proc" in locals():
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            try:
-                proc.communicate(timeout=1)
-            except (OSError, subprocess.TimeoutExpired):
-                pass
         return False
     if proc.returncode != 0:
         return False
@@ -6321,26 +6415,20 @@ def semantic_signature_sha256s_from_inventory(
     section = payload.get("semantic_signatures")
     rows = section.get("items") if isinstance(section, Mapping) else None
     errors = section.get("errors") if isinstance(section, Mapping) else None
-    if not isinstance(rows, list) or not isinstance(errors, list) or errors:
+    if (not isinstance(section, Mapping) or set(section) != {"schema", "items", "errors"}
+            or type(section.get("schema")) not in (str, int) or section.get("schema") not in ("1", 1)
+            or not isinstance(rows, list) or not isinstance(errors, list) or errors):
         raise ValueError("Lean declaration inventory has incomplete semantic signatures")
     signatures: dict[str, str] = {}
     for row in rows:
-        name = (
-            str(row.get("declaration") or "").strip()
-            if isinstance(row, Mapping)
-            else ""
-        )
-        digest = (
-            str(row.get("elaborated_signature_sha256") or "")
-            .strip()
-            .lower()
-            if isinstance(row, Mapping)
-            else ""
-        )
+        name = row.get("declaration") if isinstance(row, Mapping) else None
+        digest = row.get("elaborated_signature_sha256") if isinstance(row, Mapping) else None
         if (
-            not name
+            not isinstance(row, Mapping)
+            or set(row) != {"declaration", "elaborated_signature_sha256"}
+            or not isinstance(name, str) or not name or name != name.strip()
             or name in signatures
-            or not re.fullmatch(r"[0-9a-f]{64}", digest)
+            or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
         ):
             raise ValueError("Lean declaration inventory has a malformed semantic signature")
         signatures[name] = digest
@@ -6391,6 +6479,10 @@ def _declaration_inventory_review_claim_rows(
         declaration: value[1]
         for declaration, value in normalized.items()
     }
+    if any("review_coordinates" in surface
+           and surface["review_coordinates"]["declaration"] != declaration
+           for declaration, surface in surfaces.items()):
+        return None
     return parsed, surfaces, errors
 
 
@@ -6856,6 +6948,8 @@ def _parse_declaration_inventory_output(
     promoted_foundation_declarations: tuple[str, ...],
     include_semantic_displays: bool,
     include_axiom_closure: bool,
+    proof_material_declarations: tuple[str, ...] = (),
+    _normalized_semantic_signatures: bool = False,
 ) -> dict[str, Any] | None:
     """Validate the one typed response emitted by the compiled Lean service."""
 
@@ -6873,7 +6967,7 @@ def _parse_declaration_inventory_output(
     if len(payloads) != 1:
         return None
     payload = payloads[0]
-    if set(payload) != {
+    expected_fields = {
         "schema",
         "inventory_modules",
         "paper_modules",
@@ -6893,9 +6987,20 @@ def _parse_declaration_inventory_output(
         "transparent_spec_displays",
         "paper_prerequisite_displays",
         "library_prerequisite_displays",
-    }:
+    }
+    if proof_material_declarations:
+        expected_fields.add("proof_materials")
+    if set(payload) != expected_fields:
         return None
-    if str(payload.get("schema") or "") != str(DECLARATION_INVENTORY_SCHEMA):
+    expected_schema = (PROOF_MATERIAL_DECLARATION_INVENTORY_SCHEMA
+                       if proof_material_declarations else DECLARATION_INVENTORY_SCHEMA)
+    if str(payload.get("schema") or "") != str(expected_schema):
+        return None
+    if proof_material_declarations and project_lean_proof_material_section(
+            payload["proof_materials"], proof_material_declarations,
+            workspace_modules=workspace_modules,
+            foundation_registry_sha256=foundation_registry.sha256,
+            foundation_modules=foundation_registry.module_roots) is None:
         return None
     if tuple(sorted(payload.get("inventory_modules") or ())) != inventory_modules:
         return None
@@ -7174,12 +7279,19 @@ def _parse_declaration_inventory_output(
             | set(library_display_names)
         )
     )
-    semantic_signature_section = (
-        _normalize_declaration_inventory_semantic_signature_section(
-            payload.get("semantic_signatures"),
-            effective_semantic_signature_declarations,
-        )
-    )
+    if _normalized_semantic_signatures:
+        # Retained reporting inventories contain the producer's normalized
+        # signature identities. Reuse all native response checks above; never
+        # reconstruct canonical Lean atoms from a digest.
+        try:
+            semantic_signature_sha256s_from_inventory(
+                payload, expected_declarations=effective_semantic_signature_declarations)
+        except ValueError:
+            return None
+        semantic_signature_section = payload["semantic_signatures"]
+    else:
+        semantic_signature_section = _normalize_declaration_inventory_semantic_signature_section(
+            payload.get("semantic_signatures"), effective_semantic_signature_declarations)
     semantic_review_claim_section = (
         _normalize_declaration_inventory_review_claim_section(
             payload.get("semantic_review_claims"),
@@ -7251,6 +7363,383 @@ def _parse_declaration_inventory_output(
         for declaration in sorted(parsed_revalidations)
     ]
     return payload
+
+
+SUPPLEMENTARY_LEAN_INVENTORY_PATH = Path("audit/supplementary_lean_inventory.json")
+SUPPLEMENTARY_DECLARATION_ROLES = frozenset({
+    "supplementary_candidate", "source_error_evidence_context",
+})
+
+
+def supplementary_declaration_roles(payload: Mapping) -> dict[str, str]:
+    """Read a complete role roster; historical acquisitions contain candidates."""
+    names = payload["declarations"]
+    if payload["schema"] == 1:
+        return {name: "supplementary_candidate" for name in names}
+    roles = payload.get("declaration_roles")
+    if (not isinstance(roles, dict) or set(roles) != set(names)
+            or any(not isinstance(role, str) or role not in SUPPLEMENTARY_DECLARATION_ROLES
+                   for role in roles.values())):
+        raise ValueError("supplementary declaration roles must exactly cover the acquired roster")
+    return {name: roles[name] for name in names}
+
+
+def _supplementary_inventory_request(root: Path, paper: str, declarations, sources):
+    """One narrow native request, independent of selected source-result rows."""
+    names = tuple(declarations)
+    if (not names or any(not isinstance(name, str) or not RepositoryBuildInputSnapshotProvider._IMPORT_NAME.fullmatch(name)
+                         for name in names) or names != tuple(sorted(set(names)))):
+        raise ValueError("supplementary declaration roster is malformed")
+    modules = tuple(sorted(module for module, _path, _content, _digest in sources))
+    paper_modules = tuple(sorted(module for module, path, _content, _digest in sources
+        if path.relative_to(root).parts[:2] == ("papers", paper)
+        or path.relative_to(root) == Path("papers") / f"{paper}.lean"))
+    if paper not in paper_modules:
+        raise ValueError("supplementary inventory has a different paper root")
+    return dict(inventory_modules=(), paper_modules=paper_modules, workspace_modules=modules,
+        specifications=(), semantic_declarations=names, proof_pairs=(), semantic_contracts=(),
+        axiom_roots=names, semantic_signature_declarations=names,
+        semantic_review_claim_declarations=(), semantic_manifest_declarations=(),
+        root_semantic_manifest_declarations=(), semantic_revalidation_declarations=(),
+        promoted_foundation_declarations=(), include_semantic_displays=False, include_axiom_closure=True)
+
+
+def acquire_supplementary_lean_inventory(root: Path, paper: str, declarations: Iterable[str],
+                                       *, declaration_roles: Mapping[str, str] | None = None) -> dict:
+    """Collect additional typed theorem metadata for reporting, never acceptance.
+
+    The fresh producer uses ordinary build/artifact validation and finalizes
+    its exact Lean-owned inputs. The returned Git document retains that
+    issuance provenance; it is not a selected source claim or semantic review.
+    """
+    root = root.resolve()
+    names = tuple(sorted(set(declarations)))
+    roles = supplementary_declaration_roles({"schema": 2, "declarations": list(names),
+        "declaration_roles": (dict(declaration_roles) if declaration_roles is not None
+                              else {name: "supplementary_candidate" for name in names})})
+    from scripts.lean_declaration_graph_producer import lean_declaration_graph_producer_identity
+    from scripts.lean_import_closure import validated_lean_import_closure_receipt_payload
+    hash_tool = portable_semantic_hash_tool_identity(_semantic_contract_closure_hash_tool_identity())
+    native_producer = lean_declaration_graph_producer_identity(root, semantic_hash_tool_identity=hash_tool)
+    transport_sha256 = _source_sha256(root / "scripts/lean_signature_manifest.py")
+    provider = RepositoryBuildInputSnapshotProvider(root)
+    sources = provider.repository_source_snapshot(paper)
+    request = _supplementary_inventory_request(root, paper, names, sources)
+    inventory = run_lean_declaration_inventory(root, paper,
+        inventory_modules=request["inventory_modules"], paper_modules=request["paper_modules"],
+        workspace_module_names=request["workspace_modules"], semantic_declaration_names=names,
+        axiom_root_names=names, semantic_signature_declaration_names=names,
+        include_semantic_displays=False, include_axiom_closure=True, require_build=True,
+        use_runtime_cache=False, build_input_provider=provider)
+    if not inventory or not provider.finalize_unchanged():
+        raise ValueError("supplementary Lean acquisition failed or its inputs changed")
+    if (lean_declaration_graph_producer_identity(root, semantic_hash_tool_identity=
+            portable_semantic_hash_tool_identity(_semantic_contract_closure_hash_tool_identity())) != native_producer
+            or _source_sha256(root / "scripts/lean_signature_manifest.py") != transport_sha256):
+        raise ValueError("supplementary Lean producer changed during acquisition")
+    closure_path = root / "papers" / paper / "audit/LEAN_IMPORT_CLOSURE_RECEIPT.json"
+    if closure_path.resolve() != closure_path.absolute():
+        raise ValueError("supplementary closure receipt must be a literal Git document")
+    closure_bytes = closure_path.read_bytes()
+    closure = validated_lean_import_closure_receipt_payload(json.loads(closure_bytes), paper=paper)
+    if closure["lean_import_closure"] != provider.lean_import_closure_receipt(paper):
+        raise ValueError("record the exact owning import closure before supplementary acquisition")
+    inputs = dict(schema=2, acceptance_credential=False, reporting_only=True, paper=paper,
+        declarations=list(names), declaration_roles=roles, request=json.loads(json.dumps(request)),
+        lean_import_closure_ref={"path": str(closure_path.relative_to(root)),
+                                "sha256": hashlib.sha256(closure_bytes).hexdigest()},
+        build_input_sha256=provider.snapshot(paper),
+        foundation_registry_sha256=load_foundation_registry(root).sha256,
+        native_producer=native_producer, transport_source_sha256=transport_sha256,
+        inventory_sha256=_semantic_json_sha256(inventory))
+    return {**inputs, "input_sha256": _semantic_json_sha256(inputs), "inventory": inventory}
+
+
+def read_supplementary_lean_inventory_record(folder: Path, *,
+        file_bytes_override: Mapping[Path, bytes | None] | None = None) -> dict | None:
+    """Read source-current retained metadata without Lean or artifact caches.
+
+    External artifact hashes describe the finalized acquisition, not a new
+    build on this machine. An explicit complete byte snapshot instead replays
+    retained provenance; it grants no present-day currentness. There is no
+    fallback from a missing snapshot input to an ambient file. This reader grants no selected
+    source proof, semantic judgment, complete inventory or closeout credit.
+    """
+    root = folder.parent.parent.resolve()
+    frozen = None if file_bytes_override is None else dict(file_bytes_override)
+    def read(path):
+        if frozen is None:
+            return path.read_bytes()
+        if not isinstance(frozen.get(path), bytes):
+            raise ValueError("supplementary snapshot input is missing or not bytes: " + str(path))
+        return frozen[path]
+    path = folder / SUPPLEMENTARY_LEAN_INVENTORY_PATH
+    if frozen is None and not path.exists() and not path.is_symlink():
+        return None
+    if path.resolve() != path.absolute():
+        raise ValueError("supplementary inventory must be a literal Git document")
+    raw = read(path)
+    payload = json.loads(raw)
+    fields = {"schema", "acceptance_credential", "reporting_only", "paper", "declarations", "request",
+              "lean_import_closure_ref", "build_input_sha256", "foundation_registry_sha256",
+              "native_producer", "transport_source_sha256",
+              "inventory_sha256", "input_sha256", "inventory"}
+    if isinstance(payload, dict) and payload.get("schema") == 2:
+        fields.add("declaration_roles")
+    if (not isinstance(payload, dict) or set(payload) != fields or type(payload["schema"]) is not int or payload["schema"] not in {1, 2}
+            or payload["acceptance_credential"] is not False or payload["reporting_only"] is not True
+            or payload["paper"] != folder.name or not isinstance(payload["declarations"], list)):
+        raise ValueError("supplementary inventory metadata is malformed")
+    supplementary_declaration_roles(payload)
+    inputs = {key: value for key, value in payload.items() if key not in {"inventory", "input_sha256"}}
+    if (payload["input_sha256"] != _semantic_json_sha256(inputs)
+            or payload["inventory_sha256"] != _semantic_json_sha256(payload["inventory"])
+            or not isinstance(payload["build_input_sha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", payload["build_input_sha256"])):
+        raise ValueError("supplementary inventory input binding is stale")
+    from scripts.lean_declaration_graph_producer import lean_declaration_graph_producer_identity
+    from scripts.lean_import_closure import validated_lean_import_closure_receipt_payload
+    producer = payload["native_producer"]
+    hash_tool = portable_semantic_hash_tool_identity(producer.get("semantic_hash_tool_identity")) if isinstance(producer, dict) else {}
+    if (not hash_tool or producer != lean_declaration_graph_producer_identity(root,
+            semantic_hash_tool_identity=hash_tool, file_bytes_override=frozen)
+            or not isinstance(payload["transport_source_sha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", payload["transport_source_sha256"])):
+        raise ValueError("supplementary inventory native producer differs from its recorded provenance")
+    if frozen is None:
+        registry = load_foundation_registry(root)
+    else:
+        from scripts.foundation_registry import foundation_registry_from_bytes, REGISTRY_RELATIVE_PATH
+        registry = foundation_registry_from_bytes(read(root / REGISTRY_RELATIVE_PATH))
+    if payload["foundation_registry_sha256"] != registry.sha256:
+        raise ValueError("supplementary inventory foundation boundary changed")
+    closure_path = folder / "audit/LEAN_IMPORT_CLOSURE_RECEIPT.json"
+    if closure_path.resolve() != closure_path.absolute():
+        raise ValueError("supplementary closure receipt must be a literal Git document")
+    closure_bytes = read(closure_path)
+    if payload["lean_import_closure_ref"] != {"path": str(closure_path.relative_to(root)),
+                                            "sha256": hashlib.sha256(closure_bytes).hexdigest()}:
+        raise ValueError("supplementary inventory closure reference is stale")
+    closure = validated_lean_import_closure_receipt_payload(json.loads(closure_bytes), paper=folder.name)["lean_import_closure"]
+    if not isinstance(closure, dict) or closure.get("entry_module") != folder.name:
+        raise ValueError("supplementary inventory import closure belongs to a different paper")
+    control_paths = RepositoryBuildInputSnapshotProvider._CONTROL_PATHS
+    if frozen is None:
+        provider = RepositoryBuildInputSnapshotProvider(root)
+        sources = provider.validated_repository_source_snapshot(closure)
+        controls = provider._control_bytes
+    else:
+        sources = []
+        for row in closure["sources"]:
+            source_path = root / row["path"]
+            expected = Path(*row["module"].split(".")).with_suffix(".lean")
+            if Path(row["path"]) not in {expected, Path("papers") / expected}:
+                raise ValueError("supplementary snapshot source names another Lean module")
+            content = read(source_path)
+            if len(content) != row["byte_length"] or hashlib.sha256(content).hexdigest() != row["sha256"]:
+                raise ValueError("supplementary snapshot source differs from its import closure")
+            sources.append((row["module"], source_path, content, row["sha256"]))
+        sources = tuple(sorted(sources))
+        controls = {}
+        for relative in control_paths:
+            if root / relative not in frozen:
+                raise ValueError("supplementary snapshot lacks a build control: " + relative)
+            controls[relative] = frozen[root / relative]
+            if controls[relative] is not None and not isinstance(controls[relative], bytes):
+                raise ValueError("supplementary snapshot build control is not bytes")
+    if any((root / row["path"]).resolve() != (root / row["path"]).absolute() for row in closure["sources"]):
+        raise ValueError("supplementary inventory source must be literal")
+    identities = [("module", module, source_sha256) for module, _path, _bytes, source_sha256 in sources]
+    identities.extend(("control", relative, hashlib.sha256(raw_control).hexdigest() if raw_control is not None else "<missing>")
+        for relative in control_paths for raw_control in (controls[relative],))
+    if payload["build_input_sha256"] != _recorded_repository_build_input_sha256(
+            folder.name, closure, identities, control_paths):
+        raise ValueError("supplementary inventory recorded build identity differs from its inputs")
+    request = _supplementary_inventory_request(root, folder.name, payload["declarations"], sources)
+    if _semantic_json_sha256(payload["request"]) != _semantic_json_sha256(request):
+        raise ValueError("supplementary inventory request differs from its exact source closure")
+    inventory = _parse_declaration_inventory_output(
+        DECLARATION_INVENTORY_SENTINEL + json.dumps(payload["inventory"]),
+        **request, foundation_registry=registry, _normalized_semantic_signatures=True)
+    if (inventory is None or inventory != payload["inventory"]
+            or any(row["module"] not in request["paper_modules"] or row["paper_owned"] is not True
+                   for row in inventory["declarations"])):
+        raise ValueError("supplementary inventory is not the exact paper-owned native response")
+    lean_inventory_source_declaration_records(inventory,
+        {module: (source_path, content) for module, source_path, content, _digest in sources},
+        declaration_names=payload["declarations"])
+    # Source-only projection does not adopt a build provider; recheck explicitly.
+    if frozen is None and (provider.validated_repository_source_snapshot(closure) != sources
+            or path.resolve() != path.absolute() or path.read_bytes() != raw
+            or closure_path.resolve() != closure_path.absolute() or closure_path.read_bytes() != closure_bytes
+            or lean_declaration_graph_producer_identity(root, semantic_hash_tool_identity=hash_tool) != producer
+            or load_foundation_registry(root).sha256 != registry.sha256):
+        raise ValueError("supplementary inventory inputs changed during reporting")
+    return payload
+
+
+
+def read_retained_supplementary_lean_inventory_record(folder: Path) -> dict | None:
+    """Replay a historical, nonaccepting inventory from Git-retained inputs.
+
+    This never acquires Lean or grants source-result credit. Producer bytes are
+    addressed by the exact SHA-256 already recorded in the inventory; current
+    paper sources, build controls and foundation registry must still match.
+    """
+    from scripts.foundation_registry import REGISTRY_RELATIVE_PATH
+    from scripts.lean_declaration_graph_producer import LEAN_DECLARATION_GRAPH_PRODUCER_SOURCES
+    from scripts.lean_import_closure import validated_lean_import_closure_receipt_payload
+
+    root = folder.parent.parent.resolve()
+    path = folder / SUPPLEMENTARY_LEAN_INVENTORY_PATH
+    closure_path = folder / "audit/LEAN_IMPORT_CLOSURE_RECEIPT.json"
+    if not path.exists():
+        return None
+    if path.resolve() != path.absolute() or closure_path.resolve() != closure_path.absolute():
+        raise ValueError("retained supplementary inputs must be literal files")
+    raw, closure_raw = path.read_bytes(), closure_path.read_bytes()
+    payload = json.loads(raw)
+    closure = validated_lean_import_closure_receipt_payload(json.loads(closure_raw), paper=folder.name)["lean_import_closure"]
+    producer = payload.get("native_producer", {})
+    producer_rows = producer.get("sources") if isinstance(producer, dict) else None
+    if (not isinstance(producer_rows, list)
+            or [row.get("path") for row in producer_rows if isinstance(row, dict)]
+            != list(LEAN_DECLARATION_GRAPH_PRODUCER_SOURCES)):
+        raise ValueError("retained supplementary producer roster is malformed")
+    provider = RepositoryBuildInputSnapshotProvider(root)
+    sources = provider.validated_repository_source_snapshot(closure)
+    files = {path: raw, closure_path: closure_raw,
+             root / REGISTRY_RELATIVE_PATH: (root / REGISTRY_RELATIVE_PATH).read_bytes()}
+    files.update({source: content for _module, source, content, _sha in sources})
+    files.update({root / relative: value for relative, value in provider._control_bytes.items()})
+    retained_files = {}
+    for row in producer_rows:
+        digest = row.get("sha256")
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("retained supplementary producer digest is invalid")
+        retained = root / "audit/retained-lean-producer-sources/sha256" / (digest + ".lean")
+        if retained.resolve() != retained.absolute():
+            raise ValueError("retained producer source must be a literal file")
+        data = retained.read_bytes()
+        if len(data) != row.get("byte_length") or hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError("retained supplementary producer source differs from its recorded identity")
+        producer_path = root / row["path"]
+        if producer_path in files and files[producer_path] != data:
+            raise ValueError("historical producer conflicts with a current Lean input")
+        files[producer_path] = data
+        retained_files[retained] = data
+    result = read_supplementary_lean_inventory_record(folder, file_bytes_override=files)
+    if (provider.validated_repository_source_snapshot(closure) != sources or path.read_bytes() != raw or closure_path.read_bytes() != closure_raw
+            or any(p.read_bytes() != data for p, data in retained_files.items())
+            or (root / REGISTRY_RELATIVE_PATH).read_bytes() != files[root / REGISTRY_RELATIVE_PATH]):
+        raise ValueError("retained supplementary inventory inputs changed during reporting")
+    return result
+
+def read_supplementary_lean_inventory(folder: Path) -> tuple[dict, str] | None:
+    """Preserve the native inventory projection used by historical consumers."""
+    record = read_supplementary_lean_inventory_record(folder)
+    return None if record is None else (record["inventory"], record["input_sha256"])
+
+
+def retain_lean_proof_material(
+    root: Path, material: Mapping[str, Any], *, foundation_registry: FoundationRegistry,
+) -> dict[str, Any]:
+    """Retain shared argument nodes once through the existing content store.
+
+    The native graph and its digest are reconstructed exactly. Common library
+    nodes do not get copied into each paper's comparison record. This storage
+    operation grants neither currentness nor proof-comparison acceptance.
+    """
+    if __package__:
+        from .closeout_content_store import store_closeout_object
+    else:  # pragma: no cover - direct script entrypoint
+        from closeout_content_store import store_closeout_object
+
+    checked = project_lean_proof_material_section(
+        {"schema": "1", "items": [{"declaration": material.get("root"), "material": material}], "errors": []},
+        (material.get("root"),), workspace_modules=material.get("workspace_modules", ()),
+        foundation_registry_sha256=foundation_registry.sha256,
+        foundation_modules=foundation_registry.module_roots)
+    if checked is None:
+        raise ValueError("invalid native proof material")
+    outgoing = {node["declaration"]: [] for node in material["nodes"]}
+    for edge in material["edges"]:
+        outgoing[edge["from"]].append(edge)
+    order = list(dict.fromkeys(edge["from"] for edge in material["edges"]))
+    if [edge for name in order for edge in outgoing[name]] != material["edges"]:
+        raise ValueError("native proof edges are not grouped by their owning declaration")
+    references = [store_closeout_object(root, {"node": node, "outgoing_edges": outgoing[node["declaration"]]},
+                                       kind="lean_proof_material_node", retained=True)
+                  for node in material["nodes"]]
+    stored = {"storage_schema": 1, "native_material_metadata": {
+        k: v for k, v in material.items() if k not in {"nodes", "edges"}},
+        "node_references": references, "edge_source_order": order}
+    return store_closeout_object(root, stored, kind="lean_proof_material_closure", retained=True)
+
+
+def load_lean_proof_material(
+    root: Path, reference: Mapping[str, Any], *, foundation_registry: FoundationRegistry,
+) -> dict[str, Any]:
+    """Read retained native material without Lean or audit caches."""
+    if __package__:
+        from .closeout_content_store import (
+            CloseoutContentStoreError, _object_relative_path, load_closeout_object,
+        )
+    else:  # pragma: no cover - direct script entrypoint
+        from closeout_content_store import (
+            CloseoutContentStoreError, _object_relative_path, load_closeout_object,
+        )
+
+    def load_retained(ref: object, *, expected_kind: str) -> object:
+        if not isinstance(ref, Mapping):
+            raise CloseoutContentStoreError("retained proof reference is not an object")
+        digest = str(ref.get("sha256") or "")
+        durable = _object_relative_path(digest, retained=True).as_posix()
+        if not isinstance(ref.get("path"), str) or ref["path"] not in {durable, _object_relative_path(digest).as_posix()}:
+            raise CloseoutContentStoreError("retained proof reference path is invalid")
+        # Preserve historical addresses, but resolve this read explicitly to
+        # durable bytes. There is no cache fallback, including on a read race.
+        return load_closeout_object(root, {**ref, "path": durable}, expected_kind=expected_kind)
+
+    stored = load_retained(reference, expected_kind="lean_proof_material_closure")
+    if (not isinstance(stored, Mapping) or set(stored) != {
+            "storage_schema", "native_material_metadata", "node_references", "edge_source_order"}
+            or type(stored["storage_schema"]) is not int or stored["storage_schema"] != 1
+            or not isinstance(stored["native_material_metadata"], Mapping)
+            or set(stored["native_material_metadata"]) != {
+                "schema", "root", "native_dependency_walk_complete", "workspace_modules",
+                "foundation_registry_sha256", "foundation_terminals", "closure_sha256"}
+            or not isinstance(stored["node_references"], list)
+            or not isinstance(stored["edge_source_order"], list)):
+        raise ValueError("malformed retained proof material")
+    material = dict(stored["native_material_metadata"])
+    nodes, outgoing = [], {}
+    for node_ref in stored["node_references"]:
+        value = load_retained(node_ref, expected_kind="lean_proof_material_node")
+        if (not isinstance(value, Mapping) or set(value) != {"node", "outgoing_edges"}
+                or not isinstance(value["node"], Mapping)
+                or not isinstance(value["node"].get("declaration"), str)
+                or value["node"]["declaration"] in outgoing
+                or not isinstance(value["outgoing_edges"], list)
+                or any(not isinstance(e, Mapping) or e.get("from") != value["node"]["declaration"]
+                       for e in value["outgoing_edges"])):
+            raise ValueError("malformed retained proof node")
+        nodes.append(value["node"])
+        outgoing[value["node"]["declaration"]] = value["outgoing_edges"]
+    order = stored["edge_source_order"]
+    if (any(not isinstance(name, str) or name not in outgoing or not outgoing[name] for name in order)
+            or len(order) != len(set(order))
+            or set(order) != {name for name, edges in outgoing.items() if edges}):
+        raise ValueError("retained proof edge order is incomplete")
+    material.update(nodes=nodes, edges=[edge for name in order for edge in outgoing[name]])
+    checked = project_lean_proof_material_section(
+        {"schema": "1", "items": [{"declaration": material["root"], "material": material}], "errors": []},
+        (material["root"],), workspace_modules=material["workspace_modules"],
+        foundation_registry_sha256=foundation_registry.sha256,
+        foundation_modules=foundation_registry.module_roots)
+    if checked is None:
+        raise ValueError("retained proof material differs from its native graph")
+    return checked[material["root"]]
 
 
 def lean_inventory_source_declaration_records(
@@ -7702,7 +8191,7 @@ def _cached_declaration_display_section(
     }
 
 
-def run_lean_declaration_inventory(
+def _run_lean_declaration_inventory_unpartitioned(
     root: Path,
     import_module: str,
     *,
@@ -7719,6 +8208,7 @@ def run_lean_declaration_inventory(
     semantic_manifest_declaration_names: Iterable[str] = (),
     root_semantic_manifest_declaration_names: Iterable[str] = (),
     semantic_revalidation_declaration_names: Iterable[str] = (),
+    proof_material_declaration_names: Iterable[str] = (),
     semantic_manifest_modules: Iterable[str] = (),
     promoted_foundation_declaration_names: Iterable[str] = (),
     include_semantic_displays: bool = True,
@@ -7727,6 +8217,8 @@ def run_lean_declaration_inventory(
     build_timeout_seconds: int = 600,
     build_input_provider: RepositoryBuildInputSnapshotProvider | None = None,
     require_build: bool = True,
+    use_runtime_cache: bool = True,
+    audit_module_prebuilt: bool = False,
 ) -> dict[str, Any]:
     """Load one paper once and return all Lean-owned closeout graph facts.
 
@@ -7844,6 +8336,12 @@ def run_lean_declaration_inventory(
             }
         )
     )
+    proof_materials = tuple(sorted({str(value).strip() for value in proof_material_declaration_names
+                                  if str(value).strip()}))
+    available_proofs = {proof for _, proof in pairs} | {
+        evidence for _, evidence, mode in contracts if mode in {"proves", "refutes"}}
+    if not set(proof_materials) <= available_proofs:
+        return {}
     manifest_modules = tuple(
         sorted(
             {
@@ -7874,6 +8372,7 @@ def run_lean_declaration_inventory(
         or semantic_manifests
         or root_semantic_manifests
         or semantic_revalidations
+        or proof_materials
         or include_semantic_displays
     )
     hash_tool_identity = (
@@ -7890,7 +8389,7 @@ def run_lean_declaration_inventory(
         return {}
     inventory_provider = build_input_provider
     owns_inventory_provider = False
-    if include_semantic_displays and inventory_provider is None:
+    if (include_semantic_displays or proof_materials) and inventory_provider is None:
         inventory_provider = RepositoryBuildInputSnapshotProvider(root)
         owns_inventory_provider = True
     if require_build and not _build_import_target(
@@ -7900,7 +8399,7 @@ def run_lean_declaration_inventory(
         provider=inventory_provider,
     ):
         return {}
-    if include_semantic_displays:
+    if include_semantic_displays or proof_materials:
         assert inventory_provider is not None
         source_snapshot = inventory_provider.repository_source_snapshot(import_module)
         actual_workspace = tuple(sorted(module for module, _path, _content, _digest in source_snapshot))
@@ -7912,7 +8411,7 @@ def run_lean_declaration_inventory(
         workspace = actual_workspace
     if not set(papers).issubset(workspace):
         return {}
-    if not _build_compiled_audit_module(
+    if not audit_module_prebuilt and not _build_compiled_audit_module(
         root,
         COMPILED_DECLARATION_GRAPH_MODULE,
         COMPILED_DECLARATION_GRAPH_SOURCE,
@@ -7937,13 +8436,14 @@ def run_lean_declaration_inventory(
         semantic_manifests,
         root_semantic_manifests,
         semantic_revalidations,
+        proof_materials,
         manifest_modules,
         foundation_registry.sha256,
         promoted_foundation_declarations,
         include_semantic_displays,
         include_axiom_closure,
     )
-    cached = _DECLARATION_INVENTORY_CACHE.get(cache_key)
+    cached = _DECLARATION_INVENTORY_CACHE.get(cache_key) if use_runtime_cache else None
     if cached is not None:
         if owns_inventory_provider and not inventory_provider.finalize_unchanged():
             return {}
@@ -7979,6 +8479,7 @@ def run_lean_declaration_inventory(
             "semantic_manifest_declarations": list(semantic_manifests),
             "root_semantic_manifest_declarations": list(root_semantic_manifests),
             "semantic_revalidation_declarations": list(semantic_revalidations),
+            "proof_material_declarations": list(proof_materials),
             "semantic_manifest_modules": list(manifest_modules),
             "semantic_hash_tool_path": hash_tool_path,
             "include_semantic_displays": include_semantic_displays,
@@ -8059,7 +8560,7 @@ def run_lean_declaration_inventory(
             report_failure("missing_subprocess_trampoline")
             return {}
         try:
-            proc = subprocess.Popen(
+            proc = run_owned_lean_process(
                 [
                     sys.executable,
                     str(CLOSURE_SUBPROCESS_TRAMPOLINE_PATH),
@@ -8075,23 +8576,14 @@ def run_lean_declaration_inventory(
                     str(SEMANTIC_CONTRACT_CLOSURE_MAX_THREADS),
                     str(path),
                 ],
-                cwd=str(root),
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                start_new_session=True,
-                close_fds=True,
+                cwd=root, stdin=subprocess.DEVNULL, text=True,
+                timeout=timeout_seconds,
             )
-            stdout, stderr = proc.communicate(timeout=timeout_seconds)
+            stdout, stderr = proc.stdout, proc.stderr
         except subprocess.TimeoutExpired as exc:
-            if "proc" in locals():
-                _terminate_semantic_contract_closure_process(proc)
             report_failure("timeout", stdout=exc.output, stderr=exc.stderr)
             return {}
         except OSError as exc:
-            if "proc" in locals():
-                _terminate_semantic_contract_closure_process(proc)
             report_failure("subprocess_error", stderr=str(exc))
             return {}
     if proc.returncode != 0:
@@ -8118,6 +8610,7 @@ def run_lean_declaration_inventory(
         promoted_foundation_declarations=promoted_foundation_declarations,
         include_semantic_displays=include_semantic_displays,
         include_axiom_closure=include_axiom_closure,
+        proof_material_declarations=proof_materials,
     )
     if payload is None:
         report_failure(
@@ -8129,22 +8622,444 @@ def run_lean_declaration_inventory(
         return {}
     if owns_inventory_provider and not inventory_provider.finalize_unchanged():
         return {}
-    _DECLARATION_INVENTORY_CACHE[cache_key] = deepcopy(payload)
-    paper_section = payload.get("paper_prerequisite_displays")
-    paper_rows = paper_section.get("items") if isinstance(paper_section, Mapping) else ()
-    paper_names = {
-        str(row.get("declaration") or "").strip()
-        for row in paper_rows
-        if isinstance(row, Mapping) and str(row.get("declaration") or "").strip()
-    }
-    paper_semantic_declarations = tuple(
-        sorted(set(semantic_declarations) & paper_names)
-    )
-    _cache_declaration_inventory_displays(
-        runtime_key, papers, payload, paper_semantic_declarations
-    )
-    _cache_declaration_inventory_proof_pairs(runtime_key, payload)
+    if use_runtime_cache:
+        _DECLARATION_INVENTORY_CACHE[cache_key] = deepcopy(payload)
+        paper_section = payload.get("paper_prerequisite_displays")
+        paper_rows = (
+            paper_section.get("items") if isinstance(paper_section, Mapping) else ()
+        )
+        paper_names = {
+            str(row.get("declaration") or "").strip()
+            for row in paper_rows
+            if isinstance(row, Mapping) and str(row.get("declaration") or "").strip()
+        }
+        paper_semantic_declarations = tuple(
+            sorted(set(semantic_declarations) & paper_names)
+        )
+        _cache_declaration_inventory_displays(
+            runtime_key, papers, payload, paper_semantic_declarations
+        )
+        _cache_declaration_inventory_proof_pairs(runtime_key, payload)
     return payload
+
+
+def _declaration_inventory_partition_static_identity(
+    root: Path,
+) -> tuple[Any, ...] | None:
+    """Freeze graph producer inputs whose bytes must not change mid-call."""
+
+    root = root.resolve()
+    try:
+        foundation_registry = load_foundation_registry(root)
+    except ValueError:
+        return None
+    hash_tool_identity = _semantic_contract_closure_hash_tool_identity()
+    if not isinstance(hash_tool_identity, Mapping):
+        return None
+    try:
+        graph_producer_identity = lean_declaration_graph_producer_identity(
+            root,
+            semantic_hash_tool_identity=hash_tool_identity,
+        )
+    except ValueError:
+        return None
+    return (
+        str(root),
+        json.dumps(
+            graph_producer_identity,
+            ensure_ascii=True,
+            sort_keys=True,
+            separators=(",", ":"),
+        ),
+        foundation_registry.policy_id,
+        foundation_registry.sha256,
+    )
+
+
+def _declaration_inventory_partition_producer_identity(
+    root: Path,
+    import_module: str,
+) -> tuple[Any, ...] | None:
+    """Freeze the compiled producer route after the core target is built."""
+
+    runtime_key = _declaration_inventory_runtime_cache_key(root, import_module)
+    static_identity = _declaration_inventory_partition_static_identity(root)
+    graph_olean = _built_olean_fingerprint(
+        root, COMPILED_DECLARATION_GRAPH_MODULE
+    )
+    signature_manifest_olean = _built_olean_fingerprint(
+        root, COMPILED_AUDIT_HELPER_MODULE
+    )
+    helper_olean = _built_olean_fingerprint(root, "lean_signature_manifest_helper")
+    if (
+        runtime_key is None
+        or static_identity is None
+        or graph_olean is None
+        or signature_manifest_olean is None
+        or helper_olean is None
+    ):
+        return None
+    return (
+        *runtime_key,
+        *static_identity,
+        graph_olean,
+        signature_manifest_olean,
+        helper_olean,
+    )
+
+
+def _declaration_inventory_signature_outcomes_for_names(
+    section: object,
+    names: Iterable[str],
+) -> dict[str, tuple[str, str]] | None:
+    """Read selected signature outcomes without erasing other errors.
+
+    An inventory deliberately preserves declaration-local signature failures.
+    A partitioned claim must have the same successful digest or the same
+    declaration-local error as the core. Unrelated requested signature errors
+    remain part of the core response and do not erase valid claim rows.
+    """
+
+    expected = {
+        str(name).strip()
+        for name in names
+        if str(name).strip()
+    }
+    if (
+        not isinstance(section, Mapping)
+        or set(section) != {"schema", "items", "errors"}
+        or str(section.get("schema") or "") != "1"
+        or not isinstance(section.get("items"), list)
+        or not isinstance(section.get("errors"), list)
+    ):
+        return None
+    outcomes: dict[str, tuple[str, str]] = {}
+    seen: set[str] = set()
+    for row in section["items"]:
+        declaration = row.get("declaration") if isinstance(row, Mapping) else None
+        digest = (
+            row.get("elaborated_signature_sha256") if isinstance(row, Mapping) else None
+        )
+        if (
+            not isinstance(row, Mapping)
+            or set(row) != {"declaration", "elaborated_signature_sha256"}
+            or not isinstance(declaration, str)
+            or not declaration
+            or declaration != declaration.strip()
+            or declaration in seen
+            or not isinstance(digest, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", digest)
+        ):
+            return None
+        seen.add(declaration)
+        outcomes[declaration] = ("digest", digest)
+    for row in section["errors"]:
+        declaration = row.get("declaration") if isinstance(row, Mapping) else None
+        message = row.get("message") if isinstance(row, Mapping) else None
+        if (
+            not isinstance(row, Mapping)
+            or set(row) != {"declaration", "message"}
+            or not isinstance(declaration, str)
+            or not declaration
+            or declaration != declaration.strip()
+            or declaration in seen
+            or not isinstance(message, str)
+            or not message.strip()
+        ):
+            return None
+        seen.add(declaration)
+        outcomes[declaration] = ("error", message)
+    if not expected.issubset(outcomes):
+        return None
+    return {declaration: outcomes[declaration] for declaration in expected}
+
+
+def _merge_partitioned_declaration_inventory_review_claims(
+    core_payload: Mapping[str, Any],
+    claim_payloads: Mapping[str, Mapping[str, Any]],
+    expected_declarations: tuple[str, ...],
+) -> dict[str, Any]:
+    """Join independently validated claim rows into the existing section shape.
+
+    Review claims are declaration-local Lean results. Keeping each native
+    evaluation separate avoids making one Lean process retain every large claim
+    JSON value at once. This adapter deliberately preserves the established
+    schema: it accepts only the same normalized rows that a single inventory
+    response accepts, and never manufactures a claim.
+    """
+
+    if not isinstance(core_payload, Mapping):
+        return {}
+    core_section = _normalize_declaration_inventory_review_claim_section(
+        core_payload.get("semantic_review_claims"), ()
+    )
+    if core_section is None or core_section["items"] or core_section["errors"]:
+        return {}
+    if set(claim_payloads) != set(expected_declarations):
+        return {}
+    core_signature_outcomes = _declaration_inventory_signature_outcomes_for_names(
+        core_payload.get("semantic_signatures"), expected_declarations
+    )
+    if core_signature_outcomes is None:
+        return {}
+
+    items: list[dict[str, Any]] = []
+    errors: list[dict[str, Any]] = []
+    for declaration in expected_declarations:
+        payload = claim_payloads.get(declaration)
+        if not isinstance(payload, Mapping):
+            return {}
+        section = _normalize_declaration_inventory_review_claim_section(
+            payload.get("semantic_review_claims"), (declaration,)
+        )
+        if section is None:
+            return {}
+        child_signature_outcomes = _declaration_inventory_signature_outcomes_for_names(
+            payload.get("semantic_signatures"), (declaration,)
+        )
+        if child_signature_outcomes is None:
+            return {}
+        if (
+            core_signature_outcomes[declaration]
+            != child_signature_outcomes[declaration]
+        ):
+            return {}
+        items.extend(section["items"])
+        errors.extend(section["errors"])
+
+    merged = deepcopy(dict(core_payload))
+    merged["semantic_review_claims"] = {
+        "schema": "1",
+        "items": sorted(items, key=lambda row: row["declaration"]),
+        "errors": sorted(errors, key=lambda row: row["declaration"]),
+    }
+    if _normalize_declaration_inventory_review_claim_section(
+        merged["semantic_review_claims"], expected_declarations
+    ) is None:
+        return {}
+    return merged
+
+
+def run_lean_declaration_inventory(
+    root: Path,
+    import_module: str,
+    *,
+    inventory_modules: Iterable[str],
+    paper_modules: Iterable[str],
+    workspace_module_names: Iterable[str] | None = None,
+    specification_names: Iterable[str] = (),
+    semantic_declaration_names: Iterable[str] = (),
+    proof_pairs: Iterable[tuple[str, str]] = (),
+    semantic_contracts: Iterable[tuple[str, str, str]] = (),
+    axiom_root_names: Iterable[str] = (),
+    semantic_signature_declaration_names: Iterable[str] = (),
+    semantic_review_claim_declaration_names: Iterable[str] = (),
+    semantic_manifest_declaration_names: Iterable[str] = (),
+    root_semantic_manifest_declaration_names: Iterable[str] = (),
+    semantic_revalidation_declaration_names: Iterable[str] = (),
+    proof_material_declaration_names: Iterable[str] = (),
+    semantic_manifest_modules: Iterable[str] = (),
+    promoted_foundation_declaration_names: Iterable[str] = (),
+    include_semantic_displays: bool = True,
+    include_axiom_closure: bool = True,
+    timeout_seconds: int = 180,
+    build_timeout_seconds: int = 600,
+    build_input_provider: RepositoryBuildInputSnapshotProvider | None = None,
+    require_build: bool = True,
+    use_runtime_cache: bool = True,
+) -> dict[str, Any]:
+    """Return one inventory, evaluating independent review claims separately.
+
+    A unified inventory is retained for the normal zero/one-claim path.  For
+    several review claims, the core graph is issued once and each claim is
+    issued in a fresh bounded Lean process.  The core explicitly requests the
+    claim signatures that the unified producer would have included, while the
+    Python join accepts only already validated Lean claim rows.
+    """
+
+    review_claims = tuple(
+        sorted(
+            {
+                str(value).strip()
+                for value in semantic_review_claim_declaration_names
+                if str(value).strip()
+            }
+        )
+    )
+    if build_input_provider is not None:
+        try:
+            provider_root = Path(build_input_provider.root).resolve()
+        except (AttributeError, OSError, TypeError, ValueError):
+            return {}
+        if provider_root != root.resolve():
+            return {}
+    if len(review_claims) <= 1:
+        return _run_lean_declaration_inventory_unpartitioned(
+            root,
+            import_module,
+            inventory_modules=inventory_modules,
+            paper_modules=paper_modules,
+            workspace_module_names=workspace_module_names,
+            specification_names=specification_names,
+            semantic_declaration_names=semantic_declaration_names,
+            proof_pairs=proof_pairs,
+            semantic_contracts=semantic_contracts,
+            axiom_root_names=axiom_root_names,
+            semantic_signature_declaration_names=semantic_signature_declaration_names,
+            semantic_review_claim_declaration_names=review_claims,
+            semantic_manifest_declaration_names=semantic_manifest_declaration_names,
+            root_semantic_manifest_declaration_names=root_semantic_manifest_declaration_names,
+            semantic_revalidation_declaration_names=semantic_revalidation_declaration_names,
+            proof_material_declaration_names=proof_material_declaration_names,
+            semantic_manifest_modules=semantic_manifest_modules,
+            promoted_foundation_declaration_names=promoted_foundation_declaration_names,
+            include_semantic_displays=include_semantic_displays,
+            include_axiom_closure=include_axiom_closure,
+            timeout_seconds=timeout_seconds,
+            build_timeout_seconds=build_timeout_seconds,
+            build_input_provider=build_input_provider,
+            require_build=require_build,
+            use_runtime_cache=use_runtime_cache,
+        )
+
+    paper_modules = tuple(paper_modules)
+    workspace_module_names = (
+        None if workspace_module_names is None else tuple(workspace_module_names)
+    )
+    proof_material_declaration_names = tuple(proof_material_declaration_names)
+    semantic_manifest_modules = tuple(semantic_manifest_modules)
+    shared_provider = build_input_provider
+    owns_provider = shared_provider is None
+    if shared_provider is None:
+        shared_provider = RepositoryBuildInputSnapshotProvider(root)
+    # Every partition uses this one Lean-authenticated source snapshot.  It is
+    # deliberately acquired even for a claim-only caller, since a child must
+    # not silently move to a different import closure than the core.
+    if shared_provider.snapshot(import_module) is None:
+        return {}
+    static_producer_identity = _declaration_inventory_partition_static_identity(root)
+    if static_producer_identity is None:
+        return {}
+    signature_declarations = tuple(
+        sorted(
+            {
+                str(value).strip()
+                for value in semantic_signature_declaration_names
+                if str(value).strip()
+            }
+            | set(review_claims)
+        )
+    )
+    core_payload = _run_lean_declaration_inventory_unpartitioned(
+        root,
+        import_module,
+        inventory_modules=inventory_modules,
+        paper_modules=paper_modules,
+        workspace_module_names=workspace_module_names,
+        specification_names=specification_names,
+        semantic_declaration_names=semantic_declaration_names,
+        proof_pairs=proof_pairs,
+        semantic_contracts=semantic_contracts,
+        axiom_root_names=axiom_root_names,
+        semantic_signature_declaration_names=signature_declarations,
+        semantic_review_claim_declaration_names=(),
+        semantic_manifest_declaration_names=semantic_manifest_declaration_names,
+        root_semantic_manifest_declaration_names=root_semantic_manifest_declaration_names,
+        semantic_revalidation_declaration_names=semantic_revalidation_declaration_names,
+        proof_material_declaration_names=proof_material_declaration_names,
+        semantic_manifest_modules=semantic_manifest_modules,
+        promoted_foundation_declaration_names=promoted_foundation_declaration_names,
+        include_semantic_displays=include_semantic_displays,
+        include_axiom_closure=include_axiom_closure,
+        timeout_seconds=timeout_seconds,
+        build_timeout_seconds=build_timeout_seconds,
+        build_input_provider=shared_provider,
+        require_build=require_build,
+        # Do not publish a core result until every independent claim and the
+        # transaction-wide source finalization have succeeded.
+        use_runtime_cache=False,
+    )
+    if not core_payload:
+        return {}
+    producer_identity = _declaration_inventory_partition_producer_identity(
+        root, import_module
+    )
+    if (
+        producer_identity is None
+        or _declaration_inventory_partition_static_identity(root)
+        != static_producer_identity
+    ):
+        return {}
+
+    claim_payloads: dict[str, Mapping[str, Any]] = {}
+    for declaration in review_claims:
+        if (
+            _declaration_inventory_partition_producer_identity(root, import_module)
+            != producer_identity
+            or _declaration_inventory_partition_static_identity(root)
+            != static_producer_identity
+        ):
+            return {}
+        payload = _run_lean_declaration_inventory_unpartitioned(
+            root,
+            import_module,
+            inventory_modules=(),
+            paper_modules=paper_modules,
+            workspace_module_names=workspace_module_names,
+            specification_names=(),
+            semantic_declaration_names=(),
+            proof_pairs=(),
+            semantic_contracts=(),
+            axiom_root_names=(),
+            semantic_signature_declaration_names=(),
+            semantic_review_claim_declaration_names=(declaration,),
+            semantic_manifest_declaration_names=(),
+            root_semantic_manifest_declaration_names=(),
+            semantic_revalidation_declaration_names=(),
+            proof_material_declaration_names=(),
+            semantic_manifest_modules=semantic_manifest_modules,
+            promoted_foundation_declaration_names=(),
+            include_semantic_displays=False,
+            include_axiom_closure=False,
+            timeout_seconds=timeout_seconds,
+            build_timeout_seconds=build_timeout_seconds,
+            build_input_provider=shared_provider,
+            # The core was built against the frozen provider immediately
+            # before this child. Identity checks around the child reject a
+            # changed compiled context without rebuilding it N times.
+            require_build=False,
+            use_runtime_cache=False,
+            audit_module_prebuilt=True,
+        )
+        if not payload:
+            return {}
+        if (
+            _declaration_inventory_partition_producer_identity(root, import_module)
+            != producer_identity
+            or _declaration_inventory_partition_static_identity(root)
+            != static_producer_identity
+        ):
+            return {}
+        claim_payloads[declaration] = {
+            "semantic_signatures": payload.get("semantic_signatures"),
+            "semantic_review_claims": payload.get("semantic_review_claims"),
+        }
+
+    merged = _merge_partitioned_declaration_inventory_review_claims(
+        core_payload, claim_payloads, review_claims
+    )
+    if not merged:
+        return {}
+    if (
+        _declaration_inventory_partition_producer_identity(root, import_module)
+        != producer_identity
+        or _declaration_inventory_partition_static_identity(root)
+        != static_producer_identity
+    ):
+        return {}
+    if owns_provider and not shared_provider.finalize_unchanged():
+        return {}
+    return merged
 
 
 def run_lean_paper_semantic_review_graph(

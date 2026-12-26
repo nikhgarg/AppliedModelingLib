@@ -22,7 +22,6 @@ from html import unescape as html_unescape
 import hashlib
 import json
 import re
-import sys
 from pathlib import Path, PurePosixPath
 from typing import Any, Mapping, Sequence
 from urllib.parse import unquote
@@ -36,6 +35,7 @@ try:
         corrected_target_original_artifact_path_error,
         corrected_target_record_digest,
         corrected_target_review_digest,
+        statement_sha256,
     )
 except ModuleNotFoundError:  # Module-style import.
     from scripts.corrected_target_identity import (
@@ -46,7 +46,14 @@ except ModuleNotFoundError:  # Module-style import.
         corrected_target_original_artifact_path_error,
         corrected_target_record_digest,
         corrected_target_review_digest,
+        statement_sha256,
     )
+
+
+try:
+    from source_review_input import _canonical_digest, validated_approved_review_contexts
+except ModuleNotFoundError:  # Module-style import.
+    from scripts.source_review_input import _canonical_digest, validated_approved_review_contexts
 
 
 PUBLIC_PROJECTION_GENERATOR = "python3 scripts/public_release_projection.py"
@@ -113,22 +120,6 @@ PUBLIC_CONTRIBUTOR_WORKFLOW_PATHS = frozenset(
         "config/formalization_engine_revisions.json",
     }
 )
-
-# This one sentence is public contributor guidance on the generated landing
-# page.  It names the recommended private-first workflow, but contains no
-# private repository locator, source artifact, or session record.  Keep the
-# exception literal and path-bound: other private-workflow wording on the site
-# still receives ordinary projection and hygiene checks.
-_PUBLIC_SITE_PRIVATE_WORKFLOW_GUIDANCE = (
-    "New paper formalizations should start in a private workflow and be\n"
-    "            proposed to enter the library through a pull request when ready."
-)
-_PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL = "__APPROVED_PUBLIC_WORKFLOW_GUIDANCE__"
-PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE = (
-    "General lessons from private workflow examples are incorporated into the\n"
-    "  public skills; the underlying wiki and feedback history remain private."
-)
-
 
 class ProjectionError(ValueError):
     """Raised when an artifact cannot be projected safely and deterministically."""
@@ -316,24 +307,12 @@ _PRIVATE_URL_FRAGMENT_RE = re.compile(
 )
 
 
-def _decoded_url_for_policy(url: str) -> str:
-    """Decode URL escapes before checking for an internal publication route."""
-
-    decoded = url
-    # A bounded loop catches ordinary and double-encoded route fragments
-    # without treating an arbitrary encoded document as executable input.
-    for _ in range(3):
-        next_decoded = html_unescape(unquote(decoded))
-        if next_decoded == decoded:
-            break
-        decoded = next_decoded
-    return decoded
-
-
-def _decoded_text_for_policy(value: str) -> str:
-    """Decode inert URL/text encodings before applying boundary policy."""
+def _decode_for_policy(value: str) -> str:
+    """Decode bounded URL and HTML escapes before applying boundary policy."""
 
     decoded = value
+    # A bounded loop catches ordinary and double-encoded route fragments
+    # without treating an arbitrary encoded document as executable input.
     for _ in range(3):
         next_decoded = html_unescape(unquote(decoded))
         if next_decoded == decoded:
@@ -460,7 +439,7 @@ def _unsafe_public_url_issue(value: str) -> str | None:
 
     for match in _PUBLIC_HTTP_URL_RE.finditer(value):
         url = match.group(0)
-        if _PRIVATE_URL_FRAGMENT_RE.search(_decoded_url_for_policy(url)):
+        if _PRIVATE_URL_FRAGMENT_RE.search(_decode_for_policy(url)):
             return "a private repository or artifact URL"
     return None
 
@@ -518,7 +497,7 @@ def source_excerpt_safety_issue(value: str) -> str | None:
     audit cache name is never an acceptable public excerpt.
     """
 
-    policy_value = _decoded_text_for_policy(value)
+    policy_value = _decode_for_policy(value)
     url_issue = _unsafe_public_url_issue(policy_value)
     if url_issue is not None:
         return url_issue
@@ -642,6 +621,9 @@ def _neutralize_text(value: str) -> str:
     result = _TEXT_SOURCE_TRANSCRIPT_LOCATOR_RE.sub(
         _publication_locator_for_transcript, result
     )
+    # A withheld local source file is not a navigable public URL.  Retain the
+    # link text without leaving a broken Markdown link to the placeholder.
+    result = re.sub(r"\[([^\]\n]+)\]\(cited publication\)", r"\1", result)
     result = _OLDER_TRACKED_EXTRACTION_SENTENCE_RE.sub(
         "The cited publication is the source reference for these anchors.", result
     )
@@ -716,6 +698,8 @@ def _project_anchor(value: object, *, pointer: Sequence[str | int]) -> dict[str,
     for key, child in value.items():
         if not isinstance(key, str):
             raise ProjectionError(f"source anchor at {_json_pointer(pointer)} has a non-string key")
+        if key in _DROP_FIELDS:
+            continue
         if key == "path":
             if not isinstance(child, str) or not child.strip():
                 raise ProjectionError(f"source anchor path at {_json_pointer(pointer)} must be a nonempty string")
@@ -732,42 +716,6 @@ def _project_anchor(value: object, *, pointer: Sequence[str | int]) -> dict[str,
     if had_path:
         result["publication_locator"] = PUBLICATION_LOCATOR
     return result
-
-
-def _project_source_text_companion(
-    value: object, *, pointer: Sequence[str | int]
-) -> dict[str, Any]:
-    if not isinstance(value, Mapping):
-        raise ProjectionError(
-            f"source_text_companion at {_json_pointer(pointer)} must be an object"
-        )
-
-    def visit(current: object, current_pointer: Sequence[str | int]) -> object:
-        if isinstance(current, Mapping):
-            result: dict[str, Any] = {}
-            for key, child in current.items():
-                if not isinstance(key, str):
-                    raise ProjectionError(
-                        f"source_text_companion at {_json_pointer(current_pointer)} has a non-string key"
-                    )
-                if key == "path":
-                    if not isinstance(child, str) or not child.strip():
-                        raise ProjectionError(
-                            f"source_text_companion path at {_json_pointer((*current_pointer, key))} "
-                            "must be a nonempty string"
-                        )
-                    continue
-                result[key] = visit(child, (*current_pointer, key))
-            return result
-        if isinstance(current, list):
-            return [visit(child, (*current_pointer, index)) for index, child in enumerate(current)]
-        if isinstance(current, str):
-            return _project_controlled_text("method", current)
-        return current
-
-    projected = visit(value, pointer)
-    assert isinstance(projected, dict)
-    return projected
 
 
 def _project_source_locator_inventory(
@@ -832,6 +780,29 @@ def _project_mapping(value: Mapping[str, Any], *, pointer: Sequence[str | int]) 
                     f"source excerpt at {_json_pointer(child_pointer)} is not a bound source record"
                 )
             projected = child
+        elif (
+            (
+                key in {"canonical_anchor", "semantic_anchor"}
+                and len(pointer) >= 3
+                and pointer[-3] == "source_item_presentation_origins"
+            )
+            or (
+                key in {"heading_anchor", "retained_anchor"}
+                and len(pointer) >= 2
+                and pointer[-2] == "candidate_presentation_origins"
+            )
+            or (
+                key in {"statement_anchor", "retained_anchor"}
+                and any(part in {"source_item_primary_locations", "source_item_noncanonical_presentations"} for part in pointer)
+            )
+        ):
+            # Compact source-presentation origins pin two coordinates. They
+            # are locators, not an additional source-excerpt permission.
+            if not isinstance(child, Mapping) or set(child) != {
+                "path", "line_start", "line_end", "quoted_text_sha256"
+            }:
+                raise ProjectionError(f"malformed presentation origin at {_json_pointer(child_pointer)}")
+            projected = _project_anchor(child, pointer=child_pointer)
         elif key in _ANCHOR_FIELDS:
             # Most audit schemas use an object with a byte-pinned path, but a
             # few older human-status records retain a compact string locator.
@@ -854,8 +825,6 @@ def _project_mapping(value: Mapping[str, Any], *, pointer: Sequence[str | int]) 
                 _project_anchor(anchor, pointer=(*child_pointer, index))
                 for index, anchor in enumerate(child)
             ]
-        elif key == "source_text_companion":
-            projected = _project_source_text_companion(child, pointer=child_pointer)
         elif key == "non_target_source_inventory":
             projected = _project_source_locator_inventory(child, pointer=child_pointer)
         elif key == "paper_dir" and _contains_local_path(child):
@@ -873,9 +842,8 @@ def _project_mapping(value: Mapping[str, Any], *, pointer: Sequence[str | int]) 
         elif (
             key == "path"
             and isinstance(child, str)
-            and any(
-                component
-                in {
+            and (any(
+                component in {
                     "base_archive",
                     "source_archive",
                     "source_artifact_identity",
@@ -883,10 +851,11 @@ def _project_mapping(value: Mapping[str, Any], *, pointer: Sequence[str | int]) 
                     "source_artifact",
                     "source_pdf_artifact",
                     "cited_source_artifacts",
+                    "source_artifact_ref",
                 }
                 for component in pointer
                 if isinstance(component, str)
-            )
+            ) or ("artifact_refs" in pointer and "source_edition_metadata" in pointer))
         ):
             # Some legacy receipts place the archive locator in a small
             # ``{path, sha256}`` object rather than in a named ``*_path``
@@ -948,7 +917,7 @@ def _project_value(
 
 
 def _sensitive_value_issue(value: str) -> str | None:
-    policy_value = _decoded_text_for_policy(value)
+    policy_value = _decode_for_policy(value)
     url_issue = _unsafe_public_url_issue(policy_value)
     if url_issue is not None:
         return url_issue
@@ -978,7 +947,7 @@ def _text_safety_issue(value: str) -> str | None:
     every other normal documentation link.
     """
 
-    policy_value = _decoded_text_for_policy(value)
+    policy_value = _decode_for_policy(value)
     url_issue = _unsafe_public_url_issue(policy_value)
     if url_issue is not None:
         return url_issue
@@ -1077,11 +1046,6 @@ def _canonical_paper_relative_path(value: object) -> bool:
     return not path.is_absolute() and path.as_posix() == value
 
 
-def _normalized_text_sha256(value: object) -> str:
-    normalized = re.sub(r"\s+", " ", str(value or "").strip())
-    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
-
-
 def _prepare_public_corrected_target_projection(
     payload: object, *, relative_path: str
 ) -> tuple[object, dict[str, tuple[str, str, str]]]:
@@ -1178,7 +1142,7 @@ def _prepare_public_corrected_target_projection(
             )
         if str(
             approval.get("target_statement_sha256") or ""
-        ).strip().lower() != _normalized_text_sha256(statement):
+        ).strip().lower() != statement_sha256(statement):
             raise ProjectionError(
                 f"corrected target at {_json_pointer(pointer)} has a stale or malformed "
                 "approval target_statement_sha256"
@@ -1288,6 +1252,39 @@ def public_source_excerpt_route_is_permitted(
     )
 
 
+
+def _project_approved_review_contexts(source: object, projected: object) -> None:
+    """Bind public context bytes without carrying a historical review forward."""
+    if not isinstance(source, Mapping) or not isinstance(projected, Mapping):
+        return
+    source_items, public_items = source.get("items"), projected.get("items")
+    if not isinstance(source_items, Mapping) or not isinstance(public_items, Mapping):
+        return
+    for item_id, source_item in source_items.items():
+        if not isinstance(source_item, Mapping) or "approved_review_contexts" not in source_item:
+            continue
+        original, error = validated_approved_review_contexts(source_item)
+        if error:
+            raise ProjectionError(f"{item_id}: {error}")
+        public_item = public_items.get(item_id)
+        contexts = public_item.get("approved_review_contexts") if isinstance(public_item, Mapping) else None
+        if not isinstance(contexts, list) or len(contexts) != len(original):
+            raise ProjectionError(f"{item_id}: projected approved contexts do not match source")
+        for prior, context in zip(original, contexts):
+            if not isinstance(context, dict):
+                raise ProjectionError(f"{item_id}: projected approved context is not an object")
+            if context == prior:
+                continue
+            if "projection_parent_record_sha256" in context:
+                raise ProjectionError(f"{item_id}: changed context already has a projection parent")
+            context.pop("record_sha256", None)
+            context["projection_parent_record_sha256"] = prior["record_sha256"]
+            context["record_sha256"] = _canonical_digest(context)
+        _, error = validated_approved_review_contexts(public_item)
+        if error:
+            raise ProjectionError(f"{item_id}: projected {error}")
+
+
 def project_json_payload(
     payload: object,
     *,
@@ -1297,6 +1294,11 @@ def project_json_payload(
     """Project one parsed JSON payload and reject any unrecognized unsafe value."""
 
     path = _relative_path(relative_path)
+    if len(path.parts) == 4 and path.parts[0] == "papers" and path.parts[2:] == ("audit", "result_classification.json"):
+        raise ProjectionError(
+            f"{relative_path}: classification projection requires the existing "
+            "result_classification owner (--export-public)"
+        )
     retained_corrected_targets: dict[str, tuple[str, str, str]] = {}
     projection_input = payload
     if _is_paper_statement_map_path(path):
@@ -1306,6 +1308,8 @@ def project_json_payload(
             )
         )
     projected = _project_value(projection_input, field=None, pointer=())
+    if _is_paper_statement_map_path(path):
+        _project_approved_review_contexts(projection_input, projected)
     if (
         len(path.parts) == 3
         and path.parts[0] == "papers"
@@ -1346,22 +1350,46 @@ def project_json_payload(
     return projected
 
 
+def project_public_json_data(payload: object, *, relative_path: str) -> object:
+    """Apply presentation hygiene only; the caller owns validation/currentness.
+
+    This data-only helper issues no acceptance or release credential. In
+    particular, classification owners must validate their private record and
+    public format before using its output in a release.
+    """
+    _relative_path(relative_path)
+    projected = _project_value(payload, field=None, pointer=())
+    _assert_public_safe_json(projected, relative_path=relative_path)
+    return projected
+
+
+def canonical_json_bytes(payload: object) -> bytes:
+    """Encode presentation data with the existing release byte convention."""
+    return (json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True,
+                       allow_nan=False) + "\n").encode("utf-8")
+
+
 def _assert_public_safe_text(value: str, *, relative_path: str) -> None:
-    path = _relative_path(relative_path)
-    scan_value = value
-    if str(path) == "site/index.html":
-        scan_value = scan_value.replace(
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_GUIDANCE,
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-        )
-    if str(path) == "README.md":
-        scan_value = scan_value.replace(
-            PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE,
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-        )
-    issue = _text_safety_issue(scan_value)
+    _relative_path(relative_path)
+    issue = _text_safety_issue(value)
     if issue is not None:
         raise ProjectionError(f"unsafe {issue} in public projection: {relative_path}")
+
+
+def omit_packet_source_facsimiles(value: str, *, relative_path: str) -> str:
+    """Remove a terminal full-source appendix, preserving the review cards."""
+    result, removed = re.subn(
+        r"(?ms)^% Source facsimile SHA256: [0-9a-f]{64}\r?\n"
+        r"\\clearpage\\section\*\{Source facsimiles\}.*?^\\endgroup\r?\n"
+        r"(?=\\end\{document\})",
+        "",
+        value,
+    )
+    if removed > 1 or any(marker in result for marker in (
+        "\\XeTeXpdfpagecount", "\\section*{Source facsimiles}", "% Source facsimile SHA256:"
+    )):
+        raise ProjectionError(f"unrecognized source facsimile in public packet: {relative_path}")
+    return result
 
 
 def project_text(value: str, *, relative_path: str) -> str:
@@ -1372,21 +1400,12 @@ def project_text(value: str, *, relative_path: str) -> str:
         return value
     if path.suffix not in _TEXT_SUFFIXES:
         raise ProjectionError(f"unsupported text artifact for public projection: {relative_path}")
-    # Preserve the literal, path-bound landing-page recommendation before the
-    # ordinary text projector rewrites generic private-workflow wording.
-    protected_value = value
-    if str(path) == "site/index.html":
-        protected_value = protected_value.replace(
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_GUIDANCE,
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-        )
-    if str(path) == "README.md":
-        protected_value = protected_value.replace(
-            PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE,
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-        )
-    projected = _neutralize_text(protected_value)
+    projected = _neutralize_text(value)
     if path.name == "HUMAN_REVIEW_PACKET.tex" and path.parts[:1] == ("papers",):
+        # The private packet can append full source-page facsimiles. Public
+        # packets retain the review cards and link to the cited publication;
+        # they must neither embed the source PDF nor require a local copy.
+        projected = omit_packet_source_facsimiles(projected, relative_path=relative_path)
         # TeX packets contain verbatim source quotations. Expand only mixed
         # leading indentation, retaining tab-stop alignment and all text.
         projected = re.sub(
@@ -1399,6 +1418,10 @@ def project_text(value: str, *, relative_path: str) -> str:
         if path.name == "FINAL_VALIDATION_REPORT.md":
             # Current closeouts retain these reviews inside the accepted graph.
             # Their former standalone filenames are not public entrypoints.
+            projected = re.sub(
+                r"\[[^]\n]+\]\(audit/retained_closeout_evidence\.json\)",
+                "[accepted proof record](FINAL_CLOSURE_RECEIPT.md)", projected,
+            )
             for filename in (
                 "v11_raw_source_spec_screening.json",
                 "paper_semantic_prerequisites.json",
@@ -1420,16 +1443,6 @@ def project_text(value: str, *, relative_path: str) -> str:
             reader_link = f"[Accepted review and proof record]({graph_path})"
             if declared_pointer in projected and reader_link not in projected:
                 projected = projected.rstrip() + f"\n\n{reader_link}.\n"
-    if str(path) == "site/index.html":
-        projected = projected.replace(
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_GUIDANCE,
-        )
-    if str(path) == "README.md":
-        projected = projected.replace(
-            _PUBLIC_SITE_PRIVATE_WORKFLOW_SENTINEL,
-            PUBLIC_README_PRIVATE_WORKFLOW_GUIDANCE,
-        )
     _assert_public_safe_text(projected, relative_path=relative_path)
     return projected
 
@@ -1473,16 +1486,7 @@ def project_bytes(
         )
         if projected == payload:
             return private_bytes
-        return (
-            json.dumps(
-                projected,
-                ensure_ascii=False,
-                indent=2,
-                sort_keys=True,
-                allow_nan=False,
-            )
-            + "\n"
-        ).encode("utf-8")
+        return canonical_json_bytes(projected)
     return project_text(text, relative_path=relative_path).encode("utf-8")
 
 

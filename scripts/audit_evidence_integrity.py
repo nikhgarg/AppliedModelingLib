@@ -9071,24 +9071,6 @@ def current_open_semantic_model_dimensions(
     return sorted(set(open_dimensions))
 
 
-def source_record_payload_is_non_evidence(payload: dict[str, Any]) -> bool:
-    """Reject draft/candidate sidecars before they can satisfy an evidence gate."""
-
-    if any(
-        bool(payload.get(marker))
-        for marker in (
-            "candidate_only",
-            "not_evidence",
-            "must_not_be_written_to_repository_sidecar",
-            "non_evidence_scaffold",
-        )
-    ):
-        return True
-    artifact_kind = str(payload.get("artifact_kind") or "").strip().lower()
-    if "candidate" in artifact_kind or "proposal" in artifact_kind:
-        return True
-    validator_type = str(payload.get("validator_type") or "").strip().lower()
-    return "candidate" in validator_type or "proposal" in validator_type
 
 
 def _authenticated_overlay_union_module() -> Any:
@@ -9179,6 +9161,8 @@ def _current_source_record_judgment_items_from_payload(
     authenticated_overlay_lane: object | None = None,
     prevalidated_source_record_identity_error: object = _UNSET,
 ) -> dict[str, dict[str, Any]]:
+    from scripts.source_record_integrity import source_record_payload_is_non_evidence
+
     identity_error = (
         source_record_audit_identity_error(
             audit_payload,
@@ -11795,6 +11779,43 @@ def check_validator_independence(
     return findings
 
 
+def _documented_human_review_matches_interface(folder: Path, payload: dict[str, Any]) -> bool:
+    """Recognize an attributed human note without inventing dashboard events.
+
+    The note and interface hashes bind bytes; they do not independently verify
+    the reviewer's identity, the note's substance, or imported definitions.
+    """
+    review = payload.get("human_review", {})
+    evidence = review.get("attestation") if isinstance(review, dict) else None
+    names = review.get("reviewed_names") if isinstance(review, dict) else None
+    surface = payload.get("review_surface", {})
+    interface = payload.get("paper_interface", {})
+    if not all(isinstance(value, dict) for value in (evidence, surface, interface)):
+        return False
+    reviewer = review.get("reviewer")
+    if (not isinstance(reviewer, str) or not reviewer.strip()
+            or not isinstance(review.get("scope"), str) or not review["scope"].strip()
+            or not isinstance(names, list) or len(names) != review.get("reviewed_rows")
+            or any(not isinstance(name, str) or not name for name in names)
+            or len(set(names)) != len(names)
+            or not isinstance(surface.get("include_names"), list)
+            or any(not isinstance(name, str) for name in surface["include_names"])
+            or not set(names).issubset(surface["include_names"])):
+        return False
+    try:
+        note = (folder / evidence["path"]).resolve()
+        interface_path = (folder.parent.parent / interface["path"]).resolve()
+        if not note.is_relative_to(folder.resolve()) or not interface_path.is_relative_to(folder.resolve()):
+            return False
+        note_bytes = note.read_bytes()
+        return (hashlib.sha256(note_bytes).hexdigest() == evidence["sha256"]
+                and reviewer in note_bytes.decode("utf-8")
+                and hashlib.sha256(interface_path.read_bytes()).hexdigest()
+                == review["recorded_interface_sha256"])
+    except (KeyError, OSError, TypeError, UnicodeError, ValueError):
+        return False
+
+
 def check_human_review(
     folder: Path,
     status: str,
@@ -11854,14 +11875,21 @@ def check_human_review(
     log_path = folder / ".review_traces" / "paper_theorem_validations.jsonl"
     log_present = log_path.exists() if review_log_present is None else review_log_present
     if reviewed > 0 and not log_present:
-        findings.append(
-            Finding(
-                "ERROR",
-                folder.name,
-                rel(folder / "status.json"),
-                f"status claims {reviewed} human-reviewed row(s), but no append-only review log is tracked at {rel(log_path)}",
+        if _documented_human_review_matches_interface(folder, payload):
+            findings.append(Finding(
+                "WARN", folder.name, rel(folder / "status.json"),
+                "human review is attributed to a retained note and interface hash; "
+                "the note does not bind imported definition inputs",
+            ))
+        else:
+            findings.append(
+                Finding(
+                    "ERROR",
+                    folder.name,
+                    rel(folder / "status.json"),
+                    f"status claims {reviewed} human-reviewed row(s), but no append-only review log or matching attributed review note is tracked at {rel(log_path)}",
+                )
             )
-        )
     if status in CLOSEOUT_STATUSES and reviewed < total:
         findings.append(
             Finding(

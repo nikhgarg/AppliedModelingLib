@@ -30,9 +30,15 @@ def parse_print_axioms_output(output: str) -> dict[str, set[str]]:
 
     parsed: dict[str, set[str]] = {}
     for match in PRINT_NO_AXIOMS_RE.finditer(output):
-        parsed[match.group(1)] = set()
+        name = match.group(1)
+        if name in parsed:
+            raise LeanAxiomClosureError(f"duplicate Lean axiom result: {name}")
+        parsed[name] = set()
     for match in PRINT_AXIOMS_RE.finditer(output):
-        parsed[match.group(1)] = {
+        name = match.group(1)
+        if name in parsed:
+            raise LeanAxiomClosureError(f"duplicate Lean axiom result: {name}")
+        parsed[name] = {
             axiom.strip()
             for axiom in re.split(r",|\n", match.group(2))
             if axiom.strip()

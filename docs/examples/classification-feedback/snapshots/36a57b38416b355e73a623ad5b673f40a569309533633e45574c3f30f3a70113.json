@@ -1,0 +1,14 @@
+{
+  "comparison": {
+    "path": "subjects/adb595132822a9066f362330e61eeacf30f62f7a11ba020fbf7bcf3d4f7e0393.json",
+    "sha256": "adb595132822a9066f362330e61eeacf30f62f7a11ba020fbf7bcf3d4f7e0393"
+  },
+  "source": {
+    "path": "context/8adf5ff33ea4b4ddc717982eec58819a89323abaa8eb5a46a4398b4fd7971a62",
+    "sha256": "8adf5ff33ea4b4ddc717982eec58819a89323abaa8eb5a46a4398b4fd7971a62"
+  },
+  "target": {
+    "path": "context/76372a51d1e7435dc555984687bb0e4b88a4e92d59b69ff13fded780297bdd56",
+    "sha256": "76372a51d1e7435dc555984687bb0e4b88a4e92d59b69ff13fded780297bdd56"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Optional statement placement in a source map",
+  "description": "Validates placement only; it is not a complete source-map schema or a review of source accuracy.",
+  "type": "object",
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "statement_placement": {
+            "enum": [null, "main_text", "appendix", "supplement", "unknown"]
+          }
+        }
+      }
+    }
+  }
+}

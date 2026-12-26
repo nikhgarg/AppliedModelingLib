@@ -1127,6 +1127,15 @@
       "verification": [
         "Status sync, release documentation and site rendering tests, full and aggregate-only status checks, Lean import closure"
       ]
+    },
+    {
+      "engine_tree_sha256": "34f23dacac2b019a1b5269cccdff629fe2e4ea01e5bd3e42be9524db19d11ef1",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Add structured claim, proof and gap comparisons, pending evidence checks and scoped feedback. Preserve results-only publication and independent review requirements.",
+      "sequence": 98,
+      "verification": [
+        "Validated portable and feedback examples, pending intakes and site links. Ran focused projection, status, provenance and release tests."
+      ]
     }
   ],
   "schema": 2

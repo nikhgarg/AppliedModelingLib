@@ -85,6 +85,7 @@ from scripts.source_named_result_index import (
     reconcile_named_result_presentations,
     reviewed_source_presentation_inventory,
     source_presentation_reconciliation_errors,
+    source_presentation_reconciliation_target,
     uncovered_named_result_presentations,
 )
 from scripts.source_review_input import (
@@ -138,6 +139,9 @@ CORRECTED_TARGET_APPROVAL_KINDS = {
     "explicit_user_instruction",
     "documented_source_correction",
     "documented_author_correction",
+    # A delegated target selection retains its actual actor. It grants no
+    # author endorsement, archival equivalence or mathematical acceptance.
+    "coordinator_selection_under_user_delegation",
 }
 
 
@@ -2340,6 +2344,16 @@ def source_anchor_evidence_findings(
             unique_scoped_nodes.append((node_path, node))
     scoped_nodes = unique_scoped_nodes
     required_nodes = all_location_nodes if raw_required is True else scoped_nodes
+    from scripts import source_edition_metadata as editions
+    edition_claims = editions.has_claim_versions(payload)
+    if edition_claims:
+        try:
+            editions.validate(folder, payload, file_bytes_override=file_bytes_override)
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            return [Finding(severity, folder.name, rel(manifest_path), f"source claim versions: {error}")]
+        required_paths = {path for path, _node in required_nodes}
+        required_nodes += [(path, node) for path, node in all_location_nodes
+                          if editions.CLAIM_BINDING_FIELD in node and path not in required_paths]
     registry_present = (
         payload.get(CITED_SOURCE_ARTIFACTS_SCHEMA_KEY) is not None
         or payload.get(CITED_SOURCE_ARTIFACTS_KEY) is not None
@@ -2504,7 +2518,18 @@ def source_anchor_evidence_findings(
             continue
         uses_cited_source = raw_cited_id is not None
         is_semantic_context = ".context_entries[" in node_path
-        if uses_cited_source:
+        edition_binding = node.get(editions.CLAIM_BINDING_FIELD)
+        if edition_binding is not None:
+            # The version owner above authenticates artifact membership and all
+            # direct anchors. Cited supporting context retains its separate lane.
+            node_location_artifact_path = editions.retained_path(
+                folder.resolve().parents[1], edition_binding['source_artifact_ref']['path'])
+            node_location_lines = normalized_source_lines(normalized_source_text(
+                _exact_file_bytes(node_location_artifact_path, file_bytes_override)))
+            node_evidence_artifact_path = node_location_artifact_path
+            node_evidence_lines = node_location_lines
+            compare_anchor_counters = True
+        elif uses_cited_source:
             if not cited_id:
                 add(f"{node_path}.{CITED_SOURCE_ARTIFACT_ID_FIELD} must be nonempty")
                 continue
@@ -3386,21 +3411,23 @@ def source_named_result_inventory_findings(
     presentation_details_by_item: dict[
         str, set[tuple[str, str, int, int, str]]
     ] = {}
+    reconciliation_targets = {
+        item_id: source_presentation_reconciliation_target(
+            item, in_scope_presentations, source_text=source_text,
+            source_path=str(payload.get("source_artifact_path") or ""),
+        )
+        for item_id, item in strict_items.items()
+        if SOURCE_PRESENTATION_RECONCILIATION_FIELD in item
+    }
     for reconciliation in reconciliations:
         presentation = reconciliation.presentation
-        presentation_identity = (
-            presentation.kind,
-            presentation.line_start,
-            presentation.line_end,
-        )
-        presentation_details = (
-            presentation.kind,
-            presentation.label,
-            presentation.line_start,
-            presentation.line_end,
-            presentation.presentation,
-        )
         for match in reconciliation.matches:
+            target = reconciliation_targets.get(match.item_id) or presentation
+            presentation_identity = (target.kind, target.line_start, target.line_end)
+            presentation_details = (
+                target.kind, target.label, target.line_start, target.line_end,
+                target.presentation,
+            )
             presentations_by_item.setdefault(match.item_id, set()).add(
                 presentation_identity
             )
@@ -4924,12 +4951,10 @@ def source_file_line_anchor_errors(
         return []
     errors: list[str] = []
     for match in SOURCE_FILE_LINE_RE.finditer(value):
-        raw_path = Path(match.group("path"))
-        try:
-            candidate = (folder / raw_path).resolve()
-            candidate.relative_to(folder.resolve())
-        except (OSError, RuntimeError, ValueError):
-            errors.append(f"source anchor `{raw_path}` escapes the paper folder")
+        raw_path = match.group("path")
+        candidate, path_error = resolve_paper_source_path(folder, raw_path)
+        if candidate is None:
+            errors.append(f"source anchor `{raw_path}` {path_error}")
             continue
         if file_bytes_override is not None and candidate not in file_bytes_override:
             errors.append(f"frozen input bundle omits source anchor `{raw_path}`")
@@ -5469,6 +5494,25 @@ SOURCE_PROOF_FIDELITY_STATUS_IMPACTS = {
 }
 
 
+def formalized_open_gap_basis_errors(defect: Mapping[str, Any]) -> tuple[str, ...]:
+    """Validate a paper-label basis without granting proof or closeout credit.
+
+    A reference to a human decision preserves its claimed provenance; this
+    structural check does not authenticate the person or extend the decision's
+    scope. The open obligation remains independently subject to closeout gates.
+    """
+    basis = defect.get("formalized_open_gap_basis")
+    if basis not in ("very_minor", "appendix_result", "human_status_decision"):
+        return ("formalized_open_gap_basis must be very_minor, appendix_result, "
+                "or human_status_decision for an open formalized_note obligation",)
+    if basis == "human_status_decision" and not meaningful_semantic_text(
+        defect.get("formalized_status_decision_ref")
+    ):
+        return ("formalized_status_decision_ref must identify the recorded scoped human "
+                "paper-status decision",)
+    return ()
+
+
 SOURCE_PROOF_FIDELITY_RESOLUTIONS = {
     "repaired_in_lean",
     "open_proof_obligation",
@@ -5899,7 +5943,7 @@ def _source_claim_atoms_current_quote_binding_errors(
             )
             if not isinstance(verbatim_clause, str) or not verbatim_clause.strip():
                 continue
-            occurrence_count = quote.count(verbatim_clause)
+            occurrence_count = source_claim_atom_schema.exact_clause_occurrences(raw_atom, quote)
             if occurrence_count != 1:
                 errors.append(
                     f"{prefix}.{SOURCE_CLAIM_ATOM_VERBATIM_CLAUSE_FIELD} must "
@@ -7769,11 +7813,16 @@ def source_proof_fidelity_ledger_findings(
                 "partially_formalized",
                 force_error=True,
             )
-        if schema_version_is_exact(schema, 2) and resolution == "open_proof_obligation" and status_impact != "partially_formalized":
+        if (schema_version_is_exact(schema, 2) and resolution == "open_proof_obligation"
+                and status_impact not in {"formalized_note", "partially_formalized"}):
             add(
                 f"{label}.resolution open_proof_obligation requires status_impact "
-                "partially_formalized"
+                "formalized_note or partially_formalized"
             )
+        if (schema_version_is_exact(schema, 2) and resolution == "open_proof_obligation"
+                and status_impact == "formalized_note"):
+            for error in formalized_open_gap_basis_errors(defect):
+                add(f"{label}.{error}")
         if schema_version_is_exact(schema, 2) and status in FULL_CLOSEOUT_STATUSES and impact == "uncertain":
             add(
                 f"full-closeout status `{status}` conflicts with uncertain statement impact "
@@ -7783,6 +7832,8 @@ def source_proof_fidelity_ledger_findings(
         if (
             status in FULL_CLOSEOUT_STATUSES
             and resolution == "open_proof_obligation"
+            and not (schema_version_is_exact(schema, 2) and status_impact == "formalized_note"
+                     and defect.get("formalized_open_gap_basis") in ("very_minor", "appendix_result"))
         ):
             add(
                 f"closed status `{status}` conflicts with {label} still marked open_proof_obligation",

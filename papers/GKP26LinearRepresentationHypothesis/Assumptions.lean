@@ -17,12 +17,14 @@ namespace GKP26LinearRepresentationHypothesis
 
 open AppliedModelingLib.Math.RankBounds
 
+universe u
+
 /--
 External cited theorem boundary for source Lemma `lem:alon`: there is a
 positive universal constant for the normalized near-identity rank lower
 bound.  This is the mathematical content of the source's `Omega` notation.
 -/
-axiom assumption_alon_normalized_rank_bound :
-  ∃ c : ℝ, AlonNormalizedStrictRankBoundHolds c
+def assumption_alon_normalized_rank_bound : Prop :=
+  ∃ c : ℝ, AlonNormalizedStrictRankBoundHolds.{u} c
 
 end GKP26LinearRepresentationHypothesis

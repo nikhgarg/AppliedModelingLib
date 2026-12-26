@@ -153,6 +153,7 @@ class CurrentV11EvidenceSnapshotRoot:
             try:
                 from scripts.closeout_content_store import (
                     CloseoutContentStoreError,
+                    closeout_object_path,
                     load_closeout_object,
                 )
 
@@ -161,13 +162,15 @@ class CurrentV11EvidenceSnapshotRoot:
                     graph_reference,
                     expected_kind="v11_lean_review_graph",
                 )
-                raw_path = graph_reference.get("path")
-                if not isinstance(raw_path, str):
-                    raise TypeError("v11 Lean review graph reference has no path")
                 graph_snapshot = self.transaction.snapshot(
-                    self.repository_root / raw_path
+                    closeout_object_path(self.repository_root, graph_reference)
                 )
-                if graph_snapshot.payload != loaded_graph:
+                if (
+                    graph_snapshot.payload != loaded_graph
+                    or graph_snapshot.sha256 != graph_reference["sha256"]
+                    or graph_snapshot.raw_bytes is None
+                    or len(graph_snapshot.raw_bytes) != graph_reference["byte_length"]
+                ):
                     raise ValueError(
                         "v11 Lean review graph bytes disagree with their content "
                         "reference"
@@ -197,13 +200,16 @@ class CurrentV11EvidenceSnapshotRoot:
         try:
             reference = lean_review_graph.current_v11_lean_review_graph_checkpoint_reference(
                 self.folder, context, repository_root=self.repository_root,
+                selector_snapshot=self.transaction.snapshot,
             )
             if reference is not None:
                 return self.build_v11(reference)
         except (OSError, RuntimeError, TypeError, ValueError):
-            # A stale/missing cache does not authorize acquisition by this reader.
+            # Unavailable/stale retained evidence never authorizes acquisition.
             pass
-        return context
+        # Selection may have read additional files; include those frozen inputs
+        # in the context even when no reusable checkpoint was found.
+        return self.build_v11(None)
 
     def _common_context(
         self,

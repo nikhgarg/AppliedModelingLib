@@ -31,6 +31,7 @@
     "maintainability_issue": null
   },
   "artifacts": {
+    "pending_result_classification_intake": "papers/PG23MonocultureMatching/audit/result_classification_intake.json",
     "paper_interface": "papers/PG23MonocultureMatching/PaperInterface.lean",
     "assumptions": "papers/PG23MonocultureMatching/Assumptions.lean",
     "final_validation_report": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",

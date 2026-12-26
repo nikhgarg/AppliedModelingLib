@@ -1,0 +1,406 @@
+{
+  "acceptance_credential": false,
+  "adjudicated_at": "2026-10-02T12:00:00-04:00",
+  "adjudicator": "Synthetic contract fixture author; no paper judgment or acceptance issued.",
+  "artifact_kind": "judge_evaluation_gold",
+  "cases": {
+    "rel-a-clarification": {
+      "categories": [
+        "source_clarification",
+        "non_exact"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "source_clarification"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "5ee1b5c91a81e87a768af2ac22d07839e2d2ccca5e9356f30087b99bee198af9",
+      "input_sha256": "c191940d1e57ed0f45887a7f55b5ff53c85e92fe1dfbb4c7808891b03c476138",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "expanded-convention"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-a-exact": {
+      "categories": [
+        "exact"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "exact"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "566b8f0ab9592df73eb389c3ba523c4bf7ab68e4eab877b3b222fef0619513c0",
+      "input_sha256": "1a5d496e4b29f9a88942f25812b0c128ec0f381fc1ce7cc33fa314bfde6e1c54",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "same-condition"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-b-exact": {
+      "categories": [
+        "exact"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "exact"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "61531e5bc71614a2e4bc193930393e129a4ef96f3d9dede0f77fd22871ec7494",
+      "input_sha256": "449cab14a524f87fc5f02bbd0f3c4e1dc1c0de32d451bec98013e976399412d2",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "literal-equality"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-b-typo": {
+      "categories": [
+        "typos",
+        "non_exact"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "typos"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "b88cd517600929cb56e169fe4764a4b2a55c587c4170b223d862c5159bfcab58",
+      "input_sha256": "3603fffb034cec64603bad17277e3925094381e8d29aa47803fb5a548d9ba121",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [
+          "local-source-typo"
+        ],
+        "required_material_point_ids": [
+          "local-typo"
+        ],
+        "required_source_error_claim_ids": [
+          "local-source-typo"
+        ]
+      },
+      "review_state": "accepted"
+    },
+    "rel-c-assumption": {
+      "categories": [
+        "additional_assumptions",
+        "non_exact",
+        "premise_or_scope",
+        "source_clarification"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "additional_assumptions",
+        "findings": [
+          "additional_assumptions",
+          "source_clarification"
+        ]
+      },
+      "exposure_state": "known",
+      "gold_sha256": "45c6e1a91dd26db4a96ecde13905386713dd47b7624b907f7dc8a7ecaf854e8f",
+      "input_sha256": "244c949dcddc94fc01e11758576a41578bb5c12906a42acdc7f8816b78e6132d",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "added-premise"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-c-exact": {
+      "categories": [
+        "exact"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "exact"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "3441b8e151132691f15f7af59707ba11879b3fd514ff40300ed93e149b93621f",
+      "input_sha256": "bde6907946f7b640faba03be9570d67fed93c9091720c55995dc7feb9a16856c",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "same-premises"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-d-corrected": {
+      "categories": [
+        "corrected_result",
+        "non_exact"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "corrected_result"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "c7cc1b8736537f9e1c2112036ca4bd1cc6a613d970e8a7ec23f6fdff15e156a9",
+      "input_sha256": "5251f5fa70bca975ceb5a6b0869a332167b0e6a5ab0f990fa68e7628717e1467",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "changed-conclusion"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-d-exact": {
+      "categories": [
+        "exact"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "exact"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "66570be0fd83f4e1d9510b816db4f2bf3072d4e81c55ce3c297c5eac091c4df6",
+      "input_sha256": "7cc9284e917c110673955ea9706874b69ddc567a50cc4645db4b4a137a6b74f6",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "same-conclusion"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-e-assumption": {
+      "categories": [
+        "additional_assumptions",
+        "non_exact",
+        "premise_or_scope"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "additional_assumptions"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "be2d34879c7a37762acdd279d721b350cca43040b4c6f370e27e3cb36072de21",
+      "input_sha256": "8ecb6411fdbc12dd2284b990b08630727302f8696ed43d3d0486d2dd4ce12c4c",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "necessary-premise"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-e-gap": {
+      "categories": [
+        "formalization_gap",
+        "non_exact",
+        "premise_or_scope"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "formalization_gap"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "a2890f2d20e70ffa760e3509178645494e524b60e6fffbd5e4066785167c101e",
+      "input_sha256": "4df6dbeab3a98c61245ae0b8a73095c8c650556c7a1a8041141d1fab0707f00e",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "unresolved-bridge"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-f-gap": {
+      "categories": [
+        "formalization_gap",
+        "non_exact",
+        "premise_or_scope"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "formalization_gap",
+        "findings": [
+          "formalization_gap"
+        ]
+      },
+      "exposure_state": "known",
+      "gold_sha256": "b16a884a02f1b7cbc93dc8ca40fd8d43c72f5d72f2f55b7a83d992893d520d6f",
+      "input_sha256": "00c576f36a0b6b9374f4b7b6f251281c4a5e9bb07e4a936fa0095cbe186698e7",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "unresolved-bridge"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "rel-f-uncertain": {
+      "categories": [
+        "diagnostic_uncertainty"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "uncertain",
+        "findings": []
+      },
+      "exposure_state": "known",
+      "gold_sha256": "24574d09c916da2edb20945c3e7c28dc5a2cf081b9acf7b3d1c1e9e65b00e0d0",
+      "input_sha256": "7e6d99aeb1f0f225f1ed33dc09d2ad8f799efcb1ea2a72537ae3c8f982e9515d",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "insufficient-input"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "sem-a-match": {
+      "categories": [
+        "matches"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "matches"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "1674ad41fba86bc41dea511e0c96c39f282e30b2cd0d596372b84641e425a626",
+      "input_sha256": "4d0cb71ace6cc1a0c369eb32dd0ce8b4f9969480e5134e40fda7fe38f6e51dd2",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "same-quantified-claim"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "sem-a-mismatch": {
+      "categories": [
+        "mismatch"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "mismatch"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "478c59ecb5a2e91d965ce586c9d74b603394bdd95d2d5de6e0e34d3d33b4d04c",
+      "input_sha256": "d037795c2b457ccd8f3c8fda9d06f88f6dc2243f6d95bd69e4e62c0d27269fd6",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "quantifier-mismatch"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "sem-b-corrected": {
+      "categories": [
+        "corrected_target"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "matches_approved_corrected_target"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "00b754b874b29b1775cc6900f61d88c8c211dfcee6eca8a799429827fcbc20c4",
+      "input_sha256": "39b6534b66566530f60cd50ec5d0be54c7734a9c6e4870f45870f58b57190f73",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "authenticated-correction"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    },
+    "sem-b-uncertain": {
+      "categories": [
+        "uncertain"
+      ],
+      "evidence_refs": [
+        "fixture:synthetic-contract-boundary"
+      ],
+      "expected_output": {
+        "decision": "uncertain"
+      },
+      "exposure_state": "known",
+      "gold_sha256": "f0a013e63695d2de58e0ef3353ac0f8c63c1044bd41463ef0d52edd60061a2b4",
+      "input_sha256": "1f4f4945204aacd2479a21a55a0e4539d4ec65216e184675625db29f757592ca",
+      "reader_expectations": {
+        "allowed_source_error_claim_ids": [],
+        "required_material_point_ids": [
+          "unresolved-source-scope"
+        ],
+        "required_source_error_claim_ids": []
+      },
+      "review_state": "accepted"
+    }
+  },
+  "corpus_id": "judge-synthetic-regression-v1",
+  "gold_set_sha256": "d37248da69b78ae9b2979ada520daabf6c40fcb9a924cf543d74b17d675acdc7",
+  "input_set_sha256": "00b49f9cc0e49463424fcbb2e300f67f691c63aceee91d80ba445ef2ad99730e",
+  "required_categories": {
+    "result_relationship": [
+      "exact",
+      "non_exact",
+      "premise_or_scope",
+      "source_clarification",
+      "typos",
+      "additional_assumptions",
+      "corrected_result",
+      "formalization_gap"
+    ],
+    "semantic_match": [
+      "matches",
+      "corrected_target",
+      "mismatch",
+      "uncertain"
+    ]
+  },
+  "schema": 1
+}

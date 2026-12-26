@@ -171,6 +171,7 @@ class CloseoutReusePlanTests(unittest.TestCase):
             snapshot_root.folder,
             context,
             repository_root=snapshot_root.repository_root,
+            selector_snapshot=snapshot_root.transaction.snapshot,
         )
         graph_builder.assert_not_called()
         current_review.assert_not_called()

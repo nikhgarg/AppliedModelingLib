@@ -254,6 +254,15 @@ jobs:
         with:
           path: .lake/build
           key: ${{ runner.os }}-aml-project-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+      - name: Install Python audit dependencies
+        if: steps.change-scope.outputs.mode == 'integration'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/aml-audit"
+          "$RUNNER_TEMP/aml-audit/bin/python" -m pip install -r requirements.txt
+          echo "$RUNNER_TEMP/aml-audit/bin" >> "$GITHUB_PATH"
+      - name: Check pending comparison records
+        if: steps.change-scope.outputs.mode == 'integration' && github.event.repository.private != true
+        run: python3 -m scripts.result_classification_intake
       - name: Test semantic provenance audits
         if: steps.change-scope.outputs.mode == 'integration'
         run: python3 scripts/run_isolated_audit_tests.py

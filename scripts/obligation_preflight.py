@@ -30,11 +30,13 @@ try:
     from scripts.source_claim_atom_schema import (
         EXACT_CLAUSE_IDENTITY_SCHEMA,
         IDENTITY_SCHEMA_FIELD,
+        REVIEWED_LEAN_DECLARATIONS_FIELD,
         SOURCE_QUOTE_SHA256_FIELD,
         SUPPORTED_IDENTITY_SCHEMAS,
         VERBATIM_CLAUSE_FIELD,
         identity_schema as source_atom_identity_schema,
         obligation_source_component_sha256,
+        reviewed_lean_declaration_targets,
     )
     from scripts.obligation_resolution import (
         ObligationResolutionError,
@@ -57,11 +59,13 @@ except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
     from source_claim_atom_schema import (
         EXACT_CLAUSE_IDENTITY_SCHEMA,
         IDENTITY_SCHEMA_FIELD,
+        REVIEWED_LEAN_DECLARATIONS_FIELD,
         SOURCE_QUOTE_SHA256_FIELD,
         SUPPORTED_IDENTITY_SCHEMAS,
         VERBATIM_CLAUSE_FIELD,
         identity_schema as source_atom_identity_schema,
         obligation_source_component_sha256,
+        reviewed_lean_declaration_targets,
     )
     from obligation_resolution import (
         ObligationResolutionError,
@@ -185,7 +189,11 @@ def _source_claim_atom_shape(
             "source_locator",
             "source_quote_sha256",
         }
-        allowed = required | {IDENTITY_SCHEMA_FIELD, VERBATIM_CLAUSE_FIELD}
+        allowed = required | {
+            IDENTITY_SCHEMA_FIELD,
+            VERBATIM_CLAUSE_FIELD,
+            REVIEWED_LEAN_DECLARATIONS_FIELD,
+        }
         if not required.issubset(atom) or not set(atom).issubset(allowed):
             errors.append(
                 f"{item_id}: source_claim_atoms[{index}] fields are malformed"
@@ -228,6 +236,10 @@ def _source_claim_atom_shape(
                 errors.append(
                     f"{item_id}: source_claim_atoms[{index}].{field} is empty"
                 )
+        if reviewed_lean_declaration_targets(atom) is None:
+            errors.append(
+                f"{item_id}: source_claim_atoms[{index}].{REVIEWED_LEAN_DECLARATIONS_FIELD} is malformed"
+            )
     if len(identity_schemas) > 1:
         errors.append(
             f"{item_id}: source_claim_atoms in one source item must use one "
@@ -396,10 +408,8 @@ def structural_obligation_preflight(
                     for atom_index, atom in enumerate(atoms):
                         if not isinstance(atom, Mapping):
                             continue
-                        atom_endpoint = str(
-                            atom.get("reviewed_lean_route") or ""
-                        ).strip()
-                        if atom_endpoint != route.evidence_declaration:
+                        atom_endpoints = reviewed_lean_declaration_targets(atom)
+                        if atom_endpoints != (route.evidence_declaration,):
                             errors.append(
                                 f"{item_id}: source_claim_atoms[{atom_index}] must "
                                 "route to the typed proof endpoint "

@@ -41,6 +41,7 @@ if str(ROOT) not in sys.path:
 try:  # Supports direct execution and package imports in focused tests.
     from scripts import source_record_obligation_groups as OBLIGATIONS
     from scripts.source_record_integrity import (
+        source_record_payload_is_non_evidence as _payload_is_non_evidence,
         LEGACY_SOURCE_RECORD_AUDIT_SURFACE_SCHEMA,
         SOURCE_RECORD_REUSABLE_ITEM_SECTIONS,
         SOURCE_RECORD_AUDIT_SURFACE_GENERATOR_SHA256_FIELD,
@@ -121,6 +122,7 @@ try:  # Supports direct execution and package imports in focused tests.
 except ModuleNotFoundError:  # pragma: no cover - direct script fallback.
     import source_record_obligation_groups as OBLIGATIONS
     from source_record_integrity import (
+        source_record_payload_is_non_evidence as _payload_is_non_evidence,
         LEGACY_SOURCE_RECORD_AUDIT_SURFACE_SCHEMA,
         SOURCE_RECORD_REUSABLE_ITEM_SECTIONS,
         SOURCE_RECORD_AUDIT_SURFACE_GENERATOR_SHA256_FIELD,
@@ -672,25 +674,6 @@ def _read_json_object(path: Path) -> dict[str, Any]:
 
 
 
-def _payload_is_non_evidence(payload: Mapping[str, Any]) -> bool:
-    if any(
-        bool(payload.get(marker))
-        for marker in (
-            "candidate_only",
-            "not_evidence",
-            "must_not_be_written_to_repository_sidecar",
-            "non_evidence_scaffold",
-        )
-    ):
-        return True
-    artifact_kind = str(payload.get("artifact_kind") or "").strip().lower()
-    validator_type = str(payload.get("validator_type") or "").strip().lower()
-    return (
-        "candidate" in artifact_kind
-        or "proposal" in artifact_kind
-        or "candidate" in validator_type
-        or "proposal" in validator_type
-    )
 
 
 def _effective(value: Mapping[str, Any], payload: Mapping[str, Any], field: str) -> Any:
@@ -1404,19 +1387,6 @@ def _response_classification(value: Mapping[str, object]) -> str:
     ).strip()
 
 
-def _response_field_has_value(value: Mapping[str, object], field: str) -> bool:
-    """Whether one source-credit response field carries a substantive claim."""
-
-    raw = value.get(field)
-    if raw is None or raw is False:
-        return False
-    if isinstance(raw, str):
-        return bool(raw.strip())
-    if isinstance(raw, Mapping) or isinstance(raw, (list, tuple, set)):
-        return bool(raw)
-    return True
-
-
 def _recursive_response_requires_direct_parent_route(
     response: Mapping[str, object] | None,
 ) -> bool:
@@ -1441,7 +1411,7 @@ def _recursive_response_requires_direct_parent_route(
     if disposition in SOURCE_TARGET_DISPOSITIONS:
         return True
     if any(
-        _response_field_has_value(response, field)
+        _has_substantive_response_field(response, field)
         for field in _RECURSIVE_SOURCE_CREDIT_RESPONSE_FIELDS
     ):
         return True

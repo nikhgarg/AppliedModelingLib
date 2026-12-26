@@ -187,7 +187,7 @@ def _listed_paper_namespaces(
         if isinstance(catalog, Mapping):
             for key in (
                 "publication_overrides", "source_url_overrides", "readme_title_overrides",
-                "public_summary_overrides", "preserve_partial_status",
+                "public_summary_overrides",
             ):
                 values = catalog.get(key, {})
                 if isinstance(values, Mapping):

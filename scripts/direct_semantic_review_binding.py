@@ -12,6 +12,7 @@ rendering, judgment, or evidence issuance.
 
 from __future__ import annotations
 
+import copy
 import re
 from collections.abc import Mapping
 from pathlib import Path
@@ -37,6 +38,36 @@ SOURCE_INPUT_PROTOCOL = "verbatim_source_anchor_bundle_v1"
 LEAN_TARGET_PROTOCOL = "lean_transparent_paper_expansion_with_claim_atoms_v2"
 APPROVED_CORRECTED_TARGET_MATCH = "matches_approved_corrected_target"
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
+_INVENTORY_JUDGE_REDACTED_STATUS_FIELDS = frozenset({
+    "result_classification_facts",
+    "result_classification_proposed_label",
+    "result_classification_pending_reason",
+})
+
+
+def inventory_judge_status_ledger(ledger: Mapping[str, Any]) -> dict[str, Any]:
+    """Keep all direct statuses while redacting optional prior result answers.
+
+    A schema-3 direct-source record may retain a proposed result
+    classification beside the distinct source-status fact. Inventory review
+    needs the latter—including mismatches and uncertainty—but exposing the
+    former would leak an answer to a different managed judgment. The raw
+    ledger remains with its direct-review owner; this is only its
+    judge-visible status projection.
+    """
+
+    if not isinstance(ledger, Mapping):
+        raise ValueError("inventory source-status ledger must be an object")
+    result = copy.deepcopy(dict(ledger))
+    items = result.get("items")
+    if not isinstance(items, Mapping):
+        raise ValueError("inventory source-status ledger has no item map")
+    for target, status in items.items():
+        if not isinstance(target, str) or not isinstance(status, Mapping):
+            raise ValueError("inventory source-status ledger has an invalid item")
+        for field in _INVENTORY_JUDGE_REDACTED_STATUS_FIELDS:
+            status.pop(field, None)
+    return result
 
 
 def direct_source_spec_semantic_identity_matches(
@@ -72,21 +103,35 @@ def reusable_direct_source_spec_judgment(
     prior: object,
     current: Mapping[str, Any],
 ) -> dict[str, str] | None:
-    """Return reviewer metadata only for the same source and Lean claim."""
+    """Return bound metadata only for an affirmative source judgment."""
+
+    bound = reusable_direct_source_spec_status(prior, current)
+    return bound if bound and bound["judgment"] in {
+        "matches", APPROVED_CORRECTED_TARGET_MATCH
+    } else None
+
+
+def reusable_direct_source_spec_status(
+    prior: object,
+    current: Mapping[str, Any],
+) -> dict[str, str] | None:
+    """Bind an exact current source-status row without treating it as a match.
+
+    The ordinary direct-review projection deliberately admits only affirmative
+    source judgments: it feeds the result/closeout basis.  Inventory review
+    needs a different, narrower fact: the complete current status ledger,
+    including a mismatch or uncertainty.  This helper authenticates that
+    status against the same source and expanded-Lean identity, but grants no
+    affirmative semantic credit.
+    """
 
     if not isinstance(prior, Mapping):
         return None
-    coverage_status = str(current.get("coverage_status") or "").strip()
-    expected_judgment = (
-        APPROVED_CORRECTED_TARGET_MATCH
-        if coverage_status == "corrected_source_statement"
-        else "matches"
-    )
-    if (
-        str(prior.get("judgment") or "").strip().lower() != expected_judgment
-        or not str(prior.get("reason") or "").strip()
-        or not direct_source_spec_semantic_identity_matches(prior, current)
-    ):
+    judgment = str(prior.get("judgment") or "").strip().lower()
+    reason = str(prior.get("reason") or "").strip()
+    if (judgment not in {
+            "matches", APPROVED_CORRECTED_TARGET_MATCH, "mismatch", "uncertain",
+    } or not reason or not direct_source_spec_semantic_identity_matches(prior, current)):
         return None
 
     corrected_review = str(
@@ -95,32 +140,42 @@ def reusable_direct_source_spec_judgment(
     corrected_record = str(
         current.get("corrected_target_sha256") or ""
     ).strip().lower()
-    if expected_judgment == APPROVED_CORRECTED_TARGET_MATCH:
-        protocol = str(prior.get("corrected_target_protocol") or "").strip()
-        correction_current = (
-            protocol == CORRECTED_TARGET_REVIEW_PROTOCOL
-            and _SHA256_RE.fullmatch(corrected_review)
-            and str(
-                prior.get("corrected_target_review_sha256") or ""
-            ).strip().lower()
-            == corrected_review
-        ) or (
-            protocol == LEGACY_CORRECTED_TARGET_REVIEW_PROTOCOL
-            and _SHA256_RE.fullmatch(corrected_record)
-            and str(prior.get("corrected_target_sha256") or "").strip().lower()
-            == corrected_record
-        )
-        if not correction_current:
+    requires_corrected_target = (
+        str(current.get("coverage_status") or "").strip()
+        == "corrected_source_statement"
+    )
+    has_corrected_target = bool(corrected_review or corrected_record)
+    protocol = str(prior.get("corrected_target_protocol") or "").strip()
+    prior_review = str(prior.get("corrected_target_review_sha256") or "").strip().lower()
+    prior_record = str(prior.get("corrected_target_sha256") or "").strip().lower()
+    corrected_current = (
+        protocol == CORRECTED_TARGET_REVIEW_PROTOCOL
+        and _SHA256_RE.fullmatch(corrected_review)
+        and prior_review == corrected_review
+        and not prior_record
+    ) or (
+        protocol == LEGACY_CORRECTED_TARGET_REVIEW_PROTOCOL
+        and _SHA256_RE.fullmatch(corrected_record)
+        and prior_record == corrected_record
+        and not prior_review
+    )
+    if requires_corrected_target:
+        if not corrected_current:
             return None
-    elif (
-        str(prior.get("corrected_target_sha256") or "").strip()
-        or str(prior.get("corrected_target_review_sha256") or "").strip()
-    ):
+    elif has_corrected_target or protocol or prior_review or prior_record:
         return None
-    return {
-        "judgment": expected_judgment,
-        "reason": str(prior.get("reason") or "").strip(),
-    }
+    # A positive status names which source statement was compared.  Exact
+    # correction pins alone do not permit an ordinary ``matches`` verdict to
+    # be relabelled as a corrected-target match (or vice versa).  Negative and
+    # uncertain statuses remain available under the exact same identity/pin
+    # checks above because they make no affirmative source claim.
+    expected_positive = (
+        APPROVED_CORRECTED_TARGET_MATCH if requires_corrected_target else "matches"
+    )
+    if (judgment in {"matches", APPROVED_CORRECTED_TARGET_MATCH}
+            and judgment != expected_positive):
+        return None
+    return {"judgment": judgment, "reason": reason}
 
 
 def direct_current_identity_from_queue_context(
@@ -255,7 +310,7 @@ def _current_direct_identities(
     return entries, source_items_by_name
 
 
-def normalized_direct_screening_ledger(
+def _normalized_direct_screening_ledger(
     *,
     paper_dir: Path,
     source_map: Mapping[str, Any],
@@ -263,14 +318,11 @@ def normalized_direct_screening_ledger(
     route_set: EvidenceRouteSet,
     semantic_targets: Mapping[str, Mapping[str, Any]],
     repository_root: Path,
+    reusable_judgment,
+    binding_label: str,
     file_bytes_override: Mapping[Path, bytes | None] | None = None,
 ) -> dict[str, Any]:
-    """Return a current-name view of one complete direct-review ledger.
-
-    This pure projection creates no verdict and performs no write.  Current
-    schema-3 rows may move only through a complete mutual one-to-one source and
-    Lean claim match.  Historical schema-2 rows retain exact-name behavior.
-    """
+    """Return a current-name view through one caller-supplied binding policy."""
 
     items = screening.get("items")
     if not isinstance(items, Mapping):
@@ -308,12 +360,12 @@ def normalized_direct_screening_ledger(
     bindings = unique_reusable_judgment_bindings(
         current,
         prior,
-        reusable_judgment=reusable_direct_source_spec_judgment,
+        reusable_judgment=reusable_judgment,
     )
     used_prior = {prior_name for prior_name, _metadata in bindings.values()}
     if set(bindings) != set(current) or used_prior != set(prior):
         raise ValueError(
-            "v11 screening does not form a complete one-to-one semantic binding "
+            f"v11 screening does not form a complete one-to-one {binding_label} binding "
             "to the current direct Lean surface"
         )
     normalized_items: dict[str, dict[str, Any]] = {}
@@ -331,3 +383,69 @@ def normalized_direct_screening_ledger(
             )
         normalized_items[current_name] = row
     return {**dict(screening), "items": normalized_items}
+
+
+def normalized_direct_screening_ledger(
+    *,
+    paper_dir: Path,
+    source_map: Mapping[str, Any],
+    screening: Mapping[str, Any],
+    route_set: EvidenceRouteSet,
+    semantic_targets: Mapping[str, Mapping[str, Any]],
+    repository_root: Path,
+    file_bytes_override: Mapping[Path, bytes | None] | None = None,
+) -> dict[str, Any]:
+    """Return the positive-only current-name direct-review ledger.
+
+    This is the existing result/closeout projection.  It remains intentionally
+    stricter than :func:`inventory_direct_status_ledger`: a mismatch or
+    uncertainty is not a reusable affirmative source judgment.
+    """
+
+    return _normalized_direct_screening_ledger(
+        paper_dir=paper_dir,
+        source_map=source_map,
+        screening=screening,
+        route_set=route_set,
+        semantic_targets=semantic_targets,
+        repository_root=repository_root,
+        reusable_judgment=reusable_direct_source_spec_judgment,
+        binding_label="semantic",
+        file_bytes_override=file_bytes_override,
+    )
+
+
+def inventory_direct_status_ledger(
+    *,
+    paper_dir: Path,
+    source_map: Mapping[str, Any],
+    screening: Mapping[str, Any],
+    route_set: EvidenceRouteSet,
+    semantic_targets: Mapping[str, Mapping[str, Any]],
+    repository_root: Path,
+    file_bytes_override: Mapping[Path, bytes | None] | None = None,
+) -> dict[str, Any]:
+    """Return the complete current direct-status ledger for inventory review.
+
+    It accepts exact current ``matches``, approved-corrected matches,
+    ``mismatch``, and ``uncertain`` rows.  Callers must display this entire
+    ledger as status evidence; it must never be substituted for the positive
+    result/closeout projection above.
+    """
+
+    if screening.get("schema") != 3:
+        raise ValueError(
+            "inventory source-status ledger requires the current schema-3 direct review"
+        )
+
+    return _normalized_direct_screening_ledger(
+        paper_dir=paper_dir,
+        source_map=source_map,
+        screening=screening,
+        route_set=route_set,
+        semantic_targets=semantic_targets,
+        repository_root=repository_root,
+        reusable_judgment=reusable_direct_source_spec_status,
+        binding_label="source-status",
+        file_bytes_override=file_bytes_override,
+    )

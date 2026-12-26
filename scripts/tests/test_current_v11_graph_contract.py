@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -275,7 +276,6 @@ class CurrentV11GraphContractTests(unittest.TestCase):
             kwargs["timeout_seconds"],
             contract.V11_LEAN_DECLARATION_GRAPH_TIMEOUT_SECONDS,
         )
-        self.assertEqual(kwargs["timeout_seconds"], 900)
         project.assert_called_once_with(
             root,
             folder,
@@ -737,6 +737,75 @@ print(json.dumps(blocked))
                 )
             self.assertNotEqual(first_digest, second_digest)
 
+    def test_retained_context_survives_only_a_hash_utility_change(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            context = _Context(root)
+            known = hashlib.sha256(b"abc").hexdigest()
+            tool = {"schema": "2", "command": "sha256sum", "executable_sha256": "a" * 64,
+                    "version_stdout_sha256": "b" * 64, "version_banner": "old",
+                    "known_vector": "sha256(abc)", "known_vector_sha256": known}
+            old_engine = {"schema": 1, "sources": [{"path": "producer", "sha256": "c" * 64}],
+                          "semantic_hash_tool_identity": tool}
+            new_engine = {**old_engine, "semantic_hash_tool_identity": {
+                **tool, "executable_sha256": "d" * 64, "version_banner": "new"}}
+            with mock.patch.object(contract, "graph_engine_projection", return_value=old_engine):
+                material = {"schema": 4, "paper": context.folder.name,
+                            "source_semantic_lane": context.source_semantic_lane,
+                            "input_projection": contract.graph_context_input_projection(context, repository_root=root)}
+            raw = json.dumps(material, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode()
+            old_sha = hashlib.sha256(raw).hexdigest()
+            path = context.folder / "audit" / "retained-review-inputs" / old_sha
+            path.parent.mkdir(parents=True)
+            path.write_bytes(raw)
+            request = {"schema": 1, "specification_names": ["Fixture.claimSpec"]}
+            inventory = {"schema": 1, "declarations": []}
+            context.v11_lean_review_graph_payload = contract._operational_graph_carrier(
+                paper=context.folder.name, source_semantic_lane=context.source_semantic_lane,
+                context_input_sha256=old_sha, graph_request=request, inventory=inventory)
+            original_snapshot = context.json_snapshot
+            context.json_snapshot = lambda p: (_Snapshot(path, old_sha, raw) if p == path else original_snapshot(p))
+            with mock.patch.object(contract, "graph_engine_projection", return_value=new_engine):
+                self.assertEqual(contract.validated_graph_carrier_inventory(
+                    context.folder, context, graph_request=request, repository_root=root), inventory)
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    contract.validated_graph_carrier_inventory(
+                        root / "other" / context.folder.name, context,
+                        graph_request=request, repository_root=root)
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    contract.validated_graph_carrier_inventory(
+                        context.folder, context, graph_request={**request, "schema": 2}, repository_root=root)
+                path.write_bytes(raw + b" ")
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    contract.validated_graph_carrier_inventory(
+                        context.folder, context, graph_request=request, repository_root=root)
+
+                path.write_bytes(raw)
+                changed = _Context(root, raw_bytes=b"changed closure\n")
+                changed.v11_lean_review_graph_payload = context.v11_lean_review_graph_payload
+                changed_snapshot = changed.json_snapshot
+                changed.json_snapshot = lambda p: (_Snapshot(path, old_sha, raw) if p == path else changed_snapshot(p))
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    contract.validated_graph_carrier_inventory(
+                        changed.folder, changed, graph_request=request, repository_root=root)
+            changed_engine = {**new_engine, "sources": [{"path": "producer", "sha256": "e" * 64}]}
+            with mock.patch.object(contract, "graph_engine_projection", return_value=changed_engine):
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    contract.validated_graph_carrier_inventory(
+                        context.folder, context, graph_request=request, repository_root=root)
+
+    def test_paper_byte_retention_rejects_unbounded_or_symlinked_owners(self) -> None:
+        from scripts.retained_artifact_bytes import RetainedArtifactError, retain_paper_bytes
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "papers").mkdir()
+            (root / "papers" / "Fixture").symlink_to(root, target_is_directory=True)
+            for name in ("../outside", "bad\\name", "Fixture"):
+                with self.subTest(name=name), self.assertRaises(RetainedArtifactError):
+                    retain_paper_bytes(root, name, b"content")
+            self.assertFalse((root / "audit").exists())
+
     def test_terminal_graph_identity_is_checkout_path_independent(self) -> None:
         request = {
             "schema": 5,
@@ -910,10 +979,23 @@ print(json.dumps(blocked))
                     context,
                     repository_root=root,
                 )
+                context.folder.mkdir(parents=True)
+                checkpoint = contract.checkpoint_builder_issued_v11_lean_review_graph(
+                    context.folder, context, repository_root=root)
             assert carrier is not None
+            assert checkpoint is not None
+            preimage = (context.folder / "audit" / "retained-review-inputs"
+                        / carrier["context_input_sha256"])
+            self.assertEqual(hashlib.sha256(preimage.read_bytes()).hexdigest(),
+                             carrier["context_input_sha256"])
             self.assertFalse(carrier["acceptance_credential"])
             self.assertEqual(carrier["graph_request"], {"schema": 5})
             self.assertEqual(carrier["inventory"], {"schema": 1})
+            changed_engine = {**self.ENGINE, "sources": [{"path": "changed"}]}
+            with mock.patch.object(contract, "graph_engine_projection", side_effect=[self.ENGINE, changed_engine]):
+                with self.assertRaisesRegex(ValueError, "could not checkpoint"):
+                    contract.checkpoint_builder_issued_v11_lean_review_graph(
+                        context.folder, context, repository_root=root)
 
 
 if __name__ == "__main__":

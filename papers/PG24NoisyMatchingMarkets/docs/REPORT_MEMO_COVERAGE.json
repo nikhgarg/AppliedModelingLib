@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "paper": "PG24NoisyMatchingMarkets",
-  "report_sha256": "dabd15848eb005f244a069c24ed563078e5cc45e7aaa83104044b31da47abc77",
+  "report_sha256": "48a28465d01959c49d2773beea4df8fcf9cd6b8be0a9fd3edf05478a8ec2098b",
   "source_items_sha256": "0c10c1cbd7b3666135a27b51f6f97d5efc1fe6509da35a6ba8b486875d448842",
-  "all_selected_semantic_review_sha256": "69b64a2ce5509bf83b2a9b899a03c42e79661894c59feff467e5d3965ffb7058",
-  "report_inventory_complete": true,
+  "all_selected_semantic_review_sha256": "",
+  "report_inventory_complete": false,
   "items": {
     "convention/PG24-BASIC-MARKET-RECORD-01": {
       "disposition": "not_material",
@@ -13,7 +13,7 @@
     "defect/PG24-APP-CASE1-BLOCK-BOUNDARY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 3 and 4: the high-cutoff block at the pivot",
       "memo_anchor": "appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot",
       "source_reading": "The Case-1 proof uses the closed high-cutoff block beginning at P*, while its initial definition has an open lower endpoint."
@@ -21,7 +21,7 @@
     "defect/PG24-APP-LOCAL-CONTEXT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 10, 14, and 15: actual affordance probabilities and local inputs",
       "memo_anchor": "appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
       "source_reading": "The three amplification propositions use the paper's iid cutoff-affordance probabilities and their immediately preceding endpoint, capacity, and tail-ratio estimates."
@@ -29,7 +29,7 @@
     "defect/PG24-APP-PROP1-TAIL-ORIENTATION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Proposition 1: lower-tail orientation and polynomial rate",
       "memo_anchor": "appendix-proposition-1-lower-tail-orientation-and-polynomial-rate",
       "source_reading": "The displayed decaying integral is the lower-tail matched mass described by the surrounding proof and Theorem 1, rather than the positive upper-tail mass."
@@ -37,7 +37,7 @@
     "defect/PG24-APP-PROP7-ONE-DRAW-MOMENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 7(ii) and 8: one-draw Chebyshev condition",
       "memo_anchor": "appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
       "source_reading": "The polynomial near-one rate uses Chebyshev for one iid draw and therefore needs its finite second moment in addition to beta-max concentration."
@@ -45,7 +45,7 @@
     "defect/PG24-APP-PROP8-INHERITED-ONE-DRAW-MOMENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 7(ii) and 8: one-draw Chebyshev condition",
       "memo_anchor": "appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
       "source_reading": "The Appendix Proposition 8 rate inherits the finite one-draw second-moment condition from Appendix Proposition 7(ii)."
@@ -53,7 +53,7 @@
     "defect/PG24-THEOREM1-PROOF-ROUTE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Other appendix proof corrections",
       "memo_anchor": "other-appendix-proof-corrections",
       "source_reading": "The attenuation appendix needs corrected capacity algebra, event inclusions, rounding, and atom-safe tail arguments while retaining its displayed conclusions."
@@ -61,7 +61,7 @@
     "defect/PG24-THEOREM2-ALL-REAL-ROUTE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Other appendix proof corrections",
       "memo_anchor": "other-appendix-proof-corrections",
       "source_reading": "The all-real amplification conclusion follows from the central interval by finitely many long-tail shifts from an interior anchor."
@@ -69,14 +69,14 @@
     "report/coalition-conditional-laws": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Coalition conditional laws",
       "memo_anchor": "coalition-conditional-laws"
     },
     "source/source_beet/additional_assumptions": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 7(ii) and 8: one-draw Chebyshev condition",
       "memo_anchor": "appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
       "source_reading": "Appendix Proposition 7(ii) adds the finite second moment of one iid noise draw used by its Chebyshev step."
@@ -84,7 +84,7 @@
     "source/source_beet/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 7(ii) and 8: one-draw Chebyshev condition",
       "memo_anchor": "appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
       "source_reading": "Appendix Proposition 7(i) retains its exact rate and Appendix Proposition 7(ii) retains its displayed rate under the one-draw moment condition."
@@ -92,7 +92,7 @@
     "source/source_duck_2/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 3 and 4: the high-cutoff block at the pivot",
       "memo_anchor": "appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot",
       "source_reading": "Appendix Proposition 4 uses the closed high-cutoff block at P* in its lower-tail integral."
@@ -100,7 +100,7 @@
     "source/source_goose_2/additional_assumptions": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 7(ii) and 8: one-draw Chebyshev condition",
       "memo_anchor": "appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
       "source_reading": "Appendix Proposition 8 inherits the finite second moment of one iid noise draw used by the Appendix Proposition 7(ii) rate."
@@ -108,7 +108,7 @@
     "source/source_goose_2/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 7(ii) and 8: one-draw Chebyshev condition",
       "memo_anchor": "appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
       "source_reading": "Appendix Proposition 8 retains its lower-tail rate under the inherited one-draw moment condition."
@@ -116,7 +116,7 @@
     "source/source_lt_approx_f2/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 10, 14, and 15: actual affordance probabilities and local inputs",
       "memo_anchor": "appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
       "source_reading": "Appendix Proposition 14 is the strict large-firm iid cutoff-affordance probability-difference bound with its local tail-ratio inputs."
@@ -124,7 +124,7 @@
     "source/source_lt_large_firms/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 10, 14, and 15: actual affordance probabilities and local inputs",
       "memo_anchor": "appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
       "source_reading": "Appendix Proposition 10 is the strict open interval for the paper's large-firm iid cutoff-affordance probability with its endpoint and product-gap inputs."
@@ -132,7 +132,7 @@
     "source/source_lt_small_firms/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 10, 14, and 15: actual affordance probabilities and local inputs",
       "memo_anchor": "appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
       "source_reading": "Appendix Proposition 15 is the small-firm iid cutoff-affordance probability bound with its selected value interval and capacity-mass input."
@@ -140,7 +140,7 @@
     "source/source_thm1_equivalent_bound/additional_assumptions": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Proposition 1: lower-tail orientation and polynomial rate",
       "memo_anchor": "appendix-proposition-1-lower-tail-orientation-and-polynomial-rate",
       "source_reading": "Appendix Proposition 1 adds the finite second moment of one iid noise draw for its polynomial lower-tail Chebyshev calculation."
@@ -148,7 +148,7 @@
     "source/source_thm1_equivalent_bound/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Proposition 1: lower-tail orientation and polynomial rate",
       "memo_anchor": "appendix-proposition-1-lower-tail-orientation-and-polynomial-rate",
       "source_reading": "Appendix Proposition 1 bounds the below-vS matched mass, rather than the nonvanishing upper-tail mass, at the displayed polynomial rate."
@@ -156,7 +156,7 @@
     "source/source_tomato/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "6987c2f535669cbae757732d1e93dac5725546d7d56e72dac4e08eb5bf98e5c4",
+      "memo_sha256": "23a9cf9ac4c74a87a7a5be0a1c810f947f45a1c00c55cd79ffbbc4288a6fc6be",
       "memo_heading": "Appendix Propositions 3 and 4: the high-cutoff block at the pivot",
       "memo_anchor": "appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot",
       "source_reading": "Appendix Proposition 3 uses the closed high-cutoff block at P* for its dense-cluster rates."
@@ -164,7 +164,7 @@
   },
   "result_table": {
     "schema": 1,
-    "complete": true,
+    "complete": false,
     "source_inventory": {
       "schema": 1,
       "source_artifact_sha256": "076257837016bf0c005b16d463f365f84467a84f1fbe0bfad713c63c638ddf3d",
@@ -504,11 +504,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Appendix Proposition 9; Appendix Lemmas 11--13",
-            "row_sha256": "03eab75056a886b84b128b6bfad8c5a88070a7fbfa1d4da9fda8caf490561e16"
+            "report_label": "Appendix Lemmas 11--13",
+            "row_sha256": "ded429426b49dcfcaf1c3e22947c9cbe3421f6874b9274002eb1faf575846fc9"
           }
         ],
-        "grouping_reason": "The report groups Appendix Proposition 9 with Appendix Lemmas 11--13 as exact amplification supporting conclusions."
+        "grouping_reason": "The report groups the three appendix lemmas."
       },
       "source_beet": {
         "numbering": "numbered",
@@ -546,10 +546,10 @@
         "row_mappings": [
           {
             "report_label": "Appendix Proposition 4",
-            "row_sha256": "e103bf0b0f8baccc3e2451a9e8ac275f02b4cf5105ffd85bb3fe5bec20ae6c36"
+            "row_sha256": "7293227089844a2532476a2b803efb4e657f0dd13c041fa936f5974c7c2baed3"
           }
         ],
-        "grouping_reason": "The report identifies Appendix Proposition 4 separately because its corrected closed-block target has its own reader-facing explanation."
+        "grouping_reason": "The report presents Appendix Proposition 4 separately."
       },
       "source_goose_1": {
         "numbering": "numbered",
@@ -581,11 +581,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Appendix Proposition 9; Appendix Lemmas 11--13",
-            "row_sha256": "03eab75056a886b84b128b6bfad8c5a88070a7fbfa1d4da9fda8caf490561e16"
+            "report_label": "Appendix Lemmas 11--13",
+            "row_sha256": "ded429426b49dcfcaf1c3e22947c9cbe3421f6874b9274002eb1faf575846fc9"
           }
         ],
-        "grouping_reason": "The report groups Appendix Proposition 9 with Appendix Lemmas 11--13 as exact amplification supporting conclusions."
+        "grouping_reason": "The report groups the three appendix lemmas."
       },
       "source_log_bound": {
         "numbering": "numbered",
@@ -605,11 +605,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Appendix Propositions 10, 14, and 15",
-            "row_sha256": "e41aad4f8097c88f8819214caaa8e4087d59779d04ec47991971f1b518f4a9ae"
+            "report_label": "Appendix Proposition 14",
+            "row_sha256": "a340d6b00423f8a9b53743e3927a2489d02db24bd1dc953b0083c7407a3e97f9"
           }
         ],
-        "grouping_reason": "The report groups Appendix Propositions 10, 14, and 15 because their clarified local probability inputs are presented together."
+        "grouping_reason": "The report presents Appendix Proposition 14 separately."
       },
       "source_lt_large_firms": {
         "numbering": "numbered",
@@ -617,11 +617,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Appendix Propositions 10, 14, and 15",
-            "row_sha256": "e41aad4f8097c88f8819214caaa8e4087d59779d04ec47991971f1b518f4a9ae"
+            "report_label": "Appendix Propositions 10 and 15",
+            "row_sha256": "71a6d50cd05351480d937b8dff60693bcedc3f68d32e432d4d0757d87719b6b2"
           }
         ],
-        "grouping_reason": "The report groups Appendix Propositions 10, 14, and 15 because their clarified local probability inputs are presented together."
+        "grouping_reason": "The report groups the two propositions with comparisons still under review."
       },
       "source_lt_small_firms": {
         "numbering": "numbered",
@@ -629,11 +629,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Appendix Propositions 10, 14, and 15",
-            "row_sha256": "e41aad4f8097c88f8819214caaa8e4087d59779d04ec47991971f1b518f4a9ae"
+            "report_label": "Appendix Propositions 10 and 15",
+            "row_sha256": "71a6d50cd05351480d937b8dff60693bcedc3f68d32e432d4d0757d87719b6b2"
           }
         ],
-        "grouping_reason": "The report groups Appendix Propositions 10, 14, and 15 because their clarified local probability inputs are presented together."
+        "grouping_reason": "The report groups the two propositions with comparisons still under review."
       },
       "source_thm1_equivalent_bound": {
         "numbering": "numbered",
@@ -653,11 +653,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Appendix Proposition 9; Appendix Lemmas 11--13",
-            "row_sha256": "03eab75056a886b84b128b6bfad8c5a88070a7fbfa1d4da9fda8caf490561e16"
+            "report_label": "Appendix Proposition 9",
+            "row_sha256": "da743f9a74cbe1fc86fb37a5833af0fff2840feb1deb3904cc02de13d1d8edf9"
           }
         ],
-        "grouping_reason": "The report groups Appendix Proposition 9 with Appendix Lemmas 11--13 as exact amplification supporting conclusions."
+        "grouping_reason": "The report presents Appendix Proposition 9 separately."
       },
       "source_tomato": {
         "numbering": "numbered",
@@ -677,11 +677,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Appendix Proposition 9; Appendix Lemmas 11--13",
-            "row_sha256": "03eab75056a886b84b128b6bfad8c5a88070a7fbfa1d4da9fda8caf490561e16"
+            "report_label": "Appendix Lemmas 11--13",
+            "row_sha256": "ded429426b49dcfcaf1c3e22947c9cbe3421f6874b9274002eb1faf575846fc9"
           }
         ],
-        "grouping_reason": "The report groups Appendix Proposition 9 with Appendix Lemmas 11--13 as exact amplification supporting conclusions."
+        "grouping_reason": "The report groups the three appendix lemmas."
       },
       "theorem1_attenuation": {
         "numbering": "numbered",
@@ -762,13 +762,6 @@
         ],
         "supplemental_reason": ""
       },
-      "e103bf0b0f8baccc3e2451a9e8ac275f02b4cf5105ffd85bb3fe5bec20ae6c36": {
-        "explanation_keys": [
-          "defect/PG24-APP-CASE1-BLOCK-BOUNDARY-01",
-          "source/source_duck_2/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
       "fed2fdde7d6d585e85d43e430e3bd277aa20f53271d05af1f7f2a389cc22194c": {
         "explanation_keys": [],
         "supplemental_reason": ""
@@ -789,26 +782,45 @@
         ],
         "supplemental_reason": ""
       },
-      "03eab75056a886b84b128b6bfad8c5a88070a7fbfa1d4da9fda8caf490561e16": {
-        "explanation_keys": [
-          "defect/PG24-THEOREM2-ALL-REAL-ROUTE-01"
-        ],
-        "supplemental_reason": ""
-      },
-      "e41aad4f8097c88f8819214caaa8e4087d59779d04ec47991971f1b518f4a9ae": {
-        "explanation_keys": [
-          "defect/PG24-APP-LOCAL-CONTEXT-01",
-          "source/source_lt_approx_f2/corrected_target",
-          "source/source_lt_large_firms/corrected_target",
-          "source/source_lt_small_firms/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
       "c8e0e4139258aa19e4803507aeea4282f5a9a4ee64db0b77e39baea38e1ffb7d": {
         "explanation_keys": [
           "report/coalition-conditional-laws"
         ],
         "supplemental_reason": "The coalition conditional-law clarification is a source-model condition used by Theorems 3 and 4, not a separately numbered result."
+      },
+      "7293227089844a2532476a2b803efb4e657f0dd13c041fa936f5974c7c2baed3": {
+        "explanation_keys": [
+          "defect/PG24-APP-CASE1-BLOCK-BOUNDARY-01",
+          "source/source_duck_2/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "da743f9a74cbe1fc86fb37a5833af0fff2840feb1deb3904cc02de13d1d8edf9": {
+        "explanation_keys": [
+          "defect/PG24-THEOREM2-ALL-REAL-ROUTE-01"
+        ],
+        "supplemental_reason": ""
+      },
+      "ded429426b49dcfcaf1c3e22947c9cbe3421f6874b9274002eb1faf575846fc9": {
+        "explanation_keys": [
+          "defect/PG24-THEOREM2-ALL-REAL-ROUTE-01"
+        ],
+        "supplemental_reason": ""
+      },
+      "71a6d50cd05351480d937b8dff60693bcedc3f68d32e432d4d0757d87719b6b2": {
+        "explanation_keys": [
+          "defect/PG24-APP-LOCAL-CONTEXT-01",
+          "source/source_lt_large_firms/corrected_target",
+          "source/source_lt_small_firms/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "a340d6b00423f8a9b53743e3927a2489d02db24bd1dc953b0083c7407a3e97f9": {
+        "explanation_keys": [
+          "defect/PG24-APP-LOCAL-CONTEXT-01",
+          "source/source_lt_approx_f2/corrected_target"
+        ],
+        "supplemental_reason": ""
       }
     }
   }

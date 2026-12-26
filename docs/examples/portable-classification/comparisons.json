@@ -1,0 +1,71 @@
+[
+  {
+    "comparison_id": "first",
+    "paper": "SyntheticPaper",
+    "source_map_sha256": "9f404ac3996f76eb598ca3938f67ba48a708b178f6f577d3ac94e5fb07124c13",
+    "source_item_id": "theorem_1",
+    "source_claim_atom_ids": [
+      "t1.claim"
+    ],
+    "target_id": "zero",
+    "observation_role": "current",
+    "state": "pending",
+    "proposed_classification": "exact",
+    "facts": {
+      "relationship": "equivalent",
+      "premise_findings": [],
+      "material_differences": [],
+      "unresolved_obligations": []
+    },
+    "provenance": {
+      "reviewer": "synthetic example",
+      "independent_review": false
+    }
+  },
+  {
+    "comparison_id": "second",
+    "paper": "SyntheticPaper",
+    "source_map_sha256": "9f404ac3996f76eb598ca3938f67ba48a708b178f6f577d3ac94e5fb07124c13",
+    "source_item_id": "theorem_1",
+    "source_claim_atom_ids": [
+      "t1.claim"
+    ],
+    "target_id": "zero",
+    "observation_role": "current",
+    "state": "pending",
+    "proposed_classification": "exact",
+    "facts": {
+      "relationship": "equivalent",
+      "premise_findings": [],
+      "material_differences": [],
+      "unresolved_obligations": []
+    },
+    "provenance": {
+      "reviewer": "synthetic example",
+      "independent_review": false
+    }
+  },
+  {
+    "comparison_id": "third",
+    "paper": "SyntheticPaper",
+    "source_map_sha256": "9f404ac3996f76eb598ca3938f67ba48a708b178f6f577d3ac94e5fb07124c13",
+    "source_item_id": "lemma_a",
+    "source_claim_atom_ids": [
+      "la.claim"
+    ],
+    "target_id": "zero",
+    "observation_role": "current",
+    "state": "pending",
+    "proposed_classification": "exact",
+    "facts": {
+      "relationship": "equivalent",
+      "premise_findings": [],
+      "material_differences": [],
+      "unresolved_obligations": []
+    },
+    "provenance": {
+      "reviewer": "synthetic example",
+      "independent_review": false
+    }
+  }
+]

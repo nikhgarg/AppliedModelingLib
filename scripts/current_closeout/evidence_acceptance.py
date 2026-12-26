@@ -7,6 +7,8 @@ verdict without importing the 20k-line validator or any historical lane.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from scripts.evidence_run_context import (
     EvidenceRunContextIssuerBinding,
     V11EvidenceRunContext,
@@ -94,10 +96,14 @@ def _issue_current_v11_evidence_integrity(
 
 def accepted_current_v11_evidence_integrity(
     context: object,
+    *,
+    folder: Path | None = None,
 ) -> AcceptedCurrentV11EvidenceIntegrity | None:
-    """Return only the exact gate-issued current evidence acceptance."""
+    """Return exact acceptance, optionally scoped to its consuming paper."""
 
     if not isinstance(context, V11EvidenceRunContext) or not context.issued_by_builder:
+        return None
+    if folder is not None and context.folder != folder.resolve():
         return None
     binding = context._issuer_token
     if not isinstance(binding, EvidenceRunContextIssuerBinding):
@@ -120,10 +126,12 @@ def accepted_current_v11_evidence_integrity(
     return accepted
 
 
-def has_current_v11_evidence_integrity_acceptance(context: object) -> bool:
-    """Whether ``context`` owns the exact accepted evidence verdict."""
+def has_current_v11_evidence_integrity_acceptance(
+    context: object, *, folder: Path | None = None,
+) -> bool:
+    """Whether ``context`` owns the exact optionally paper-scoped verdict."""
 
-    return accepted_current_v11_evidence_integrity(context) is not None
+    return accepted_current_v11_evidence_integrity(context, folder=folder) is not None
 
 
 __all__ = [

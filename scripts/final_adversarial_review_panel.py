@@ -6,6 +6,8 @@ Policy-aware closeouts instead record a small paper-local panel whose entries
 bind distinct reviewer identities and immutable audit documents to the exact
 one-review comparison surface.  Increasing panel cardinality can therefore
 retain every already valid review of unchanged comparison material.
+The panel explicitly selects the current audit paths; an unselected historical
+audit is preserved without granting it current review credit.
 """
 
 from __future__ import annotations
@@ -26,9 +28,6 @@ from scripts.formalization_protocol import (
 FINAL_ADVERSARIAL_REVIEW_PANEL_SCHEMA = 1
 FINAL_ADVERSARIAL_REVIEW_PANEL_RELATIVE_PATH = Path(
     "docs/FINAL_ADVERSARIAL_REVIEW_PANEL.json"
-)
-PRIMARY_FINAL_ADVERSARIAL_AUDIT_RELATIVE_PATH = Path(
-    "docs/AGENT_SOURCE_AUDIT.md"
 )
 FINAL_ADVERSARIAL_REVIEW_SCOPE = "complete_current_surface"
 
@@ -452,14 +451,6 @@ def _validated_panel_rows(
                 panel_path,
                 f"final-adversary review panel needs {missing} additional distinct "
                 f"reviewer{'s' if missing != 1 else ''} for the unchanged review material",
-            )
-        )
-    if raw_reviews and PRIMARY_FINAL_ADVERSARIAL_AUDIT_RELATIVE_PATH not in audit_paths:
-        findings.append(
-            FinalAdversarialReviewPanelFinding(
-                panel_path,
-                "final-adversary review panel must retain the primary "
-                "`docs/AGENT_SOURCE_AUDIT.md` audit",
             )
         )
     return tuple(valid_paths), tuple(findings)

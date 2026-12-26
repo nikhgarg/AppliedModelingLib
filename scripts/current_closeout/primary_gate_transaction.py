@@ -91,12 +91,18 @@ def current_source_spec_correspondence_inventory_findings(
             ):
                 add(f"items.{key}: {error}")
             if source_current:
+                binding = item.get('source_edition_binding')
+                edition_ref = binding.get('source_artifact_ref') if isinstance(binding, Mapping) else None
+                if 'source_edition_binding' in item and (not isinstance(edition_ref, Mapping)
+                        or not isinstance(edition_ref.get('path'), str) or not isinstance(edition_ref.get('sha256'), str)):
+                    add(f'items.{key}: invalid edition-specific source artifact binding')
+                    continue
                 for error in source_validation._source_claim_atoms_current_quote_binding_errors(
                     folder, atoms,
-                    source_artifact_path=source_path,
-                    source_artifact_sha256=source_digest,
-                    alternate_source_artifact_path=payload.get("source_artifact_path"),
-                    alternate_source_artifact_sha256=payload.get("source_artifact_sha256"),
+                    source_artifact_path=edition_ref['path'] if edition_ref else source_path,
+                    source_artifact_sha256=edition_ref['sha256'] if edition_ref else source_digest,
+                    alternate_source_artifact_path="" if edition_ref else payload.get("source_artifact_path"),
+                    alternate_source_artifact_sha256="" if edition_ref else payload.get("source_artifact_sha256"),
                 ):
                     add(f"items.{key}: {error}")
 

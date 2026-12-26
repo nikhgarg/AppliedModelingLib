@@ -19,7 +19,7 @@ theorem definition2_measure_modelLoss : definition2_measure_modelLossSpec := by
   intro X Y _ _ law _ loss _ model _ group _
   exact ⟨rfl, rfl⟩
 
-/-- Checked arbitrary-population endpoint for the repaired Definition 3. -/
+/-- Definition 3 for arbitrary populations. -/
 theorem definition3_measure_aeBayesOptimal :
     definition3_measure_aeBayesOptimalSpec := by
   intro X Y _ _ featureLaw _ labels _ loss _ current _

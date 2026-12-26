@@ -1,0 +1,405 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "PG24NoisyMatchingMarkets",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a",
+    "audit/paper_statement_map.json": "ed80fd9bfede3c1ec7dd2a04a6a26fb8f191c55d9d184d8e9c504b626a26c255",
+    "PaperInterface.lean": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b",
+    "ProofInterface.lean": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
+  },
+  "source_map_item_ids": [
+    "basic_economy_model",
+    "beta_max_concentrating",
+    "capacity_regularity",
+    "extended_coalition_model",
+    "holder_value_law_regularity",
+    "long_tailed_noise",
+    "match_probability_formula",
+    "source_apple",
+    "source_beet",
+    "source_duck_1",
+    "source_duck_2",
+    "source_goose_1",
+    "source_goose_2",
+    "source_large_firm_tail_bound",
+    "source_log_bound",
+    "source_lt_approx_f2",
+    "source_lt_large_firms",
+    "source_lt_small_firms",
+    "source_thm1_equivalent_bound",
+    "source_thm2_equivalent_bound",
+    "source_tomato",
+    "source_unbounded_cutoffs",
+    "stable_matching_cutoff_definition",
+    "theorem1_attenuation",
+    "theorem2_amplification",
+    "theorem3_attenuation_in_coalitions",
+    "theorem4_amplification_in_coalitions"
+  ],
+  "transport_state": "historical_only",
+  "reason": "The reported assessments still need review against the published proof graph.",
+  "blocker_codes": [
+    "retained_basis_unavailable"
+  ],
+  "resolution_needed": [
+    "Review the source comparison, proof route and public graph; no acceptance is issued."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "PG24NoisyMatchingMarkets:source_duck_2:user-decision",
+      "kind": "formalization_mismatch",
+      "stage": "result_relationship",
+      "affected_scopes": [
+        {
+          "paper": "PG24NoisyMatchingMarkets",
+          "source_item_ids": [
+            "source_duck_2"
+          ],
+          "clause_ids": [
+            "appendix.duck-2"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "PG24NoisyMatchingMarkets.PaperInterface.source_duck_2Spec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
+            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+          },
+          "selector": "Section 4 result row",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/PaperInterface.lean",
+            "sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+          },
+          "selector": "source_duck_2Spec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The selected Proposition 4 target assumes eventual strict separation; whether the source conditions imply it remains unresolved. No source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:source_lt_approx_f2:user-decision",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "PG24NoisyMatchingMarkets",
+          "source_item_ids": [
+            "source_lt_approx_f2"
+          ],
+          "clause_ids": [
+            "appendix.lt-approx-F2"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "PG24NoisyMatchingMarkets.PaperInterface.source_lt_approx_f2Spec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
+            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+          },
+          "selector": "Section 4 result row",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/PaperInterface.lean",
+            "sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+          },
+          "selector": "source_lt_approx_f2Spec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The selected Proposition 14 probability bound uses supplied cutoffs; the bridge from all source stable matchings remains unproved. No source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:proposition9-very-minor-typos",
+      "kind": "source_error_claim",
+      "stage": "result_relationship",
+      "affected_scopes": [
+        {
+          "paper": "PG24NoisyMatchingMarkets",
+          "source_item_ids": [
+            "source_thm2_equivalent_bound"
+          ],
+          "clause_ids": [
+            "appendix.thm2v2.central-window"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "PG24NoisyMatchingMarkets.PaperInterface.source_thm2_equivalent_boundSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
+            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+          },
+          "selector": "Section 4 result row and explanation paragraph",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/PaperInterface.lean",
+            "sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+          },
+          "selector": "source_thm2_equivalent_boundSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_source_error",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The reviewer classified the quantifier-order and upper-endpoint notation differences as very minor typos; exact source-atom and graph reconciliation remains pending."
+      },
+      "capture_mode": "contemporaneous",
+      "source_impact": {
+        "grade": "very_minor",
+        "rationale": "The reviewer classified the reported quantifier-order and endpoint-notation differences as very minor typos."
+      },
+      "reported_facts": {
+        "reported_statement_change": {
+          "id": "proposition9-quantifier-and-endpoint-typos",
+          "subject": "source_statement",
+          "kind": "typographical_repair",
+          "original": null,
+          "replacement": "Choose the sufficiently large market threshold after epsilon; use the upper endpoint v_epsilon^+ in the upper-tail equation.",
+          "basis": "report_text_only",
+          "mathematical_review": "not_issued"
+        }
+      }
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:source_lt_large_firms:comparison-unassessed",
+      "kind": "unavailable_evidence",
+      "stage": "result_relationship",
+      "affected_scopes": [
+        {
+          "paper": "PG24NoisyMatchingMarkets",
+          "source_item_ids": [
+            "source_lt_large_firms"
+          ],
+          "clause_ids": [
+            "appendix.lt-large-firms"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "PG24NoisyMatchingMarkets.PaperInterface.source_lt_large_firmsSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
+            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+          },
+          "selector": "Section 4 unassessed comparison row",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/PaperInterface.lean",
+            "sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+          },
+          "selector": "PG24NoisyMatchingMarkets.PaperInterface.source_lt_large_firmsSpec",
+          "kind": "lean"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/ProofInterface.lean",
+            "sha256": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
+          },
+          "selector": "selected endpoint and literal-source theorem route",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "unknown",
+        "reason": "The selected target uses proof-local estimates; related source-model derivations exist, but their exact connection to the printed proposition has not been established."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:source_lt_small_firms:comparison-unassessed",
+      "kind": "unavailable_evidence",
+      "stage": "result_relationship",
+      "affected_scopes": [
+        {
+          "paper": "PG24NoisyMatchingMarkets",
+          "source_item_ids": [
+            "source_lt_small_firms"
+          ],
+          "clause_ids": [
+            "appendix.lt-small-firms"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "PG24NoisyMatchingMarkets.PaperInterface.source_lt_small_firmsSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
+            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+          },
+          "selector": "Section 4 unassessed comparison row",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/PaperInterface.lean",
+            "sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+          },
+          "selector": "PG24NoisyMatchingMarkets.PaperInterface.source_lt_small_firmsSpec",
+          "kind": "lean"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/ProofInterface.lean",
+            "sha256": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
+          },
+          "selector": "selected endpoint and literal-source theorem route",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "unknown",
+        "reason": "The selected target uses proof-local estimates; related source-model derivations exist, but their exact connection to the printed proposition has not been established."
+      },
+      "capture_mode": "contemporaneous"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "PG24NoisyMatchingMarkets:source_duck_2:user-decision:request",
+      "finding_id": "PG24NoisyMatchingMarkets:source_duck_2:user-decision",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper source and proof owner",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_duck_2"
+        ],
+        "clause_ids": [
+          "appendix.duck-2"
+        ],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.PaperInterface.source_duck_2Spec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+      },
+      "reason": "The selected Proposition 4 target assumes eventual strict separation; whether the source conditions imply it remains unresolved."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:source_lt_approx_f2:user-decision:request",
+      "finding_id": "PG24NoisyMatchingMarkets:source_lt_approx_f2:user-decision",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper source and proof owner",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_approx_f2"
+        ],
+        "clause_ids": [
+          "appendix.lt-approx-F2"
+        ],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.PaperInterface.source_lt_approx_f2Spec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+      },
+      "reason": "The selected Proposition 14 probability bound uses supplied cutoffs; the bridge from all source stable matchings remains unproved."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:source_lt_large_firms:comparison-unassessed:request",
+      "finding_id": "PG24NoisyMatchingMarkets:source_lt_large_firms:comparison-unassessed",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "source-to-target comparison reviewer",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_large_firms"
+        ],
+        "clause_ids": [
+          "appendix.lt-large-firms"
+        ],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.PaperInterface.source_lt_large_firmsSpec"
+        ],
+        "artifact_path": "ProofInterface.lean",
+        "expected_sha256": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
+      },
+      "reason": "Compare the existing literal-source derivations with the exact proposition block, parameters, strictness and quantifiers."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:source_lt_small_firms:comparison-unassessed:request",
+      "finding_id": "PG24NoisyMatchingMarkets:source_lt_small_firms:comparison-unassessed",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "source-to-target comparison reviewer",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_small_firms"
+        ],
+        "clause_ids": [
+          "appendix.lt-small-firms"
+        ],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.PaperInterface.source_lt_small_firmsSpec"
+        ],
+        "artifact_path": "ProofInterface.lean",
+        "expected_sha256": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
+      },
+      "reason": "Compare the existing literal-source derivations with the exact proposition block, parameters, strictness and quantifiers."
+    }
+  ]
+}

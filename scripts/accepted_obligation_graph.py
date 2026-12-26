@@ -11,8 +11,9 @@ acceptance.
 from __future__ import annotations
 
 import sys
-from collections.abc import Iterable
-from dataclasses import dataclass
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
+from types import MappingProxyType
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,15 +21,20 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.obligation_evidence_contracts import (
+    ARGUMENT_ATTACHED_PAPER_CLOSURE_CONTRACT,
     PAPER_CLOSURE_CONTRACT,
     STRICT_SEMANTIC_PAPER_CLOSURE_CONTRACT,
+    TERMINAL_ARGUMENT_ATTACHMENT_TRANSITION_CONTRACT,
 )
+from scripts.portable_evidence_identity import portable_evidence_sha256
+from scripts.closeout_content_store import is_closeout_object_reference, SHA256_RE, _object_relative_path
 from scripts.obligation_evidence_graph import (
     ACCEPTED_OBLIGATION_EVIDENCE_GRAPH_SCHEMA,
     ObligationEvidenceError,
     ObligationEvidenceGraph,
     ObligationEvidenceLeaf,
     ObligationKind,
+    SourceLeanVerdict,
     build_obligation_graph,
     paper_closure_leaf,
     validate_obligation_graph,
@@ -62,6 +68,8 @@ class AcceptedObligationGraphCredential:
     semantic_graph: ObligationEvidenceGraph
     paper_index: PaperObligationIndex
     closure_leaf: ObligationEvidenceLeaf
+    argument_authorities_by_attachment: Mapping = field(default_factory=lambda: MappingProxyType({}))
+    semantic_acceptance_base: AcceptedObligationGraphCredential | None = field(default=None, repr=False)
 
     @property
     def graph_sha256(self) -> str:
@@ -103,11 +111,15 @@ def _semantic_subgraph(
         not in {
             PAPER_CLOSURE_CONTRACT.contract_sha256,
             STRICT_SEMANTIC_PAPER_CLOSURE_CONTRACT.contract_sha256,
+            ARGUMENT_ATTACHED_PAPER_CLOSURE_CONTRACT.contract_sha256,
         }
     ):
         raise AcceptedObligationGraphError(
             "accepted graph root does not use the registered paper-closure contract"
         )
+    if ((closure.contract_sha256 == ARGUMENT_ATTACHED_PAPER_CLOSURE_CONTRACT.contract_sha256)
+            != ("argument_attachments" in closure.semantic_payload)):
+        raise AcceptedObligationGraphError("paper closure payload does not match its attachment contract")
     try:
         semantic = build_obligation_graph(
             (
@@ -197,6 +209,14 @@ def build_accepted_obligation_graph(
     )
 
 
+def validate_closure_paper_index(closure: ObligationEvidenceLeaf, index: PaperObligationIndex) -> None:
+    """Require the closure to bind the exact validated paper index."""
+    if closure.semantic_payload["paper_index_sha256"] != index.index_sha256:
+        raise AcceptedObligationGraphError(
+            "accepted graph root binds a different complete paper index"
+        )
+
+
 def validate_accepted_obligation_graph(
     accepted_graph: ObligationEvidenceGraph,
     paper_index: PaperObligationIndex,
@@ -204,6 +224,7 @@ def validate_accepted_obligation_graph(
     preflight: ObligationStructuralPreflight,
     authenticated_authority_sha256s: Iterable[str],
     require_current_aggregate_identity: bool = True,
+    predecessor: AcceptedObligationGraphCredential | None = None,
 ) -> AcceptedObligationGraphCredential:
     """Authenticate the accepted graph without running any evidence producer."""
 
@@ -220,15 +241,30 @@ def validate_accepted_obligation_graph(
         )
     except PaperObligationIndexError as exc:
         raise AcceptedObligationGraphError(str(exc)) from exc
-    payload = closure.semantic_payload
-    if payload["paper_index_sha256"] != index.index_sha256:
-        raise AcceptedObligationGraphError(
-            "accepted graph root binds a different complete paper index"
+    # Adverse evidence remains legal in a planning graph, but cannot discharge
+    # a required source comparison in the sole accepting object.
+    required_judgments = {
+        digest
+        for roles in (
+            *index.route_leaf_sha256s_by_source_item.values(),
+            *index.prerequisite_leaf_sha256s_by_declaration.values(),
         )
-    current_contract = (
-        closure.contract_sha256
-        == STRICT_SEMANTIC_PAPER_CLOSURE_CONTRACT.contract_sha256
-    )
+        for digest in roles.get("source_lean_judgment", ())
+    }
+    positive_verdicts = {
+        SourceLeanVerdict.MATCHES.value,
+        SourceLeanVerdict.MATCHES_APPROVED_CORRECTED_TARGET.value,
+    }
+    if any(semantic.leaves[digest].semantic_payload["verdict"] not in positive_verdicts
+           for digest in required_judgments):
+        raise AcceptedObligationGraphError(
+            "accepted graph has a nonpositive required source judgment"
+        )
+    payload = closure.semantic_payload
+    validate_closure_paper_index(closure, index)
+    argument_contract = closure.contract_sha256 == ARGUMENT_ATTACHED_PAPER_CLOSURE_CONTRACT.contract_sha256
+    current_contract = argument_contract or closure.contract_sha256 == STRICT_SEMANTIC_PAPER_CLOSURE_CONTRACT.contract_sha256
+    authorities = {str(value).strip().lower() for value in authenticated_authority_sha256s}
     if current_contract:
         try:
             strict_authority = recorded_strict_closeout_authority(
@@ -240,10 +276,19 @@ def validate_accepted_obligation_graph(
             raise AcceptedObligationGraphError(
                 "recorded strict closeout authority belongs to another paper"
             )
-        if payload["terminal_authority_sha256"] != strict_authority.authority_sha256:
+        if not argument_contract and payload["terminal_authority_sha256"] != strict_authority.authority_sha256:
             raise AcceptedObligationGraphError(
                 "accepted graph root does not bind its recorded strict authority"
             )
+        attachment_options = {}
+        if argument_contract:
+            _validate_argument_successor(payload, semantic, index, predecessor,
+                                         preflight.paper, authorities)
+            attachment_options = {
+                "predecessor_accepted_graph_sha256": payload["predecessor_accepted_graph_sha256"],
+                "argument_attachment_sha256s": payload["argument_attachments"],
+                "argument_transition_authority_sha256": payload["argument_transition_authority"]["authority_sha256"],
+            }
         expected_terminal = paper_obligation_terminal_verification_sha256(
             index,
             semantic,
@@ -251,6 +296,7 @@ def validate_accepted_obligation_graph(
                 "final_holistic_audit_surface_sha256"
             ],
             source_assurance_sha256=payload["source_assurance_sha256"],
+            **attachment_options,
         )
     else:
         strict_authority = None
@@ -261,7 +307,6 @@ def validate_accepted_obligation_graph(
         raise AcceptedObligationGraphError(
             "accepted graph root has a stale terminal-verification identity"
         )
-    authorities = {str(value).strip().lower() for value in authenticated_authority_sha256s}
     if current_contract:
         assert strict_authority is not None
         if strict_authority.engine_tree_sha256 not in authorities:
@@ -277,4 +322,130 @@ def validate_accepted_obligation_graph(
         semantic_graph=semantic,
         paper_index=index,
         closure_leaf=closure,
+        argument_authorities_by_attachment=MappingProxyType({
+            **(dict(predecessor.argument_authorities_by_attachment) if argument_contract else {}),
+            **({digest: payload["argument_transition_authority"]
+                for digest in payload["argument_transition_authority"]["new_attachment_sha256s"]}
+               if argument_contract else {}),
+        }),
+        semantic_acceptance_base=(predecessor.semantic_acceptance_base or predecessor) if argument_contract else None,
+    )
+
+
+def argument_attachment_route_key(attachment: Mapping) -> tuple:
+    """Semantic route identity; navigation names do not select argument authority."""
+
+    return (tuple(attachment["source_atom_leaf_sha256s"]),
+            attachment["spec_leaf_sha256"], attachment["proof_endpoint_leaf_sha256"],
+            attachment["proof_realization_leaf_sha256"])
+
+
+def _validate_argument_successor(payload, semantic, index, predecessor, paper, authorities):
+    if (not isinstance(predecessor, AcceptedObligationGraphCredential)
+            or predecessor.graph_sha256 != payload["predecessor_accepted_graph_sha256"]):
+        raise AcceptedObligationGraphError("argument successor requires its authenticated exact predecessor")
+    prior = predecessor.closure_leaf.semantic_payload
+    if (predecessor.graph.projection() != semantic.projection()
+            or predecessor.paper_index.projection() != index.projection()
+            or any(prior.get(field) != payload.get(field) for field in (
+                "strict_closeout_authority", "final_holistic_audit_surface_sha256", "source_assurance_sha256"))):
+        raise AcceptedObligationGraphError("argument successor changed inherited semantic inputs")
+    attachments = payload["argument_attachments"]
+    previous = prior.get("argument_attachments", {})
+    if any(attachments.get(digest) != value for digest, value in previous.items()):
+        raise AcceptedObligationGraphError("argument successor dropped or replaced a selected attachment")
+    added = sorted(set(attachments) - set(previous))
+    if not added:
+        raise AcceptedObligationGraphError("argument successor adds no fresh attachment")
+    routes = {
+        (tuple(sorted(roles["source_atom"])), roles["spec"][0],
+         roles["proof_endpoint"][0], roles["proof_realization"][0])
+        for roles in index.route_leaf_sha256s_by_source_item.values()
+        if "proof_realization" in roles
+    }
+    fields = {"schema", "acceptance_credential", "paper", "predecessor_accepted_graph_sha256",
+              "source_item_id", "source_atom_leaf_sha256s", "spec_leaf_sha256",
+              "proof_endpoint_leaf_sha256", "proof_realization_leaf_sha256", "relation",
+              "native_root", "native_material_closure_sha256", "native_material_ref", "argument_inputs_ref"}
+    material_by_route = {}
+    for digest, row in attachments.items():
+        if (set(row) != fields or type(row["schema"]) is not int or row["schema"] != 1
+                or row["acceptance_credential"] is not False or row["paper"] != paper
+                or portable_evidence_sha256(row) != digest
+                or not isinstance(row["source_atom_leaf_sha256s"], list)
+                or row["source_atom_leaf_sha256s"] != sorted(set(row["source_atom_leaf_sha256s"]))
+                or not row["source_atom_leaf_sha256s"]
+                or not all(isinstance(row[field], str) and row[field] for field in ("native_root", "source_item_id"))):
+            raise AcceptedObligationGraphError("argument attachment fields or content identity are malformed")
+        key = argument_attachment_route_key(row)
+        if key not in routes:
+            raise AcceptedObligationGraphError("argument attachment does not bind one complete accepted route")
+        realization = semantic.leaves[row["proof_realization_leaf_sha256"]].semantic_payload
+        if row["relation"] != realization["relation"]:
+            raise AcceptedObligationGraphError("argument attachment changed its accepted realization relation")
+        for field, kind in (("native_material_ref", "lean_proof_material_closure"),
+                            ("argument_inputs_ref", "native_argument_inputs")):
+            ref = row[field]
+            if (not is_closeout_object_reference(ref) or ref.get("kind") != kind
+                    or not isinstance(ref.get("sha256"), str) or not SHA256_RE.fullmatch(ref["sha256"])
+                    or ref.get("path") != _object_relative_path(ref["sha256"], retained=True).as_posix()):
+                raise AcceptedObligationGraphError("argument attachment has a malformed retained reference")
+        if (not isinstance(row["native_material_closure_sha256"], str)
+                or not SHA256_RE.fullmatch(row["native_material_closure_sha256"])):
+            raise AcceptedObligationGraphError("argument attachment has a malformed native closure identity")
+        material = (row["native_material_closure_sha256"], row["native_material_ref"], row["argument_inputs_ref"])
+        if key in material_by_route and material_by_route[key] != material:
+            raise AcceptedObligationGraphError("argument attachments conflict on one accepted route")
+        material_by_route[key] = material
+        if digest in added and row["predecessor_accepted_graph_sha256"] != predecessor.graph_sha256:
+            raise AcceptedObligationGraphError("new argument attachment binds a different predecessor")
+    authority = payload["argument_transition_authority"]
+    authority_fields = {"schema", "acceptance_credential", "authority_kind", "paper",
+                        "engine_tree_sha256", "transition_contract_sha256", "predecessor_accepted_graph_sha256",
+                        "graph_request_sha256", "new_attachment_sha256s", "authority_sha256"}
+    if (set(authority) != authority_fields or type(authority["schema"]) is not int or authority["schema"] != 1
+            or authority["acceptance_credential"] is not False
+            or authority["authority_kind"] != "fresh_native_argument_terminal_transition"
+            or authority["paper"] != paper
+            or authority["transition_contract_sha256"] != TERMINAL_ARGUMENT_ATTACHMENT_TRANSITION_CONTRACT.contract_sha256
+            or authority["predecessor_accepted_graph_sha256"] != predecessor.graph_sha256
+            or authority["new_attachment_sha256s"] != added
+            or authority["engine_tree_sha256"] not in authorities
+            or not isinstance(authority["graph_request_sha256"], str)
+            or not SHA256_RE.fullmatch(authority["graph_request_sha256"])
+            or portable_evidence_sha256({k: v for k, v in authority.items() if k != "authority_sha256"}) != authority["authority_sha256"]
+            or payload["terminal_authority_sha256"] != authority["authority_sha256"]):
+        raise AcceptedObligationGraphError("argument successor lacks its distinct registered transition authority")
+
+
+def _build_argument_attachment_successor(predecessor, attachments, authority, *, preflight, authenticated_authority_sha256s):
+    """Construct and validate transport; only the live terminal owner may publish it."""
+
+    prior = predecessor.closure_leaf.semantic_payload
+    terminal = paper_obligation_terminal_verification_sha256(
+        predecessor.paper_index, predecessor.graph,
+        final_holistic_audit_surface_sha256=prior["final_holistic_audit_surface_sha256"],
+        source_assurance_sha256=prior["source_assurance_sha256"],
+        predecessor_accepted_graph_sha256=predecessor.graph_sha256,
+        argument_attachment_sha256s=attachments,
+        argument_transition_authority_sha256=authority["authority_sha256"],
+    )
+    closure = paper_closure_leaf(
+        contract_sha256=ARGUMENT_ATTACHED_PAPER_CLOSURE_CONTRACT.contract_sha256,
+        semantic_graph_sha256=predecessor.graph.graph_sha256,
+        paper_index_sha256=predecessor.paper_index.index_sha256,
+        terminal_verification_sha256=terminal,
+        terminal_authority_sha256=authority["authority_sha256"],
+        semantic_root_leaf_sha256s=predecessor.graph.root_leaf_sha256s,
+        strict_closeout_authority=prior["strict_closeout_authority"],
+        final_holistic_audit_surface_sha256=prior["final_holistic_audit_surface_sha256"],
+        source_assurance_sha256=prior["source_assurance_sha256"],
+        predecessor_accepted_graph_sha256=predecessor.graph_sha256,
+        argument_attachments=attachments, argument_transition_authority=authority,
+    )
+    accepted = build_obligation_graph([*predecessor.graph.leaves.values(), closure], root_leaf_sha256s=[closure.leaf_sha256])
+    return validate_accepted_obligation_graph(
+        accepted, predecessor.paper_index, preflight=preflight,
+        authenticated_authority_sha256s=authenticated_authority_sha256s,
+        predecessor=predecessor, require_current_aggregate_identity=False,
     )

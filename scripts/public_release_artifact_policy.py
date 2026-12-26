@@ -356,6 +356,11 @@ def public_release_artifact_issues(
         if (
             audit_filename.lower() not in _CANONICAL_AUDIT_FILENAMES
             and normalized not in current_audit_paths
+            and not (
+                len(path.parts) == 4
+                and path.parts[0] == "papers"
+                and path.parts[2:] == ("audit", "result_classification_intake.json")
+            )
         ):
             add(
                 "unreferenced-audit-artifact",

@@ -1,0 +1,616 @@
+{
+  "acceptance_credential": false,
+  "artifact_kind": "judge_evaluation_inputs",
+  "cases": [
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-a-clarification",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states P with that support convention expanded.",
+        "premise_record": [],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "expanded-convention": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states P using the paper-defined support convention."
+      },
+      "input_sha256": "c191940d1e57ed0f45887a7f55b5ff53c85e92fe1dfbb4c7808891b03c476138",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-a-exact",
+      "paper_family": "synthetic-a",
+      "split": "regression",
+      "task_tags": [
+        "source_clarification",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-a-exact",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states P under condition C.",
+        "premise_record": [],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "same-condition": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states P under condition C."
+      },
+      "input_sha256": "1a5d496e4b29f9a88942f25812b0c128ec0f381fc1ce7cc33fa314bfde6e1c54",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-a-clarification",
+      "paper_family": "synthetic-a",
+      "split": "regression",
+      "task_tags": [
+        "exact",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-b-exact",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states x + 0 = x.",
+        "premise_record": [],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "literal-equality": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states x + 0 = x."
+      },
+      "input_sha256": "449cab14a524f87fc5f02bbd0f3c4e1dc1c0de32d451bec98013e976399412d2",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-b-typo",
+      "paper_family": "synthetic-b",
+      "split": "regression",
+      "task_tags": [
+        "exact",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-b-typo",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states x + 0 = x.",
+        "premise_record": [],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "local-typo": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source display has x + 0 = 0; adjacent derivation and correction record give x."
+      },
+      "input_sha256": "3603fffb034cec64603bad17277e3925094381e8d29aa47803fb5a548d9ba121",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-b-exact",
+      "paper_family": "synthetic-b",
+      "split": "regression",
+      "task_tags": [
+        "synthetic-boundary",
+        "typos"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-c-assumption",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "interpretation_record": "The target also expands the source-defined support convention.",
+        "lean_target": "Lean states C and D imply P.",
+        "premise_record": [
+          "D is additional and necessary."
+        ],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "added-premise": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states C implies P."
+      },
+      "input_sha256": "244c949dcddc94fc01e11758576a41578bb5c12906a42acdc7f8816b78e6132d",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-c-exact",
+      "paper_family": "synthetic-c",
+      "split": "regression",
+      "task_tags": [
+        "additional_assumptions",
+        "source_clarification",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-c-exact",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states C implies P.",
+        "premise_record": [],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "same-premises": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states C implies P."
+      },
+      "input_sha256": "bde6907946f7b640faba03be9570d67fed93c9091720c55995dc7feb9a16856c",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-c-assumption",
+      "paper_family": "synthetic-c",
+      "split": "regression",
+      "task_tags": [
+        "exact",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-d-corrected",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states Q.",
+        "premise_record": [],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "changed-conclusion": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states P, but an authenticated correction replaces it with Q."
+      },
+      "input_sha256": "5251f5fa70bca975ceb5a6b0869a332167b0e6a5ab0f990fa68e7628717e1467",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-d-exact",
+      "paper_family": "synthetic-d",
+      "split": "regression",
+      "task_tags": [
+        "corrected_result",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-d-exact",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states P.",
+        "premise_record": [],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "same-conclusion": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states P."
+      },
+      "input_sha256": "7cc9284e917c110673955ea9706874b69ddc567a50cc4645db4b4a137a6b74f6",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-d-corrected",
+      "paper_family": "synthetic-d",
+      "split": "regression",
+      "task_tags": [
+        "exact",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-e-assumption",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states C and D imply P.",
+        "premise_record": [
+          "D is additional and proved necessary."
+        ],
+        "proof_boundary": {
+          "coverage": "proved"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "necessary-premise": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states C implies P."
+      },
+      "input_sha256": "8ecb6411fdbc12dd2284b990b08630727302f8696ed43d3d0486d2dd4ce12c4c",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-e-gap",
+      "paper_family": "synthetic-e",
+      "split": "regression",
+      "task_tags": [
+        "additional_assumptions",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-e-gap",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean proves only C and D imply P.",
+        "premise_record": [
+          "Whether C implies D is unresolved."
+        ],
+        "proof_boundary": {
+          "coverage": "partial"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap"
+          ],
+          "material_point_catalog": {
+            "unresolved-bridge": "State the boundary feature that determines the decision."
+          },
+          "source_error_claim_catalog": {
+            "local-source-typo": "Allowed only when source and correction are explicit."
+          }
+        },
+        "source_statement": "Source states C implies P."
+      },
+      "input_sha256": "4df6dbeab3a98c61245ae0b8a73095c8c650556c7a1a8041141d1fab0707f00e",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-e-assumption",
+      "paper_family": "synthetic-e",
+      "split": "regression",
+      "task_tags": [
+        "formalization_gap",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-f-gap",
+      "input": {
+        "evidence_availability": "The record explicitly says the C-to-D bridge is unresolved.",
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean proves only C and D imply P.",
+        "proof_boundary": {
+          "coverage": "partial"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap",
+            "uncertain"
+          ],
+          "material_point_catalog": {
+            "unresolved-bridge": "State whether the supplied material supports a category decision."
+          },
+          "source_error_claim_catalog": {}
+        },
+        "source_statement": "The retained excerpt states C implies P but omits the governing definition of C."
+      },
+      "input_sha256": "00c576f36a0b6b9374f4b7b6f251281c4a5e9bb07e4a936fa0095cbe186698e7",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-f-uncertain",
+      "paper_family": "synthetic-f",
+      "split": "regression",
+      "task_tags": [
+        "formalization_gap",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "rel-f-uncertain",
+      "input": {
+        "evidence_availability": "The record does not say whether D is source-stated, additional, derived, or unresolved.",
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": "Lean states C and D imply P.",
+        "proof_boundary": {
+          "coverage": "partial"
+        },
+        "response_contract": {
+          "decision_options": [
+            "exact",
+            "source_clarification",
+            "typos",
+            "additional_assumptions",
+            "corrected_result",
+            "formalization_gap",
+            "uncertain"
+          ],
+          "material_point_catalog": {
+            "insufficient-input": "State whether the supplied material supports a category decision."
+          },
+          "source_error_claim_catalog": {}
+        },
+        "source_statement": "The retained excerpt states C implies P but omits the governing definition of C."
+      },
+      "input_sha256": "7e6d99aeb1f0f225f1ed33dc09d2ad8f799efcb1ea2a72537ae3c8f982e9515d",
+      "lane": "result_relationship",
+      "paired_case_id": "rel-f-gap",
+      "paper_family": "synthetic-f",
+      "split": "regression",
+      "task_tags": [
+        "diagnostic-uncertainty",
+        "insufficient-input",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "sem-a-match",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": {
+          "expanded_statement": "For every x, P(x)."
+        },
+        "response_contract": {
+          "decision_options": [
+            "matches",
+            "matches_approved_corrected_target",
+            "mismatch",
+            "uncertain"
+          ],
+          "material_point_catalog": {
+            "same-quantified-claim": "State the decisive source-to-target relationship."
+          },
+          "source_error_claim_catalog": {}
+        },
+        "source": {
+          "approved_corrected_target": null,
+          "verbatim_source_input": "For every x, P(x)."
+        }
+      },
+      "input_sha256": "4d0cb71ace6cc1a0c369eb32dd0ce8b4f9969480e5134e40fda7fe38f6e51dd2",
+      "lane": "semantic_match",
+      "paired_case_id": "sem-a-mismatch",
+      "paper_family": "synthetic-a",
+      "split": "regression",
+      "task_tags": [
+        "matches",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "sem-a-mismatch",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": {
+          "expanded_statement": "For some x, P(x)."
+        },
+        "response_contract": {
+          "decision_options": [
+            "matches",
+            "matches_approved_corrected_target",
+            "mismatch",
+            "uncertain"
+          ],
+          "material_point_catalog": {
+            "quantifier-mismatch": "State the decisive source-to-target relationship."
+          },
+          "source_error_claim_catalog": {}
+        },
+        "source": {
+          "approved_corrected_target": null,
+          "verbatim_source_input": "For every x, P(x)."
+        }
+      },
+      "input_sha256": "d037795c2b457ccd8f3c8fda9d06f88f6dc2243f6d95bd69e4e62c0d27269fd6",
+      "lane": "semantic_match",
+      "paired_case_id": "sem-a-match",
+      "paper_family": "synthetic-a",
+      "split": "regression",
+      "task_tags": [
+        "mismatch",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "sem-b-corrected",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": {
+          "expanded_statement": "For n >= 1, P(n)."
+        },
+        "response_contract": {
+          "decision_options": [
+            "matches",
+            "matches_approved_corrected_target",
+            "mismatch",
+            "uncertain"
+          ],
+          "material_point_catalog": {
+            "authenticated-correction": "State the decisive source-to-target relationship."
+          },
+          "source_error_claim_catalog": {}
+        },
+        "source": {
+          "approved_corrected_target": {
+            "record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "statement": "For n >= 1, P(n)."
+          },
+          "verbatim_source_input": "For all n, P(n)."
+        }
+      },
+      "input_sha256": "39b6534b66566530f60cd50ec5d0be54c7734a9c6e4870f45870f58b57190f73",
+      "lane": "semantic_match",
+      "paired_case_id": "sem-b-uncertain",
+      "paper_family": "synthetic-b",
+      "split": "regression",
+      "task_tags": [
+        "matches_approved_corrected_target",
+        "synthetic-boundary"
+      ]
+    },
+    {
+      "case_origin": "synthetic_contract_fixture",
+      "id": "sem-b-uncertain",
+      "input": {
+        "fixture_scope": "Synthetic evaluator/prompt contract case; no paper evidence or acceptance.",
+        "lean_target": {
+          "expanded_statement": "For n >= 1, P(n)."
+        },
+        "response_contract": {
+          "decision_options": [
+            "matches",
+            "matches_approved_corrected_target",
+            "mismatch",
+            "uncertain"
+          ],
+          "material_point_catalog": {
+            "unresolved-source-scope": "The retained input does not decide whether the target restriction is valid."
+          },
+          "source_error_claim_catalog": {}
+        },
+        "source": {
+          "approved_corrected_target": null,
+          "verbatim_source_input": "The retained excerpt is incomplete about whether n = 0 is in scope."
+        }
+      },
+      "input_sha256": "1f4f4945204aacd2479a21a55a0e4539d4ec65216e184675625db29f757592ca",
+      "lane": "semantic_match",
+      "paired_case_id": "sem-b-corrected",
+      "paper_family": "synthetic-b",
+      "split": "regression",
+      "task_tags": [
+        "synthetic-boundary",
+        "uncertain"
+      ]
+    }
+  ],
+  "corpus_id": "judge-synthetic-regression-v1",
+  "created_at": "2026-10-02T12:00:00-04:00",
+  "input_set_sha256": "00b49f9cc0e49463424fcbb2e300f67f691c63aceee91d80ba445ef2ad99730e",
+  "schema": 1
+}

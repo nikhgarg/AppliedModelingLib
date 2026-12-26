@@ -1,0 +1,72 @@
+{
+  "annotations": {},
+  "components": {
+    "thm1": {
+      "comparison_sha256": "b91421b4fb94ca22f9d05ba46ccf3c3f96812deeb269aed8e154c92c7eefeb73",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Synthetic source clarification.",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem.1",
+        "theorem.2"
+      ],
+      "source_item_id": "thm1"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact with source clarification.** Synthetic source clarification.",
+      "component_ids": [
+        "thm1"
+      ],
+      "label": "source_clarification",
+      "result": "Theorem 1"
+    }
+  ],
+  "evidence_items": {
+    "thm1": {
+      "axiom_closure": [
+        "propext"
+      ],
+      "expanded_target_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "proof_endpoint_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "proof_realization_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "source_component_sha256s": {
+        "theorem.1": "9999999999999999999999999999999999999999999999999999999999999999",
+        "theorem.2": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "Demo",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "611f81431290d64dea48a05f1a9fd7ee9fb0356b7644ac8f5a3a443c43204d8a",
+  "report_rows": [
+    {
+      "component_ids": [
+        "thm1"
+      ],
+      "result": "Theorem 1"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {}
+}

@@ -23,6 +23,7 @@ try:
         extract_named_result_presentations,
         reconcile_named_result_presentations,
         reviewed_source_presentation_inventory,
+        source_presentation_reconciliation_target,
         source_text_uses_conditional_antecedent_subpart_selection,
     )
 except ModuleNotFoundError:  # pragma: no cover - supports module-style imports.
@@ -31,6 +32,7 @@ except ModuleNotFoundError:  # pragma: no cover - supports module-style imports.
         extract_named_result_presentations,
         reconcile_named_result_presentations,
         reviewed_source_presentation_inventory,
+        source_presentation_reconciliation_target,
         source_text_uses_conditional_antecedent_subpart_selection,
     )
 
@@ -425,6 +427,11 @@ _NAVIGATION_ONLY_ROUTE_FIELDS = frozenset(
         # source semantics: the atom's own semantic_claim and byte-pinned
         # source span remain in the source-content identity.
         "reviewed_lean_route",
+        # The structured successor of ``reviewed_lean_route`` records the
+        # same reviewed Lean navigation with honest zero/one/many cardinality.
+        # It is intentionally separate from the source claim and source quote,
+        # which remain the source-only coverage identity.
+        "reviewed_lean_declarations",
         "review_rows",
         "source_routes",
     }
@@ -481,6 +488,9 @@ _SOURCE_ITEM_NAVIGATION_ONLY_FIELDS = frozenset(
 _SOURCE_ITEM_ADMINISTRATIVE_METADATA_FIELDS = frozenset(
     {
         "source_status",
+        # A reported statement location is navigation metadata. The separate
+        # source-region owner checks placement and any scope consequences.
+        "statement_placement",
         # Independent source-kind review credentials authorize the source-kind
         # classification but do not change the classified source statement.
         # Their dedicated repository validator remains mandatory; keeping the
@@ -2555,6 +2565,10 @@ def source_map_structural_errors(
 
     if not isinstance(raw_items, dict):
         return ["source map `items` must be an object"]
+    try:
+        from scripts.source_review_input import reported_statement_placement
+    except ModuleNotFoundError:  # Direct-script import mode.
+        from source_review_input import reported_statement_placement
     errors: list[str] = []
     for raw_key, raw_item in raw_items.items():
         key = str(raw_key or "").strip()
@@ -2564,6 +2578,10 @@ def source_map_structural_errors(
         if not isinstance(raw_item, dict):
             errors.append(f"{prefix}: source inventory item is not an object")
             continue
+        try:
+            reported_statement_placement(raw_item)
+        except ValueError as exc:
+            errors.append(f"{prefix}: {exc}")
         errors.extend(
             f"{prefix}: {error}"
             for error in source_item_scope_classification_errors(
@@ -3529,7 +3547,8 @@ def source_index_byte_pinned_anchor_item_ids(
     This is intentionally stricter than the legacy map-row selector.  It uses
     only the current canonical text/TeX artifact, source-pinned presentation
     extraction, and anchors whose verified source span covers exactly one
-    in-scope presentation.  Map keys are returned only as opaque identifiers;
+    in-scope presentation. An explicit complete-parent reconciliation may bind
+    all numbered leaves of that one source result. Map keys remain opaque;
     no key, ``source_kind``, statement prose, or Lean routing field decides
     whether a row matches.  Invalid artifacts, invalid receipt classifications,
     and one anchor/item covering multiple results all select nothing.
@@ -3631,23 +3650,27 @@ def source_index_byte_pinned_anchor_item_ids(
         source_text=source_text,
         source_path=source_path,
     )
+    reconciliation_targets = {
+        item_id: source_presentation_reconciliation_target(
+            item, in_scope_presentations, source_text=source_text, source_path=source_path
+        )
+        for item_id, item in items.items()
+        if SOURCE_PRESENTATION_RECONCILIATION_FIELD in item
+    }
     presentations_by_item: dict[str, set[tuple[str, str, int, int, str]]] = {}
     for reconciliation in reconciliations:
         presentation = reconciliation.presentation
-        identity = (
-            presentation.kind,
-            presentation.label,
-            presentation.line_start,
-            presentation.line_end,
-            presentation.presentation,
-        )
         for match in reconciliation.matches:
             if any(
                 evidence.startswith("source_anchor_evidence[")
                 or evidence == SOURCE_PRESENTATION_RECONCILIATION_FIELD
                 for evidence in match.evidence
             ):
-                presentations_by_item.setdefault(match.item_id, set()).add(identity)
+                target = reconciliation_targets.get(match.item_id) or presentation
+                presentations_by_item.setdefault(match.item_id, set()).add((
+                    target.kind, target.label, target.line_start, target.line_end,
+                    target.presentation,
+                ))
     selected_item_ids = {
         item_id
         for item_id, matched_presentations in presentations_by_item.items()

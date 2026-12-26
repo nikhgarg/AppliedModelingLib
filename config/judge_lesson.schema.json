@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private adjudicated judge lesson catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "catalog_id", "privacy", "lessons"],
+  "properties": {
+    "schema": { "const": 1 },
+    "catalog_id": { "type": "string", "minLength": 1 },
+    "privacy": { "const": "private" },
+    "lessons": {
+      "type": "array",
+      "items": { "oneOf": [{ "$ref": "#/$defs/lesson" }, { "$ref": "#/$defs/sourceErrorLesson" }] }
+    }
+  },
+  "$defs": {
+    "lane": {
+      "enum": ["semantic_match", "result_relationship", "presentation"]
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "nonemptyStringList": {
+      "allOf": [
+        { "$ref": "#/$defs/stringList" },
+        { "minItems": 1 }
+      ]
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "paper_family",
+        "split",
+        "input",
+        "reviewed_decision",
+        "reason",
+        "evidence_refs"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "paper_family": { "type": "string", "minLength": 1 },
+        "split": { "enum": ["development", "regression"] },
+        "input": { "type": "object", "minProperties": 1 },
+        "reviewed_decision": { "type": "object", "minProperties": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "evidence_refs": { "$ref": "#/$defs/nonemptyStringList" }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "id",
+        "version",
+        "lane",
+        "title",
+        "rule",
+        "applicability_tags",
+        "exclusion_tags",
+        "exclusion_rule",
+        "source_feedback_ids",
+        "adjudication_event_ids",
+        "positive_examples",
+        "negative_examples",
+        "state",
+        "privacy"
+      ],
+      "properties": {
+        "schema": { "const": 1 },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "version": { "type": "integer", "minimum": 1 },
+        "lane": { "$ref": "#/$defs/lane" },
+        "title": { "type": "string", "minLength": 1 },
+        "rule": { "type": "string", "minLength": 1 },
+        "applicability_tags": {
+          "allOf": [
+            { "$ref": "#/$defs/stringList" },
+            { "minItems": 1 }
+          ]
+        },
+        "exclusion_tags": { "$ref": "#/$defs/stringList" },
+        "exclusion_rule": { "type": "string", "minLength": 1 },
+        "source_feedback_ids": {
+          "allOf": [
+            { "$ref": "#/$defs/stringList" },
+            { "minItems": 1 }
+          ]
+        },
+        "adjudication_event_ids": {
+          "allOf": [
+            { "$ref": "#/$defs/stringList" },
+            { "minItems": 1 }
+          ]
+        },
+        "positive_examples": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/example" },
+          "minItems": 1
+        },
+        "negative_examples": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/example" },
+          "minItems": 1
+        },
+        "state": { "const": "adjudicated" },
+        "privacy": { "const": "private" }
+      }
+    },
+    "retainedRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "candidateSourceErrorExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "artifact_kind",
+        "acceptance_credential",
+        "judgment_kind",
+        "id",
+        "case_id",
+        "input_set_ref",
+        "gold_set_ref",
+        "reason",
+        "state"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "artifact_kind": {
+          "const": "judge_learning_candidate_example"
+        },
+        "acceptance_credential": {
+          "const": false
+        },
+        "judgment_kind": {
+          "const": "source_error_review"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_set_ref": {
+          "$ref": "#/$defs/retainedRef"
+        },
+        "gold_set_ref": {
+          "$ref": "#/$defs/retainedRef"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "const": "candidate"
+        }
+      }
+    },
+    "sourceErrorLessonExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "paper_family",
+        "split",
+        "reason",
+        "candidate_example_ref"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paper_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "split": {
+          "enum": [
+            "development",
+            "regression"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_example_ref": {
+          "$ref": "#/$defs/retainedRef"
+        }
+      }
+    },
+    "sourceErrorLesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "id",
+        "version",
+        "lane",
+        "title",
+        "rule",
+        "applicability_tags",
+        "exclusion_tags",
+        "exclusion_rule",
+        "source_feedback_ids",
+        "adjudication_event_ids",
+        "positive_examples",
+        "negative_examples",
+        "state",
+        "privacy",
+        "judgment_kind"
+      ],
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lane": {
+          "const": "result_relationship"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability_tags": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/stringList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "exclusion_tags": {
+          "$ref": "#/$defs/stringList"
+        },
+        "exclusion_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_feedback_ids": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/stringList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "adjudication_event_ids": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/stringList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "positive_examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceErrorLessonExample"
+          },
+          "minItems": 1
+        },
+        "negative_examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceErrorLessonExample"
+          },
+          "minItems": 1
+        },
+        "state": {
+          "const": "adjudicated"
+        },
+        "privacy": {
+          "const": "private"
+        },
+        "judgment_kind": {
+          "const": "source_error_review"
+        }
+      }
+    }
+  }
+}

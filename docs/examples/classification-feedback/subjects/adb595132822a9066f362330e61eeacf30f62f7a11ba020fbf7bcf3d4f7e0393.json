@@ -1,0 +1,1 @@
+{"paper": "SyntheticFamilyA", "findings": [{"id": "synthetic-finding", "kind": "source_error_claim", "affected_scopes": [{"paper": "SyntheticFamilyA", "source_item_ids": ["example-item"], "clause_ids": ["example-clause"]}]}]}

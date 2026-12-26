@@ -1,5 +1,6 @@
 import GHKR22BiasBounties.MeasureTraining
 
+/-! # Measure Alternating -/
 
 namespace GHKR22BiasBounties
 
@@ -215,6 +216,7 @@ theorem measureLemma22_disagreementERM_maximizes_fixed_model
       law hcurrent hreplacement (hGmeasurable gStar herm.1)]
   linarith [herm.2 g hg]
 
+/-! # Measure Alternating -/
 
 /-- Exact coordinate best-response oracles for the measure objective. -/
 structure MeasureCoordinateBestResponses
@@ -341,7 +343,6 @@ theorem measureCoordinateAscentStep_improves
       exact hgroup
     next _ => contradiction
 
-/-- Algorithm 6. -/
 def measureCoordinateAscentLoop
     {X : Type*} [MeasurableSpace X]
     (law : Measure (X × Bool)) (current : Model X Bool)
@@ -510,7 +511,6 @@ theorem measureBinaryCertificateObjective_mem_Icc
           (submissionScore_mem_Icc binaryZeroOneLoss submission datum).2)
     simpa using hupper
 
-/-- Algorithm 6. -/
 theorem measureCoordinateAscentLoop_terminates_of_budget
     {X : Type*} [MeasurableSpace X]
     (law : Measure (X × Bool)) [IsProbabilityMeasure law]
@@ -540,7 +540,6 @@ theorem measureCoordinateAscentLoop_terminates_of_budget
       exfalso
       nlinarith [hinitialBound.1, hfinalBound.2]
 
-/-- Theorem 23. -/
 theorem measureTheorem23_coordinateAscentLoop_total
     {X : Type*} [MeasurableSpace X]
     (law : Measure (X × Bool)) [IsProbabilityMeasure law]
@@ -564,7 +563,7 @@ theorem measureTheorem23_coordinateAscentLoop_total
       fuel initial output hinitial houtput⟩
 
 /-- If Algorithm 6 starts from a positive measurable certificate objective,
-the repaired arbitrary-law loop returns a positive certificate together with
+the arbitrary-law loop returns a positive certificate together with
 the advertised two-sided local guarantee. -/
 theorem measureTheorem23_coordinateAscentLoop_positive_certificate
     {X : Type*} [MeasurableSpace X]
@@ -669,6 +668,9 @@ theorem measureTheorem23_coordinate_update_bound
   apply (le_div_iff₀ hepsilon).2
   nlinarith [hinitialBound.1, hfinalBound.2]
 
+/-- A positive arbitrary-law local objective is a genuine source
+certificate. Positivity is separate from coordinatewise local optimality;
+the source algorithm starts from a certificate. -/
 theorem measureLocal_pair_certificate_of_positive_objective
     {X : Type*} [MeasurableSpace X]
     (law : Measure (X × Bool)) [IsProbabilityMeasure law]
@@ -682,7 +684,6 @@ theorem measureLocal_pair_certificate_of_positive_objective
         measureGroupLoss law binaryZeroOneLoss pair.replacement pair.group) := by
   exact measureCanonical_certificate_of_positive_score law hgroup hpositive
 
-/-- Algorithm 6. -/
 noncomputable def measureCoordinateAscentFuel (epsilon : ℝ) : ℕ :=
   Nat.ceil (2 / epsilon) - 1
 

@@ -1208,6 +1208,36 @@ class EvidenceIntegrityScopeTests(unittest.TestCase):
 
 
 class HumanReviewMetadataTests(unittest.TestCase):
+    def test_attributed_note_is_bound_to_reviewed_interface_and_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "papers" / "Fixture"
+            (folder / "docs").mkdir(parents=True)
+            note = folder / "docs" / "HUMAN_REVIEW.md"
+            note.write_text("Reviewer: A human. Reviewed the theorem.", encoding="utf-8")
+            interface = folder / "PaperInterface.lean"
+            interface.write_text("theorem example : True := trivial\n", encoding="utf-8")
+            payload = {
+                "paper_interface": {"path": "papers/Fixture/PaperInterface.lean"},
+                "review_surface": {"include_names": ["example"]},
+                "human_review": {
+                    "reviewed_rows": 1, "total_rows": 1, "stale_rows": 0, "mismatch_rows": 0,
+                    "reviewer": "A human", "scope": "statement correspondence",
+                    "reviewed_names": ["example"],
+                    "recorded_interface_sha256": hashlib.sha256(interface.read_bytes()).hexdigest(),
+                    "attestation": {"path": "docs/HUMAN_REVIEW.md",
+                                    "sha256": hashlib.sha256(note.read_bytes()).hexdigest()},
+                },
+            }
+            self.assertEqual([item.severity for item in integrity.check_human_review(
+                folder, "formalized", payload, False, review_log_present=False)], ["WARN"])
+            interface.write_text("changed interface\n", encoding="utf-8")
+            self.assertTrue(any(item.severity == "ERROR" for item in integrity.check_human_review(
+                folder, "formalized", payload, False, review_log_present=False)))
+            interface.write_text("theorem example : True := trivial\n", encoding="utf-8")
+            note.write_text("changed note", encoding="utf-8")
+            self.assertTrue(any(item.severity == "ERROR" for item in integrity.check_human_review(
+                folder, "formalized", payload, False, review_log_present=False)))
+
     def test_missing_or_malformed_claimed_counts_fail_closed(self) -> None:
         folder = Path("/tmp/Fixture")
         missing = integrity.check_human_review(

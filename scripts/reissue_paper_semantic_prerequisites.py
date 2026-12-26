@@ -254,11 +254,12 @@ def _approved_corrected_target_metadata(
     decision: Mapping[str, Any],
     source_map: Mapping[str, Any],
 ) -> dict[str, str]:
-    """Validate the only non-raw accepted prerequisite disposition.
+    """Bind a prerequisite judgment to its reviewed corrected target.
 
     The reviewer must have received the frozen approved correction worksheet;
     issuance then rechecks that worksheet against the current map row.  This
-    never turns a user approval into a raw-source `matches` judgment.
+    authenticates negative judgments too, without asserting correspondence or
+    turning a user approval into a raw-source `matches` judgment.
     """
 
     source_item = str(decision.get("source_item") or "").strip()
@@ -569,16 +570,6 @@ def reissue(
                 + str(entry.get("source_connection_error") or "")
             )
         if decision is not None:
-            try:
-                review_queue.validate_current_identity(
-                    name,
-                    decision,
-                    entry,
-                    semantic_target_sha256_field="paper_semantic_target_sha256",
-                    declaration_source_sha256_field="paper_declaration_sha256",
-                )
-            except review_queue.SemanticReviewDecisionQueueError as exc:
-                raise PaperPrerequisiteReissueError(str(exc)) from exc
             source_item = str(entry.get("source_item") or "").strip()
             source_items = review_graph.context.statement_map.get("items")
             source_record = (
@@ -586,16 +577,30 @@ def reissue(
                 if isinstance(source_items, Mapping)
                 else None
             )
+            try:
+                review_queue.validate_current_identity(
+                    name,
+                    decision,
+                    entry,
+                    semantic_target_sha256_field="paper_semantic_target_sha256",
+                    declaration_source_sha256_field="paper_declaration_sha256",
+                    source_record=source_record,
+                )
+            except review_queue.SemanticReviewDecisionQueueError as exc:
+                raise PaperPrerequisiteReissueError(str(exc)) from exc
             requires_corrected_target = source_requires_approved_corrected_target(
                 source_record
             )
             if (
                 requires_corrected_target
-                and decision["judgment"] != APPROVED_CORRECTED_TARGET_MATCH
+                and decision["judgment"] not in {
+                    APPROVED_CORRECTED_TARGET_MATCH, "mismatch", "uncertain"
+                }
             ):
                 raise PaperPrerequisiteReissueError(
-                    f"{name}: corrected source route requires a "
-                    "`matches_approved_corrected_target` judgment"
+                    f"{name}: corrected source route requires "
+                    "`matches_approved_corrected_target`, `mismatch`, or `uncertain`; "
+                    "archival `matches` is not a corrected-target judgment"
                 )
             if (
                 not requires_corrected_target
@@ -604,13 +609,21 @@ def reissue(
                 raise PaperPrerequisiteReissueError(
                     f"{name}: approved-corrected-target judgment has no corrected source route"
                 )
+            if (
+                not requires_corrected_target
+                and decision.get("_reviewed_approved_corrected_target") is not None
+            ):
+                raise PaperPrerequisiteReissueError(
+                    f"{name}: reviewed approved corrected target is no longer selected "
+                    "by the current source route"
+                )
             corrected_metadata = (
                 _approved_corrected_target_metadata(
                     name=name,
                     decision=decision,
                     source_map=review_graph.context.statement_map,
                 )
-                if decision["judgment"] == APPROVED_CORRECTED_TARGET_MATCH
+                if requires_corrected_target
                 else {}
             )
             reviewer = {
@@ -635,7 +648,7 @@ def reissue(
                         raw.get("corrected_target_review_sha256") or ""
                     ).strip().lower(),
                 }
-                if reviewer.get("judgment") == APPROVED_CORRECTED_TARGET_MATCH
+                if str(entry.get("corrected_target_review_sha256") or "").strip()
                 else {}
             )
         record: dict[str, Any] = {}

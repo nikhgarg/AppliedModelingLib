@@ -61,6 +61,14 @@ class SourceReviewInputError(ValueError):
     """Raised when an exact paper-local source locator cannot be materialized."""
 
 
+def reported_statement_placement(item: Mapping[str, Any]) -> str | None:
+    """Read a reported location without treating it as independently reviewed."""
+    value = item.get("statement_placement")
+    if value not in (None, "main_text", "appendix", "supplement", "unknown"):
+        raise SourceReviewInputError("invalid reported statement placement")
+    return value
+
+
 def normalize_statement(text: str) -> str:
     """Normalize statement text for drift comparisons."""
 
@@ -564,6 +572,20 @@ def source_semantic_input_bundle(
                 context["record_sha256"] for context in approved_contexts
             ],
         }
+    if "source_edition_binding" in source_item:
+        binding = source_item["source_edition_binding"]
+        if (not isinstance(binding, Mapping) or set(binding) != {"schema", "edition_id", "source_artifact_ref"}
+                or type(binding["schema"]) is not int or binding["schema"] != 1
+                or not isinstance(binding["edition_id"], str) or not binding["edition_id"].strip()
+                or not isinstance(binding["source_artifact_ref"], Mapping)
+                or set(binding["source_artifact_ref"]) != {"path", "sha256"}
+                or not isinstance(binding["source_artifact_ref"]["path"], str)
+                or not binding["source_artifact_ref"]["path"]
+                or not isinstance(binding["source_artifact_ref"]["sha256"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", binding["source_artifact_ref"]["sha256"])):
+            return "", "", "invalid source edition binding"
+        identity_payload = {**identity_payload, "schema": 3,
+                            "source_edition_binding_sha256": _canonical_digest(binding)}
     identity = hashlib.sha256(
         json.dumps(
             identity_payload,
@@ -634,12 +656,14 @@ def source_anchor_file_error(
             label = f"{label_prefix} {index}"
             if not isinstance(raw_anchor, Mapping):
                 return label + " is not an object"
-            raw_path = str(raw_anchor.get("path") or "").strip()
+            path_value = raw_anchor.get("path")
+            raw_path = path_value.strip() if isinstance(path_value, str) else ""
             start = raw_anchor.get("line_start")
             end = raw_anchor.get("line_end")
             quote = raw_anchor.get("quoted_text")
             if (
                 not raw_path
+                or "\0" in raw_path
                 or not isinstance(start, int)
                 or isinstance(start, bool)
                 or not isinstance(end, int)
@@ -650,24 +674,24 @@ def source_anchor_file_error(
                 or not quote
             ):
                 return label + " lacks a valid path, line range, or quote"
-            candidates = [(folder / raw_path).resolve()]
-            repository_candidate = (repo_root / raw_path).resolve()
-            if repository_candidate not in candidates:
-                candidates.append(repository_candidate)
-            path = next(
-                (
-                    candidate
-                    for candidate in candidates
-                    if candidate.is_relative_to(paper_root)
-                    and (
-                        candidate in frozen_paths
-                        if file_bytes_override is not None
-                        else candidate.is_file()
-                    )
-                ),
-                candidates[0],
-            )
             try:
+                candidates = [(folder / raw_path).resolve()]
+                repository_candidate = (repo_root / raw_path).resolve()
+                if repository_candidate not in candidates:
+                    candidates.append(repository_candidate)
+                path = next(
+                    (
+                        candidate
+                        for candidate in candidates
+                        if candidate.is_relative_to(paper_root)
+                        and (
+                            candidate in frozen_paths
+                            if file_bytes_override is not None
+                            else candidate.is_file()
+                        )
+                    ),
+                    candidates[0],
+                )
                 path.relative_to(paper_root)
                 raw_bytes = _snapshot_bytes(
                     path, file_bytes_override=file_bytes_override
@@ -678,7 +702,7 @@ def source_anchor_file_error(
                     .replace("\r", "\n")
                     .split("\n")
                 )
-            except (OSError, UnicodeDecodeError, ValueError) as exc:
+            except (OSError, UnicodeDecodeError, ValueError, RuntimeError) as exc:
                 return label + " cannot read the declared source path: " + str(exc)
             if end > len(lines) - (1 if lines and lines[-1] == "" else 0):
                 return label + " line range is outside the declared source file"

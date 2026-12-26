@@ -1,0 +1,762 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Non-accepting scoped source-to-Lean observations",
+  "description": "Transport and provenance only. Existing queue and issuer owners retain mathematical payload and acceptance authority. Selection is a local partial-composition plan.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/task"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/selection"
+    },
+    {
+      "$ref": "#/$defs/end_to_end"
+    }
+  ],
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "properties": {
+        "lane": {
+          "enum": [
+            "result",
+            "paper_prerequisite",
+            "library_prerequisite"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_item": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "lane",
+        "target",
+        "source_item"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "role": {
+          "enum": [
+            "full_source",
+            "lean_environment",
+            "audit_protocol",
+            "review_instructions",
+            "lean_proof_evidence",
+            "readable_review",
+            "source_map"
+          ]
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "role",
+        "byte_length",
+        "media_type"
+      ],
+      "additionalProperties": false
+    },
+    "reviewer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "human",
+            "agent"
+          ]
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence": {
+          "enum": [
+            "context_isolated",
+            "not_independent",
+            "unknown"
+          ]
+        },
+        "identity_assurance": {
+          "enum": [
+            "self_declared",
+            "externally_attested"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "run_id",
+        "independence",
+        "identity_assurance"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "sufficient",
+            "missing_context",
+            "uncertain"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "missing_material": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "rationale",
+        "source_refs",
+        "missing_material"
+      ],
+      "additionalProperties": false
+    },
+    "piece": {
+      "type": "object",
+      "properties": {
+        "judgment": {
+          "enum": [
+            "supported",
+            "needs_work",
+            "missing_context"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "judgment",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "source_item": {
+          "type": "string",
+          "minLength": 1
+        },
+        "judgment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_item",
+        "judgment",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "protocol": {
+          "const": "scoped-audit-observation-v1"
+        },
+        "acceptance_credential": {
+          "const": false
+        },
+        "record_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "task"
+        },
+        "lane": {
+          "enum": [
+            "result",
+            "paper_prerequisite",
+            "library_prerequisite"
+          ]
+        },
+        "base": {
+          "type": "object",
+          "properties": {
+            "paper": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_map_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "graph_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "protocol_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_files": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "environment": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "required": [
+            "paper",
+            "source_map_sha256",
+            "graph_sha256",
+            "protocol_sha256",
+            "source_files",
+            "environment"
+          ],
+          "additionalProperties": false
+        },
+        "base_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scope"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "review_queue": {
+          "type": "object"
+        },
+        "required_material": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "context_completeness": {
+          "const": "requires_reviewer_assessment"
+        },
+        "payload_owner": {
+          "enum": [
+            "reissue_v11_raw_source_spec_screening",
+            "reissue_paper_semantic_prerequisites",
+            "reissue_library_semantic_review"
+          ]
+        },
+        "response_schema": {
+          "const": 2
+        },
+        "source_clause_ids": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "protocol",
+        "acceptance_credential",
+        "record_sha256",
+        "paper",
+        "kind",
+        "lane",
+        "base",
+        "base_sha256",
+        "scope",
+        "review_queue",
+        "required_material",
+        "context_completeness",
+        "payload_owner"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "protocol": {
+          "const": "scoped-audit-observation-v1"
+        },
+        "acceptance_credential": {
+          "const": false
+        },
+        "record_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "result"
+        },
+        "task_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "base_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "lane": {
+          "enum": [
+            "result",
+            "paper_prerequisite",
+            "library_prerequisite"
+          ]
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scope"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "$ref": "#/$defs/reviewer"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "missing_context",
+            "abstained"
+          ]
+        },
+        "context_assessment": {
+          "$ref": "#/$defs/context"
+        },
+        "decisions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/decision"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uncertainty": {
+          "type": "object",
+          "properties": {
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "alternatives",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "reviewed_material_sha256": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "uniqueItems": true
+        },
+        "additional_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_artifact_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "source_artifact_sha256",
+              "locator",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "audit_learning_observation.schema.json#/definitions/finding"
+              },
+              {
+                "not": {
+                  "required": [
+                    "native_finding_refs"
+                  ]
+                }
+              }
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "context_requests": {
+          "type": "array",
+          "items": {
+            "$ref": "audit_learning_observation.schema.json#/definitions/context_request"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema",
+        "protocol",
+        "acceptance_credential",
+        "record_sha256",
+        "paper",
+        "kind",
+        "task_sha256",
+        "base_sha256",
+        "lane",
+        "scope",
+        "created_at",
+        "reviewer",
+        "status",
+        "context_assessment",
+        "decisions",
+        "rationale",
+        "uncertainty",
+        "reviewed_material_sha256",
+        "additional_evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "findings",
+              "context_requests"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "findings"
+                  ]
+                },
+                {
+                  "required": [
+                    "context_requests"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "protocol": {
+          "const": "scoped-audit-observation-v1"
+        },
+        "acceptance_credential": {
+          "const": false
+        },
+        "record_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "selection"
+        },
+        "base_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "required_scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scope"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "extent": {
+          "const": "partial"
+        },
+        "selected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "task_path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "task_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "result_path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "task_path",
+              "task_sha256",
+              "result_path",
+              "result_sha256"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "eligible_for_owner_submission": {
+          "type": "boolean"
+        },
+        "adopted": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "$ref": "#/$defs/scope"
+              },
+              "result_sha256": {
+                "$ref": "#/$defs/result/properties/task_sha256"
+              }
+            },
+            "required": [
+              "scope",
+              "result_sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "protocol",
+        "acceptance_credential",
+        "record_sha256",
+        "paper",
+        "kind",
+        "base_sha256",
+        "required_scope",
+        "extent",
+        "selected",
+        "eligible_for_owner_submission",
+        "adopted"
+      ],
+      "additionalProperties": false
+    },
+    "end_to_end": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "protocol": {
+          "const": "scoped-audit-observation-v1"
+        },
+        "acceptance_credential": {
+          "const": false
+        },
+        "record_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "end_to_end"
+        },
+        "selection_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "base_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "$ref": "#/$defs/reviewer"
+        },
+        "pieces": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/piece"
+          }
+        },
+        "combined": {
+          "$ref": "#/$defs/piece"
+        },
+        "reviewed_task_sha256": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema",
+        "protocol",
+        "acceptance_credential",
+        "record_sha256",
+        "paper",
+        "kind",
+        "selection_sha256",
+        "base_sha256",
+        "created_at",
+        "reviewer",
+        "pieces",
+        "combined",
+        "reviewed_task_sha256",
+        "rationale"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

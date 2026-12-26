@@ -21,18 +21,30 @@ from scripts.lean_import_closure import (  # noqa: E402
     WORKTREE_IDENTITY_SCHEMA,
     lean_import_closure_payload_sha256,
 )
-from scripts.obligation_evidence_graph import (  # noqa: E402
-    build_evidence_leaf,
-    build_obligation_graph,
-    lean_reviewed_semantic_target_leaf,
-)
 from scripts.portable_evidence_identity import canonical_json_bytes  # noqa: E402
 from scripts.public_release_support_dependencies import (  # noqa: E402
     select_public_support_dependencies,
 )
+from scripts.tests.public_release_graph_fixtures import accepted_graph_pack  # noqa: E402
 
 
 class PublicReleaseSupportDependenciesTests(unittest.TestCase):
+    def test_graph_fixture_rejects_nonaccepting_semantic_graph(self) -> None:
+        from scripts.accepted_obligation_graph import _semantic_subgraph
+        from scripts.obligation_evidence_store import (
+            ObligationEvidenceStoreError, validate_packed_accepted_graph_material,
+        )
+
+        accepted, pack = accepted_graph_pack("PublicParent", "a" * 64)
+        semantic, _closure = _semantic_subgraph(accepted)
+        pack["accepted_graph"] = semantic.projection()
+        pack["leaves"] = {digest: semantic.leaves[digest].projection()
+                          for digest in semantic.topological_leaf_sha256s}
+        with self.assertRaisesRegex(ObligationEvidenceStoreError, "schema-2 accepted obligation graph"):
+            validate_packed_accepted_graph_material(
+                canonical_json_bytes(pack) + b"\n", "PublicParent", semantic.graph_sha256
+            )
+
     def test_external_reference_coexists_with_authenticated_support(self) -> None:
         from scripts.public_release_external_references import render_readme
         from scripts.tests.test_public_release_external_references import fixture_reference
@@ -152,31 +164,7 @@ class PublicReleaseSupportDependenciesTests(unittest.TestCase):
             },
         }
         closure_digest = lean_import_closure_payload_sha256(closure)
-        target = lean_reviewed_semantic_target_leaf(
-            contract_sha256="5" * 64,
-            semantic_target_kind="spec_proposition",
-            reviewed_semantic_target_sha256="6" * 64,
-        )
-        build = build_evidence_leaf(
-            contract_sha256="7" * 64,
-            target_declaration_sha256s=[target.leaf_sha256],
-            build_command_sha256="8" * 64,
-            toolchain_sha256="9" * 64,
-            lean_import_closure_sha256=closure_digest,
-        )
-        graph = build_obligation_graph(
-            [target, build], root_leaf_sha256s=[build.leaf_sha256]
-        )
-        pack = {
-            "schema": 1,
-            "paper": "PublicParent",
-            "accepted_graph": graph.projection(),
-            "leaves": {
-                digest: graph.leaves[digest].projection()
-                for digest in graph.topological_leaf_sha256s
-            },
-            "paper_index": {},
-        }
+        graph, pack = accepted_graph_pack("PublicParent", closure_digest)
         base = "papers/PublicParent/audit/obligation_evidence"
         pointer = f"{base}/current_accepted_graph.json"
         pack_path = (

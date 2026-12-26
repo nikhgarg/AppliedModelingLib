@@ -452,11 +452,12 @@ def _approved_corrected_target_current(
     source_items: Mapping[str, Mapping[str, Any]],
     ledger_item: Mapping[str, Any],
 ) -> bool:
-    """Check the correction disposition against the current map row.
+    """Check reviewed correction identity against the current map row.
 
     This is intentionally separate from raw-source matching: the archival
     bytes remain in the source bundle while the approval-pinned corrected
-    target is a distinct, explicitly labeled acceptance basis.
+    target is a distinct comparison target. A current negative judgment remains
+    negative; accepting consumers separately require a positive disposition.
     """
 
     source_item = str(ledger_item.get("source_item") or "").strip()
@@ -464,7 +465,7 @@ def _approved_corrected_target_current(
     judgment = str(ledger_item.get("judgment") or "").strip().lower()
     if not source_requires_approved_corrected_target(source_record):
         return judgment != APPROVED_CORRECTED_TARGET_MATCH
-    if judgment != APPROVED_CORRECTED_TARGET_MATCH:
+    if judgment not in {APPROVED_CORRECTED_TARGET_MATCH, "mismatch", "uncertain"}:
         return False
     if not isinstance(source_record, Mapping):
         return False

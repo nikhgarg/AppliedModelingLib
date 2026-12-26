@@ -7,7 +7,7 @@
   "source_version": "arXiv full version, arXiv:2206.13489",
   "build_target": "lake build JGS23SupplySideRecommenderSystems",
   "status": "formalized",
-  "main_caveat": "The selected theoretical source surface is formalized. Material source corrections and clarified regularity conditions are recorded in docs/SOURCE_CLARIFICATIONS.md and summarized in FINAL_VALIDATION_REPORT.md; empirical results are outside this paper-local scope.",
+  "main_caveat": "Six source-relative gaps remain: Corollary 3, Lemmas 10–12, Proposition 10 and Theorem 3. The selected endpoints have checked restricted proofs; see the final report.",
   "human_summary": "Selected theoretical surface formalized: Theorem 2 covers arbitrary finite-dimensional two-user geometry; Theorems 3–4 prove the corrected strictly acute canonical two-genre construction; Lemma 2 uses the tie-aware corrected characterization. See FINAL_VALIDATION_REPORT.md.",
   "review_entrypoint": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
   "human_review": {
@@ -27,6 +27,7 @@
     "maintainability_issue": "The 36-result paper-facing interface is intentionally retained as the source-to-Spec review surface; its size is not an open formalization boundary."
   },
   "artifacts": {
+    "pending_result_classification_intake": "papers/JGS23SupplySideRecommenderSystems/audit/result_classification_intake.json",
     "readme": "papers/JGS23SupplySideRecommenderSystems/README.md",
     "paper_interface": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
     "assumptions": "papers/JGS23SupplySideRecommenderSystems/Assumptions.lean",
@@ -194,5 +195,10 @@
     },
     "require_v11_raw_source_spec_screening": true,
     "require_source_spec_correspondence": true
-  }
+  },
+  "formalization_boundaries": [
+    "Corollary 3: infinity-norm endpoint remains unproved.",
+    "Lemmas 10–12: general-dimensional or source-derivative bridges remain unproved.",
+    "Proposition 10 and Theorem 3: general-user geometry remains unproved; Theorem 3 also lacks the orthogonal endpoint."
+  ]
 }

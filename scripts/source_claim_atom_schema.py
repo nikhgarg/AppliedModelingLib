@@ -9,8 +9,10 @@ import re
 from typing import Any, Mapping
 
 try:
+    from scripts.obligation_routes import LEAN_NAME_RE
     from scripts.portable_evidence_identity import portable_evidence_sha256
 except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
+    from obligation_routes import LEAN_NAME_RE
     from portable_evidence_identity import portable_evidence_sha256
 
 
@@ -28,6 +30,7 @@ SUPPORTED_IDENTITY_SCHEMAS = frozenset(
     {LEGACY_IDENTITY_SCHEMA, *EXACT_IDENTITY_SCHEMAS}
 )
 SOURCE_CLAIM_ATOMS_SCHEMA = 1
+REVIEWED_LEAN_DECLARATIONS_FIELD = "reviewed_lean_declarations"
 SOURCE_CLAIM_ATOM_REQUIRED_FIELDS = frozenset(
     {"id", "source_locator", "semantic_claim", "reviewed_lean_route"}
 )
@@ -37,6 +40,7 @@ SOURCE_CLAIM_ATOM_FIELDS = frozenset(
         SOURCE_QUOTE_SHA256_FIELD,
         VERBATIM_CLAUSE_FIELD,
         IDENTITY_SCHEMA_FIELD,
+        REVIEWED_LEAN_DECLARATIONS_FIELD,
     }
 )
 SOURCE_CLAIM_ATOM_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]*$")
@@ -149,6 +153,35 @@ def _meaningful_semantic_text(value: object) -> bool:
     return len(text) >= 8 and not PLACEHOLDER_SOURCE_RE.search(text)
 
 
+def reviewed_lean_declaration_targets(
+    raw_atom: Mapping[str, Any],
+) -> tuple[str, ...] | None:
+    """Return exact declared targets while retaining the source-facing route note.
+
+    ``reviewed_lean_route`` remains human-readable source-facing text.  The
+    optional structured field records zero, one, or multiple literal endpoint
+    names. An older atom supplies a target when its retained route is an exact
+    Lean name. A prose route without a structured list leaves targets unknown;
+    an explicit empty list records that no targets were identified.
+    """
+
+    if REVIEWED_LEAN_DECLARATIONS_FIELD not in raw_atom:
+        route = raw_atom.get("reviewed_lean_route")
+        if not isinstance(route, str):
+            return None
+        return (route,) if LEAN_NAME_RE.fullmatch(route) else None
+    raw_targets = raw_atom.get(REVIEWED_LEAN_DECLARATIONS_FIELD)
+    if not isinstance(raw_targets, list) or any(
+        not isinstance(target, str) or not LEAN_NAME_RE.fullmatch(target)
+        for target in raw_targets
+    ):
+        return None
+    targets = tuple(raw_targets)
+    if len(targets) != len(set(targets)):
+        return None
+    return targets
+
+
 def source_claim_atoms_validation_errors(
     raw_atoms: object,
     *,
@@ -216,6 +249,14 @@ def source_claim_atoms_validation_errors(
         }:
             errors.append(
                 f"{prefix}.semantic_claim cannot be a Lean route/name in place of source semantics"
+            )
+
+        if (
+            REVIEWED_LEAN_DECLARATIONS_FIELD in raw_atom
+            and reviewed_lean_declaration_targets(raw_atom) is None
+        ):
+            errors.append(
+                f"{prefix}.{REVIEWED_LEAN_DECLARATIONS_FIELD} must be a list of unique unpadded Lean declaration names"
             )
 
         quote_digest = raw_atom.get(SOURCE_QUOTE_SHA256_FIELD)
@@ -375,6 +416,20 @@ def identity_schema(raw_atom: Mapping[str, Any]) -> int | None:
     ):
         return None
     return raw
+
+
+def exact_clause_occurrences(raw_atom: Mapping[str, Any], quote: str) -> int | None:
+    """Count a schema-3 clause in its selected normalized source quote.
+
+    ``None`` means the atom is not a well-formed exact-clause identity. The
+    caller owns schema errors and authenticating the selected quote bytes.
+    """
+    clause = raw_atom.get(VERBATIM_CLAUSE_FIELD)
+    if (identity_schema(raw_atom) != EXACT_CLAUSE_IDENTITY_SCHEMA
+            or not isinstance(clause, str) or not clause.strip()
+            or not isinstance(quote, str)):
+        return None
+    return quote.count(clause)
 
 
 def obligation_source_component_sha256(raw_atom: Mapping[str, Any]) -> str:

@@ -1,0 +1,171 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "PG23MonocultureMatching",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "a69eb928e7a7eefa03c7f5e526f3674b2083d058ebdb9d624b923966ba4c98ab",
+    "audit/paper_statement_map.json": "abe5b4eac10e85cb022610fc6c88bb2e747067f0814fe39dc3736fc32de7b3b9",
+    "PaperInterface.lean": "0a95955845c900330d77c7ce81101eeea05e763ec251629cfe32a757b63eeb60",
+    "ProofInterface.lean": "717baf1349295fe3dfa6c4f87771a16ecd2dfea10c0f51aeaa3cbf47b64538e6"
+  },
+  "source_map_item_ids": [
+    "cited_al16_continuum_domain",
+    "concrete_type_laws_and_market",
+    "definition_application_strategy",
+    "definition_connected_support",
+    "definition_cutoff_demand_market",
+    "definition_differential_access_model",
+    "definition_matched_firm_rank",
+    "definition_maximum_concentrating",
+    "definition_maximum_order_statistic",
+    "definition_monoculture_differential_type_law",
+    "definition_monoculture_type_law",
+    "definition_polyculture_differential_type_law",
+    "definition_polyculture_type_law",
+    "definition_raw_cutoff_order",
+    "definition_value_threshold",
+    "lemma_potato",
+    "proposition_lattice",
+    "review_corollary4_monocultureCutoff_lt_polycultureCutoff",
+    "review_lemma1_supplyDemand",
+    "review_lemma2_equalCutoffs",
+    "review_lemma_equalCutoffs_differentialAccess",
+    "review_proposition_cdfIncreasing_connectedSupport",
+    "review_proposition_nash_differentialApplicationAccess",
+    "review_proposition_nonzeroMeasure_openInterval",
+    "review_proposition_probabilityFormula",
+    "review_theorem1_wisdom",
+    "review_theorem2_topChoice",
+    "review_theorem3_differentialApplicationAccess"
+  ],
+  "transport_state": "historical_only",
+  "reason": "Historical coverage does not establish the shared-noise application-game branch against the current public graph.",
+  "blocker_codes": [
+    "retained_basis_unavailable"
+  ],
+  "resolution_needed": [
+    "Review the source application-game scope and public graph; no acceptance is issued."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "PG23MonocultureMatching:application-game:shared-noise-bridge",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "PG23MonocultureMatching",
+          "source_item_ids": [
+            "review_proposition_nash_differentialApplicationAccess"
+          ],
+          "clause_ids": [
+            "review.proposition.nash.differentialApplicationAccess"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "PG23MonocultureMatching.PaperInterface.review_proposition_nash_differentialApplicationAccessSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",
+            "sha256": "a69eb928e7a7eefa03c7f5e526f3674b2083d058ebdb9d624b923966ba4c98ab"
+          },
+          "selector": "Sections 4\u20136",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG23MonocultureMatching/PaperInterface.lean",
+            "sha256": "0a95955845c900330d77c7ce81101eeea05e763ec251629cfe32a757b63eeb60"
+          },
+          "selector": "review_proposition_nash_differentialApplicationAccessSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The selected public endpoint assumes IID equal-cutoff successes and does not establish the source shared-noise monoculture branch. No source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "PG23MonocultureMatching:application-game-broader-deviations",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "PG23MonocultureMatching",
+          "source_item_ids": [
+            "review_proposition_nash_differentialApplicationAccess"
+          ],
+          "clause_ids": [
+            "review.proposition.nash.differentialApplicationAccess"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "PG23MonocultureMatching.PaperInterface.review_proposition_nash_differentialApplicationAccessSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",
+            "sha256": "a69eb928e7a7eefa03c7f5e526f3674b2083d058ebdb9d624b923966ba4c98ab"
+          },
+          "selector": "Sections 4\u20136",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG23MonocultureMatching/PaperInterface.lean",
+            "sha256": "0a95955845c900330d77c7ce81101eeea05e763ec251629cfe32a757b63eeb60"
+          },
+          "selector": "review_proposition_nash_differentialApplicationAccessSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The checked application-game endpoint covers ex-ante, same-cardinality deviations; broader deviations remain unproved. No source error is asserted."
+      },
+      "capture_mode": "retrospective_backfill"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "PG23MonocultureMatching:application-game:shared-noise-bridge:request",
+      "finding_id": "PG23MonocultureMatching:application-game:shared-noise-bridge",
+      "requested_kind": "proof_evidence",
+      "supplier_owner": "paper proof bridge owner",
+      "selector": {
+        "paper": "PG23MonocultureMatching",
+        "source_item_ids": [
+          "review_proposition_nash_differentialApplicationAccess"
+        ],
+        "clause_ids": [
+          "review.proposition.nash.differentialApplicationAccess"
+        ],
+        "lean_declarations": [
+          "PG23MonocultureMatching.PaperInterface.review_proposition_nash_differentialApplicationAccessSpec"
+        ],
+        "artifact_path": "PaperInterface.lean",
+        "expected_sha256": "0a95955845c900330d77c7ce81101eeea05e763ec251629cfe32a757b63eeb60"
+      },
+      "reason": "The selected public endpoint assumes IID equal-cutoff successes and does not establish the source shared-noise monoculture branch."
+    }
+  ]
+}

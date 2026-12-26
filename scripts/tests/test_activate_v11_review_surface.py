@@ -161,6 +161,23 @@ class ActivateV11ReviewSurfaceTests(unittest.TestCase):
             {"claimSpec": "claim_proof"},
         )
 
+    def test_status_projection_ignores_only_route_order(self) -> None:
+        source_map = {
+            "paper": "Fixture", "semantic_route_schema": 2,
+            "items": {
+                "a": {"semantic_contract": {"spec_declaration": "Fixture.PaperInterface.aSpec", "evidence_declaration": "Fixture.ProofInterface.a_proof"}},
+                "b": {"semantic_contract": {"spec_declaration": "Fixture.PaperInterface.bSpec", "evidence_declaration": "Fixture.ProofInterface.b_proof"}},
+            },
+        }
+        status = {"review_surface": {"include_names": ["bSpec", "aSpec"], "proposition_spec_proofs": {"aSpec": "a_proof", "bSpec": "b_proof"}}}
+        self.assertEqual(status_route_projection_errors(status, source_map, paper="Fixture"), ())
+        for names in (["aSpec", "bSpec", "aSpec"], ["aSpec"], ["aSpec", None], "aSpec", ["aSpec", ""]):
+            with self.subTest(names=names):
+                candidate = {"review_surface": {**status["review_surface"], "include_names": names}}
+                self.assertTrue(status_route_projection_errors(candidate, source_map, paper="Fixture"))
+        bad = {"review_surface": {**status["review_surface"], "proposition_spec_proofs": {"aSpec": "wrong", "bSpec": "b_proof"}}}
+        self.assertTrue(status_route_projection_errors(bad, source_map, paper="Fixture"))
+
     def test_status_projection_rejects_a_stale_wrapper_without_claiming_evidence(self) -> None:
         source_map = {
             "paper": "Fixture",

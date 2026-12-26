@@ -1412,7 +1412,7 @@ end Fixture
             ):
                 self.assertTrue(manifest_module._build_compiled_audit_helper(root, 17))
             self.assertEqual(run.call_args.args[0], [
-                "lake", "build", "+" + manifest_module.COMPILED_AUDIT_HELPER_MODULE,
+                "lake", "build", manifest_module.COMPILED_AUDIT_HELPER_MODULE,
             ])
             self.assertEqual(run.call_args.kwargs["timeout"], 17)
             self.assertEqual(run.call_args.kwargs["env"]["LEAN_NUM_THREADS"], "1")
@@ -1429,7 +1429,7 @@ end Fixture
                         self.assertTrue(manifest_module._build_import_target(
                             root, "Fixture.PaperInterface", 23, provider=provider,
                         ))
-                    self.assertEqual(popen.call_args.args[0], ["lake", "build", "+Fixture.PaperInterface"])
+                    self.assertEqual(popen.call_args.args[0], ["lake", "build", "Fixture.PaperInterface"])
                     self.assertEqual(popen.call_args.kwargs["env"]["LEAN_NUM_THREADS"], "1")
                     self.assertEqual(popen.call_args.kwargs["env"]["BUILD_ENV_TEST_SENTINEL"], "preserved")
                     self.assertIs(popen.call_args.kwargs["start_new_session"], True)

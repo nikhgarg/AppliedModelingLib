@@ -43,7 +43,7 @@ def _visible_lines(report_text: str) -> list[str]:
 
 
 def _table_cells(line: str) -> tuple[str, ...] | None:
-    """Split one pipe-delimited Markdown row, respecting escapes and code spans."""
+    """Split a row, respecting escapes, code spans and inline math bars."""
 
     stripped = line.strip()
     if not stripped.startswith("|") or not stripped.endswith("|"):
@@ -52,6 +52,7 @@ def _table_cells(line: str) -> tuple[str, ...] | None:
     cells: list[str] = []
     cell: list[str] = []
     code_fence = 0
+    math_fence = 0
     index = 0
     while index < len(content):
         character = content[index]
@@ -71,7 +72,19 @@ def _table_cells(line: str) -> tuple[str, ...] | None:
             cell.append(content[index:end])
             index = end
             continue
-        if character == "|" and not code_fence:
+        if character == "$" and not code_fence:
+            end = index
+            while end < len(content) and content[end] == "$":
+                end += 1
+            run = end - index
+            if math_fence == run:
+                math_fence = 0
+            elif not math_fence and "$" * run in content[end:]:
+                math_fence = run
+            cell.append(content[index:end])
+            index = end
+            continue
+        if character == "|" and not code_fence and not math_fence:
             cells.append("".join(cell).strip())
             cell = []
         else:

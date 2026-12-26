@@ -14,11 +14,13 @@ from typing import Mapping
 
 try:
     from scripts.check_formalization_engine_revision import (
+        ENGINE_ROOT,
         EngineRevisionError,
         validate_runtime_engine_registration,
     )
 except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
     from check_formalization_engine_revision import (
+        ENGINE_ROOT,
         EngineRevisionError,
         validate_runtime_engine_registration,
     )
@@ -72,12 +74,13 @@ def normalized_engine_projection(value: object) -> tuple[dict[str, object] | Non
 
 
 def current_registered_engine_projection(
-    root: Path,
+    *, trusted_engine_root: Path | None = None,
 ) -> tuple[dict[str, object] | None, str]:
-    """Return the clean, registered engine projection, or a stable error."""
+    """Return the selected registered engine projection, or a stable error."""
 
     try:
-        registration = validate_runtime_engine_registration(root.resolve())
+        selected = ENGINE_ROOT if trusted_engine_root is None else trusted_engine_root
+        registration = validate_runtime_engine_registration(selected.resolve())
     except EngineRevisionError as exc:
         return None, str(exc)
     projection, error = normalized_engine_projection(

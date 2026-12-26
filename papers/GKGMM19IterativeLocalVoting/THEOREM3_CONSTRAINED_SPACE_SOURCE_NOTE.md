@@ -1,5 +1,12 @@
 # Theorem 3 Constrained-Space Source Note
 
+> **Historical development note.** For the current public proof scope, see
+> the [validation report](FINAL_VALIDATION_REPORT.md) and [updated source note](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md).
+> The selected full-space target fixes the limit before its almost-sure
+> convergence premise; the projected alternative uses a finite voter population.
+> The general bounded projected-domain zero-field conclusion and its source-to-model
+> bridge remain unproved. These qualifications supersede broader scope claims below.
+
 ## Status
 
 This is a statement-clarification note about the constrained-space reading of

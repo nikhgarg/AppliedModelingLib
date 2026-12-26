@@ -9,8 +9,9 @@
 \dagPaperLegendRightOfMetadata{
 \node[dag_result, dag_template_legend] (legRes) {\textbf{Closed}\\paper result};
 \node[dag_model, right=0.35cm of legRes, dag_template_legend] (legDef) {\textbf{Definition}\\model/setup};
+\node[dag_partial, right=0.35cm of legDef, dag_template_legend] (legGap) {\textbf{Formalization}\\gap};
 }
-\daglegend{(legRes)(legDef)}{Legend}
+\daglegend{(legRes)(legDef)(legGap)}{Legend}
 
 \begin{dagPaperBody}
 \begin{scope}[yshift=1.20cm]
@@ -28,8 +29,8 @@
 \node[dag_model, text width=5.4cm] (Objective) at (7,-6.2)
   {\textbf{Theorem 2 Setup}\\Equations (1)--(3), Bayes identity, and dataset-indexed $P_N^q$};
 
-\node[dag_result, text width=4.0cm] (Thm2i) at (1.6,-8.9)
-  {\textbf{Theorem 2(i)}\\joint rule optimizes $O_N^\gamma$ for $K\ge2$};
+\node[dag_partial, text width=4.0cm] (Thm2i) at (1.6,-8.9)
+  {\textbf{Theorem 2(i)}\\restricted optimizer proved; general-law and randomized-rule bridges remain open};
 \node[dag_result, text width=4.0cm] (Thm2ii) at (7,-8.9)
   {\textbf{Theorem 2(ii)}\\argmax maximizes expected accuracy for $K\ge2$};
 \node[dag_result, text width=4.0cm] (Thm2iii) at (12.4,-8.9)

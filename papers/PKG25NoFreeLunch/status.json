@@ -1,5 +1,6 @@
 {
   "artifacts": {
+    "pending_result_classification_intake": "papers/PKG25NoFreeLunch/audit/result_classification_intake.json",
     "assumptions": "papers/PKG25NoFreeLunch/Assumptions.lean",
     "dependency_dag_pdf": "papers/PKG25NoFreeLunch/docs/DependencyDAG.pdf",
     "dependency_dag_tex": "papers/PKG25NoFreeLunch/docs/DependencyDAG.tex",

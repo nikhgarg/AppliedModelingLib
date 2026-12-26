@@ -245,7 +245,7 @@ theorem theorem23_coordinate_ascent : theorem23_coordinate_ascentSpec := by
     exact theorem23_coordinateAscentLoop_positive_certificate law current
       epsilon hepsilon oracle fuel hbudget initial hinitial hpositive
 
-/-- Theorem 23. Local optimality at zero objective value. -/
+/-- Checked witness that local optimality alone does not imply a certificate. -/
 theorem theorem23_zero_objective_example :
     theorem23_zero_objective_exampleSpec :=
   theorem23_local_optimum_without_positive_certificate

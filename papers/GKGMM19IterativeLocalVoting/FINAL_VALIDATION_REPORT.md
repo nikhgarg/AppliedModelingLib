@@ -18,7 +18,9 @@ The source is Garg, Kamble, Goel, Marn, and Munagala, *Iterative Local Voting
 for Collective Decision-making in Continuous Spaces*, JAIR 2019. The public
 source is [the JAIR article](https://www.jair.org/index.php/jair/article/view/11358).
 The checked probabilistic results concern finite-coordinate iid realizations
-of the paper's models.
+of the paper's models. The full-space Theorem 3 endpoint permits a general
+voter population but fixes its limit before the almost-sure convergence
+premise; the projected alternative uses a finite population.
 
 ## 4. Researcher Summary of Checked Results
 
@@ -29,7 +31,7 @@ of the paper's models.
 | [Proposition 1](docs/SOURCE_CLARIFICATIONS.md#proposition-1-and-appendix-c6-lemma-4) | **Exact.** |
 | [Proposition 2, Model B](docs/SOURCE_CLARIFICATIONS.md#proposition-2s-coordinatewise-model-b) | **Exact with source clarification.** Model B uses the proof's coordinatewise response; the next row states the convergence target for both models. |
 | [Proposition 2, both models](docs/PROPOSITION2_C1_CORRECTION.md#c1-corrected-target) | **Exact on product domains; corrected on general convex domains.** The limit minimizes expected coordinatewise absolute distance over the feasible set, since the coordinatewise medians can be infeasible when constraints couple coordinates. |
-| [Theorem 3](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#the-two-formal-results) | **Exact under the explicit full-space condition; constrained alternative proved in general.** |
+| [Theorem 3](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#the-two-formal-results) | **Formalization gap.** The general bounded projected-domain zero-field conclusion and its source-to-model bridge remain unproved. A full-space result and a weaker finite-voter projected alternative are proved. |
 | [Appendix Theorem 5](docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-5-random-bias) | **Exact with source clarification.** Bias may depend on past observations, with the measurability and adaptedness needed for the stated conditional expectations made explicit. |
 | Appendix Lemmas 1–4; Theorem 4 | **Exact.** |
 
@@ -39,8 +41,13 @@ of main results are covered by their main-text rows.
 
 ## 5. Remaining Boundaries and Gaps
 
-Theorem 3's unrestricted zero-field conclusion remains outside the proof; see
-the [feasibility condition in Section 6](#6-additional-assumptions-beyond-paper).
+Theorem 3's general bounded projected-domain zero-field conclusion and its
+source-to-model bridge remain unproved. The finite-voter projected alternative
+concludes zero field or failure of the tail-feasibility condition; it does not
+establish the source conclusion. See the [feasibility condition in Section 6](#6-additional-assumptions-beyond-paper).
+The public full-space target fixes the limit before the almost-sure
+convergence premise; it does not establish the general sample-dependent-limit
+statement.
 
 ## 6. Additional Assumptions Beyond Paper
 
@@ -69,7 +76,7 @@ None.
 
 ## 9. Generalizations, Conjectures, and Extensions
 
-For Theorem 3, the [constrained-domain alternative](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#the-two-formal-results)
+For Theorem 3, the [finite-voter constrained-domain alternative](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#the-two-formal-results)
 states that the limiting aggregate field is zero or the tail feasibility
 condition fails. This complements the zero-field result under that condition;
 it does not assert a full boundary-equilibrium characterization.
@@ -128,7 +135,8 @@ main-text executions as a specialization.
 The checked formulas include Algorithm 1's radius, neighborhood, projection,
 update, and stopping rules; the Model A and Model B response rules; Definitions
 1--3; the finite Holder-dual calculation used by Lemma 3; and the displayed
-conditions and conclusions of the selected main-text and appendix results.
+conditions and conclusions of the selected main-text and appendix results in
+the scopes stated in Section 4.
 Their byte-pinned source locations and expanded Lean targets are recorded in
 the [paper statement map](audit/paper_statement_map.json).
 
@@ -144,7 +152,7 @@ for the 11 selected source claims.
 
 - Source: [DependencyDAG.tex](docs/DependencyDAG.tex)
 - Rendered artifact: [DependencyDAG.pdf](docs/DependencyDAG.pdf)
-- Visual inspection: the rendered one-page DAG was inspected on 2026-09-09;
+- Visual inspection: the rendered one-page DAG was inspected;
   the formalized status, Proposition 1 closure, corrected Proposition 2 C1
   branch, Appendix Theorem 5 endpoint, and two Theorem 3 endpoints are legible, and node
   labels and arrows do not overlap.
@@ -178,15 +186,17 @@ and rendered links separately from the unchanged mathematical evidence.
 - Appendix Lemmas 1, 2, and 4 and Appendix Theorems 4 and 5.
 - Theorem 1: all six finite-coordinate norm/model cases.
 - Theorem 2: finite-exponent Model B Holder-dual cases.
-- Theorem 3: the sampled projected source package, with the printed conclusion
-  under the explicit full-space condition.
+- Theorem 3: the full-space zero-field result and the weaker finite-population
+  projected alternative, with the source-domain gap described in Section 5.
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The source-to-Lean judgments are recorded in
+The historical source-to-Lean judgments are recorded in
 [statement_match_llm.json](FINAL_CLOSURE_RECEIPT.md), and the source
 inventory coverage judgments are recorded in
-[paper_coverage_llm.json](FINAL_CLOSURE_RECEIPT.md). Human annotations are
+[paper_coverage_llm.json](FINAL_CLOSURE_RECEIPT.md). Those records do not
+resolve the source-domain gap or the sample-dependent-limit boundary.
+Human annotations are
 kept separate and are not auto-closed by machine validation.
 
 ## 21. Source-Coverage Audit Ledger
@@ -197,4 +207,5 @@ denominator is the 11 selected source-claim `Spec` rows plus the separately
 tracked C1--C3 condition; repeated appendix presentations and internal proof
 support do not create duplicate human-review claims. Every selected claim has
 an exact byte-pinned source anchor, expanded Lean semantic target, and checked
-proof endpoint.
+proof endpoint. This selected-target inventory does not establish complete
+coverage of the source-domain conclusion in Theorem 3.

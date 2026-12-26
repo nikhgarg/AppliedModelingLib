@@ -17,6 +17,11 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 
 try:
+    from scripts.paper_path_resolution import paper_lean_sources
+except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
+    from paper_path_resolution import paper_lean_sources
+
+try:
     from scripts.closeout_content_store import (
         CloseoutContentStoreError,
         is_closeout_object_reference,
@@ -893,7 +898,7 @@ def target_lean_file_inventory(root: Path, paper: str) -> list[str]:
     """Return the exact paper-local Lean file set selected by strict closeout."""
 
     folder = root / "papers" / paper
-    files = [path for path in folder.rglob("*.lean") if path.is_file()]
+    files = paper_lean_sources(folder)
     aggregator = root / "papers" / f"{paper}.lean"
     if aggregator.is_file():
         files.append(aggregator)
@@ -914,7 +919,7 @@ def content_input_snapshot(
 def validate_content_input_snapshot(
     root: Path, recorded: object
 ) -> tuple[dict[str, dict[str, Any]] | None, str]:
-    """Revalidate one recorded logical-path snapshot without semantic authority."""
+    """Rehash recorded inputs; serialized stat guards cannot attest file bytes."""
 
     if not isinstance(recorded, Mapping):
         return None, "recorded closeout content snapshot is malformed"
@@ -922,7 +927,6 @@ def validate_content_input_snapshot(
         current = _content_snapshot(
             root.resolve(),
             (root / str(relative) for relative in recorded),
-            reusable=recorded,
         )
     except CloseoutPlanReceiptError as exc:
         return None, str(exc)
@@ -1235,7 +1239,6 @@ def validated_closeout_plan_receipt(
     current_compiled = _compiled_snapshot(
         root,
         (root / str(relative) for relative in raw_compiled),
-        reusable=raw_compiled,
     )
     if _without_stat_guards(current_compiled) != _without_stat_guards(raw_compiled):
         raise CloseoutPlanReceiptError(

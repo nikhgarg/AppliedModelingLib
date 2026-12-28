@@ -166,3 +166,57 @@ checkout contains only pending records.
 its role. A missing `relationship` in an older record leaves equivalence open.
 `source_map_sha256` identifies the map read here. Verify the source and
 target versions before combining snapshots.
+
+## Keep a proof repair separate from the statement
+
+Suppose a paper claims that zero equals zero. Its proof says that every
+natural number equals zero, then substitutes zero. The argument fails at
+one. The statement still holds by reflexivity.
+
+This example uses the [synthetic target](target.lean) as if another repository
+maintained the proof. Run it from a clean Git checkout with the
+[Python dependencies](../../CLASSIFICATION_RECORDS.md#try-a-synthetic-example).
+It reads the committed files and changes one comparison in memory.
+
+```python
+import hashlib
+from pathlib import Path
+from subprocess import check_output
+from scripts.validate_portable_classification import parse_json, validate
+
+repo = Path(".")
+folder = "docs/examples/portable-classification"
+revision = check_output(["git", "-C", repo, "rev-parse", "HEAD"], text=True).strip()
+
+def read(name):
+    return check_output(["git", "-C", repo, "show", f"{revision}:{folder}/{name}"])
+
+source = read("source_map.json")
+bindings = parse_json(read("target_bindings.json"))
+target = hashlib.sha256(read("target.lean")).hexdigest()
+assert all(b["target_sha256"] == target for b in bindings)
+example = next(c for c in parse_json(read("comparisons.json")) if c["comparison_id"] == "first")
+example["facts"]["material_differences"].append({
+    "kind": "proof", "scope": "proof", "source_refuted": False,
+    "source": "The example argument assumes every natural number equals zero.",
+    "formalized": "Reflexivity proves zero equals zero directly.",
+    "evidence_refs": ["README.md#keep-a-proof-repair-separate-from-the-statement", "target.lean"],
+    "proof_change": {"subject": "source_proof", "kind": "defect_repair",
+                     "origin_record_ref": None, "origin_pointer": None},
+})
+errors = validate(source, bindings, [example])
+if errors:
+    raise ValueError(errors)
+print(revision, example["source_item_id"], example["proposed_classification"], example["state"])
+```
+
+The output ends in `theorem_1 exact pending`. The proposed statement label
+stays exact. The proof change belongs to that comparison alone, even though
+a second result uses the same Lean declaration. The origin fields are empty
+because this exercise has no earlier proof review.
+
+For a package in another repository, record its URL and commit alongside
+the exported rows. Read the map, target and comparison at that commit.
+Here the entire target is one file. For a real package, check the exact target
+and dependencies specified by its binding. The validator checks the schema and
+links. Compiling the proof and reviewing the source are separate steps.

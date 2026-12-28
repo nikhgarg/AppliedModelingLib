@@ -96,6 +96,8 @@ Maintainers can [register the links](PAGES_PUBLISHING.md#formalizations-maintain
 without copying the proof files. The listing contributes to the website's
 paper and code totals. A link alone supplies no local review records for the
 [report tables](CLASSIFICATION_RECORDS.md#join-report-rows-proofs-and-memo-links).
+For a worked example of a versioned comparison, see
+[the synthetic proof repair](examples/portable-classification/README.md#keep-a-proof-repair-separate-from-the-statement).
 
 ## Start a new paper
 

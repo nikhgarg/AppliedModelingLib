@@ -30,8 +30,7 @@
         <p class="lede">
           Applied Modeling Lib is an experimental workflow for formalizing research
           papers in the Lean 4 proof assistant. A large language model writes
-          definitions and proofs, Lean checks them, and the project produces
-          paper-to-Lean mappings for human review.
+          definitions and proofs, Lean checks them, and an LLM-as-judge (with optional human review) evaluates the Lean's fidelity to the source paper and the source paper's correctness.
         </p>
         <p class="project-vision">
           Our vision is to enable researchers who don't know Lean to formalize
@@ -614,14 +613,14 @@
           <h2 id="contribute-title">Interested in contributing or formalizing your own paper?</h2>
           <p>
             To get started in formalizing your own paper, clone the repository
-            and open an LLM agent tool (I use Codex 5.5 or Codex 5.6 Terra,
+            and open an LLM agent tool (I use Codex 6.1 Terra,
             with xhigh thinking). Give the agent the paper link and exact source version, and ask it to
             follow the repository’s <a href="https://github.com/nikhgarg/AppliedModelingLib/blob/main/skills/econcs-formalizer/SKILL.md">formalization and validation workflow</a>.
             (Please let me know what your experience is like.)
           </p>
           <p>
             Please develop new formalizations privately. When ready, propose
-            them for inclusion in the library through a pull request.
+            them for inclusion in the library through a pull request or maintain a separate github repository with just the paper's formalization.
             For questions or contributions, contact
             <a href="mailto:ngarg@cornell.edu">ngarg@cornell.edu</a>.
           </p>

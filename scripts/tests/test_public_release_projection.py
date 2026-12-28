@@ -1014,14 +1014,23 @@ class PublicReleaseProjectionTests(unittest.TestCase):
         self,
     ) -> None:
         root = Path(__file__).resolve().parents[2]
-        relative = "docs/contributing/README.md"
-        raw = (root / relative).read_bytes()
-
-        self.assertEqual(projection.project_bytes(relative, raw), raw)
-        text = raw.decode("utf-8")
-        self.assertIn('SOURCE_ARTIFACT=".scratch/$PAPER/source.pdf"', text)
-        self.assertIn('STATEMENT_SPEC=".scratch/$PAPER/statement-spec.json"', text)
-        self.assertIn('mkdir -p ".scratch/$PAPER"', text)
+        # The tutorial now keeps source material outside the checkout. Exercise
+        # both shell examples independently of where the guide puts its steps.
+        examples = (
+            b'mkdir -p ".scratch/$PAPER"\n'
+            b'SOURCE_ARTIFACT=".scratch/$PAPER/source.pdf"\n'
+            b'STATEMENT_SPEC=".scratch/$PAPER/statement-spec.json"\n',
+            b'WORK_DIR="$HOME/aml-review/$PAPER"\n'
+            b'mkdir -p "$WORK_DIR"\n'
+            b'SOURCE_ARTIFACT="$WORK_DIR/paper.pdf"\n'
+            b'STATEMENT_SPEC="$WORK_DIR/statement-spec.json"\n',
+        )
+        for relative in ("docs/contributing/README.md", "docs/NEW_CONTRIBUTOR_WORKFLOW.md"):
+            with self.subTest(relative=relative):
+                raw = (root / relative).read_bytes()
+                self.assertEqual(projection.project_bytes(relative, raw), raw)
+                for example in examples:
+                    self.assertEqual(projection.project_bytes(relative, example), example)
 
         with self.assertRaises(projection.ProjectionError):
             projection.project_bytes(

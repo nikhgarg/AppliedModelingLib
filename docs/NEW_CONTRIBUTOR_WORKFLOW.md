@@ -46,7 +46,7 @@ refer to that commit. A local build still checks the files you are editing.
 
 | What you have | What you can check |
 |---|---|
-| `external.json` | Use the repository and report returned by the lookup. Build in that repository. |
+| `external.json` | [Work in the separate repository](#work-in-a-separate-repository) that owns the proofs. |
 | `scope.json` | Build with `--lean-only`, then [share the change](#share-the-change) directly with the maintainers. Skip the staging and source review steps below. |
 | `status.json` and `audit/public_source_display_projection.json` | Use `--lean-only` to develop. In a clean Git checkout, `--recorded` checks the released evidence, including its links to the Lean code. |
 | Original workspace with the pinned source and audit inputs | Run the [source review](#source-review-and-integration) after completing the paper. |
@@ -68,6 +68,34 @@ Keep the existing ID, root module and Lake registration. Do not run `new`,
 replace a compact record with `status.json` or change the publication setting.
 If a claim, report or assumption needs to change, [coordinate review](#share-the-change)
 with the maintainers.
+
+## Work in a separate repository
+
+Authors can maintain the proofs and report in their own repository. For
+example, look up the school recommendations project from the AML checkout.
+
+```sh
+python3 scripts/report_lookup.py --search "school recommendations"
+python3 scripts/report_lookup.py ChiangEtAl26SchoolRecommendationsExternal
+```
+
+Open the [project record](../papers/ChiangEtAl26SchoolRecommendationsExternal/README.md)
+to find the revision used for the code count. The report link follows the
+authors' branch. To reproduce a particular version, open that revision
+and follow its own build instructions. Include the commit in any comparison.
+
+If you maintain a separate project, give the [maintainers](#share-the-change)
+the repository URL, release commit, source edition, result numbers and links
+to the report and Lean statements.
+Check the build from a fresh checkout using the project's pinned toolchain
+and dependencies. If you use AML, pin the public revision you tested. Keep
+private audit material out of the release. Verify that you have permission
+to redistribute any third-party files.
+
+Maintainers can [register the links](PAGES_PUBLISHING.md#formalizations-maintained-in-another-repository)
+without copying the proof files. The listing contributes to the website's
+paper and code totals. A link alone supplies no local review records for the
+[report tables](CLASSIFICATION_RECORDS.md#join-report-rows-proofs-and-memo-links).
 
 ## Start a new paper
 

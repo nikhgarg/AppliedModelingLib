@@ -65,7 +65,7 @@ new release must rerun every applicable item against its exact candidate.
 - [x] The generated `docs/PAPER_STATUS.md` and site status tables
       summarize the same public paper set, statuses, review counts, Lean LOC,
       and sparse notes as `papers/human_status.json`.
-- [ ] Public labels and sparse notes follow [the current display policy](STATUS.md#public-website-display):
+- [ ] Public labels and sparse notes follow [the current display policy](STATUS.md#public-website):
       `Formalized`, with substantial theorem-specific `Formalization gap:`
       notes when needed, and the two retained `Partially formalized` projects.
       Do not publish `Verified in Lean` as a separate category.

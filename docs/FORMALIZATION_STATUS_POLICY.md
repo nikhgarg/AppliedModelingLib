@@ -22,7 +22,7 @@ The categories below describe technical mathematical status and audit
 disposition. The public website uses a separate presentation: **Formalized**
 with theorem-specific **Formalization gap:** notes for substantial uncovered
 scope; LOS02 and LMMS04 retain their earlier **Partially formalized** labels.
-See [the display policy](STATUS.md#public-website-display). A display label
+See [the display policy](STATUS.md#public-website). A display label
 does not grant semantic acceptance or erase an unresolved proof obligation.
 
 The **Completion status** line in a public paper's final validation report uses

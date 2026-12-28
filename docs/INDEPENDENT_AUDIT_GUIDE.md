@@ -5,10 +5,45 @@ policy for current audit versions, normal/deep scope, semantic reuse, and build
 selection. This guide defers to it whenever historical sidecar labels or prose
 conflict.
 
-Start with `python3 scripts/report_lookup.py` in a public checkout. For
-a paper that lists only its covered results, use the listed results and
-the Lean statements. An external paper links to its own repository.
-The detailed review steps below apply where the relevant artifacts are available.
+For an independent assignment, [start with the packet](#review-an-assigned-packet).
+
+To inspect published work, start with `python3 scripts/report_lookup.py`.
+Some papers list result numbers and link to Lean statements. Others point to
+a separate repository. Follow the steps below for the records you have.
+
+## Review an assigned packet
+
+Base the comparison on the supplied materials. Avoid reports, past decisions
+and author discussions during the review. Install the [Python dependencies](NEW_CONTRIBUTOR_WORKFLOW.md#set-up-once)
+in a trusted checkout. Set `PACKET` to the private directory you received.
+Keep the packet and your response outside any public repository.
+
+```sh
+python3 -m scripts.scoped_audit verify --task "$PACKET/task.json"
+```
+
+If verification fails, request a replacement packet. If it passes, follow
+the packet's `PROMPT.md` and read `REVIEW.md` and all required materials.
+The [template](../skills/econcs-formalizer/templates/SCOPED_AUDIT_PROMPT.md)
+can change after the assignment. Check the governing definitions, assumptions
+and conclusion against the full formal statement. A proof can establish that
+statement even when its domain is narrower than the paper's. Record what you
+could check. If a necessary definition is missing, request that context or
+abstain.
+
+For a local check, set `RESPONSE` to your JSON response and `STORE`
+to a private directory for the observation. Run the following command
+with the same task you verified.
+
+```sh
+python3 -m scripts.scoped_audit record --task "$PACKET/task.json" \
+  --response "$RESPONSE" --store "$STORE"
+```
+
+The command returns the saved observation's path and
+`"acceptance_credential": false`. Return the observation through the
+agreed private channel. The remaining sections cover a separate inspection
+of the repository.
 
 ## 1. Start From The Paper README
 

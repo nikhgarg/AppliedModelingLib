@@ -6,6 +6,8 @@
 | Use one library theorem | [Compile the first example](../../CONTRIBUTING.md#try-the-library) |
 | Ask about a claim or propose a paper | [Choose a contribution](../../CONTRIBUTING.md#check-or-propose-a-paper) |
 | Build, repair or start a paper | [Follow the one-paper workflow](../NEW_CONTRIBUTOR_WORKFLOW.md) |
+| Keep proofs in a separate repository | [Check an external paper](../NEW_CONTRIBUTOR_WORKFLOW.md#work-in-a-separate-repository) |
+| Review a claim independently | [Verify an assigned packet](../INDEPENDENT_AUDIT_GUIDE.md#review-an-assigned-packet) |
 | Analyze classifications | [Join reports, proofs and memos](../CLASSIFICATION_RECORDS.md#join-report-rows-proofs-and-memo-links) |
 | Work with an agent | [Find the relevant skills](../AGENT_FORMALIZATION_WORKFLOW.md#starting-a-paper) |
 | Change code or tooling | [Prepare a focused pull request](../../CONTRIBUTING.md#contribute-code-or-documentation) |

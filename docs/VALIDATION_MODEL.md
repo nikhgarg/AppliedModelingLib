@@ -160,7 +160,7 @@ human review and should not be counted as human dashboard sign-off.
 ## 4. Public Status Reading
 
 The public display policy is in
-[`STATUS.md`](STATUS.md#public-website-display). Public labels summarize checked
+[`STATUS.md`](STATUS.md#public-website). Public labels summarize checked
 coverage; the report gives the exact source comparison and remaining scope.
 Technical mathematical status and closeout acceptance remain separate.
 

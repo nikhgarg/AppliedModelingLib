@@ -3039,7 +3039,7 @@ theorem measurableSet_strictMono_fin
       ext vector
       constructor
       · intro h
-        simp only [Set.mem_setOf_eq, Set.mem_iInter]
+        simp only [Set.mem_iInter]
         intro first second
         by_cases hfirst_second : first < second
         · simp [hfirst_second, h hfirst_second]

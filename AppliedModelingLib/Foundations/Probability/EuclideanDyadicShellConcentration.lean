@@ -1912,7 +1912,7 @@ theorem measureReal_pOneFournierGuillinLargeShellMassTailHeadCutoff_le_exp_halfR
         pOneFournierGuillinHeadCutoff eta deviation * Real.exp (-rate) := by
       simpa [rate] using hhead
     _ ≤ Real.exp (-(rate - rate / 2)) := habsorbed
-    _ = Real.exp (-rate / 2) := by congr 1 <;> ring
+    _ = Real.exp (-rate / 2) := by congr 1; ring
     _ = Real.exp (-((count : ℝ) * pOneFournierGuillinShellCoefficient eta * deviation *
         (Real.rpow 2 (-(1 + eta)) * Real.sqrt deviation) * Real.log 9 / 2) / 2) := by
       congr 1
@@ -2009,7 +2009,7 @@ theorem measureReal_pOneFournierGuillinLargeShellMassTailHeadCutoff_le_exp_squar
       Real.rpow 2 (-(1 + eta)) * deviation ^ 2 * Real.log 9 / 4 ≤
       ((count : ℝ) * pOneFournierGuillinShellCoefficient eta * deviation *
         (Real.rpow 2 (-(1 + eta)) * Real.sqrt deviation) * Real.log 9 / 2) / 2 := by
-    convert hrate using 1 <;> ring
+    convert hrate using 1
   calc
     (finiteIIDSampleLaw (law : Measure (EuclideanSpace ℝ (Fin dimension))) count).real
         (⋃ scale ∈ Finset.range (pOneFournierGuillinHeadCutoff eta deviation),
@@ -2021,7 +2021,7 @@ theorem measureReal_pOneFournierGuillinLargeShellMassTailHeadCutoff_le_exp_squar
       by
         apply Real.exp_le_exp.mpr
         have hneg := neg_le_neg hrate'
-        convert hneg using 1 <;> ring
+        convert hneg using 1; ring
 
 /--
 Once the logarithmic cutoff makes the non-moment part of the source `J_n`
@@ -5841,7 +5841,7 @@ theorem pOneFournierGuillinUniformAllShellMassSquareRateBudget_le_of_quarterGate
   have hcentralQuarter :
       2 * Real.exp (-((count : ℝ) * (2 * weight ^ 2))) ≤ tolerance / 4 := by
     apply AppliedModelingLib.Math.mul_exp_neg_le_of_log_div_le (by norm_num) (by positivity)
-    convert hcentral using 1 <;> field_simp [htolerance.ne'] <;> ring
+    convert hcentral using 1; field_simp [htolerance.ne']; ring
   have hboundedQuarter :
       4 * Real.exp (-((count : ℝ) * coefficient ^ 2 * scaledDeviation ^ 2 /
         (18 * tailBound))) ≤ tolerance / 4 := by
@@ -5855,8 +5855,8 @@ theorem pOneFournierGuillinUniformAllShellMassSquareRateBudget_le_of_quarterGate
       (exponent := (count : ℝ) * (coefficient * Real.rpow 2 (-(1 + eta)) *
         scaledDeviation ^ 2 * Real.log 9 / 4))
       (by norm_num) (by positivity) (by
-        convert hhead using 1 <;> field_simp [htolerance.ne'] <;> ring)
-    convert hraw using 1 <;> ring
+        convert hhead using 1; field_simp [htolerance.ne'])
+    convert hraw using 1; ring
   have htailQuarter :
       Real.exp (-((count : ℝ) * coefficient * scaledDeviation ^ 2 * gamma / 4)) /
         denominator ≤ tolerance / 4 := by
@@ -5868,7 +5868,7 @@ theorem pOneFournierGuillinUniformAllShellMassSquareRateBudget_le_of_quarterGate
           field_simp [htolerance.ne', hdenominator.ne']
         rw [hratio]
         simpa [coefficient, denominator] using htail)
-    convert hraw using 1 <;> simp [div_eq_mul_inv] <;> ring
+    convert hraw using 1; simp [div_eq_mul_inv]; ring
   have hcentral_exp' :
       Real.exp (-((count : ℝ) * pOneFournierGuillinShellWeight eta deviation 0) ^ 2 /
         (2 * (count : ℝ) * (1 / 4 : ℝ))) =
@@ -6224,10 +6224,10 @@ theorem eventually_pOneFournierGuillinUniformSquareRateGates_of_pos
     AppliedModelingLib.Math.eventually_one_le_nat_mul_of_pos hheadRate,
     AppliedModelingLib.Math.eventually_one_le_nat_mul_of_pos htailRate] with count hbounded hhead htail
   constructor
-  · convert hbounded using 1 <;> ring
+  · convert hbounded using 1; ring
   constructor
-  · convert hhead using 1 <;> ring
-  · convert htail using 1 <;> ring
+  · convert hhead using 1; ring
+  · convert htail using 1; ring
 
 /-- One positive batch count simultaneously meets a positive uniform all-shell
 mass allocation and the three source square-rate gates.  This is the
@@ -8834,7 +8834,7 @@ theorem tendsto_pOneFournierGuillinRadialTailBudget_nhds_zero
       Filter.atTop (nhds 0) := by
   have htail := AppliedModelingLib.Math.tendsto_const_div_pow_nat_nhds_zero
     (constant := (32 / 15 : ℝ) * tailConstant) (base := 16) (by norm_num : (1 : ℝ) < 16)
-  convert htail.const_mul (2 * Real.sqrt dimension) using 1 <;> ring
+  convert htail.const_mul (2 * Real.sqrt dimension) using 1; ring
 
 /-- A positive deterministic W₁ tolerance admits a radial cutoff whose
 tail-budget contribution is strictly below it. -/
@@ -9175,7 +9175,7 @@ theorem selectedShellGeometricCompactBudget_dimensionOne_le
     exact add_nonneg hconfidence
       (mul_nonneg (by positivity) (Real.log_nonneg (by norm_num)))
   unfold selectedShellGeometricCompactBudget
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
   rw [show (fun level => selectedShellDyadicGeometricConfidenceThreshold
       1 count level
@@ -9271,7 +9271,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
         selectedShellGeometricCompactBudget 1 count law depth confidence shell ≤
         euclideanDyadicCubeShellMass 1 law shell *
           (ENNReal.ofReal (euclideanDyadicCubeRadius shell) * ENNReal.ofReal envelope) :=
-      mul_le_mul_left' hlocal _
+      mul_le_mul_right hlocal _
     _ = ENNReal.ofReal (euclideanDyadicCubeRadius shell) *
         (ENNReal.ofReal mass * ENNReal.ofReal envelope) := by
       rw [hmassENN]
@@ -9280,7 +9280,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
         ENNReal.ofReal (mass * envelope) := by
       rw [← ENNReal.ofReal_mul hmass_nonneg]
     _ ≤ ENNReal.ofReal (euclideanDyadicCubeRadius shell) * ENNReal.ofReal rate :=
-      mul_le_mul_left' (ENNReal.ofReal_le_ofReal hrate.le) _
+      mul_le_mul_right (ENNReal.ofReal_le_ofReal hrate.le) _
 
 /--
 The active one-dimensional local budget is uniform over a finite noncentral
@@ -9340,7 +9340,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
     · exact mul_le_mul_of_nonneg_right hcoefficient (Real.sqrt_nonneg _)
     · exact Real.sqrt_nonneg _
   refine hlocal.trans ?_
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
   apply add_le_add_right
   exact hproduct
@@ -9638,7 +9638,7 @@ theorem selectedShellGeometricCompactBudget_dimensionTwo_le
     exact add_nonneg hconfidence
       (mul_nonneg (by positivity) (Real.log_nonneg (by norm_num)))
   unfold selectedShellGeometricCompactBudget
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
   rw [show (fun level => selectedShellDyadicGeometricConfidenceThreshold
       2 count level
@@ -9731,7 +9731,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
         selectedShellGeometricCompactBudget 2 count law depth confidence shell ≤
         euclideanDyadicCubeShellMass 2 law shell *
           (ENNReal.ofReal (euclideanDyadicCubeRadius shell) * ENNReal.ofReal envelope) :=
-      mul_le_mul_left' hlocal _
+      mul_le_mul_right hlocal _
     _ = ENNReal.ofReal (euclideanDyadicCubeRadius shell) *
         (ENNReal.ofReal mass * ENNReal.ofReal envelope) := by
       rw [hmassENN]
@@ -9740,7 +9740,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
         ENNReal.ofReal (mass * envelope) := by
       rw [← ENNReal.ofReal_mul hmass_nonneg]
     _ ≤ ENNReal.ofReal (euclideanDyadicCubeRadius shell) * ENNReal.ofReal rate :=
-      mul_le_mul_left' (ENNReal.ofReal_le_ofReal hrate.le) _
+      mul_le_mul_right (ENNReal.ofReal_le_ofReal hrate.le) _
 
 /--
 The active critical-dimensional local budget is uniform over a finite
@@ -9815,7 +9815,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
     · exact mul_le_mul_of_nonneg_right hcoefficient (Real.sqrt_nonneg _)
     · exact Real.sqrt_nonneg _
   refine hlocal.trans ?_
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
   exact hproduct
 
@@ -10021,7 +10021,7 @@ theorem selectedShellGeometricCompactBudget_dimensionGreaterTwo_le
     exact add_nonneg hconfidence
       (mul_nonneg (by positivity) (Real.log_nonneg (by norm_num)))
   unfold selectedShellGeometricCompactBudget
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
   rw [show (fun level => selectedShellDyadicGeometricConfidenceThreshold
       dimension count level
@@ -10134,7 +10134,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
         selectedShellGeometricCompactBudget dimension count law depth confidence shell ≤
         euclideanDyadicCubeShellMass dimension law shell *
           (ENNReal.ofReal (euclideanDyadicCubeRadius shell) * ENNReal.ofReal envelope) :=
-      mul_le_mul_left' hlocal _
+      mul_le_mul_right hlocal _
     _ = ENNReal.ofReal (euclideanDyadicCubeRadius shell) *
         (ENNReal.ofReal mass * ENNReal.ofReal envelope) := by
       rw [hmassENN]
@@ -10143,7 +10143,7 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
         ENNReal.ofReal (mass * envelope) := by
       rw [← ENNReal.ofReal_mul hmass_nonneg]
     _ ≤ ENNReal.ofReal (euclideanDyadicCubeRadius shell) * ENNReal.ofReal rate :=
-      mul_le_mul_left' (ENNReal.ofReal_le_ofReal hrate.le) _
+      mul_le_mul_right (ENNReal.ofReal_le_ofReal hrate.le) _
 
 /--
 The active supercritical local budget is uniform over a finite noncentral
@@ -10210,9 +10210,9 @@ theorem euclideanDyadicCubeShellMass_mul_selectedShellGeometricCompactBudget_dim
     · exact mul_le_mul_of_nonneg_right hconfidenceCoefficient (Real.sqrt_nonneg _)
     · exact Real.sqrt_nonneg _
   refine hlocal.trans ?_
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
-  convert add_le_add_right hproduct _ using 1 <;> ring
+  convert add_le_add_right hproduct _ using 1; ring
 
 /--
 The active supercritical-dimensional part of a finite noncentral head is
@@ -10441,7 +10441,7 @@ theorem finiteIIDCompactShellDyadicWassersteinBudget_selectedShellGeometric_le_t
   unfold finiteIIDCompactShellDyadicWassersteinBudget
     selectedShellGeometricCompactTwoTermBudget
   rw [ENNReal.coe_nnreal_eq]
-  apply mul_le_mul_left'
+  apply mul_le_mul_right
   apply ENNReal.ofReal_le_ofReal
   exact dyadicMultiscaleSelectedShellGeometricConfidenceBound_le_twoTerm
     dimension count (depth shell) hcount hshellMass hconfidenceAt
@@ -10950,7 +10950,7 @@ theorem sum_selectedShellGeometricInactiveOffsets_dimensionOne_le
     _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal
         (Real.sqrt threshold *
           (4 * Real.sqrt (fifthOrderExponentialRadialTailConstant law alpha gamma))) := by
-      apply mul_le_mul_left'
+      apply mul_le_mul_right
       apply ENNReal.ofReal_le_ofReal
       simpa [sourceTerm] using hsourceSum
     _ = ENNReal.ofReal
@@ -11105,7 +11105,7 @@ theorem sum_selectedShellGeometricInactiveOffsets_dimensionTwo_le
     _ ≤ ENNReal.ofReal terminal * ENNReal.ofReal
         (Real.sqrt threshold *
           (4 * Real.sqrt (fifthOrderExponentialRadialTailConstant law alpha gamma))) := by
-      apply mul_le_mul_left'
+      apply mul_le_mul_right
       apply ENNReal.ofReal_le_ofReal
       simpa [sourceTerm] using hsourceSum
     _ = ENNReal.ofReal
@@ -11259,7 +11259,7 @@ theorem sum_selectedShellGeometricInactiveOffsets_dimensionGreaterTwo_le
     _ ≤ ENNReal.ofReal terminal * ENNReal.ofReal
         (Real.sqrt threshold *
           (4 * Real.sqrt (fifthOrderExponentialRadialTailConstant law alpha gamma))) := by
-      apply mul_le_mul_left'
+      apply mul_le_mul_right
       apply ENNReal.ofReal_le_ofReal
       simpa [sourceTerm] using hsourceSum
     _ = ENNReal.ofReal
@@ -12422,14 +12422,14 @@ theorem selectedShellGeometricHeadSchedule_dimensionOne_le_of_sixth_component_bo
   unfold selectedShellGeometricHeadSchedule_dimensionOne
     selectedShellGeometricCentralSchedule_dimensionOne
   rw [Real.sqrt_div' _ (Nat.cast_nonneg count)]
-  convert hbudget using 1 <;>
-    simp only [selectedShellGeometricDimensionOneCentralRootCoefficient,
-      selectedShellGeometricDimensionOneCentralCountCoefficient,
-      selectedShellGeometricDimensionOneSuccessorCountCoefficient,
-      selectedShellGeometricDimensionOneSuccessorRootCoefficient,
-      selectedShellGeometricDimensionOneSuccessorSqrtCoefficient,
-      selectedShellGeometricTailMultiplier] <;>
-    ring
+  convert hbudget using 1
+  simp only [selectedShellGeometricDimensionOneCentralRootCoefficient,
+    selectedShellGeometricDimensionOneCentralCountCoefficient,
+    selectedShellGeometricDimensionOneSuccessorCountCoefficient,
+    selectedShellGeometricDimensionOneSuccessorRootCoefficient,
+    selectedShellGeometricDimensionOneSuccessorSqrtCoefficient,
+    selectedShellGeometricTailMultiplier]
+  ring
 
 /-- Explicit linear and quadratic count gates bound the one-dimensional
 selected-shell head by a prescribed positive radius. -/
@@ -12684,7 +12684,7 @@ theorem dyadicEffectiveCountDepth_two_div_sqrt_nat_le_quarterRate
     have hfloor : (Math.dyadicEffectiveCountDepth 2 ((count : ℝ) / 16) : ℝ) ≤
         Real.logb 4 ((count : ℝ) / 64) := by
       change (Nat.floor (Real.logb 4 (((count : ℝ) / 16) / 4)) : ℝ) ≤ _
-      convert Nat.floor_le hlog_nonneg using 1 <;> ring
+      convert Nat.floor_le hlog_nonneg using 1; ring
     calc
       (Math.dyadicEffectiveCountDepth 2 ((count : ℝ) / 16) : ℝ) ≤
           Real.logb 4 ((count : ℝ) / 64) := hfloor
@@ -12702,7 +12702,7 @@ theorem dyadicEffectiveCountDepth_two_div_sqrt_nat_le_quarterRate
       (count : ℝ) ^ ((4 : ℝ)⁻¹) * (count : ℝ) ^ ((4 : ℝ)⁻¹) := by
     rw [Real.sqrt_eq_rpow]
     convert Real.rpow_add' hcount_pos.le
-      (by norm_num : (4 : ℝ)⁻¹ + (4 : ℝ)⁻¹ ≠ 0) using 1 <;> norm_num
+      (by norm_num : (4 : ℝ)⁻¹ + (4 : ℝ)⁻¹ ≠ 0) using 1; norm_num
   calc
     (Math.dyadicEffectiveCountDepth 2 ((count : ℝ) / 16) : ℝ) /
         Real.sqrt (count : ℝ) ≤
@@ -12824,13 +12824,13 @@ theorem selectedShellGeometricHeadSchedule_dimensionTwo_le_of_sixth_component_bo
   unfold selectedShellGeometricHeadSchedule_dimensionTwo
     selectedShellGeometricCentralSchedule_dimensionTwo
   rw [Real.sqrt_div' _ (Nat.cast_nonneg count)]
-  convert hbudget using 1 <;>
-    simp only [selectedShellGeometricDimensionTwoCentralRootCoefficient,
-      selectedShellGeometricDimensionTwoCentralCountCoefficient,
-      selectedShellGeometricDimensionTwoSuccessorRootCoefficient,
-      selectedShellGeometricDimensionTwoSuccessorSqrtCoefficient,
-      selectedShellGeometricTailMultiplier] <;>
-    ring
+  convert hbudget using 1
+  simp only [selectedShellGeometricDimensionTwoCentralRootCoefficient,
+    selectedShellGeometricDimensionTwoCentralCountCoefficient,
+    selectedShellGeometricDimensionTwoSuccessorRootCoefficient,
+    selectedShellGeometricDimensionTwoSuccessorSqrtCoefficient,
+    selectedShellGeometricTailMultiplier]
+  ring
 
 /-- Linear, quadratic, and fourth-power gates bound the complete critical
 selected-shell head.  The fourth-power gates are conservative inversions of
@@ -13215,11 +13215,12 @@ theorem selectedShellGeometricHeadSchedule_dimensionGreaterTwo_le_of_sixth_compo
       selectedShellGeometricTailMultiplier tailConstant)
     hradius hcentralLeading hcentralRoot hcentralCount hsuccessorLeading hsuccessorRoot
       hsuccessorCount
-  convert hbudget using 1 <;>
-    simp only [selectedShellGeometricSupercriticalLeadingTerm,
-      selectedShellGeometricCentralRootTerm, selectedShellGeometricCentralCountTerm,
-      selectedShellGeometricSuccessorRootTerm, selectedShellGeometricSuccessorCountTerm,
-      selectedShellGeometricTailMultiplier] <;> ring
+  convert hbudget using 1
+  simp only [selectedShellGeometricSupercriticalLeadingTerm,
+    selectedShellGeometricCentralRootTerm, selectedShellGeometricCentralCountTerm,
+    selectedShellGeometricSuccessorRootTerm, selectedShellGeometricSuccessorCountTerm,
+    selectedShellGeometricTailMultiplier]
+  ring
 
 /-- The named leading component is the supercritical rate coefficient divided
 by `N^(1/d)`. -/
@@ -13275,7 +13276,7 @@ theorem selectedShellGeometricHeadSchedule_dimensionGreaterTwo_le_of_effectiveCo
       hradius.le (by norm_num) hcentralRootGate
   · unfold selectedShellGeometricCentralCountTerm
     convert AppliedModelingLib.Math.div_nat_le_div_of_mul_le count hcount (by norm_num)
-      hcentralCountGate using 1 <;> ring
+      hcentralCountGate using 1; ring
   · rw [selectedShellGeometricSupercriticalLeadingTerm_eq_rateCoefficient_div_named]
     have hcoefficient : 0 ≤ selectedShellGeometricSupercriticalRateCoefficient dimension *
         selectedShellGeometricTailMultiplier tailConstant := by
@@ -13285,19 +13286,19 @@ theorem selectedShellGeometricHeadSchedule_dimensionGreaterTwo_le_of_effectiveCo
         positivity
     have hbound := AppliedModelingLib.Math.div_rpow_nat_inv_le_of_pow_le dimension (by omega)
       hcoefficient (by exact_mod_cast hcount) (by positivity) hsuccessorLeadingGate
-    convert hbound using 1 <;> ring
+    convert hbound using 1; ring
   · unfold selectedShellGeometricSuccessorRootTerm selectedShellGeometricTailMultiplier
     convert AppliedModelingLib.Math.div_sqrt_nat_le_div_of_sq_mul_le count hcount
       (by positivity : 0 ≤ 2 * Real.sqrt dimension *
         Real.sqrt (confidence + (cutoff + 1 : ℝ) * Real.log 2) *
-        (4 * Real.sqrt tailConstant)) hradius.le (by norm_num) hsuccessorRootGate using 1 <;> ring
+        (4 * Real.sqrt tailConstant)) hradius.le (by norm_num) hsuccessorRootGate using 1; ring
   · unfold selectedShellGeometricSuccessorCountTerm selectedShellGeometricTailMultiplier
     rw [Real.sqrt_div' _ (Nat.cast_nonneg count)]
     convert AppliedModelingLib.Math.div_sqrt_nat_le_div_of_sq_mul_le count hcount
       (by positivity : 0 ≤ 2 * Real.sqrt dimension * Real.sqrt
         (16 * ((2 ^ dimension : ℕ) : ℝ) +
           8 * (confidence + (cutoff + 1 : ℝ) * Real.log 2)) *
-        (4 * Real.sqrt tailConstant)) hradius.le (by norm_num) hsuccessorCountGate using 1 <;> ring
+        (4 * Real.sqrt tailConstant)) hradius.le (by norm_num) hsuccessorCountGate using 1; ring
 
 /-- The concrete six-way ceiling selector satisfies every finite-head
 effective-count gate in a supercritical dimension. -/
@@ -13646,7 +13647,7 @@ theorem tendsto_dyadicEffectiveCountDepth_two_div_sqrt_nat_nhds_zero :
       have hfloor : (Math.dyadicEffectiveCountDepth 2 ((count : ℝ) / 16) : ℝ) ≤
           Real.logb 4 ((count : ℝ) / 64) := by
         change (Nat.floor (Real.logb 4 (((count : ℝ) / 16) / 4)) : ℝ) ≤ _
-        convert Nat.floor_le hlog_nonneg using 1 <;> ring
+        convert Nat.floor_le hlog_nonneg using 1; ring
       calc
         (Math.dyadicEffectiveCountDepth 2 ((count : ℝ) / 16) : ℝ) ≤
             Real.logb 4 ((count : ℝ) / 64) := hfloor
@@ -13662,7 +13663,7 @@ theorem tendsto_dyadicEffectiveCountDepth_two_div_sqrt_nat_nhds_zero :
         div_le_div_of_nonneg_right hdepth_le_log hsqrt_pos.le
       _ = (1 / Real.log 4) *
           (Real.log (count : ℝ) / Real.sqrt (count : ℝ)) := by
-        field_simp [hlogFour_pos.ne'] <;> ring
+        field_simp [hlogFour_pos.ne']
 
 /--
 For a fixed finite cutoff and confidence allocation, the one-dimensional
@@ -14617,7 +14618,7 @@ theorem pOneFournierGuillinUniformSquareRateGates_of_requirement_le
           dsimp [requirement, pOneFournierGuillinUniformSquareRateEffectiveCountRequirement,
             coefficient]
           exact le_max_left _ _
-        _ ≤ count := hrequirement) using 1 <;> simp [coefficient] <;> ring
+        _ ≤ count := hrequirement) using 1; simp [coefficient]; ring
   constructor
   · convert (div_le_iff₀ hheadRate).mp (by
       calc
@@ -14626,7 +14627,7 @@ theorem pOneFournierGuillinUniformSquareRateGates_of_requirement_le
           dsimp [requirement, pOneFournierGuillinUniformSquareRateEffectiveCountRequirement,
             coefficient]
           exact (le_max_left _ _).trans (le_max_right _ _)
-        _ ≤ count := hrequirement) using 1 <;> simp [coefficient] <;> ring
+        _ ≤ count := hrequirement) using 1; simp [coefficient]; ring
   · convert (div_le_iff₀ htailRate).mp (by
       calc
         1 / ((coefficient * scaledDeviation ^ 2 * gamma / 4) *
@@ -14634,7 +14635,7 @@ theorem pOneFournierGuillinUniformSquareRateGates_of_requirement_le
           dsimp [requirement, pOneFournierGuillinUniformSquareRateEffectiveCountRequirement,
             coefficient]
           exact (le_max_right _ _).trans (le_max_right _ _)
-        _ ≤ count := hrequirement) using 1 <;> simp [coefficient] <;> ring
+        _ ≤ count := hrequirement) using 1; simp [coefficient]; ring
 
 /-- The complete explicit count requirement in a supercritical dimension.
 It joins the six compact-head gates, four all-shell mass gates, and three
@@ -15286,7 +15287,7 @@ theorem sum_selectedCompactShellZeroDepthTail_le_fifthOrderExponentialRadialTail
           euclideanDyadicCubeShellMass dimension law shell *
             finiteIIDCompactShellDyadicWassersteinBudget dimension (fun _ => 0)
               threshold shell :=
-        mul_le_mul_right' hmin _
+        mul_le_mul_left hmin _
       _ = terminalCost * sourceTermENN offset := by
         rw [hsourceMass offset,
           finiteIIDCompactShellDyadicWassersteinBudget_zeroDepth]
@@ -15312,11 +15313,11 @@ theorem sum_selectedCompactShellZeroDepthTail_le_fifthOrderExponentialRadialTail
     _ = terminalCost * (∑ offset ∈ offsets, sourceTermENN offset) := by
       rw [Finset.mul_sum]
     _ ≤ terminalCost * (∑' offset : ℕ, sourceTermENN offset) :=
-      mul_le_mul_left' hfinite_le_tsum _
+      mul_le_mul_right hfinite_le_tsum _
     _ ≤ terminalCost * ENNReal.ofReal
         ((32 / 15 : ℝ) * fifthOrderExponentialRadialTailConstant law alpha gamma /
           (16 : ℝ) ^ cutoff) :=
-      mul_le_mul_left' htsum_le _
+      mul_le_mul_right htsum_le _
     _ = ENNReal.ofReal
         ((2 * Real.sqrt dimension) *
           ((32 / 15 : ℝ) * fifthOrderExponentialRadialTailConstant law alpha gamma /
@@ -15466,7 +15467,7 @@ theorem wassersteinOne_euclideanDyadicCubeShells_le_selectedCompactBudgets
               ProbabilityCoupling.wassersteinOne
                 (euclideanDyadicCubeShellCompactLaw dimension shell law)
                 (euclideanDyadicCubeShellCompactLaw dimension shell empirical)) := by
-            exact mul_le_mul_left' hscaled _
+            exact mul_le_mul_right hscaled _
       _ ≤ min (euclideanDyadicCubeShellMass dimension law shell)
             (euclideanDyadicCubeShellMass dimension empirical shell) *
             finiteIIDCompactShellDyadicWassersteinBudget dimension depth threshold shell := by
@@ -15483,7 +15484,7 @@ theorem wassersteinOne_euclideanDyadicCubeShells_le_selectedCompactBudgets
                   (euclideanDyadicCubeRadius_pos shell).le : NNReal) : ℝ≥0∞) *
                   ENNReal.ofReal (dyadicMultiscaleThresholdBound dimension
                     (depth shell) (threshold shell)))
-            exact mul_le_mul_left' (mul_le_mul_left' hcompact _) _
+            exact mul_le_mul_right (mul_le_mul_right hcompact _) _
   · have hzero : law.toFiniteMeasure.restrict shellSet = 0 := not_ne_iff.mp hnonzero
     have hmass_zero : euclideanDyadicCubeShellMass dimension law shell = 0 := by
       unfold euclideanDyadicCubeShellMass
@@ -15526,7 +15527,7 @@ theorem wassersteinOne_euclideanDyadicCubeShells_le_relativeMassAndSelectedCompa
   apply add_le_add_left
   apply ENNReal.tsum_le_tsum
   intro shell
-  exact mul_le_mul_right'
+  exact mul_le_mul_left
     (euclideanDyadicCubeShellMassDiscrepancy_empirical_le_of_not_relativeTailTotalized
       dimension law sample shell (z shell) (hmassGood shell)) _
 
@@ -15803,7 +15804,7 @@ theorem sum_empiricalSelectedShellGeometricCompactBudget_head_le_sourceHeadBudge
               dimension count law depth confidence shell := by
       apply Finset.sum_le_sum
       intro shell hshell
-      exact mul_le_mul_right' (min_le_left _ _)
+      exact mul_le_mul_left (min_le_left _ _)
         (selectedShellGeometricCompactBudget
           dimension count law depth confidence shell)
     _ ≤ ∑ shell ∈ Finset.range (cutoff + 1),

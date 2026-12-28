@@ -154,7 +154,7 @@ theorem integral_uncurry_activeNonpreemptivePriorityResidualWork_stationaryPrior
             (stationaryPriorityFiniteWindowState meanService omega (-(horizon : ℝ)) t)
       convert
         (ae_activeNonpreemptivePriorityResidualWork_stationaryPriorityFiniteWindow_flow
-          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t) using 1 <;> ring_nf
+          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t) using 1; ring_nf
     calc
       (∫ omega, A t omega ∂P) =
           ∫ omega, F (t + (horizon : ℝ))
@@ -234,7 +234,7 @@ theorem intervalIntegrable_expected_activeNonpreemptivePriorityResidualWork_stat
             (stationaryPriorityFiniteWindowState meanService omega (-(horizon : ℝ)) t)
       convert
         (ae_activeNonpreemptivePriorityResidualWork_stationaryPriorityFiniteWindow_flow
-          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t) using 1 <;> ring_nf
+          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t) using 1; ring_nf
     calc
       (∫ omega, A t omega ∂P) =
           ∫ omega, F (t + (horizon : ℝ))
@@ -673,7 +673,7 @@ theorem integral_uncurry_priorityWaitingResidualWorkAtLeastAsUrgent_stationaryPr
             (stationaryPriorityFiniteWindowState meanService omega (-(horizon : ℝ)) t) priority
       convert
         (ae_priorityWaitingResidualWorkAtLeastAsUrgent_stationaryPriorityFiniteWindow_flow
-          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t priority) using 1 <;> ring_nf
+          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t priority) using 1; ring_nf
     calc
       (∫ omega, A t omega ∂P) =
           ∫ omega, F (t + (horizon : ℝ))
@@ -752,7 +752,7 @@ theorem intervalIntegrable_expected_priorityWaitingResidualWorkAtLeastAsUrgent_s
             (stationaryPriorityFiniteWindowState meanService omega (-(horizon : ℝ)) t) priority
       convert
         (ae_priorityWaitingResidualWorkAtLeastAsUrgent_stationaryPriorityFiniteWindow_flow
-          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t priority) using 1 <;> ring_nf
+          arrivalRate meanService harrivalRate t (-(horizon : ℝ)) t priority) using 1; ring_nf
     calc
       (∫ omega, A t omega ∂P) =
           ∫ omega, F (t + (horizon : ℝ))

@@ -237,7 +237,7 @@ theorem exists_bradleyTerryFit_globalMax
     intro reward href houtside
     have houtside' : ∃ response : Response, reward response < -bound ∨ bound < reward response := by
       by_contra hnot
-      push_neg at hnot
+      push Not at hnot
       apply houtside
       intro response _
       exact ⟨hnot response |>.1, hnot response |>.2⟩

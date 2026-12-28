@@ -11,8 +11,6 @@ import AppliedModelingLib.Foundations.Math.FixedPoint.CubicalSpernerPrep
 
 namespace AppliedModelingLib
 
-open Classical
-
 
 
 section completeness
@@ -62,7 +60,7 @@ lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I):
   }
   have h2 := hcs.2
   apply Function.Surjective.injective_of_finite
-  rfl
+  · rfl
   rw [complete_simplex_iff _ _ hcs.1] at hcs
   intro c
   obtain ⟨a, ha⟩ := hcs c (Fin.is_le c)
@@ -79,7 +77,7 @@ lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
     ∧ ∀ (c:ℕ ), c ≤ n1 → ∃ i2, i2 ≠ i ∧ SC.RL (J i2) = c := by {
   apply Iff.intro
   {
-    rw [child_simplex_char]
+    rw [child_simplex_char (hn1 := hn1) (hs := hs)]
     intro h1
     obtain ⟨i, hi1 ⟩ := h1.2
     use i
@@ -92,17 +90,14 @@ lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
     use @insert_index SC n1 hn1 i j
     apply And.intro _ rfl
     apply insert_index_ne
-    exact hn1
-    exact hs
   }
   {
     intro h1
     obtain ⟨i, hi1 ⟩ := h1
     have hface : is_face SC I J := by {
-      rw [child_simplex_char]
+      rw [child_simplex_char (hn1 := hn1) (hs := hs)]
       use i
       exact hi1.1
-      exact hs
     }
     apply And.intro _ hface
     rw [complete_simplex_iff n1 I hface.1]
@@ -178,6 +173,7 @@ lemma complete_child_uniq {SC n1} {hn1 : n1 + 1 = SC.n} J (hcs : complete_simple
 }
 
 
+open Classical in
 lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
     (hnc : ¬ complete_simplex SC SC.n J):
     Even (Finset.card { I : Fin (n1 + 1) → SC.G | complete_simplex SC n1 I ∧ is_face SC I J}) := by {
@@ -186,8 +182,8 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
   suffices h1 : c > 0 → c = 2 by {
     suffices h2 : Even c by {exact h2}
     by_cases h3 : c > 0
-    rw [h1 h3]
-    exact even_two
+    · rw [h1 h3]
+      exact even_two
     use 0
     omega
   }
@@ -284,8 +280,8 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
   {
     intro h5
     cases h5
-    rename_i h9
-    rwa [h9]
+    · rename_i h9
+      rwa [h9]
     rename_i h9
     rwa [h9]
   }
@@ -344,6 +340,7 @@ section handshake
 variable {A B : Type*}
 variable [Fintype A] [Fintype B]
 
+open Classical in
 lemma handshake_3 (r : A → B → Prop) (c : A → Prop)
     (h1 : ∀ a, c a ↔ Odd (Finset.card {b | r a b}))
     : Odd (Finset.card {a | c a}) ↔ Odd (∑ a, Finset.card {b | r a b}) := by {
@@ -354,6 +351,7 @@ lemma handshake_3 (r : A → B → Prop) (c : A → Prop)
   exact h1 a
 }
 
+open Classical in
 lemma handshake_2 (r : A → B → Prop)
     (c : A → Prop) (d : B → Prop)
     (h1 : ∀ a, c a ↔ Odd (Finset.card {b | r a b}))
@@ -368,6 +366,7 @@ lemma handshake_2 (r : A → B → Prop)
   rwa [←handshake_3 r c h1]
 }
 
+open Classical in
 lemma handshake_1 (r : A → B → Prop)
     (c1 c2 c3: A → Prop) (d1 d2: B → Prop)
     (h1 : ∀ b, d1 b → ∃! a, c2 a ∧ r a b)
@@ -382,28 +381,28 @@ lemma handshake_1 (r : A → B → Prop)
     intro a
     rw [h5]
     by_cases p1 : c2 a
-    unfold r2
-    simp only [p1, and_true, true_and]
-    rw [Fintype.existsUnique_iff_card_one]
-    apply Iff.intro
-    {
-      intro p2
-      use 0
-      rwa [mul_zero, zero_add]
-    }
-    {
-      intro p2
-      have p3 := h3 a (h6 a p1)
-      simp only [Set.mem_setOf_eq] at p3
-      cases p3
-      rename_i p4
-      exact p4
-      rename_i p4
-      rw [p4] at p2
-      exfalso
-      revert p2
-      simp only [imp_false, Nat.not_odd_iff_even, even_two]
-    }
+    · unfold r2
+      simp only [p1, and_true, true_and]
+      rw [Fintype.existsUnique_iff_card_one]
+      apply Iff.intro
+      {
+        intro p2
+        use 0
+        rwa [mul_zero, zero_add]
+      }
+      {
+        intro p2
+        have p3 := h3 a (h6 a p1)
+        simp only [Set.mem_setOf_eq] at p3
+        cases p3
+        · rename_i p4
+          exact p4
+        rename_i p4
+        rw [p4] at p2
+        exfalso
+        revert p2
+        simp only [imp_false, Nat.not_odd_iff_even, even_two]
+      }
     {
       unfold r2
       simp only [p1, and_false, false_and, Finset.filter_false, Finset.card_empty, Nat.not_odd_zero]
@@ -450,18 +449,19 @@ end handshake
 
 
 
+open Classical in
 lemma odd_of_boundary_faces SC {n1} {hn1 : n1 + 1 = SC.n}:
     Odd (Finset.card { I : Fin (n1 + 1) → SC.G | complete_boundary_face SC I})
     → Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
   apply handshake_1 (is_face SC)
-  apply @complete_child_uniq SC n1 hn1
-  apply @incomplete_childs SC n1 hn1
-  apply @parent_count SC n1 hn1
+  · apply @complete_child_uniq SC n1 hn1
+  · apply @incomplete_childs SC n1 hn1
+  · apply @parent_count SC n1 hn1
   {
     intro I
     rfl
   }
-  exact fun _ h1 ↦ h1.1
+  · exact fun _ h1 ↦ h1.1
   exact fun _ _ h1 ↦ h1.2.1
 }
 
@@ -482,7 +482,7 @@ lemma child_map_last (v : Fin n1 → Fin (SC.p +1 ))
   intro j hj
   unfold child_map
   cases n1
-  rfl
+  · rfl
   simp only [hj, ↓reduceIte, Fin.val_last]
 }
 
@@ -491,7 +491,7 @@ lemma child_map_applied [NeZero SC.n] {hn1 : n1 + 1 = SC.n} (v : Fin n1 → Fin 
   intro i
   dsimp only [child_map]
   cases n1
-  exact Fin.elim0 i
+  · exact Fin.elim0 i
   rename_i n2
   simp only [Nat.succ_eq_add_one]
   have h5 : i.1 + 1 < SC.n := by omega
@@ -509,10 +509,9 @@ lemma child_map_inj {hn1 : n1 + 1 = SC.n }: Function.Injective (@child_map SC n1
     rw [← hn1]
     exact instNeZeroNatHAdd_1
   }
-  rw [← child_map_applied SC v1]
-  rw [← child_map_applied SC v2]
-  rwa [h1]
-  exact hn1
+  rw [← child_map_applied SC (hn1 := hn1) v1]
+  rw [← child_map_applied SC (hn1 := hn1) v2]
+  rw [h1]
 }
 
 lemma child_map_surj_on {hn1 : n1 + 1 = SC.n} w
@@ -555,7 +554,7 @@ lemma child_map_surj_on {hn1 : n1 + 1 = SC.n} w
     congr
     simp only [Fin.ofNat_eq_cast]
     rw [Fin.val_cast_of_lt]
-    exact Fin.cast_val_eq_self i
+    · exact Fin.cast_val_eq_self i
     have h4 := i.2
     simp only [← hn1] at h3 h4
     omega
@@ -587,19 +586,19 @@ def child_cube {hn1 : n1 + 1 = SC.n}: SpernerCube where
     }
     intro i
     have h3 := h2.2 (Fin.ofNat _ i.1)
-    rw [child_map_applied] at h3
+    rw [child_map_applied (hn1 := hn1)] at h3
     have h4 : (Fin.ofNat SC.n i.1).1 = i.1 := by {
       apply Fin.val_cast_of_lt
       omega
     }
     rwa [h4] at h3
-    exact hn1
   }
 
 
 end induction_step
 
 
+open Classical in
 lemma induction_start (SC : SpernerCube) (h0 : 0 = SC.n)
     : Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
   use 0
@@ -620,9 +619,7 @@ lemma induction_start (SC : SpernerCube) (h0 : 0 = SC.n)
     apply Fin.elim0
     rwa [h0]
   }
-  apply And.intro
-  apply And.intro
-  apply And.intro
+  refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
   {
     intro x1 x2 _
     rw [h1 x1, h1 x2]
@@ -665,14 +662,14 @@ lemma induction_start (SC : SpernerCube) (h0 : 0 = SC.n)
   }
 }
 
+open Classical in
 theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
     Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
-  induction' k with k hind
-  {
+  induction k with
+  | zero =>
     intro SC hk
     exact induction_start SC hk
-  }
-  {
+  | succ k hind =>
     intro SC1 hk1
     apply @odd_of_boundary_faces SC1 k hk1
     let SC2 := @child_cube SC1 k hk1
@@ -700,7 +697,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
         simp only [iff_and_self]
         intro hs
         apply @case_B_boundary SC1 k hk1
-        exact hs
+        · exact hs
         use (Fin.ofNat _ k)
         intro i
         ext
@@ -709,8 +706,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       }
       rw [← and_assoc, ←h_bf]
       have h3 : SC2.n = k := rfl
-      apply and_congr
-      apply and_congr
+      refine and_congr (and_congr ?_ ?_) ?_
       {
         apply Iff.intro
         {
@@ -744,8 +740,8 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
           by_cases h5 : j.1 + 1 = SC1.n
           {
             rw [h_last, h_last, h_last, h_last]
-            simp only [le_refl, le_add_iff_nonneg_right, zero_le,
-              and_self]
+            · simp only [le_refl, le_add_iff_nonneg_right, zero_le,
+                and_self]
             repeat' exact h5
           }
           {
@@ -763,7 +759,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
               unfold j2
               simp only [Fin.ofNat_eq_cast,]
               rw [Fin.val_cast_of_lt]
-              exact Eq.symm (Fin.cast_val_eq_self j)
+              · exact Eq.symm (Fin.cast_val_eq_self j)
               exact h7
             }
             have h6 k : (f2 I k j) = (I k j2) := by {
@@ -800,7 +796,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       intro h3
       have h4 : ∃ I, f2 I = J := by {
         suffices h6 : ∀ i, ∃ ii, f1 ii = J i by {
-          obtain ⟨I, h5⟩  := axiomOfChoice h6
+          obtain ⟨I, h5⟩  := Classical.axiomOfChoice h6
           use I
           ext i
           exact h5 i
@@ -816,11 +812,10 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       exact Finset.mem_coe.mpr (Finset.mem_filter.mpr
         ⟨Finset.mem_univ I, (hcomp I).mp (h4 ▸ h3)⟩)
     }
-  }
-
 }
 
 theorem weaker_cubical_sperner SC : ∃ I, complete_simplex SC SC.n I := by {
+  classical
   have h1 := strong_cubical_sperner SC.n SC rfl
   obtain ⟨k1, hk1⟩ := h1
   have h2 : 0 < 2 * k1 + 1 := by omega

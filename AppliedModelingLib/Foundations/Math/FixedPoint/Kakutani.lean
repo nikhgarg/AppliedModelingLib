@@ -29,7 +29,6 @@ Proof relies on the Brouwer fixed-point theorem.
 https://en.wikipedia.org/wiki/Kakutani_fixed-point_theorem
 -/
 
-open Classical
 open Filter
 
 /- defining the closed graph property of a set-valued map -/
@@ -73,7 +72,7 @@ lemma caratheodory_1 {V : Type*}
     : ∃ (z : Fin (k+1)→ V), ∃ a, Set.range z ⊆ s ∧ convex_comb x a z := by {
   obtain ⟨I ,hI,z1,α, h3⟩  := eq_pos_convex_span_of_mem_convexHull h2
   have h4 : hI.card ≤ k + 1 := by {
-    apply le_trans $ AffineIndependent.card_le_finrank_succ h3.2.1
+    apply le_trans <| AffineIndependent.card_le_finrank_succ h3.2.1
     rw [h1,add_le_add_iff_right]
     exact Submodule.finrank_le (vectorSpan ℝ (Set.range z1))
   }
@@ -112,15 +111,15 @@ lemma caratheodory_1 {V : Type*}
     rw [←h3.2.2.2.1]
     symm
     apply Fintype.sum_of_injective g3 hg3
-    exact fun i a ↦ Function.extend_apply' α (fun x ↦ 0) i a
+    · exact fun i a ↦ Function.extend_apply' α (fun x ↦ 0) i a
     exact fun i ↦ Eq.symm (Function.Injective.extend_apply hg3 α (fun x ↦ 0) i)
   }
   have h7 : x = ∑ i, β i • z2 i := by {
     rw [←h3.2.2.2.2]
     apply Fintype.sum_of_injective g3 hg3
-    intro i h7
-    simp only [smul_eq_zero]
-    exact Or.inl $ Function.extend_apply' α (fun x ↦ 0) i h7
+    · intro i h7
+      simp only [smul_eq_zero]
+      exact Or.inl <| Function.extend_apply' α (fun x ↦ 0) i h7
     intro i
     unfold β z2
     rw [Function.Injective.extend_apply hg3,Function.Injective.extend_apply hg3]
@@ -193,7 +192,7 @@ lemma set_valued_map_approx_fixed_point {V : Type*}
     apply h7.1
     use i
   }
-  obtain ⟨y, hy⟩ := axiomOfChoice h8
+  obtain ⟨y, hy⟩ := Classical.axiomOfChoice h8
   use y, z, α
   tauto
 }
@@ -211,28 +210,28 @@ theorem kakutani_fixed_point {V : Type*}
   have h31 (i : ℕ) : 0 < (1:ℝ )/(i+1) := Nat.one_div_pos_of_nat
   have h3 (i : ℕ) := h2 ((1:ℝ )/(i + 1)) (h31 i)
   have h5 i := Prod.exists'.mpr (Prod.exists'.mpr (Prod.exists'.mpr (h3 i)))
-  obtain ⟨B,h6⟩ := axiomOfChoice h5
+  obtain ⟨B,h6⟩ := Classical.axiomOfChoice h5
   clear h2 h3 h5
   let Btype := ((↑s × (Fin (k + 1) → ↑s)) × (Fin (k + 1) → V)) × (Fin (k + 1) → ℝ)
   let sB : Set Btype := (Set.univ ×ˢ {x | ∀ i, x i ∈ s}) ×ˢ (Set.Icc 0 1)
   have hBc : IsCompact sB := by {
     haveI : CompactSpace ↑s := isCompact_iff_compactSpace.mp hcmpct
     apply IsCompact.prod
-    apply IsCompact.prod
-    {
-      apply isCompact_univ_iff.mpr
-      apply instCompactSpaceProd
-    }
-    exact isCompact_pi_infinite fun i ↦ hcmpct
+    · apply IsCompact.prod
+      {
+        apply isCompact_univ_iff.mpr
+        apply instCompactSpaceProd
+      }
+      exact isCompact_pi_infinite fun i ↦ hcmpct
     exact isCompact_Icc
   }
   have h4 i : B i ∈ sB := by {
     unfold sB
     apply And.intro
-    apply And.intro trivial
-    intro i2
-    apply (h1 ((B i).1.1.2 i2)).1
-    exact ((h6 i).2 i2).2
+    · apply And.intro trivial
+      intro i2
+      apply (h1 ((B i).1.1.2 i2)).1
+      exact ((h6 i).2 i2).2
     exact sub_ICC_of_convex_comb _ (h6 i).1
   }
   obtain ⟨B0, hB0, φ, h3⟩ := hBc.isSeqCompact h4

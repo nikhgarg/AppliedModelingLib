@@ -2148,7 +2148,7 @@ theorem measureReal_two_expectedOneSidedRademacherSet_add_le_upperUniformDeviati
     rw [hcomplexity, hdeviation sample]
     constructor <;> intro hmembership <;> linarith
   rw [hset]
-  convert htail using 1 <;> ring
+  convert htail using 1; ring
 
 /-- The matching lower-deviation Rademacher tail for a countable measurable
 `[-1,1]` class.  Its complexity is controlled by the original class rather
@@ -2256,7 +2256,7 @@ theorem measureReal_two_expectedOneSidedRademacherSet_add_sqrt_two_log_div_le_up
         {sample | 2 * expectedOneSidedRademacherSet law sampleCount value + epsilon ≤
           upperUniformDeviationSet law sampleCount value sample} ≤
         Real.exp (-((sampleCount : ℝ) * epsilon ^ 2) / 2) := by
-          convert htail using 1 <;> ring
+          convert htail using 1; ring
     _ = Real.exp (-Real.log (1 / delta)) := by rw [hexponent]
     _ = delta := hprobability
 

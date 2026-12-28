@@ -1235,6 +1235,17 @@
         "Tested focused Lean builds and audits, advisory warning comparison against archived runs, and fatal diagnostics despite zero process exit.",
         "Verified paper status aggregates, 31 reports with 399 rows and 345 links, and a byte-for-byte comparison of 196 rendered site files."
       ]
+    },
+    {
+      "engine_tree_sha256": "12412b37757b41c2af99784cd7004c17e03d7698028364654006809305e3f9eb",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Distinguish data-valued prediction functions and comparisons that reference them from paper assumptions in the library naming check. Keep explicit premise annotations visible. The review protocol and proof checks are unchanged.",
+      "sequence": 109,
+      "verification": [
+        "Ran 207 targeted tests covering assumption names, genuine premises, warning comparison, engine registration and reuse of reviewed statements.",
+        "Compared compiled declarations in all 43 changed modules with the prior release. Both contributor examples passed. Five existing dependency warnings remain in three unchanged modules.",
+        "Ran the library audit with premise checks. The 12 targeted findings cleared and 683 style warnings remain."
+      ]
     }
   ],
   "schema": 2

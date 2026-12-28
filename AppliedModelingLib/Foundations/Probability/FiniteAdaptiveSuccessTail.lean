@@ -461,7 +461,7 @@ theorem oneSixthSuccessMultiplier_eq_indicator_powers
         (1 / 2 : ℝ) ^ (if success outcome then 1 else 0) := by
   by_cases hopportunity : opportunity outcome = true
   · by_cases hsuccessOutcome : success outcome = true <;>
-      simp [oneSixthSuccessMultiplier, hopportunity, hsuccessOutcome] <;>
+      simp [oneSixthSuccessMultiplier, hopportunity, hsuccessOutcome];
       norm_num
   · have hnotSuccess : success outcome ≠ true := by
       intro hsuccessTrue

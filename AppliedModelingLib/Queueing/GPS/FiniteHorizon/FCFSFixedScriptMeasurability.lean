@@ -361,7 +361,7 @@ theorem finiteGPSFCFSFixedScriptSteps_append
       | false =>
           simpa [hactive] using ih
       | true =>
-          simp [hactive, ih]
+          simp [ih]
 
 /-- The real branch predicate for a fixed script.  The only random branch test
 is the finite FCFS comparison at an active slot. -/

@@ -499,8 +499,8 @@ theorem daStepByMan_chosen_eq_daStep
     | none => 0 ≤ val_w w (Classical.choose hactive)
     | some m' => val_w w m' < val_w w (Classical.choose hactive)
   by_cases hacc : accepts
-  · simp [daStepByMan, daStep, hactive, hact, w_exists, w, accepts, hacc]
-  · simp [daStepByMan, daStep, hactive, hact, w_exists, w, accepts, hacc]
+  · simp [daStepByMan, daStep, hactive, hact, w, accepts, hacc]
+  · simp [daStepByMan, daStep, hactive, hact, w, accepts, hacc]
 
 /--
 If two woman-side profiles make the same accept/reject decision for the chosen

@@ -273,7 +273,7 @@ theorem finiteIidUniformScoreDeviationFailure_le_mass_hoeffding_of_abs_le
     intro sample hfailure
     rcases hfailure with ⟨parameter, hparameter, hdeviation⟩
     by_contra hmass
-    push_neg at hmass
+    push Not at hmass
     have hmass' : ∀ atom,
         |(empiricalCount sample atom : ℝ) -
             (Fintype.card (Fin n) : ℝ) * (μ atom).toReal| ≤
@@ -352,7 +352,7 @@ theorem finiteIidUniformScoreDeviationFailure_tendsto_zero
     unfold finiteIidUniformScoreDeviationEvent at hfailure
     rcases hfailure with ⟨parameter, hparameter, hfailure⟩
     by_contra hmassFailure
-    push_neg at hmassFailure
+    push Not at hmassFailure
     have hdeviation : ∀ atom,
         |(empiricalCount sample atom : ℝ) -
             (Fintype.card (Fin n) : ℝ) * (μ atom).toReal| ≤

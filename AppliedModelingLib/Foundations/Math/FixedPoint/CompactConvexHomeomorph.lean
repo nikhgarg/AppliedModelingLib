@@ -51,7 +51,7 @@ theorem homeo_of_finrank_eq {V W : Type*}
   have h6 : (interior pL).Nonempty := by {
     rw [hpL, ← Homeomorph.preimage_interior]
     refine (Function.Surjective.nonempty_preimage ?_).mpr ?_
-    exact Homeomorph.surjective L.toHomeomorph
+    · exact Homeomorph.surjective L.toHomeomorph
     use 0
     rw [interior_closedBall]
     {simp only [Metric.mem_ball, dist_self, zero_lt_one]}
@@ -115,7 +115,7 @@ lemma homeo_unit_cube_of_convex_compact {V : Type*}
   have h6 : Function.Surjective (Set.MapsTo.restrict g3 s3 s h5) := by {
     refine (Set.MapsTo.restrict_surjective_iff h5).mpr ?_
     refine Set.SurjOn.comp_right ?_ ?_
-    exact AffineIsometryEquiv.surjective g2.symm
+    · exact AffineIsometryEquiv.surjective g2.symm
     intro v h1
     refine (Set.mem_image g1 (g1 ⁻¹' s) v).mpr ?_
     have h11 : v ∈ affineSpan ℝ s := mem_affineSpan ℝ h1
@@ -128,7 +128,7 @@ lemma homeo_unit_cube_of_convex_compact {V : Type*}
     have h51 : _ → IsCompact Set.univ := (Homeomorph.isCompact_image e1).mp
     simp only [Set.image_univ, EquivLike.range_eq_univ] at h51
     apply isCompact_iff_isCompact_univ.mpr
-    apply h51 $ isCompact_iff_isCompact_univ.mp hcmpct
+    apply h51 <| isCompact_iff_isCompact_univ.mp hcmpct
   }
   obtain ⟨e2⟩ := homeo_unit_ball s3 h32 h31 h34
   let k := Module.finrank ℝ W.direction

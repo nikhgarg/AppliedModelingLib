@@ -147,7 +147,6 @@ lemma injOn_sdiff (s : Finset X) (f : X → Y) (h : s.card = (Finset.image f s).
 end fiberlemma
 
 
-open Classical
 open Finset
 
 variable {T : Type*} [Inhabited T]
@@ -195,8 +194,7 @@ lemma Nonempty_of_Dominant (h : IST.isDominant σ C) : C.Nonempty := by
 omit [Inhabited T] in
 lemma Dominant_of_subset (σ τ : Finset T) (C : Finset I) :
   τ ⊆ σ → isDominant σ C  → isDominant τ C := by
-    intro h1 h2
-    intro y
+    intro h1 h2 y
     obtain ⟨j,hj⟩:= h2 y
     use j,hj.1
     intro x hx
@@ -205,8 +203,7 @@ lemma Dominant_of_subset (σ τ : Finset T) (C : Finset I) :
 omit [Inhabited T] in
 lemma Dominant_of_supset (σ : Finset T) (C D: Finset I) :
   C ⊆ D → isDominant σ C  → isDominant σ D := by
-    intro h1 h2
-    intro y
+    intro h1 h2 y
     obtain ⟨j,hj⟩:= h2 y
     use j,(h1 hj.1)
     intro x hx
@@ -214,6 +211,7 @@ lemma Dominant_of_supset (σ : Finset T) (C D: Finset I) :
 
 abbrev mini {σ : Finset T} (h2 : σ.Nonempty) (i : I) : T := @Finset.min' _ (IST i) _ h2
 
+open Classical in
 omit [Inhabited T] in
 lemma keylemma_of_dominant {σ : Finset T} {C: Finset I} (h1 : IST.isDominant σ C) (h2: σ.Nonempty): σ  = C.image (mini h2)  :=
   by
@@ -222,7 +220,7 @@ lemma keylemma_of_dominant {σ : Finset T} {C: Finset I} (h1 : IST.isDominant σ
     · intro ha
       rw [mem_image]
       by_contra  hm
-      push_neg at hm
+      push Not at hm
       obtain ⟨i,hi1,hi2⟩ := h1 a
       replace hm := hm i hi1
       rw [mini] at hm
@@ -237,6 +235,7 @@ lemma keylemma_of_dominant {σ : Finset T} {C: Finset I} (h1 : IST.isDominant σ
 
 omit [Inhabited T] in
 lemma card_le_of_domiant {σ : Finset T} {C: Finset I} (h1 : IST.isDominant σ C) : σ.card  ≤  C.card  := by
+  classical
   by_cases h2 : σ.Nonempty
   · rw [keylemma_of_dominant h1 h2]
     apply Finset.card_image_le
@@ -308,7 +307,7 @@ lemma isRoom_of_Door (h1 : isDoorof τ D σ C) : IST.isRoom σ C := by
       replace h5 : D.card = (insert x C).card := by rw [h5]
       rw [h6] at h5
       rw [h2.2] at h5
-      exact Eq.symm $ (add_left_inj _).1 h5
+      exact Eq.symm <| (add_left_inj _).1 h5
 
 omit [Inhabited T] in
 lemma room_is_not_door (h1 : IST.isRoom σ C) : ∀ τ D,  ¬ (isDoorof σ C τ D) := by
@@ -360,7 +359,6 @@ lemma outsidedoor_is_singleton (h : IST.isOutsideDoor τ  D) :  τ = Finset.empt
   exact ⟨rfl, Finset.card_eq_one.1 h4⟩
 
 
-
 section KeyLemma
 
 -- Definition of the sets M_i used in the proof
@@ -372,6 +370,7 @@ def is_maximal_in_M_set (τ : Finset T) (D : Finset I) (i : I) (h_nonempty : τ.
   x ∈ M_set τ D i h_nonempty ∧ ∀ y ∈ M_set τ D i h_nonempty, y ≤[i] x
 
 -- The maximal element m_i when M_i is nonempty
+open Classical in
 noncomputable def m_element [Fintype T] (τ : Finset T) (D : Finset I) (i : I) (h_nonempty : τ.Nonempty)
     (h : (M_set τ D i h_nonempty).Nonempty) : T :=
   @Finset.max' _ (IST i) (M_set τ D i h_nonempty).toFinset (Set.toFinset_nonempty.mpr h)
@@ -381,6 +380,7 @@ omit[Inhabited T][DecidableEq T][DecidableEq I] in
 theorem m_element_is_maximal [Fintype T] (τ : Finset T) (D : Finset I) (i : I) (h_nonempty : τ.Nonempty)
     (h : (M_set τ D i h_nonempty).Nonempty) :
     is_maximal_in_M_set τ D i h_nonempty (m_element τ D i h_nonempty h) := by
+  classical
   unfold is_maximal_in_M_set m_element
   let s_finset := (M_set τ D i h_nonempty).toFinset
   have h_nonempty_finset: s_finset.Nonempty := Set.toFinset_nonempty.mpr h
@@ -427,19 +427,16 @@ lemma sublemma_3_1 [Fintype T] (τ : Finset T) (D : Finset I)
         have hk_in_D : k ∈ D := (Finset.mem_erase.mp hk_in_erase).2
         have hk_ne_i : k ≠ i := (Finset.mem_erase.mp hk_in_erase).1
         use k, hk_in_D, hk_ne_i
-    · push_neg at h_case
+    · push Not at h_case
       obtain ⟨h_i_ne_a, h_i_ne_b⟩ := h_case
-
       have h_a_in_erase : a ∈ D.erase i := Finset.mem_erase.mpr ⟨h_i_ne_a.symm, ha_mem⟩
       have h_b_in_erase : b ∈ D.erase i := Finset.mem_erase.mpr ⟨h_i_ne_b.symm, hb_mem⟩
-
       have h_not_inj : ¬Set.InjOn (mini h_nonempty) (D.erase i : Set I) := by
         intro h_inj
         exact h_ne (h_inj h_a_in_erase h_b_in_erase h_eq_mini)
-
       have h_image_lt : ((D.erase i).image (mini h_nonempty)).card < (D.erase i).card := by
         by_contra h_not_lt
-        push_neg at h_not_lt
+        push Not at h_not_lt
         have h_eq : ((D.erase i).image (mini h_nonempty)).card = (D.erase i).card :=
           le_antisymm Finset.card_image_le h_not_lt
         have h_inj : Set.InjOn (mini h_nonempty) (D.erase i : Set I) :=
@@ -459,7 +456,7 @@ lemma sublemma_3_1 [Fintype T] (τ : Finset T) (D : Finset I)
     unfold M_set at h_Mi_empty
     simp only [Set.mem_setOf_eq, Set.eq_empty_iff_forall_notMem] at h_Mi_empty
     specialize h_Mi_empty y
-    push_neg at h_Mi_empty
+    push Not at h_Mi_empty
     obtain ⟨k, hk_mem, hk_ne_i, hk_not_lt⟩ := h_Mi_empty
     use k
     constructor
@@ -550,7 +547,7 @@ lemma sublemma_3_2 [Fintype T] (τ : Finset T) (D : Finset I) (x : T)
     have h_i_in_ab : i ∈ ({a, b} : Finset I) := by
       by_cases hik : i = a ∨ i = b
       · simp [hik]
-      · push_neg at hik
+      · push Not at hik
         obtain ⟨hia, hib⟩ := hik
         have h_mini_eq_for_ne_i : ∀ k ∈ D, k ≠ i → mini h_insert_nonempty k = mini h_nonempty k := by
           intros k hk_mem hk_ne_i
@@ -617,7 +614,6 @@ lemma sublemma_3_2 [Fintype T] (τ : Finset T) (D : Finset I) (x : T)
           have h_le_m : y ≤[k] mini h_nonempty k := h_y_le_all (mini h_nonempty k) h_mini_mem_insert
           letI := IST k
           exact absurd (lt_of_lt_of_le h_lt_y h_le_m) (lt_irrefl _)
-
   · rintro ⟨i, hi_mem_ab, h_M_nonempty, h_x_is_max⟩
     have h_x_in_M : x ∈ M_set τ D i h_nonempty := h_x_is_max.1
     unfold isDominant
@@ -643,7 +639,7 @@ lemma sublemma_3_2 [Fintype T] (τ : Finset T) (D : Finset I) (x : T)
           have h_y_le_x : y ≤[k] x := h_x_is_max.2 y h_y_in_M
           exact not_le.mpr h_x_lt_y h_y_le_x
         simp [M_set] at h_y_not_in_M
-        push_neg at h_y_not_in_M
+        push Not at h_y_not_in_M
         obtain ⟨j, hj_in_D, hj_ne_k, hj_not_lt⟩ := h_y_not_in_M
         use j, hj_in_D
         intro z hz
@@ -767,7 +763,7 @@ lemma odoor_index_in_pair [Fintype T] (τ : Finset T) (D : Finset I) (C : Finset
     j ∈ ({a, b} : Finset I) := by
   by_contra h_not_in
   simp only [Finset.mem_insert, Finset.mem_singleton] at h_not_in
-  push_neg at h_not_in
+  push Not at h_not_in
   obtain ⟨hj_ne_a, hj_ne_b⟩ := h_not_in
   have ha_in_C : a ∈ C := by
     have ha_in_D : a ∈ D := ha_mem
@@ -936,7 +932,7 @@ theorem internal_door_two_rooms [Fintype T] (τ : Finset T) (D : Finset I)
           rw [h_card_eq] at h_card_D
           have hj_in_ab : j = a ∨ j = b := by
             by_contra h_not_in
-            push_neg at h_not_in
+            push Not at h_not_in
             obtain ⟨hj_ne_a, hj_ne_b⟩ := h_not_in
             have ha_in_C : a ∈ C := by
               have ha_in_D : a ∈ D := ha_mem
@@ -1127,7 +1123,6 @@ theorem internal_door_two_rooms [Fintype T] (τ : Finset T) (D : Finset I)
            rw [h_card_eq] at h_card_D
            have hj_in_ab : j ∈ ({a, b} : Finset I) :=
              odoor_index_in_pair τ D C a b j h_door h_nonempty ha_mem hb_mem hab h_eq_mini h0 h_card_eq hj_not_mem hc_eq
-
            cases Finset.mem_insert.mp hj_in_ab with
            | inl hj_eq_a =>
              have hj_eq_a : j = a := hj_eq_a
@@ -1229,7 +1224,6 @@ end KeyLemma
 
 noncomputable section Scarf
 
-open Classical
 
 
 --variable [IST : IndexedLOrder I T]
@@ -1333,12 +1327,10 @@ lemma NC_or_C_of_door (h1 : isTypedNC c i τ D) (h2 : isDoorof τ D σ C) : isTy
   unfold isColorful
   have h1_cell := h1.left
   have h1_eq := h1.right
-
   have h_sigma_cell : isCell σ C := by
     cases h2 with
     | idoor h0 _ _ _ _ _ => exact h0
     | odoor h0 _ _ _ _ _ => exact h0
-
   have step1_subset : C \ (σ.image c) ⊆ D \ (τ.image c) := by
     intro y hy
     simp only [Finset.mem_sdiff] at hy ⊢
@@ -1355,16 +1347,13 @@ lemma NC_or_C_of_door (h1 : isTypedNC c i τ D) (h2 : isDoorof τ D σ C) : isTy
       | odoor h0 hdoor j h_j_notin h_sigma_eq h_D_eq =>
         rw [← h_sigma_eq] at y_notin_img_sigma
         exact y_notin_img_sigma
-
   have step2_D_card : (D \ (τ.image c)).card = 1 := by
     have D_sdiff_eq_i : D \ (τ.image c) = {i} := by
       rw [h1_eq]
     rw [D_sdiff_eq_i, Finset.card_singleton]
-
   have step3_C_card_le : (C \ σ.image c).card ≤ 1 := by
     rw [← step2_D_card]
     exact Finset.card_le_card step1_subset
-
   by_cases h : (C \ σ.image c).card = 0
   · right
     constructor
@@ -1377,7 +1366,6 @@ lemma NC_or_C_of_door (h1 : isTypedNC c i τ D) (h2 : isDoorof τ D σ C) : isTy
         have : (C \ σ.image c).Nonempty := ⟨x, this⟩
         have : 0 < (C \ σ.image c).card := Finset.card_pos.2 this
         linarith [h]
-
       have h_room: isRoom σ C := isRoom_of_Door h2
       have h_card_eq : C.card = σ.card := h_room.2
       have h_img_le_C_card : (σ.image c).card ≤ C.card := by
@@ -1385,25 +1373,20 @@ lemma NC_or_C_of_door (h1 : isTypedNC c i τ D) (h2 : isDoorof τ D σ C) : isTy
           ≤ σ.card := Finset.card_image_le
           _ = C.card := h_card_eq.symm
       exact (Finset.eq_of_subset_of_card_le h_C_subset_img h_img_le_C_card).symm
-
   · left
     constructor
     · exact h_sigma_cell
     · have h_card_one : (C \ σ.image c).card = 1 := by omega
-
       have h_subset_singleton : C \ σ.image c ⊆ {i} := by
         have D_sdiff_eq_i : D \ (τ.image c) = {i} := by
           rw [h1_eq]
         rw [← D_sdiff_eq_i]
         exact step1_subset
-
       have C_sdiff_eq_i : C \ σ.image c = {i} :=
         Finset.eq_of_subset_of_card_le h_subset_singleton (by rw [h_card_one, Finset.card_singleton])
-
       have h_i_notin_img : i ∉ σ.image c := by
         have h_i_in_sdiff : i ∈ C \ σ.image c := by rw [C_sdiff_eq_i]; simp
         exact (Finset.mem_sdiff.mp h_i_in_sdiff).2
-
       exact C_sdiff_eq_i
 
 omit [Inhabited T] in
@@ -1530,20 +1513,15 @@ lemma three_collision_card_bound [DecidableEq T] (σ : Finset T) (c : T → I)
     · exact ha_in_σ
     · exact hb_in_σ
     · exact hz_in_σ
-
   have h_partition : σ = {a, b, z} ∪ σ_rest :=
     (Finset.union_sdiff_of_subset h_three_subset_sigma).symm
-
   have h_disjoint : Disjoint ({a, b, z} : Finset T) σ_rest :=
     Finset.disjoint_sdiff
-
   have h_card_partition : σ.card = ({a, b, z} : Finset T).card + σ_rest.card := by
     rw [h_partition, Finset.card_union_of_disjoint h_disjoint]
-
   have h_triple_card : ({a, b, z} : Finset T).card = 3 := by
     rw [Finset.card_eq_three]
     exact ⟨a, b, z, hab_ne, haz_ne, hbz_ne, rfl⟩
-
   have h_image_bound : (σ.image c).card ≤ σ_rest.card + 1 := by
     have h_image_union : σ.image c = insert (c a) (σ_rest.image c) := by
       ext i; simp only [Finset.mem_image, Finset.mem_insert]
@@ -1560,7 +1538,6 @@ lemma three_collision_card_bound [DecidableEq T] (σ : Finset T) (c : T → I)
         · use t; exact ⟨(Finset.mem_sdiff.mp ht_in_rest).1, rfl⟩
     rw [h_image_union]
     linarith [Finset.card_insert_le (c a) (σ_rest.image c), Finset.card_image_le (f := c) (s := σ_rest)]
-
   calc σ.card
       = 3 + σ_rest.card           := by rw [h_card_partition, h_triple_card]
     _ = σ_rest.card + 3           := by ring
@@ -1633,7 +1610,6 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
   have h_card_eq : C.card = σ.card := h_room.2
   have h_cell : isCell σ C := h_room.1
   let img := image c σ
-
   cases h_cases with
   | inl h_eq =>
     have h_inj_on_σ : Set.InjOn c ↑σ := (Finset.card_image_iff).mp h_eq.symm
@@ -1654,7 +1630,7 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
     obtain ⟨y, h_y_in_σ, h_c_y_eq⟩ := Finset.mem_image.mp h_c_y_in_img
     subst h_c_y_eq
     have h_y_unique : ∀ ⦃z⦄, z ∈ σ → c z = c y → z = y :=
-      λ z hz hcz => h_inj_on_σ hz h_y_in_σ hcz
+      fun z hz hcz => h_inj_on_σ hz h_y_in_σ hcz
     let door1 := (σ.erase y, C)
     let door2 := (σ, insert (c y) C)
     use door1, door2
@@ -1778,7 +1754,6 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
             · exact Finset.notMem_erase y σ
             · exact Finset.insert_erase h_y_in_σ
             · rfl
-
         · have ⟨h_τ_eq, h_D_eq⟩ : τ = σ ∧ D = insert (c y) C := Prod.mk.inj h_eq2
           subst h_τ_eq h_D_eq
           constructor
@@ -1826,12 +1801,10 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
           exact Finset.mem_sdiff.mpr ⟨h_j_in_C, h_j_notin_img⟩
         rw [h_eq] at h_j_in_diff
         exact Finset.mem_singleton.mp h_j_in_diff
-
     obtain ⟨i₀, ⟨h_i₀_in_C, h_i₀_notin_img⟩, h_i₀_unique⟩ := h_missing_exists
-
     have h_collision_exists : ∃ x y, x ∈ σ ∧ y ∈ σ ∧ x ≠ y ∧ c x = c y := by
       by_contra h_no_collision
-      push_neg at h_no_collision
+      push Not at h_no_collision
       have h_inj_on_σ : Set.InjOn c σ := by
         intro x h_x y h_y h_eq
         by_contra h_ne
@@ -1840,20 +1813,15 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
         exact (Finset.card_image_of_injOn h_inj_on_σ).symm
       rw [h_card_eq] at h_inj
       linarith
-
     obtain ⟨x, y, h_x_in_σ, h_y_in_σ, h_xy_ne, h_cxy_eq⟩ := h_collision_exists
-
     have h_collision_structure : ∃ a b, a ∈ σ ∧ b ∈ σ ∧ c a = c b ∧ a ≠ b ∧ Set.InjOn c (σ \ {a, b}) := by
       obtain ⟨a, b, ha, hb, heq, hne, hinj⟩ := injOn_sdiff σ c h_inj
       exact ⟨a, b, ha, hb, heq, hne, by convert hinj; simp⟩
-
     obtain ⟨a, b, ha_in_σ, hb_in_σ, hc_eq, hab_ne, h_inj_outside⟩ := h_collision_structure
-
     have h_collision_pair : (a = x ∧ b = y) ∨ (a = y ∧ b = x) := by
       have h_pair_eq : ({x, y} : Finset T) = {a, b} := by
         by_contra h_ne_pair
         by_cases h_disjoint : Disjoint ({x, y} : Finset T) {a, b}
-
         · have h_x_notin_ab : x ∉ {a, b} := Finset.disjoint_left.mp h_disjoint (by simp)
           have h_y_notin_ab : y ∉ {a, b} := Finset.disjoint_left.mp h_disjoint (by simp)
           have h_x_in_sdiff : x ∈ σ \ {a, b} := Finset.mem_sdiff.mpr ⟨h_x_in_σ, h_x_notin_ab⟩
@@ -1868,7 +1836,6 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
             exact h_y_notin_ab
           have h_inj_xy := h_inj_outside h_x_in_set h_y_in_set h_cxy_eq
           exact h_xy_ne h_inj_xy
-
         · rw [Finset.not_disjoint_iff] at h_disjoint
           obtain ⟨u, hu_in_xy, hu_in_ab⟩ := h_disjoint
           simp only [Finset.mem_insert, Finset.mem_singleton] at hu_in_xy hu_in_ab
@@ -1888,10 +1855,8 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                 have h_y_in_complement : y ∈ σ \ {a, b} := by
                   rw [Finset.mem_sdiff]
                   exact ⟨h_y_in_σ, by simp [h_y_ne_a, h_y_eq_b]⟩
-
                 have h_y_in_set : y ∈ (↑σ : Set T) \ {a, b} := by
                   simp [Set.mem_diff, h_y_in_σ, h_y_ne_a, h_y_eq_b]
-
                 have h_pairs_different : ({a, y} : Finset T) ≠ {a, b} := by
                   intro h_eq
                   have h_y_in : y ∈ ({a, b} : Finset T) := by
@@ -1901,24 +1866,17 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                   cases h_y_in with
                   | inl h_y_eq_a => exact h_y_ne_a h_y_eq_a
                   | inr h_y_eq_b_case => exact h_y_eq_b h_y_eq_b_case
-
                 exfalso
-
                 have h_all_distinct : a ≠ b ∧ a ≠ y ∧ b ≠ y := by
                   exact ⟨hab_ne, h_y_ne_a.symm, Ne.symm h_y_eq_b⟩
-
                 have h_same_color : c a = c b ∧ c b = c y := by
                   exact ⟨hc_eq, by rw [←hc_eq, ←h_c_chain]⟩
-
                 have h_three_in_sigma : a ∈ σ ∧ b ∈ σ ∧ y ∈ σ := by
                   exact ⟨ha_in_σ, hb_in_σ, h_y_in_σ⟩
-
                 have h_card_bound : σ.card ≥ (σ.image c).card + 2 :=
                   three_collision_card_bound σ c a b y ha_in_σ hb_in_σ h_y_in_σ
                     hab_ne h_all_distinct.2.1 h_all_distinct.2.2 hc_eq h_same_color.2
-
                 linarith [h_inj, h_card_bound]
-
             | inr h_x_eq_b =>
               by_cases h_y_eq_a : y = a
               · rw [h_x_eq_b, h_y_eq_a] at h_ne_pair
@@ -1928,17 +1886,13 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
               · have h_y_ne_b : y ≠ b := by
                   rw [h_x_eq_b] at h_xy_ne
                   exact h_xy_ne.symm
-
                 have h_c_chain : c b = c y := by
                   rw [←h_x_eq_b, h_cxy_eq]
-
                 have h_y_in_complement : y ∈ σ \ {a, b} := by
                   rw [Finset.mem_sdiff]
                   exact ⟨h_y_in_σ, by simp [h_y_eq_a, h_y_ne_b]⟩
-
                 have h_y_in_set : y ∈ (↑σ : Set T) \ {a, b} := by
                   simp [Set.mem_diff, h_y_in_σ, h_y_eq_a, h_y_ne_b]
-
                 have h_pairs_different : ({b, y} : Finset T) ≠ {a, b} := by
                   intro h_eq
                   have h_y_in : y ∈ ({a, b} : Finset T) := by
@@ -1948,24 +1902,17 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                   cases h_y_in with
                   | inl h_y_eq_a_case => exact h_y_eq_a h_y_eq_a_case
                   | inr h_y_eq_b_case => exact h_y_ne_b h_y_eq_b_case
-
                 exfalso
-
                 have h_all_distinct : a ≠ b ∧ b ≠ y ∧ a ≠ y := by
                   exact ⟨hab_ne, h_y_ne_b.symm, Ne.symm h_y_eq_a⟩
-
                 have h_same_color : c a = c b ∧ c b = c y := by
                   exact ⟨hc_eq, h_c_chain⟩
-
                 have h_three_in_sigma : a ∈ σ ∧ b ∈ σ ∧ y ∈ σ := by
                   exact ⟨ha_in_σ, hb_in_σ, h_y_in_σ⟩
-
                 have h_card_bound : σ.card ≥ (σ.image c).card + 2 :=
                   three_collision_card_bound σ c a b y ha_in_σ hb_in_σ h_y_in_σ
                     hab_ne h_all_distinct.2.2 h_all_distinct.2.1 hc_eq h_same_color.2
-
                 linarith [h_inj, h_card_bound]
-
           | inr h_u_eq_y =>
             rw [h_u_eq_y] at hu_in_ab
             cases hu_in_ab with
@@ -1983,10 +1930,8 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                 have h_x_in_complement : x ∈ σ \ {a, b} := by
                   rw [Finset.mem_sdiff]
                   exact ⟨h_x_in_σ, by simp [h_x_ne_a, h_x_eq_b]⟩
-
                 have h_x_in_set : x ∈ (↑σ : Set T) \ {a, b} := by
                   simp [Set.mem_diff, h_x_in_σ, h_x_ne_a, h_x_eq_b]
-
                 have h_pairs_different : ({a, x} : Finset T) ≠ {a, b} := by
                   intro h_eq
                   have h_x_in : x ∈ ({a, b} : Finset T) := by
@@ -1996,24 +1941,17 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                   cases h_x_in with
                   | inl h_x_eq_a_case => exact h_x_ne_a h_x_eq_a_case
                   | inr h_x_eq_b_case => exact h_x_eq_b h_x_eq_b_case
-
                 exfalso
-
                 have h_all_distinct : a ≠ b ∧ a ≠ x ∧ b ≠ x := by
                   exact ⟨hab_ne, h_x_ne_a.symm, Ne.symm h_x_eq_b⟩
-
                 have h_same_color : c a = c b ∧ c b = c x := by
                   exact ⟨hc_eq, by rw [←hc_eq, ←h_c_chain]⟩
-
                 have h_three_in_sigma : a ∈ σ ∧ b ∈ σ ∧ x ∈ σ := by
                   exact ⟨ha_in_σ, hb_in_σ, h_x_in_σ⟩
-
                 have h_card_bound : σ.card ≥ (σ.image c).card + 2 :=
                   three_collision_card_bound σ c a b x ha_in_σ hb_in_σ h_x_in_σ
                     hab_ne h_all_distinct.2.1 h_all_distinct.2.2 hc_eq h_same_color.2
-
                 linarith [h_inj, h_card_bound]
-
             | inr h_y_eq_b =>
               by_cases h_x_eq_a : x = a
               · rw [h_y_eq_b, h_x_eq_a] at h_ne_pair
@@ -2021,17 +1959,13 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
               · have h_x_ne_b : x ≠ b := by
                   rw [h_y_eq_b] at h_xy_ne
                   exact h_xy_ne
-
                 have h_c_chain : c b = c x := by
                   rw [←h_y_eq_b, h_cxy_eq.symm]
-
                 have h_x_in_complement : x ∈ σ \ {a, b} := by
                   rw [Finset.mem_sdiff]
                   exact ⟨h_x_in_σ, by simp [h_x_eq_a, h_x_ne_b]⟩
-
                 have h_x_in_set : x ∈ (↑σ : Set T) \ {a, b} := by
                   simp [Set.mem_diff, h_x_in_σ, h_x_eq_a, h_x_ne_b]
-
                 have h_pairs_different : ({b, x} : Finset T) ≠ {a, b} := by
                   intro h_eq
                   have h_x_in : x ∈ ({a, b} : Finset T) := by
@@ -2041,24 +1975,17 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                   cases h_x_in with
                   | inl h_x_eq_a_case => exact h_x_eq_a h_x_eq_a_case
                   | inr h_x_eq_b_case => exact h_x_ne_b h_x_eq_b_case
-
                 exfalso
-
                 have h_all_distinct : a ≠ b ∧ b ≠ x ∧ a ≠ x := by
                   exact ⟨hab_ne, h_x_ne_b.symm, Ne.symm h_x_eq_a⟩
-
                 have h_same_color : c a = c b ∧ c b = c x := by
                   exact ⟨hc_eq, h_c_chain⟩
-
                 have h_three_in_sigma : a ∈ σ ∧ b ∈ σ ∧ x ∈ σ := by
                   exact ⟨ha_in_σ, hb_in_σ, h_x_in_σ⟩
-
                 have h_card_bound : σ.card ≥ (σ.image c).card + 2 :=
                   three_collision_card_bound σ c a b x ha_in_σ hb_in_σ h_x_in_σ
                     hab_ne h_all_distinct.2.2 h_all_distinct.2.1 hc_eq h_same_color.2
-
                 linarith [h_inj, h_card_bound]
-
       have h_eq_or_swap : ({x, y} : Finset T) = {a, b} ∨ ({x, y} : Finset T) = {b, a} := by
         left; exact h_pair_eq
       cases h_eq_or_swap with
@@ -2108,32 +2035,25 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
             cases h_a_in with
             | inl h_a_eq_x => exact Or.inl ⟨h_a_eq_x, h_b_eq_y⟩
             | inr h_a_eq_y => rw [h_a_eq_y, h_b_eq_y] at hab_ne; contradiction
-
     let τ₁ := σ.erase x
     let τ₂ := σ.erase y
     let door1 := (τ₁, C)
     let door2 := (τ₂, C)
-
     have h_door1_valid : isDoorof τ₁ C σ C :=
       collision_door_valid σ C c x h_cell h_x_in_σ h_card_eq
-
     have h_door2_valid : isDoorof τ₂ C σ C :=
       collision_door_valid σ C c y h_cell h_y_in_σ h_card_eq
-
     have h_imgs_preserved := image_erase_collision_preserves σ c x y h_x_in_σ h_y_in_σ h_xy_ne h_cxy_eq
-
     have h_door1_nc : isNearlyColorful c τ₁ C := by
       unfold isNearlyColorful
       constructor
       · exact Dominant_of_subset σ τ₁ C (Finset.erase_subset x σ) h_cell
       · rw [h_imgs_preserved.1, h_missing_card]
-
     have h_door2_nc : isNearlyColorful c τ₂ C := by
       unfold isNearlyColorful
       constructor
       · exact Dominant_of_subset σ τ₂ C (Finset.erase_subset y σ) h_cell
       · rw [h_imgs_preserved.2, h_missing_card]
-
     have h_doors_distinct : door1 ≠ door2 := by
       simp [door1, door2, τ₁, τ₂]
       intro h_eq
@@ -2145,7 +2065,6 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
         rw [Finset.mem_erase]
         simp
       exact h_y_not_mem h_y_mem
-
     have h_exactly_two : NCdoors c σ C = {door1, door2} := by
       ext ⟨τ, D⟩
       simp [NCdoors]
@@ -2165,7 +2084,7 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
             · left; simp [door1, τ₁, h_z_eq_x]
             · right; simp [door2, τ₂, h_z_eq_y]
           · exfalso
-            push_neg at h_z_cases
+            push Not at h_z_cases
             have h_card_is_one : (C \ (σ.erase z).image c).card = 1 := by rw [←h_D_eq_C, ←h_τ_eq]; exact h_nc_τD.2
             have h_card_is_two : (C \ (σ.erase z).image c).card = 2 := by
               have h_uniq_z : ∀ w ∈ σ, c w = c z → w = z := by
@@ -2177,7 +2096,7 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                     have h_c_z_eq_ca : c z = c a := by
                       simp at hw_ab; rcases hw_ab with rfl | rfl
                       · exact h_c_eq.symm
-                      · transitivity c w; exact h_c_eq.symm; exact hc_eq.symm
+                      · exact h_c_eq.symm.trans hc_eq.symm
                     have h_card_ge_img_add_2 : σ.card ≥ (σ.image c).card + 2 :=
                       three_collision_card_bound σ c a b z ha_in_σ hb_in_σ h_z_in_σ
                         hab_ne (Ne.symm h_z_ne_ab.1) (Ne.symm h_z_ne_ab.2) hc_eq (h_c_z_eq_ca ▸ hc_eq.symm)
@@ -2191,7 +2110,7 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                     have h_c_z_eq_ca : c z = c a := by
                       simp at hw_ab; rcases hw_ab with rfl | rfl
                       · exact h_c_eq.symm
-                      · transitivity c w; exact h_c_eq.symm; exact hc_eq.symm
+                      · exact h_c_eq.symm.trans hc_eq.symm
                     have h_card_ge_img_add_2 : σ.card ≥ (σ.image c).card + 2 :=
                       three_collision_card_bound σ c a b z ha_in_σ hb_in_σ h_z_in_σ
                         hab_ne (Ne.symm h_z_ne_ab.1) (Ne.symm h_z_ne_ab.2) hc_eq (h_c_z_eq_ca ▸ hc_eq.symm)
@@ -2199,10 +2118,8 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                   · have h_w_sdiff : w ∈ σ \ {a, b} := by simp [hw, hw_ab]
                     have h_z_sdiff : z ∈ σ \ {a, b} := by simp [h_z_in_σ, h_z_ne_ab]
                     exact h_inj_outside (by simpa using h_w_sdiff) (by simpa using h_z_sdiff) h_c_eq
-
               have h_img_erase : (σ.erase z).image c = (σ.image c).erase (c z) :=
                 image_erase_eq_erase_image_of_unique σ c h_z_in_σ h_uniq_z
-
               rw [h_img_erase]
               have h_img_subset_C : image c σ ⊆ C := by
                 have h_C_card_img : C.card = (image c σ).card + 1 := by rw [h_card_eq, h_inj]
@@ -2212,10 +2129,8 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
                 have h_inter_eq_img : C ∩ image c σ = image c σ :=
                   Finset.eq_of_subset_of_card_le Finset.inter_subset_right (by rw [h_img_eq_inter_card])
                 rwa [Finset.inter_eq_right] at h_inter_eq_img
-
               have h_cz_in_C : c z ∈ C := h_img_subset_C (mem_image_of_mem c h_z_in_σ)
               have h_cz_not_in_diff : c z ∉ C \ image c σ := by simp [mem_image_of_mem c h_z_in_σ]
-
               have h_eq : C \ (image c σ).erase (c z) = (C \ image c σ) ∪ {c z} := by
                 ext y
                 simp only [Finset.mem_sdiff, Finset.mem_erase, Finset.mem_union, Finset.mem_singleton]
@@ -2231,10 +2146,8 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
               rw [h_eq, Finset.card_union_of_disjoint]
               · rw [h_missing_card, Finset.card_singleton]
               · exact Finset.disjoint_singleton_right.mpr h_cz_not_in_diff
-
             rw [h_card_is_two] at h_card_is_one
             norm_num at h_card_is_one
-
         | odoor h_cell_σC h_door_τD j h_j_notin_C h_τ_eq_σ h_D_eq =>
           exfalso
           have h_card_is_one : ((C ∪ {j}) \ (σ.image c)).card = 1 := by
@@ -2273,23 +2186,24 @@ lemma doors_of_NCroom [DecidableEq T] (h_room : isRoom σ C) (h_nc : isNearlyCol
           have : τ = τ₂ ∧ D = C := Prod.mk.inj h_eq
           rw [this.1, this.2]
           exact ⟨h_door2_nc, h_door2_valid⟩
-
     use door1, door2
 
 
 variable [Fintype T] [Fintype I]
 
+open Classical in
 variable (c) in
 abbrev colorful := Finset.filter (fun (x : Finset T× Finset I) =>  IST.isColorful c x.1 x.2) univ
 
+open Classical in
 variable (c) in
 abbrev dbcountingset (i : I):= Finset.filter (fun x : (Finset T× Finset I) × (Finset T× Finset I) => isTypedNC c i x.1.1 x.1.2 ∧ isDoorof x.1.1 x.1.2 x.2.1 x.2.2) univ
 
 
+open Classical in
 variable (c) in
 lemma dbcount_outside_door' (i : I): ∃ x,  filter (fun x => isOutsideDoor x.1.1 x.1.2) (dbcountingset c i) = {x}  :=  by
   classical
-
   have h_T_nonempty : Nonempty T := ⟨(default : T)⟩
   have h_T_univ_nonempty : (Finset.univ : Finset T).Nonempty := Finset.univ_nonempty_iff.mpr h_T_nonempty
   let x_max_i : T := @Finset.max' T (IST i) Finset.univ h_T_univ_nonempty
@@ -2298,14 +2212,12 @@ lemma dbcount_outside_door' (i : I): ∃ x,  filter (fun x => isOutsideDoor x.1.
   let τ_u : Finset T := Finset.empty
   let D_u : Finset I := {i}
   let x_unique : (Finset T × Finset I) × (Finset T × Finset I) := ((τ_u, D_u), (σ_u, C_u))
-
   have h_outside_door_τu_Du : isOutsideDoor τ_u D_u := outsidedoor_singleton i
   have h_typed_nc : isTypedNC c i τ_u D_u := by
     constructor
     · exact (NC_of_outsidedoor (c := c) h_outside_door_τu_Du).1
     · simp only [τ_u]
       constructor
-
   have h_door_relation : isDoorof τ_u D_u σ_u C_u := by
     apply isDoorof.idoor
     · intro y
@@ -2323,11 +2235,9 @@ lemma dbcount_outside_door' (i : I): ∃ x,  filter (fun x => isOutsideDoor x.1.
     · simp only [τ_u, σ_u]
       rfl
     · rfl
-
   use x_unique
   ext x_gen
   simp only [mem_filter, mem_univ, mem_singleton]
-
   constructor
   · intro h_in_filter
     simp at h_in_filter
@@ -2344,14 +2254,12 @@ lemma dbcount_outside_door' (i : I): ∃ x,  filter (fun x => isOutsideDoor x.1.
       exact h_eq
     obtain ⟨_, h_D_singleton⟩ := outsidedoor_is_singleton ⟨h_is_door, h_empty⟩
     obtain ⟨j, h_D_eq⟩ := h_D_singleton
-
     have h_j_eq_i : j = i := by
       have h_eq_j : x_gen.1.2 = {j} := h_D_eq
       rw [h_x_gen_1_2_eq] at h_eq_j
       have : j ∈ {j} := Finset.mem_singleton_self j
       rw [←h_eq_j] at this
       exact Finset.eq_of_mem_singleton this
-
     cases h_door with
     | idoor h_cell_σC h_door_τD x h_x_notin h_insert_eq h_D_eq_C =>
       have h_σ_eq : x_gen.2.1 = {x} := by
@@ -2377,7 +2285,6 @@ lemma dbcount_outside_door' (i : I): ∃ x,  filter (fun x => isOutsideDoor x.1.
       · apply Prod.ext
         · rw [h_σ_eq, h_x_eq_max]
         · rw [←h_D_eq_C, h_x_gen_1_2_eq]
-
     | odoor h_cell_σC h_door_τD j h_j_notin h_τ_eq h_D_insert =>
       exfalso
       have h_σ_empty : x_gen.2.1 = ∅ := by
@@ -2389,7 +2296,6 @@ lemma dbcount_outside_door' (i : I): ∃ x,  filter (fun x => isOutsideDoor x.1.
       have h_σ_nonempty : x_gen.2.1.Nonempty := sigma_nonempty_of_room h_room
       rw [h_σ_empty] at h_σ_nonempty
       exact Finset.not_nonempty_empty h_σ_nonempty
-
   · intro h_eq
     rw [h_eq]
     simp only [true_and]
@@ -2402,12 +2308,14 @@ lemma dbcount_outside_door' (i : I): ∃ x,  filter (fun x => isOutsideDoor x.1.
 variable (c)
 
 -- Use Lemme 2
+open Classical in
 lemma dbcount_outside_door_odd (i : I): Odd (filter (fun x => isOutsideDoor x.1.1 x.1.2) (dbcountingset c i)).card  := by
   have cardone: (filter (fun x => isOutsideDoor x.1.1 x.1.2) (dbcountingset c i)).card = 1 := by
     obtain ⟨x,hx⟩ := dbcount_outside_door' c i
     simp [hx]
   convert odd_one
 
+open Classical in
 omit [Inhabited T] in
 lemma fiber_size_internal_door (c : T → I) (i : I) (y : Finset T × Finset I)
     (hy_internal : IST.isInternalDoor y.1 y.2) (hy_typed : isTypedNC c i y.1 y.2) :
@@ -2481,6 +2389,7 @@ lemma fiber_size_internal_door (c : T → I) (i : I) (y : Finset T × Finset I)
   apply Eq.trans (congrArg Finset.card fiber_eq)
   exact Finset.card_pair elems_distinct
 
+open Classical in
 omit [Inhabited T] in
 lemma dbcount_internal_door_even (i : I) : Even (filter (fun x => ¬ isOutsideDoor x.1.1 x.1.2) (dbcountingset c i)).card := by
   let s := filter (fun x => ¬ isOutsideDoor x.1.1 x.1.2) (dbcountingset c i)
@@ -2509,13 +2418,11 @@ lemma dbcount_internal_door_even (i : I) : Even (filter (fun x => ¬ isOutsideDo
           · exact Finset.not_nonempty_iff_eq_empty.mp h_empty
         exact hx_not_outside h_outside
     · exact hx_typed
-
   have fiber_size_two : ∀ y ∈ t, (filter (fun a=> f a = y) s).card = 2 := by
     intro y hy
     rw [mem_filter] at hy
     obtain ⟨_, hy_internal, hy_typed⟩ := hy
     exact fiber_size_internal_door c i y hy_internal hy_typed
-
   have counteq := Finset.card_eq_sum_card_fiberwise fs_in_t
   have sumeq := Finset.sum_const_nat fiber_size_two
   rw [sumeq] at counteq
@@ -2537,6 +2444,7 @@ omit [Inhabited T] in
 variable {c} in
 lemma firber2_doors_NCroom (h0 : isRoom σ C) (h1 : isTypedNC c i σ C) :
   (filter (fun (x : (Finset T× Finset I)× Finset T × Finset I) => x.2 = (σ,C)) (dbcountingset c i)).card = 2 := by
+    classical
     obtain ⟨door1, door2, h_ne, h_doors_eq⟩ := doors_of_NCroom h0 (NC_of_TNC h1)
     have h_filter_eq : filter (fun (x : (Finset T× Finset I)× Finset T × Finset I) => x.2 = (σ,C)) (dbcountingset c i) =
                        {(door1, (σ,C)), (door2, (σ,C))} := by
@@ -2587,6 +2495,7 @@ lemma firber2_doors_NCroom (h0 : isRoom σ C) (h1 : isTypedNC c i σ C) :
     rw [h_filter_eq]
     simp [h_ne]
 
+open Classical in
 omit [Inhabited T] in
 lemma dbcount_NCroom (i : I) : Even (filter (fun x => ¬isColorful c x.2.1 x.2.2) (dbcountingset c i)).card := by
   let s := filter (fun x => ¬isColorful c x.2.1 x.2.2) (dbcountingset c i)
@@ -2594,7 +2503,7 @@ lemma dbcount_NCroom (i : I) : Even (filter (fun x => ¬isColorful c x.2.1 x.2.2
   let f := fun (x : (Finset T × Finset I)× Finset T × Finset I) => x.2
   have fs_in_t : ∀ x ∈ s, f x ∈ t := by
     intro x hx;
-    show x.2 ∈ t
+    change x.2 ∈ t
     rw [mem_filter] at hx
     obtain ⟨hx1,hx2⟩ := hx
     rw [mem_filter] at hx1
@@ -2639,9 +2548,11 @@ lemma parity_lemma {a b c d : ℕ } (h1 : Odd a) (h2 : Even b) (h3 : Even d) (h4
 theorem _root_.Finset.card_filter_filter_neg {X : Type*} (s : Finset X) (p : X → Prop) [DecidablePred p]
  : s.card  = (Finset.filter p s).card + (Finset.filter (fun (a : X) => ¬p a) s).card :=
   by
-    nth_rw 1 [<-Finset.filter_union_filter_neg_eq p s]
-    apply Finset.card_union_eq_card_add_card.2 (Finset.disjoint_filter_filter_neg _ _ _)
+    classical
+    nth_rw 1 [← Finset.filter_union_filter_not_eq p s]
+    apply Finset.card_union_eq_card_add_card.2 (Finset.disjoint_filter_filter_not _ _ _)
 
+open Classical in
 lemma typed_colorful_room_odd  (i : I): Odd (Finset.filter (fun (x: (Finset T× Finset I) × Finset T × Finset I) =>  isColorful c x.2.1 x.2.2) (dbcountingset c i)).card
 := by
   let s:= dbcountingset c i
@@ -2659,7 +2570,8 @@ variable [Inhabited I]
     nearly-colorful rooms of type `i` that appear in `dbcountingset c i` is **odd**
     (`typed_colorful_room_odd`).  In particular it is positive, so a colorful room exists. -/
 theorem Scarf : (IST.colorful c).Nonempty := by
-  have cardpos := Odd.pos $ typed_colorful_room_odd c default
+  classical
+  have cardpos := Odd.pos <| typed_colorful_room_odd c default
   replace nonempty:= Finset.card_pos.1 cardpos
   obtain ⟨x,hx⟩ := nonempty
   replace hx := (Finset.mem_filter.1 hx).2

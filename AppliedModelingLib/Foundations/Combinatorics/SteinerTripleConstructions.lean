@@ -2155,7 +2155,7 @@ theorem exists_steinerTripleSystem_of_KirkmanGood (n : ℕ) (hn : KirkmanGood n)
       exfalso
       unfold KirkmanGood at hn
       have hmod_lt : n % 36 < 36 := Nat.mod_lt _ (by omega)
-      push_neg at hcentered hwalecki
+      push Not at hcentered hwalecki
       omega
 
 /-- The Kirkman existence theorem in the source's standard congruence form. -/

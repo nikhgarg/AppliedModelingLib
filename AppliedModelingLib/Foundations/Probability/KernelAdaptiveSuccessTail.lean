@@ -68,7 +68,7 @@ theorem oneSixthSetMultiplier_le
   classical
   by_cases hopportunity : outcome ∈ opportunity
   · by_cases hsuccess : outcome ∈ success <;>
-      simp [oneSixthSetMultiplier, hopportunity, hsuccess] <;> norm_num
+      simp [oneSixthSetMultiplier, hopportunity, hsuccess]; norm_num
   · simp [oneSixthSetMultiplier, hopportunity]
     norm_num
 
@@ -444,7 +444,7 @@ theorem oneSixthSetMultiplier_eq_eventIndicator_powers
   by_cases hopportunity : pair ∈ opportunity round
   · by_cases hsuccess : pair ∈ success round <;>
       simp [oneSixthSetMultiplier, kernelAdaptiveEventIndicator, pair,
-        hopportunity, hsuccess] <;> norm_num
+        hopportunity, hsuccess]; norm_num
   · have hnotSuccess : pair ∉ success round := fun hsuccess =>
       hopportunity (hsubset round hsuccess)
     simp [oneSixthSetMultiplier, kernelAdaptiveEventIndicator, pair,

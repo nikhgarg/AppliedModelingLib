@@ -43,14 +43,13 @@ end Monotone
 
 namespace MeasureTheory
 
-variable {F u : ℝ → ℝ} (hF : Monotone F) (hu : Monotone u) (a b : ℝ)
-
 /--
 Local integration by parts for Stieltjes measures on `(a, b]`.  The CDF-side
 integrand is right-continuous, while the cost-side integrand is its left limit,
 which accounts correctly for atoms.
 -/
-theorem stieltjes_ibp_local (hab : a < b) :
+theorem stieltjes_ibp_local {F u : ℝ → ℝ} (hF : Monotone F) (hu : Monotone u)
+    (a b : ℝ) (hab : a < b) :
     let F_sf := hF.stieltjes
     let u_sf := hu.stieltjes
     let μ_F := hF.stieltjesMeasure

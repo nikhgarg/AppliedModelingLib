@@ -1387,8 +1387,9 @@ theorem hasGradientAt_proposition36cRegularityLoss
   have hderiv :=
     ((((hasDerivAt_id candidate).pow 2).const_mul (gamma / 2)).sub
       ((hasDerivAt_id candidate).const_mul (beta * datum))).hasGradientAt'
-  convert hderiv using 1 <;>
-    simp [proposition36cRegularityLoss, proposition36cRegularityGradient] <;> ring
+  convert hderiv using 1
+  simp [proposition36cRegularityGradient]
+  ring
 
 /-- The quadratic-linear gradient is integrable under every induced Dirac law. -/
 theorem proposition36cRegularityGradient_integrable

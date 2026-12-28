@@ -99,7 +99,7 @@ theorem hasDerivAt_rewardCoordinateGap {Response : Type*} [DecidableEq Response]
         (hasDerivAt_const (x := (0 : ℝ)) (c := reward second))) using 1
       · funext amount
         simp [rewardCoordinatePerturbation, hsecond]
-      · simp [rewardCoordinatePerturbation, hsecond]
+      · simp [hsecond]
   · by_cases hsecond : second = response
     · subst second
       convert
@@ -108,12 +108,12 @@ theorem hasDerivAt_rewardCoordinateGap {Response : Type*} [DecidableEq Response]
             (hasDerivAt_id 0))) using 1
       · funext amount
         simp [rewardCoordinatePerturbation, hfirst]
-      · simp [rewardCoordinatePerturbation, hfirst]
+      · simp [hfirst]
     · convert ((hasDerivAt_const (x := (0 : ℝ)) (c := reward first)).sub
         (hasDerivAt_const (x := (0 : ℝ)) (c := reward second))) using 1
       · funext amount
         simp [rewardCoordinatePerturbation, hfirst, hsecond]
-      · simp [rewardCoordinatePerturbation, hfirst, hsecond]
+      · simp [hfirst, hsecond]
 
 /-- Derivative of one weighted finite Bradley--Terry log-likelihood term. -/
 theorem hasDerivAt_bradleyTerryFitTerm {Response : Type*} [DecidableEq Response]
@@ -134,8 +134,9 @@ theorem hasDerivAt_bradleyTerryFitTerm {Response : Type*} [DecidableEq Response]
     (hasDerivAt_log_sigmoid
       (rewardCoordinatePerturbation reward response 0 first -
         rewardCoordinatePerturbation reward response 0 second)).comp 0 hgap
-  convert hlog.const_mul (preference.prob () first second) using 1 <;>
-    simp [rewardCoordinatePerturbation] <;> ring
+  convert hlog.const_mul (preference.prob () first second) using 1
+  simp [rewardCoordinatePerturbation]
+  ring
 
 /--
 Raw finite-sum form of the coordinate derivative of the Appendix-B objective.

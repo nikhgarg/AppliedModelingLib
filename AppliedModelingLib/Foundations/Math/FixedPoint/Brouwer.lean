@@ -68,7 +68,6 @@ lexicographic order on `(x i, x)`.
   *Lecture Notes in Economics and Mathematical Systems* 124, Springer, 1976.
 -/
 
-open Classical
 
 section
 /-- A dependent product of finite, indexed by finite, is a finite. -/
@@ -199,7 +198,6 @@ lemma size_bound_key (σ : Finset (TT n l)) (C : Finset (Fin n)) (h : TT.ILO.isD
         have : M' 0 ≤ ∑ k, M' k := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ 0)
         exact this
       omega
-
     have h_M_coords_bound : ∀ k, M_coords k ≤ l := by
       intro k
       by_cases h_is_zero : k = 0
@@ -319,7 +317,6 @@ theorem size_bound_in (σ : Finset (TT n l)) (C : Finset (Fin n)) (h : TT.ILO.is
               ∑ k ∈ C, (z k : ℕ) ≤ ∑ k, (z k : ℕ) := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ C) (by simp)
               _ = l := z.2
         exact lt_of_le_of_lt h_diff_bound h_le_l_sub_sum
-
       · simp [m', hi_in_C]
         have h_sum_le : (z i : ℕ) + ∑ k ∈ C, (z k : ℕ) ≤ l := by
           calc
@@ -347,7 +344,6 @@ theorem size_bound_in (σ : Finset (TT n l)) (C : Finset (Fin n)) (h : TT.ILO.is
           exact hz
         exact_mod_cast h_min_le
       · simp [m', hi_in_C]
-
     have h_abs_lt_2_card : abs ((x i : ℤ) - (y i : ℤ)) < 2 * (C.card : ℤ) := by
       have h_bound_int : ∀ z ∈ σ, (z i : ℤ) - (m' i : ℤ) < C.card := by
         intro z hz
@@ -445,8 +441,8 @@ instance stdSimplex.upidx (x y : stdSimplex ℝ (Fin n)) : Nonempty { i | x.1 i 
   have sum_y_eq_1 := y.2.2
   have sum_lt : Finset.sum Finset.univ y.1 < Finset.sum Finset.univ x.1 := by
     apply Finset.sum_lt_sum_of_nonempty
-    . exact Finset.univ_nonempty
-    . intro i _
+    · exact Finset.univ_nonempty
+    · intro i _
       have : ¬ (x.1 i ≤ y.1 i) := by
         intro hle
         exact @IsEmpty.false _ h ⟨i, hle⟩
@@ -455,7 +451,7 @@ instance stdSimplex.upidx (x y : stdSimplex ℝ (Fin n)) : Nonempty { i | x.1 i 
   exact (lt_irrefl 1 sum_lt).elim
 
 
-noncomputable def stdSimplex.pick (x  y : stdSimplex ℝ (Fin n)) := Classical.choice $ stdSimplex.upidx x y
+noncomputable def stdSimplex.pick (x  y : stdSimplex ℝ (Fin n)) := Classical.choice <| stdSimplex.upidx x y
 
 
 
@@ -465,9 +461,9 @@ def room_seq (l' : ℕ) :=
   let l : PNat := ⟨l'+1,Nat.zero_lt_succ _⟩
   Classical.choice (TT.ILO.Scarf (@Fcolor n l f)).to_subtype
 
+open Classical in
 def room_point_seq (l' : ℕ) := pick_colorful_point
 (Finset.mem_filter.1 (room_seq f l').2).2 |>.1
-
 
 
 section finiteness
@@ -479,7 +475,7 @@ def mk_subseq (f : ℕ → ℕ) (h : ∀ n, n < f n) : ℕ → ℕ
 
 theorem exists_subseq_constant_of_finite_image {s : Finset X} (e : ℕ → X) (he : ∀ n, e n ∈ s ) :
   ∃ a ∈ s, ∃ g : ℕ ↪o ℕ,  (∀ n, e (g n) = a) := by
-
+  classical
   have range_subset : Set.range e ⊆ (s : Set X) := Set.range_subset_iff.mpr he
   have range_finite : (Set.range e).Finite := (Finset.finite_toSet s).subset range_subset
   let imgs : Finset X := Finset.filter (fun a => ¬(Set.Finite (e ⁻¹' {a}))) s
@@ -502,15 +498,12 @@ theorem exists_subseq_constant_of_finite_image {s : Finset X} (e : ℕ → X) (h
       rw [this]
       exact Set.Finite.biUnion s.finite_toSet preimages_all_finite
     exact Set.infinite_univ nat_finite
-
   obtain ⟨a, a_in_imgs⟩ := imgs_nonempty
   have a_in_s : a ∈ s := (Finset.mem_filter.1 a_in_imgs).1
   have a_infinite_preimage : ¬Set.Finite (e ⁻¹' {a}) := (Finset.mem_filter.1 a_in_imgs).2
-
   use a, a_in_s
   let preimage := e ⁻¹' {a}
   have preimage_infinite : Set.Infinite preimage := a_infinite_preimage
-
   have h_nonempty : preimage.Nonempty := by
     by_contra h_empty
     rw [Set.not_nonempty_iff_eq_empty] at h_empty
@@ -530,15 +523,17 @@ theorem exists_subseq_constant_of_finite_image {s : Finset X} (e : ℕ → X) (h
   let g := mk_subseq f f_lt
   have hg_in : ∀ n, g n ∈ preimage := by
     intro n
-    induction' n with n ih
-    · simp [g, mk_subseq]; exact f_in 0
-    · simp [g, mk_subseq]; exact f_in (g n)
+    induction n with
+    | zero => simp [g, mk_subseq]; exact f_in 0
+    | succ n _ => simp [g, mk_subseq]; exact f_in (g n)
   have hg_strict : StrictMono g := by
     intro m n hmn
-    induction' hmn with n hmn ih
-    · simp [g, mk_subseq]
+    induction hmn with
+    | refl =>
+      simp [g, mk_subseq]
       exact f_lt (g m)
-    · simp [g, mk_subseq]
+    | @step n _ ih =>
+      simp [g, mk_subseq]
       exact lt_trans ih (f_lt (g n))
   use OrderEmbedding.ofStrictMono g hg_strict
   intro n
@@ -553,7 +548,7 @@ lemma constant_index_set_nonempty : Nonempty {(a, g) :(Finset (Fin n)) × (ℕ �
 
 
 /- room_seq ∘ gpkg.1.2 has constant value equal to gpkg.1.1-/
-def gpkg :=  Classical.choice $ constant_index_set_nonempty f
+def gpkg :=  Classical.choice <| constant_index_set_nonempty f
 
 abbrev g1 := gpkg f |>.1.2
 
@@ -565,6 +560,7 @@ open Filter
 
 lemma dominant_coords_tend_to_zero (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin n)) (C : Finset (Fin n)) (g : ℕ ↪o ℕ) (h_const : ∀ l', (room_seq f (g l')).1.2 = C) :
   ∀ i ∉ C, Filter.Tendsto (fun l' => ((room_point_seq f (g l')) : stdSimplex ℝ (Fin n)).1 i) Filter.atTop (𝓝 0) := by
+  classical
   intro i hiC
   have h_tendsto_bound : Filter.Tendsto (fun l' => ((n : ℝ) + 1) / ((g l' : ℝ) + 1)) Filter.atTop (𝓝 0) := by
     have h_denom_tendsto : Filter.Tendsto (fun l' => (g l' : ℝ) + 1) Filter.atTop Filter.atTop := by
@@ -630,6 +626,7 @@ theorem tendsto_diam_to_zero (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin
         ((((room_seq f (g1 f ((hpkg f).1.2 k))).1.1.image (fun x => TTtostdSimplex x)) :
           Set (stdSimplex ℝ (Fin n)))))
     atTop (𝓝 0) := by
+  classical
   let l k := g1 f ((hpkg f).1.2 k)
   let σ k := (room_seq f (l k)).1.1
   let projected_σ k := (σ k).image (fun x => TTtostdSimplex x)
@@ -692,6 +689,7 @@ theorem tendsto_diam_to_zero (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin
 
 theorem f_coords_ge_z_coords (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin n)) (hf : Continuous f) :
   ∀ i ∈ (gpkg f).1.1, (f (hpkg f).1.1).1 i ≥ ((hpkg f).1.1).1 i := by
+      classical
       let z := (hpkg f).1.1
       let C := (gpkg f).1.1
       let subseq := (hpkg f).1.2
@@ -717,14 +715,12 @@ theorem f_coords_ge_z_coords (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin
         rw [Finset.mem_image] at h_idx_in_image
         obtain ⟨y, hy_in_σ, hy_color⟩ := h_idx_in_image
         use y
-
       let y_seq := fun l' => TTtostdSimplex (h_exists_point l').choose
       have y_seq_spec : ∀ l',
         (h_exists_point l').choose ∈ (room_seq f (g1 f l')).1.1 ∧
         (let l_pnat : PNat := ⟨(g1 f) l' + 1, by simp⟩; @Fcolor n l_pnat f (h_exists_point l').choose) = idx := by
         intro l'
         exact (h_exists_point l').choose_spec
-
       have h_ineq : ∀ l', (f (y_seq l')).1 idx ≥ (y_seq l').1 idx := by
         intro l'
         have h_spec := y_seq_spec l'
@@ -745,7 +741,6 @@ theorem f_coords_ge_z_coords (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin
           rw [this]
           exact choice_prop.property
         exact h_mem
-
       have y_seq_subseq_converges_to_z : Filter.Tendsto (y_seq ∘ subseq) Filter.atTop (𝓝 z) := by
         have h_dist_tends_to_zero : Filter.Tendsto (fun k => dist (y_seq (subseq k)) ((fun l' => (room_point_seq f (g1 f l') : stdSimplex ℝ (Fin n))) (subseq k))) Filter.atTop (𝓝 0) := by
           have h_bound : ∀ k, dist (y_seq (subseq k)) ((room_point_seq f (g1 f (subseq k)) : stdSimplex ℝ (Fin n))) ≤
@@ -770,7 +765,6 @@ theorem f_coords_ge_z_coords (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin
             + dist ((room_point_seq f (g1 f (subseq k)) : stdSimplex ℝ (Fin n))) z := dist_triangle _ _ _
         _ < ε / 2 + ε / 2 := add_lt_add (by simp at hk2; exact hk2) hk1
         _ = ε := add_halves ε
-
       have f_y_seq_subseq_converges_to_f_z : Filter.Tendsto (f ∘ y_seq ∘ subseq) Filter.atTop (𝓝 (f z)) := by
         exact hf.continuousAt.tendsto.comp y_seq_subseq_converges_to_z
       have f_y_seq_subseq_coord_converges : Filter.Tendsto (fun l' => (f (y_seq (subseq l'))).1 idx) Filter.atTop (𝓝 ((f z).1 idx)) := by
@@ -781,24 +775,18 @@ theorem f_coords_ge_z_coords (f : stdSimplex ℝ (Fin n) → stdSimplex ℝ (Fin
         have h_continuous : Continuous (fun x : stdSimplex ℝ (Fin n) => x.1 idx) :=
           Continuous.comp (continuous_apply idx) continuous_subtype_val
         exact h_continuous.continuousAt.tendsto.comp y_seq_subseq_converges_to_z
-
       exact le_of_tendsto_of_tendsto y_seq_subseq_coord_converges f_y_seq_subseq_coord_converges (Eventually.of_forall (fun l' => h_ineq (subseq l')))
 
 theorem Brouwer (hf : Continuous f): ∃ x , f x = x := by
   let z := (hpkg f).1.1
   let C := (gpkg f).1.1
   let subseq := (hpkg f).1.2
-
   use z
-
   have tendsto_diam_to_zero := tendsto_diam_to_zero f
-
   have convergence_to_z : Filter.Tendsto ((fun l' => (room_point_seq f (g1 f l'): stdSimplex ℝ (Fin n))) ∘ subseq) Filter.atTop (𝓝 z) :=
     (hpkg f).2.2
-
   have constant_color_set : ∀ l', (room_seq f (g1 f l')).1.2 = C :=
     (gpkg f).2
-
   have coords_outside_C_zero : ∀ i_1 ∉ C, z.1 i_1 = 0 := by
     intro i_1 hi_not_C
     have tendsto_zero : Filter.Tendsto (fun l' => ((room_point_seq f (g1 f l')) : stdSimplex ℝ (Fin n)).1 i_1) Filter.atTop (𝓝 0) :=
@@ -810,7 +798,6 @@ theorem Brouwer (hf : Continuous f): ∃ x , f x = x := by
     have tendsto_zero_subseq : Tendsto (fun k => ((room_point_seq f (g1 f (subseq k))) : stdSimplex ℝ (Fin n)).1 i_1) atTop (𝓝 0) :=
       (dominant_coords_tend_to_zero f C (g1 f) constant_color_set i_1 hi_not_C).comp (hpkg f).2.1.tendsto_atTop
     exact tendsto_nhds_unique h_tendsto_coord_z tendsto_zero_subseq
-
   have sum_coords_in_C_eq_one : ∑ i_1 ∈ C, z.1 i_1 = 1 := by
     have total_sum_eq_one : ∑ i, z.1 i = 1 := z.2.2
     have split_sum : ∑ i, z.1 i = ∑ i ∈ C, z.1 i + ∑ i ∈ Cᶜ, z.1 i :=
@@ -821,14 +808,11 @@ theorem Brouwer (hf : Continuous f): ∃ x , f x = x := by
       exact coords_outside_C_zero i_1 (Finset.mem_compl.mp hi)
     rw [split_sum, compl_sum_zero, add_zero] at total_sum_eq_one
     exact total_sum_eq_one
-
   have f_coords_ge_z_coords := f_coords_ge_z_coords f hf
-
   have sum_f_coords_ge_one : ∑ i_1 ∈ C, (f z).1 i_1 ≥ 1 := by
     calc ∑ i_1 ∈ C, (f z).1 i_1
         ≥ ∑ i_1 ∈ C, z.1 i_1 := Finset.sum_le_sum fun i_1 hi => f_coords_ge_z_coords i_1 hi
       _ = 1 := sum_coords_in_C_eq_one
-
   have f_coords_outside_C_zero : ∀ i_1 ∉ C, (f z).1 i_1 = 0 := by
     intro i_1 hi_not_C
     have total_sum_f : ∑ i, (f z).1 i = 1 := (f z).2.2
@@ -848,7 +832,6 @@ theorem Brouwer (hf : Continuous f): ∃ x , f x = x := by
     have h_le_sum : (f z).1 i_1 ≤ ∑ j ∈ Cᶜ, (f z).1 j := Finset.single_le_sum (fun j _ => (f z).2.1 j) hi_in_compl
     rw [compl_sum_zero] at h_le_sum
     exact le_antisymm h_le_sum h_nonneg
-
   have f_coords_eq_z_coords : ∀ i_1 ∈ C, (f z).1 i_1 = z.1 i_1 := by
     intro i_1 hi_C
     have h_sum_f_C_eq_one : ∑ i_2 ∈ C, (f z).1 i_2 = 1 := by
@@ -861,7 +844,6 @@ theorem Brouwer (hf : Continuous f): ∃ x , f x = x := by
     have h_sum_eq : ∑ i_2 ∈ C, (f z).1 i_2 = ∑ i_2 ∈ C, z.1 i_2 := by
       rw [h_sum_f_C_eq_one, sum_coords_in_C_eq_one]
     exact (((Finset.sum_eq_sum_iff_of_le fun i_2 hi => f_coords_ge_z_coords i_2 hi).mp h_sum_eq.symm) i_1 hi_C).symm
-
   ext i_1
   by_cases hi : i_1 ∈ C
   · exact f_coords_eq_z_coords i_1 hi

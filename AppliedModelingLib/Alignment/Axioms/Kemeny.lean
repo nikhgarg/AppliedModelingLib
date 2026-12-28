@@ -401,7 +401,7 @@ theorem exists_strictPreferenceReversal_of_ne {n : ℕ}
     Finset.univ.filter (fun position => reference position ≠ contender position)
   have hexists : ∃ position, reference position ≠ contender position := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     apply hdifferent
     exact Equiv.ext (fun position => hnone position)
   obtain ⟨witness, hwitness⟩ := hexists

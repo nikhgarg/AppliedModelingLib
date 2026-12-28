@@ -153,7 +153,7 @@ theorem shiftedCoordinateEntropyGradient_strongMonotone_unitInterval
     convert hsecant using 1 <;> ring
   · have hsecant := shiftedCoordinateEntropyGradient_secant_lower_on_unitInterval
       hsecond hfirst hordered
-    convert hsecant using 1 <;> ring
+    convert hsecant using 1; ring
 
 /-- The shifted coordinate entropy is nonnegative on the unit interval. -/
 theorem shiftedCoordinateEntropy_nonneg_on_unitInterval
@@ -424,7 +424,7 @@ theorem finiteShiftedEntropyRegularizedGradient_strongMonotone_on_unitCube
   intro coordinate _
   have hcoordinate := shiftedCoordinateEntropyGradient_strongMonotone_unitInterval
     (hfirst coordinate) (hsecond coordinate)
-  convert hcoordinate using 1 <;> ring
+  convert hcoordinate using 1; ring
 
 /-- The finite shifted-entropy ERM objective has its one-third strong-convex
 quadratic lower model on every convex feasible subset of the prediction cube.
@@ -485,7 +485,7 @@ theorem finiteShiftedEntropyRegularizer_le_three_card_mul_log_three_on_unitCube
       exact shiftedCoordinateEntropy_le_three_mul_log_three_on_unitInterval
         (hvector coordinate)
     _ = 3 * (Fintype.card Index : ℝ) * Real.log 3 := by
-      simp [mul_assoc, mul_left_comm, mul_comm]
+      simp [mul_assoc, mul_comm]
 
 /-- The finite Euclidean unit cube is convex. -/
 theorem convex_finiteEuclideanUnitCube (Index : Type*) :

@@ -226,9 +226,7 @@ def finFiveLeaveVertex (i : Fin 4) : Fin 5 :=
 theorem finFive_leavesFourCycle : finFive.LeavesFourCycle finFiveLeaveVertex := by
   constructor
   · decide
-  · intro x
-    intro y
-    intro hxy
+  · intro x y hxy
     change (∃ t : Bool, (∃ i : Fin 3, finFiveVertex t i = x) ∧
       ∃ j : Fin 3, finFiveVertex t j = y) ↔
         ¬ ∃ i : Fin 4, s(x, y) = s(finFiveLeaveVertex i, finFiveLeaveVertex (fourCycleNext i))

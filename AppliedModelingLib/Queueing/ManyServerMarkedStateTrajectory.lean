@@ -1826,7 +1826,7 @@ theorem manyServerMarkedStateCenteredNextPotentialServiceIdlePartialSum_eq
   intro index _
   unfold manyServerMarkedStateCenteredNextPotentialServiceIdleIncrement
   cases hmark : (path (index + 1)).2 <;>
-    simp [hmark] <;> ring
+    simp <;> ring
 
 /-- An idle fraction lies in the unit interval. -/
 theorem manyServerMarkedStateIdleFractionAt_nonneg_le_one

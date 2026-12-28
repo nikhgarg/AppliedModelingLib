@@ -604,7 +604,7 @@ theorem finiteGPSConstantRateProjectionBlockDuration_eq_finalTime_sub_prefix
         finiteGPSExecutionSegmentsFinalTime initialTime
           (finiteGPSConstantRateProjectionSegments earlier []) := by
       simp [finiteGPSConstantRateProjectionSegments, earlierSegments,
-        blockSegments, List.append_assoc]
+        blockSegments]
 
 /-- The final source-empty/service-only suffix of a semantic projection has
 the physical elapsed duration between the final retained endpoint and the

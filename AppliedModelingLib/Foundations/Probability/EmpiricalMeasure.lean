@@ -210,8 +210,7 @@ theorem mem_finiteIIDMembershipPattern_iff_empiricalSampleIndicesInSet_eq
     · intro index hindex
       apply (empiricalFintypeIndicesInSet_mem_iff sample s index).mpr
       simpa [hindex] using hpattern index
-  · intro hindices
-    intro index
+  · intro hindices index
     by_cases hinside : index ∈ inside
     · have hsample : sample index ∈ s := by
         apply (empiricalFintypeIndicesInSet_mem_iff sample s index).mp

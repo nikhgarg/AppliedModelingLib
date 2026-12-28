@@ -2920,7 +2920,6 @@ theorem measurable_canonicalStationaryPriorityClassTaggedFiniteWindowTerminalRes
   · intro labels z hlabels
     simp only [canonicalStationaryPriorityClassTaggedFiniteWindowTerminalResidualWork,
       canonicalStationaryPriorityClassTaggedArrivalWindowJobs,
-      stationaryPriorityClassTaggedArrivalJobCoordinate,
       evaluateNonpreemptivePriorityJobList, List.map_map]
     rw [hlabels]
     rfl

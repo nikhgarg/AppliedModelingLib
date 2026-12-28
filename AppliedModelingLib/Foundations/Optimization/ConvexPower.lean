@@ -57,7 +57,7 @@ theorem two_rpow_sum_le_two_rpow_of_square_sum_le
             (1 / 2 : ℝ) * (b ^ 2) ^ q) := by ring
       _ ≤ 2 * ((1 / 2 : ℝ) * a ^ 2 + (1 / 2 : ℝ) * b ^ 2) ^ q :=
         mul_le_mul_of_nonneg_left hmean (by norm_num)
-      _ = 2 * ((a ^ 2 + b ^ 2) / 2) ^ q := by congr 2 <;> ring
+      _ = 2 * ((a ^ 2 + b ^ 2) / 2) ^ q := by congr 2; ring
   have hbase : (a ^ 2 + b ^ 2) / 2 ≤ c ^ 2 := by
     nlinarith
   have hpow : ((a ^ 2 + b ^ 2) / 2) ^ q ≤ (c ^ 2) ^ q := by
@@ -69,11 +69,11 @@ theorem two_rpow_sum_le_two_rpow_of_square_sum_le
     a ^ r + b ^ r = (a ^ 2) ^ q + (b ^ 2) ^ q := by
       congr 1
       · calc
-          a ^ r = a ^ ((2 : ℝ) * q) := by dsimp [q]; congr 1 <;> ring
+          a ^ r = a ^ ((2 : ℝ) * q) := by dsimp [q]; congr 1; ring
           _ = (a ^ (2 : ℝ)) ^ q := Real.rpow_mul ha 2 q
           _ = (a ^ 2) ^ q := by rw [Real.rpow_two]
       · calc
-          b ^ r = b ^ ((2 : ℝ) * q) := by dsimp [q]; congr 1 <;> ring
+          b ^ r = b ^ ((2 : ℝ) * q) := by dsimp [q]; congr 1; ring
           _ = (b ^ (2 : ℝ)) ^ q := Real.rpow_mul hb 2 q
           _ = (b ^ 2) ^ q := by rw [Real.rpow_two]
     _ ≤ 2 * ((a ^ 2 + b ^ 2) / 2) ^ q := hmean'
@@ -83,7 +83,7 @@ theorem two_rpow_sum_le_two_rpow_of_square_sum_le
       calc
         (c ^ 2) ^ q = (c ^ (2 : ℝ)) ^ q := by rw [Real.rpow_two]
         _ = c ^ ((2 : ℝ) * q) := (Real.rpow_mul hc 2 q).symm
-        _ = c ^ r := by dsimp [q]; congr 1 <;> ring
+        _ = c ^ r := by dsimp [q]; congr 1; ring
 
 /--
 If every nonnegative point of `S` has a target-hull companion that dominates

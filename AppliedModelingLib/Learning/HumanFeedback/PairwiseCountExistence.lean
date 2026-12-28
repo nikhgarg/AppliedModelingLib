@@ -103,7 +103,7 @@ theorem exists_outgoing_edge_of_connected_not_reaches
   have htargetIn : target ∈ dataset.predecessorBlock target :=
     target_mem_predecessorBlock dataset target
   by_contra hnoOutgoing
-  push_neg at hnoOutgoing
+  push Not at hnoOutgoing
   have hmembership : ∀ {first second : Alternative}, dataset.adjacent first second →
       (first ∈ dataset.predecessorBlock target ↔ second ∈ dataset.predecessorBlock target) := by
     intro first second hadjacent
@@ -821,7 +821,7 @@ theorem exists_pairwiseMLE_of_componentMinNormalized_compactBarrier
         _ ≤ pairwiseLogLikelihood dataset link maxScore := hmax hnormalizedCube
     · have houtside : ∃ alternative, bound < normalized alternative := by
         by_contra hnot
-        push_neg at hnot
+        push Not at hnot
         apply hnormalizedCube
         intro alternative _
         exact ⟨hnormalized.1 alternative, hnot alternative⟩
@@ -931,7 +931,7 @@ theorem exists_pairwiseMLE_of_everyComponentStronglyConnected
   have hsteep : ∃ first second,
       dataset.edge first second ∧ edgeBound < score second - score first := by
     by_contra hnotSteep
-    push_neg at hnotSteep
+    push Not at hnotSteep
     have hpathBound := score_sub_le_card_sub_one_mul_of_reaches dataset score edgeBound
       hedgeBoundPos.le (fun first second hedge => hnotSteep first second hedge) hreach
     dsimp [cubeBound] at halternativeLarge

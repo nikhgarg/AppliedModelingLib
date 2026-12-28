@@ -1092,7 +1092,6 @@ theorem measurable_stationaryPriorityFiniteWindowTerminalResidualWork
     simp only [stationaryPriorityFiniteWindowTerminalResidualWork,
       stationaryPriorityArrivalWindowJobs,
       canonicalStationaryPriorityArrivalWindowJobs,
-      stationaryPriorityArrivalJobCoordinate,
       evaluateNonpreemptivePriorityJobList, List.map_map]
     rw [hlabels]
     rfl

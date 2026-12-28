@@ -889,7 +889,7 @@ theorem pairwiseLogLikelihood_strictConcaveOn_of_isConnected
     change second reference = 0 at hsecond
     have hcoordinate : ∃ alternative, first alternative ≠ second alternative := by
       by_contra hnot
-      push_neg at hnot
+      push Not at hnot
       apply hne
       funext alternative
       exact hnot alternative
@@ -1008,7 +1008,7 @@ theorem not_pairwiseLogLikelihood_strictConcaveOn_of_not_isConnected
     exact hadjacent.elim Or.inr Or.inl
   have htarget : ∃ target, ¬ dataset.connectedTo reference target := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     apply hnotConnected
     intro first second
     exact (Relation.ReflTransGen.symmetric hadjacentSymmetric (hnone first)).trans (hnone second)

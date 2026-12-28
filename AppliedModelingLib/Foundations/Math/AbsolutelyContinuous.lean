@@ -173,7 +173,7 @@ theorem eqOn_const_mul_rpow_of_hasDerivAt
   · intro x hx
     convert
       (Real.hasDerivAt_rpow_const (x := x) (p := β) (Or.inl hx.1.ne')).const_mul C
-        using 1 <;> ring
+        using 1; ring
   · simpa [hzero, hβ.ne']
 
 /--

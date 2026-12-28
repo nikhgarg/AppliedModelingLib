@@ -484,7 +484,6 @@ noncomputable def centerRemovedWithMatchingLeave
   packing := centerRemovedPacking S
   matching := centerLeavePairing S
   coversPair_iff := fun x y hxy => by
-    change (centerRemovedPacking S).CoversPair x y ↔ (centerLeavePairing S).perm x ≠ y
     rw [centerLeavePairing_apply]
     exact centerRemovedPacking_covers_iff S x y hxy
 
@@ -2293,7 +2292,7 @@ private theorem denseSplitBlockMap_cliqueIndex
   · rename_i h
     rcases ha with ha | ha
     · exact False.elim (h ha)
-    · simp [denseSplitBlockMap, h, ha]
+    · simp [denseSplitBlockMap, ha]
 
 private theorem denseSplitBlockPacking_covers_residual_group
     (M : EvenPairing α) (u : MatchingRepresentative M)
@@ -3263,7 +3262,7 @@ private theorem threePointBlockMap_cliqueIndex
   · rename_i h
     rcases ha with ha | ha
     · exact False.elim (h ha)
-    · simp [threePointBlockMap, h, ha]
+    · simp [threePointBlockMap, ha]
 
 private theorem threePointBlockPacking_covers_residual_group
     (M : EvenPairing α) (u : MatchingRepresentative M)
@@ -3943,7 +3942,6 @@ private theorem mFiveThirdFactorTriangleIndex_eq_of_residual_group
         _ = u.1 := h
     subst u
     simp [mFiveThirdFactorTriangle, hne]
-    congr 3
     calc
       z = (z + (r.1 : ZMod 3)) - (r.1 : ZMod 3) := by ring
       _ = x - (r.1 : ZMod 3) := by rw [hz]
@@ -4963,7 +4961,6 @@ private theorem mFiveTriangle_eq_third_factor_of_covers_third_matching_groups
                       exact Or.inl hjy.1.symm
                   rcases ha with ha | ha <;> rcases hb with hb | hb
                   · exact False.elim (hab (ha.trans hb.symm))
-
                   · rcases threeLeaveOrientedPartner_matches L u with h0 | h1
                     · have hM : (L.matching 0).perm a = b := by
                         calc

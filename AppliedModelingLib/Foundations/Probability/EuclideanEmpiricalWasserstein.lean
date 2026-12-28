@@ -763,7 +763,7 @@ theorem finiteIIDCellFrequency_relativeTail_eq_indicatorSumRelativeTail
     have hscaled : (count : ℝ) * (law : Measure E).real cell * z ≤
         |(∑ index, cell.indicator (fun _ : E => (1 : ℝ)) (sample index)) -
           (count : ℝ) * (law : Measure E).real cell| := by
-      convert h using 1 <;> ring
+      convert h using 1; ring
     simpa only [Set.mem_setOf_eq] using hscaled
   · intro h
     apply (le_div_iff₀ hcount_real_pos).mpr
@@ -771,7 +771,7 @@ theorem finiteIIDCellFrequency_relativeTail_eq_indicatorSumRelativeTail
         |(∑ index, cell.indicator (fun _ : E => (1 : ℝ)) (sample index)) -
           (count : ℝ) * (law : Measure E).real cell| := by
       simpa only [Set.mem_setOf_eq] using h
-    convert hscaled using 1 <;> ring
+    convert hscaled using 1; ring
 
 /--
 The source-compatible relative small-deviation tail for an empirical frequency
@@ -1121,7 +1121,7 @@ theorem measure_finiteIIDSelectedIndexRatio_lowerTail_half_le_exp_linear
   rw [hevent]
   convert measureReal_finiteIIDIndicatorSum_le_exp_chernoff
     (law : Measure E) count cell hcell
-      ((count : ℝ) * (law : Measure E).real cell / 2) 1 (by norm_num) using 1 <;> ring
+      ((count : ℝ) * (law : Measure E).real cell / 2) 1 (by norm_num) using 1; ring
 
 /--
 A finite family of measurable cells has a simultaneous upper-deviation bound.

@@ -212,7 +212,7 @@ theorem scaledSigmoid_deriv_lowerBound_Icc
   have hderiv : deriv (fun y : ℝ ↦ Real.sigmoid (eta * y)) x =
       (Real.sigmoid (eta * x) * (1 - Real.sigmoid (eta * x))) * eta := by
     convert ((Real.hasDerivAt_sigmoid (eta * x)).comp x
-      ((hasDerivAt_id x).const_mul eta)).deriv using 1 <;> ring
+      ((hasDerivAt_id x).const_mul eta)).deriv using 1; ring
   rw [hderiv]
   have hscaled := mul_le_mul_of_nonneg_right hproduct heta.le
   calc

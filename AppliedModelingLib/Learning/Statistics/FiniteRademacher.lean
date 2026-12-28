@@ -1663,7 +1663,7 @@ theorem pairDifference_swapPairsBySigns
         (value (sample index).1 - value (sample index).2) := by
   cases hsign : signs index <;>
     rcases hsample : sample index with ⟨first, second⟩ <;>
-    simp [swapPairsBySigns, hsign, hsample, rademacherSign] <;> ring
+    simp [swapPairsBySigns, hsign, hsample, rademacherSign]
 
 /-- Mean of a real-valued hypothesis under a finite population law. -/
 noncomputable def finitePopulationMean
@@ -3027,7 +3027,7 @@ theorem pmfProb_finiteUpperUniformDeviation_sub_mean_ge_le_exp
   have hsum :
       (∑ _index : Fin n, ((n : ℝ)⁻¹) ^ 2) = (n : ℝ)⁻¹ := by
     have hnReal : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-    simp [hnReal]
+    simp
     field_simp
   have htail :=
     AppliedModelingLib.Probability.BoundedDifferences.pmfProb_finProduct_sub_mean_ge_le_exp_of_boundedDifferences
@@ -3060,7 +3060,7 @@ theorem pmfProb_finiteLowerUniformDeviation_sub_mean_ge_le_exp
   have hsum :
       (∑ _index : Fin n, ((n : ℝ)⁻¹) ^ 2) = (n : ℝ)⁻¹ := by
     have hnReal : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-    simp [hnReal]
+    simp
     field_simp
   have htail :=
     AppliedModelingLib.Probability.BoundedDifferences.pmfProb_finProduct_sub_mean_ge_le_exp_of_boundedDifferences
@@ -3093,7 +3093,7 @@ theorem pmfProb_finiteUpperUniformDeviationSet_sub_mean_ge_le_exp
   have hsum :
       (∑ _index : Fin n, ((n : ℝ)⁻¹) ^ 2) = (n : ℝ)⁻¹ := by
     have hnReal : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-    simp [hnReal]
+    simp
     field_simp
   have htail :=
     AppliedModelingLib.Probability.BoundedDifferences.pmfProb_finProduct_sub_mean_ge_le_exp_of_boundedDifferences
@@ -3126,7 +3126,7 @@ theorem pmfProb_finiteLowerUniformDeviationSet_sub_mean_ge_le_exp
   have hsum :
       (∑ _index : Fin n, ((n : ℝ)⁻¹) ^ 2) = (n : ℝ)⁻¹ := by
     have hnReal : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-    simp [hnReal]
+    simp
     field_simp
   have htail :=
     AppliedModelingLib.Probability.BoundedDifferences.pmfProb_finProduct_sub_mean_ge_le_exp_of_boundedDifferences

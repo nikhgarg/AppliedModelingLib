@@ -252,7 +252,7 @@ theorem affine_recurrence_eventually_enters_and_stays_of_error_le_contraction_ra
   apply affine_recurrence_eventually_enters_and_stays hcontraction_nonneg
     (by nlinarith : contraction ≤ 2 * contraction)
     (by nlinarith : 2 * contraction < 1) hradius_pos
-  · convert herror using 1 <;> ring
+  · convert herror using 1; ring
   · calc
       error ≤ contraction * radius := herror
       _ ≤ (1 - contraction) * radius := by

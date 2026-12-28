@@ -18010,6 +18010,53 @@ def source_specific_library_smells(declaration: LeanDeclaration) -> list[str]:
     return reasons
 
 
+def _prediction_hypothesis_name(
+    declaration: LeanDeclaration,
+    index: dict[str, list[LeanDeclaration]],
+) -> bool:
+    """Distinguish a learned function from a premise in the naming lint only.
+
+    Require an explicit data-valued function signature. A comparison can also
+    refer to such a function in its name if the signature actually uses it.
+    Ambiguous references and proposition-valued definitions keep the warning.
+    """
+    name = declaration.name
+    if not re.fullmatch(r"[a-z]\w*Hypothesis", name) or re.search(
+        r"paper|source|assumption|(?:^|_)hypothesis_", name, re.I
+    ):
+        return False
+
+    source = lean_code_text(declaration.source)
+    header = declaration_header(source)
+    if declaration.kind == "def":
+        prefix = declaration_explicit_binder_prefix(source)
+        result = header[len(prefix):].strip()
+        arrow = re.fullmatch(r":\s*[\w .]+(?:→|->)\s*(\w+)", result)
+        if not arrow:
+            return False
+        codomain = arrow.group(1)
+        return codomain in {"ℝ", "ℕ", "ℤ", "Bool"} or any(
+            codomain in _binder_names(names) and ty.strip() in {"Type", "Type*"}
+            for names, ty in LEAN_BINDER_RE.findall(prefix)
+        )
+
+    if declaration.kind in {"lemma", "theorem"} and "_" in name:
+        suffix = name.rsplit("_", 1)[1]
+        if not re.search(r"_(?:lt|le|gt|ge)_[^_]+Hypothesis$", name):
+            return False
+        for ref in re.findall(r"\s[<>≤≥]\s+([\w.]+Hypothesis)\b", header):
+            if not ref.lower().endswith(suffix.lower()):
+                continue
+            targets = resolve_library_target(index, ref)
+            if (
+                len(targets) == 1
+                and targets[0].kind == "def"
+                and _prediction_hypothesis_name(targets[0], index)
+            ):
+                return True
+    return False
+
+
 def check_library_source_assumption_standards() -> list[Finding]:
     """Reject source assumptions as reusable-library API objects.
 
@@ -18022,14 +18069,18 @@ def check_library_source_assumption_standards() -> list[Finding]:
 
     findings: list[Finding] = []
     seen: set[tuple[Path, int, str]] = set()
-    for declaration in unique_declarations(library_lean_declaration_index()):
+    index = library_lean_declaration_index()
+    for declaration in unique_declarations(index):
         key = declaration_key(declaration)
         if key in seen:
             continue
         seen.add(key)
         if re.match(r"\s*private\s+", declaration.source):
             continue
-        if LIBRARY_FORBIDDEN_SOURCE_ASSUMPTION_RE.search(declaration.name):
+        if (
+            LIBRARY_FORBIDDEN_SOURCE_ASSUMPTION_RE.search(declaration.name)
+            and not _prediction_hypothesis_name(declaration, index)
+        ):
             findings.append(
                 Finding(
                     "ERROR",
@@ -18040,7 +18091,9 @@ def check_library_source_assumption_standards() -> list[Finding]:
                     "generic certificates or derived proofs instead",
                 )
             )
-        if ASSUMPTION_AUDIT_PREMISE_RE.search(declaration.source):
+        if "audit-premise:" in declaration.source and any(
+            ASSUMPTION_AUDIT_PREMISE_RE.match(line) for line in declaration.source.splitlines()
+        ):
             findings.append(
                 Finding(
                     "ERROR",

@@ -33,10 +33,10 @@ theorem qaryEntropy_at_uniform_max (q : ℕ) (hq : 2 ≤ q) :
   rw [hp]
   simp only [Real.qaryEntropy, Real.binEntropy, hqSub]
   rw [show 1 - ((q : ℝ) - 1) / (q : ℝ) = 1 / (q : ℝ) by
-    field_simp <;> ring]
+    field_simp; ring]
   rw [inv_div]
   rw [Real.log_div hqPos.ne' hqSubPos.ne']
-  field_simp <;> ring
+  field_simp; ring
 
 /-- The entropy of a `q`-ary probability never exceeds that of the uniform law. -/
 theorem qaryEntropy_le_log (q : ℕ) (hq : 2 ≤ q) (p : ℝ)
@@ -383,7 +383,7 @@ theorem qaryEntropy_twoLayer_ratio
   have htotalMassPos : 0 < totalMass := by rw [htotalMass]; positivity
   have honeSub : 1 - firstMass / totalMass = outputMass / totalMass := by
     rw [htotalMass]
-    field_simp <;> ring
+    field_simp; ring
   have hfirstMass : firstMass = (width : ℝ) * (d : ℝ) := by
     dsimp [firstMass]
     norm_num
@@ -710,7 +710,7 @@ theorem binaryGrowth_thresholdCombinationClass_le_twoLayer
     _ = (binaryGrowth concepts sample) ^ width *
           (∑ k ∈ Finset.Iic (width + 1), sample.card.choose k) := by
       rw [show inputTraceTuples.card = (binaryTrace concepts sample).card ^ width by
-        simp [inputTraceTuples, Fintype.card_piFinset_const]]
+        simp [inputTraceTuples]]
       simp only [outputBound, binaryGrowth]
 
 /--

@@ -115,8 +115,7 @@ theorem setIntegral_Icc_exponential_convolution_eq_weighted_primitive
         (rate * Real.exp (-(rate * t))) * (Real.exp (rate * u) * g u) := by
           apply intervalIntegral.integral_congr_ae
           apply Filter.Eventually.of_forall
-          intro u
-          intro _
+          intro u _
           dsimp [F]
           have hexp :
               Real.exp (-(rate * (t - u))) =

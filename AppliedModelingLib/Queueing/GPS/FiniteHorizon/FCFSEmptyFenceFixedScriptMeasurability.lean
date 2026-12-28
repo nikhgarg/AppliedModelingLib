@@ -254,8 +254,7 @@ theorem measurableSet_finiteGPSFCFSEmptyFenceShapeMatches
               finiteGPSFCFSEmptyFenceShapeMatches key capacity weight work currentTime
                 nextBatchDelay (atom :: atoms) omega} = ∅ := by
             ext omega
-            simp [finiteGPSFCFSEmptyFenceShapeMatches, batchWork, duration,
-              nextWork, nextTime, remainingDelay, hactive]
+            simp [finiteGPSFCFSEmptyFenceShapeMatches, hactive]
           rw [hset]
           exact MeasurableSet.empty
       | true =>

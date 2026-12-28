@@ -285,7 +285,7 @@ theorem stationaryPriorityTotalPastWorkAggregate_flow_eq_window
       stationaryPriorityArrivalWindowTotalWork meanService omega (offset - t) offset := by
   rw [← stationaryPriorityArrivalWindowTotalWork_neg_to_zero]
   convert stationaryPriorityArrivalWindowTotalWork_flow meanService omega offset
-    (offset - t) offset using 1 <;> ring_nf
+    (offset - t) offset using 1; ring_nf
 
 /-- On a nonpositive time shift, the shifted net input is the original net
 input at the correspondingly longer horizon, up to the fixed initial-window
@@ -305,7 +305,7 @@ theorem stationaryPriorityNetPastInput_flow_eq_of_nonpos
       (offset - t) offset =
         stationaryPriorityTotalPastWorkAggregate meanService omega (t - offset) -
           stationaryPriorityTotalPastWorkAggregate meanService omega (-offset) := by
-    convert hwindow using 1 <;> ring_nf
+    convert hwindow using 1; ring_nf
   unfold stationaryPriorityNetPastInput
   rw [stationaryPriorityTotalPastWorkAggregate_flow_eq_window, hwindow']
   ring
@@ -329,7 +329,7 @@ theorem stationaryPriorityNetPastInput_flow_eq_of_nonneg
   have hpast' : stationaryPriorityArrivalWindowTotalWork meanService omega
       (offset - t) 0 = stationaryPriorityTotalPastWorkAggregate meanService omega
         (t - offset) := by
-    convert hpast using 1 <;> ring_nf
+    convert hpast using 1; ring_nf
   rw [hpast'] at happend
   unfold stationaryPriorityNetPastInput
   rw [stationaryPriorityTotalPastWorkAggregate_flow_eq_window, happend]

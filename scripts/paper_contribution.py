@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Create and validate an isolated AppliedModelingLib paper contribution.
 
-This is the stable contributor-facing facade.  It deliberately keeps a
-single-paper pull request independent from every unchanged paper.  The same
-base/head classifier is used locally and in CI; anything outside the exact
-paper-owned boundary escalates to a docs, aggregate-only, or repository
-integration lane according to its actual scope.
+Use doctor to check your setup and check PAPER --lean-only for a local
+build. The scope command compares commits using the same rules as CI.
+CI also includes papers that depend on changed Lean files.
 """
 
 from __future__ import annotations
@@ -24,13 +22,16 @@ import tarfile
 import tempfile
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
+from importlib import metadata, util
 from pathlib import Path, PurePosixPath
 from typing import Callable, Iterable, Iterator, Mapping, Sequence
 
 try:
     from scripts.tomllib_compat import tomllib, tomllib_dependency_problem
+    from scripts.ci_change_scope import paper_check_commands
 except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
     from tomllib_compat import tomllib, tomllib_dependency_problem
+    from ci_change_scope import paper_check_commands
 
 try:
     from scripts.check_formalization_engine_revision import (
@@ -50,7 +51,7 @@ except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT / "papers"
 PYTHON = sys.executable
-PAPER_ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*\d{2}[A-Z][A-Za-z0-9]*$")
+PAPER_ID_RE = re.compile(r"^[A-Z][A-Za-z0-9]*[0-9]{2}[A-Z][A-Za-z0-9]*$")
 FULL_STATUSES = {"formalized", "formalized with caveat"}
 PARTIAL_STATUSES = {"partially formalized", "not formalized"}
 SCAFFOLD_STATUSES = {"paper draft", "scaffold", "not started"}
@@ -263,20 +264,13 @@ def _changed_paths(merge_base: str, head: str) -> tuple[ChangedPath, ...]:
 def _commit_history_paths(
     merge_base: str, head: str, *, include_deletions: bool = True
 ) -> tuple[str, ...]:
-    """Return every path mentioned by a non-merge candidate commit."""
-
-    merge_commits = _git_text(
-        "rev-list", "--min-parents=2", f"{merge_base}..{head}"
-    ).splitlines()
-    if merge_commits:
-        raise ContributionError(
-            "paper-scoped history must be rebased and contain no merge commits"
-        )
+    """Inspect side branches and merge resolutions, including reverted additions."""
     proc = subprocess.run(
         [
             "git",
             "log",
             "--format=",
+            "-m",
             "--name-only",
             "-z",
             "--no-renames",
@@ -487,6 +481,24 @@ def _graph_only_lean_module_graph_loader() -> LeanModuleGraphLoader:
     return load_graph
 
 
+def _root_interfaces(paper: str, raw: bytes, *, new_paper: bool) -> set[str]:
+    """Check the root's packaging convention. Only Lean proves reachability."""
+    path = f"papers/{paper}.lean"
+    imports = {f"import {paper}.{name}": name for name in ("PaperInterface", "ProofInterface")}
+    try:
+        lines = [line.strip() for line in raw.decode("utf-8").splitlines()]
+    except UnicodeDecodeError as exc:
+        raise ContributionError(f"{path} is not UTF-8") from exc
+    direct = {imports[line] for line in lines if line in imports}
+    if not direct or (new_paper and len(lines) != 1):
+        rule = "contain exactly one of" if new_paper else "include"
+        raise ContributionError(
+            f"{path} must {rule} `import {paper}.ProofInterface` or "
+            f"`import {paper}.PaperInterface`"
+        )
+    return direct | {"PaperInterface"}
+
+
 def _semantic_cross_paper_dependencies(
     paper: str,
     paper_libraries: set[str],
@@ -644,9 +656,9 @@ def _assert_semantically_isolated_paper(
 ) -> None:
     """Reject cross-paper modules newly introduced by this contribution.
 
-    A new paper, or a check without an explicit trusted base, must be wholly
-    independent.  An existing-paper repair may retain modules already present
-    in the exact trusted-base Lean closure; it may not widen that closure.
+    A new paper must be independent. An existing-paper repair may retain
+    modules in the trusted base's Lean closure. A local development check
+    without a base reports dependencies and cannot certify their history.
     """
 
     try:
@@ -657,10 +669,37 @@ def _assert_semantically_isolated_paper(
         raise ContributionError(f"could not read lakefile.toml: {exc}") from exc
     if paper not in paper_libraries:
         raise ContributionError(f"lakefile.toml does not register paper target {paper}")
+    root_module = ROOT / "papers" / f"{paper}.lean"
+    folder = root_module.with_suffix("")
+    if root_module.is_symlink() or folder.is_symlink():
+        raise ContributionError(f"{paper}: expected regular paper paths")
+    try:
+        required = _root_interfaces(paper, root_module.read_bytes(), new_paper=False)
+    except OSError as exc:
+        raise ContributionError(f"could not read {root_module}: {exc}") from exc
+    for interface in sorted(required):
+        source = folder / f"{interface}.lean"
+        if not source.is_file() or source.is_symlink():
+            raise ContributionError(f"missing regular paper interface {source}")
+
+    loader = module_graph_loader or _default_lean_module_graph_loader()
+
+    def candidate_graph(
+        root: Path, entry: str, timeout: int
+    ) -> tuple[tuple[str, ...] | None, str]:
+        modules, problem = loader(root, entry, timeout)
+        if modules is not None:
+            for name in sorted(required):
+                if f"{paper}.{name}" not in modules:
+                    raise ContributionError(
+                        f"semantic Lean import closure for {paper} omits {paper}.{name}"
+                    )
+        return modules, problem
+
     dependencies = _semantic_cross_paper_dependencies(
         paper,
         paper_libraries,
-        module_graph_loader=module_graph_loader,
+        module_graph_loader=candidate_graph,
     )
     if not dependencies:
         return
@@ -668,10 +707,12 @@ def _assert_semantically_isolated_paper(
     if allow_existing_development_dependencies:
         base_root = _git_blob("HEAD", f"papers/{paper}.lean")
         base_status = _git_blob("HEAD", f"papers/{paper}/status.json")
-        if base_root is not None and base_status is not None:
+        if base_root is not None and (
+            base_status is not None or _git_blob("HEAD", f"papers/{paper}/scope.json") is not None
+        ):
             print(
-                "development check observed cross-paper dependencies; exact "
-                "trusted-base comparison is deferred to check --base/prepare-pr"
+                "Development check observed cross-paper dependencies. "
+                "Use check --base for the trusted-base comparison."
             )
             return
 
@@ -754,7 +795,9 @@ def _docs_only(changes: Iterable[ChangedPath]) -> bool:
     return True
 
 
-def contribution_plan(base_ref: str, head_ref: str = "HEAD") -> ContributionPlan:
+def contribution_plan(
+    base_ref: str, head_ref: str = "HEAD", *, compact_lean_check: bool = False
+) -> ContributionPlan:
     """Classify an exact committed contribution without reading paper semantics."""
 
     base = _commit(base_ref)
@@ -767,13 +810,13 @@ def contribution_plan(base_ref: str, head_ref: str = "HEAD") -> ContributionPlan
         reasons.append(
             "narrowed contribution lanes require a branch rebased onto the exact base"
         )
+    if _git_text("rev-list", "--min-parents=2", f"{merge_base}..{head}").strip():
+        reasons.append("paper-scoped history must be rebased and contain no merge commits")
     try:
         history_paths = _commit_history_paths(merge_base, head)
         introduced_paths = _commit_history_paths(merge_base, head, include_deletions=False)
-    except ContributionError as exc:
-        history_paths = ()
-        introduced_paths = ()
-        reasons.append(str(exc))
+    except (ContributionError, UnicodeError) as exc:
+        raise ContributionError("Could not inspect contribution history. Keep this branch private.") from exc
     # A deletion removes content already reachable from the public base. Added
     # and later deleted source bytes still occur in introduced_paths and block.
     for path in introduced_paths:
@@ -926,52 +969,63 @@ def contribution_plan(base_ref: str, head_ref: str = "HEAD") -> ContributionPlan
 
         root_path = f"papers/{paper}.lean"
         status_path = f"papers/{paper}/status.json"
-        interface_path = f"papers/{paper}/PaperInterface.lean"
         root_blob = _git_blob(head, root_path)
         if root_blob is None:
             reasons.append(f"missing paper root module {root_path}")
         else:
-            expected_import = f"import {paper}.PaperInterface"
-            root_lines = [line.strip() for line in root_blob.decode("utf-8").splitlines()]
-            if new_paper and root_lines != [expected_import]:
-                reasons.append(
-                    f"{root_path} must contain exactly `{expected_import}`"
-                )
-            elif not new_paper and expected_import not in root_lines:
-                reasons.append(f"{root_path} must import `{paper}.PaperInterface`")
-        if _git_blob(head, status_path) is None:
-            reasons.append(f"missing paper-owned status file {status_path}")
-        if _git_blob(head, interface_path) is None:
-            reasons.append(f"missing paper-facing interface {interface_path}")
-
-        profile, visibility, profile_error = _status_metadata(head, paper)
-        if profile_error:
-            reasons.append(profile_error)
-        elif visibility != "public":
-            reasons.append(
-                "paper-scoped public PR validation requires "
-                "status.repository_visibility = `public`"
-            )
-
-        if not new_paper:
-            base_profile, base_visibility, base_profile_error = _status_metadata(
-                merge_base, paper
-            )
-            if base_profile_error:
-                reasons.append(f"base paper status is invalid: {base_profile_error}")
-            elif (
-                not profile_error
-                and PROFILE_RANK[profile] < PROFILE_RANK[base_profile]
-            ):
-                reasons.append(
-                    f"paper status profile is downgraded from {base_profile} to {profile}"
-                )
+            try:
+                required = _root_interfaces(paper, root_blob, new_paper=new_paper)
+            except ContributionError as exc:
+                reasons.append(str(exc))
+            else:
+                for name in sorted(required):
+                    interface = f"papers/{paper}/{name}.lean"
+                    if _tree_mode(head, interface) not in {("100644", "blob"), ("100755", "blob")}:
+                        reasons.append(f"missing paper-facing interface or non-regular file {interface}")
+        if compact_lean_check:
+            # A local Lean edit may compare against a compact public base. It
+            # cannot promote a scope record or validate a changed release.
+            profile = "lean-only"
+            scope_path = f"papers/{paper}/scope.json"
             if (
-                not profile_error
-                and base_visibility == "public"
-                and visibility != "public"
+                new_paper
+                or _git_blob(merge_base, scope_path) is None
+                or _git_blob(merge_base, status_path) is not None
+                or any(not path.endswith(".lean") for path in history_paths)
             ):
-                reasons.append("a public paper may not become private in the paper lane")
+                reasons.append("compact checks against a base require only Lean edits to an existing compact paper")
+        else:
+            if _git_blob(head, status_path) is None:
+                reasons.append(f"missing paper-owned status file {status_path}")
+
+            profile, visibility, profile_error = _status_metadata(head, paper)
+            if profile_error:
+                reasons.append(profile_error)
+            elif visibility != "public":
+                reasons.append(
+                    "paper-scoped public PR validation requires "
+                    "status.repository_visibility = `public`"
+                )
+
+            if not new_paper:
+                base_profile, base_visibility, base_profile_error = _status_metadata(
+                    merge_base, paper
+                )
+                if base_profile_error:
+                    reasons.append(f"base paper status is invalid: {base_profile_error}")
+                elif (
+                    not profile_error
+                    and PROFILE_RANK[profile] < PROFILE_RANK[base_profile]
+                ):
+                    reasons.append(
+                        f"paper status profile is downgraded from {base_profile} to {profile}"
+                    )
+                if (
+                    not profile_error
+                    and base_visibility == "public"
+                    and visibility != "public"
+                ):
+                    reasons.append("a public paper may not become private in the paper lane")
 
         base_lake = _git_blob(merge_base, "lakefile.toml")
         head_lake = _git_blob(head, "lakefile.toml")
@@ -996,7 +1050,7 @@ def contribution_plan(base_ref: str, head_ref: str = "HEAD") -> ContributionPlan
         profile = "none"
 
     if paper and not reasons:
-        mode = "paper"
+        mode = "lean-only" if compact_lean_check else "paper"
     elif not papers and _docs_only(changes) and not reasons:
         mode = "docs"
     else:
@@ -1031,8 +1085,132 @@ def _write_github_output(path: Path, plan: ContributionPlan) -> None:
             handle.write(f"{key}={value}\n")
 
 
+_COORDINATE = (
+    "Use the new-paper or statement-mismatch issue form linked from CONTRIBUTING.md "
+    "to coordinate review. Keep source text and draft history private."
+)
+_PUBLIC_DISPLAY = "audit/public_source_display_projection.json"
+
+
+def _external_or_unknown(paper: str) -> None:
+    folder = PAPERS / paper
+    if not folder.is_dir():
+        raise ContributionError(
+            f"Unknown paper {paper}. List public IDs with python3 scripts/report_lookup.py. "
+            "For a new paper see docs/NEW_CONTRIBUTOR_WORKFLOW.md."
+        )
+    if folder.is_symlink():
+        raise ContributionError(f"{paper}: expected a regular paper folder")
+    external = folder / "external.json"
+    if external.exists() or external.is_symlink():
+        if any((folder / name).exists() for name in ("status.json", "scope.json")):
+            raise ContributionError(f"{paper}: conflicting paper records")
+        raise ContributionError(
+            f"{paper} is maintained externally. Run python3 scripts/report_lookup.py {paper} "
+            "for repository and report links. Build in the owning repository."
+        )
+
+
+def _published_view(paper: str) -> bool:
+    path = PAPERS / paper / _PUBLIC_DISPLAY
+    return path.exists() or path.is_symlink()
+
+
+def _published_guidance(paper: str) -> str:
+    return (
+        f"{paper} has a public copy of the review. Run "
+        f"python3 scripts/paper_contribution.py check {paper} --lean-only for a local build "
+        "or --recorded to validate the public evidence in a clean checkout. "
+        "A fresh source review requires the original audit workspace. " + _COORDINATE
+    )
+
+
+def _require_public_policy(paper: str, base: str) -> None:
+    """Use the selected base to decide whether a public paper route exists."""
+    try:
+        policy = json.loads(_git_blob(base, "config/public_documentation.json") or b"null")
+    except (ValueError, UnicodeError) as exc:
+        raise ContributionError("Cannot read the public documentation policy at the base.") from exc
+    if not isinstance(policy, dict) or policy.get(paper) != "full":
+        raise ContributionError(f"{paper} needs maintainer registration at the public base. " + _COORDINATE)
+
+
+def _recorded_commands(paper: str, plan: ContributionPlan | None) -> list[list[str]]:
+    """Replay only existing public evidence, without an accepting closeout.
+
+    A candidate cannot select this route by adding a marker or changing the
+    status, the evidence, a report, or a registry. Use the ordinary graph and
+    repository audits on the actual Lean files, including the edited files.
+    """
+    base = plan.merge_base if plan else _commit("HEAD")
+    _require_public_policy(paper, base)
+    prefix = f"papers/{paper}/"
+    required = (prefix + "status.json", prefix + _PUBLIC_DISPLAY,
+                prefix + "audit/paper_statement_map.json",
+                prefix + "audit/source_proof_fidelity.json",
+                prefix + "FINAL_CLOSURE_RECEIPT.md", prefix + "FINAL_VALIDATION_REPORT.md",
+                f"config/report_links/{paper}.json", "scripts/public_release_report_rows.json",
+                "scripts/public_release_review.json")
+    if any(_tree_mode(base, path) != ("100644", "blob") for path in required):
+        raise ContributionError(f"{paper}: incomplete public evidence at the selected base. " + _COORDINATE)
+    if plan:
+        # The ordinary paper lane has already required a single rebased paper
+        # and identical shared files. Never republish edited source judgments.
+        for path in _commit_history_paths(base, plan.head):
+            if not (path.endswith(".lean") or path == prefix + "README.md"):
+                raise ContributionError("Changed review inputs need a fresh source review. " + _COORDINATE)
+    status = _paper_status(paper)
+    if status.get("repository_visibility") != "public" or status.get("status") not in FULL_STATUSES:
+        raise ContributionError(f"{paper}: expected a completed public review")
+    checker = Path(__file__).resolve().with_name("public_release_documentation.py")
+    return [
+        [PYTHON, "-I", str(checker), "--repo", str(ROOT)],
+        ["lake", "build", f"+{paper}"],
+        *paper_check_commands(paper, public=True),
+    ]
+
+
+def _compact_paper(paper: str) -> bool:
+    """Identify the local Lean-only route without certifying the public record."""
+    folder = PAPERS / paper
+    path = folder / "scope.json"
+    if not path.exists() and not path.is_symlink():
+        return False
+    status = folder / "status.json"
+    if status.exists() or status.is_symlink():
+        raise ContributionError(f"{paper}: conflicting scope.json and status.json")
+    if folder.is_symlink() or path.is_symlink() or not path.is_file():
+        raise ContributionError(f"{paper}: expected a regular scope.json")
+    try:
+        record = json.loads(path.read_bytes())
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ContributionError(f"could not read {path}: {exc}") from exc
+    if (
+        not isinstance(record, dict)
+        or type(record.get("schema")) is not int
+        or record.get("schema") != 1
+        or record.get("id") != paper
+        or record.get("repository_visibility") != "public"
+        or record.get("public_documentation") not in ("scope_only", "report", "checked_report", "result_index")
+    ):
+        raise ContributionError(f"{paper}: expected a public scope.json identifying this paper")
+    return True
+
+
+def _compact_guidance(paper: str) -> str:
+    return (
+        f"{paper} has a compact public scope.json. Run "
+        f"python3 scripts/paper_contribution.py check {paper} --lean-only "
+        "to build and check imports. Coordinate source review and public release "
+        "with the maintainers. Do not create a replacement status.json."
+    )
+
+
 def _paper_status(paper: str) -> dict[str, object]:
+    _external_or_unknown(paper)
     path = PAPERS / paper / "status.json"
+    if path.is_symlink():
+        raise ContributionError("Expected a regular paper status file")
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -1071,10 +1249,6 @@ def _validation_commands(
         ]
         if allow_missing_source_bytes:
             command.append("--allow-missing-source-bytes")
-            # This public-checkout diagnostic cannot establish a source-grounded
-            # closeout. Keep it from creating a legacy execution state that
-            # would later obstruct the planner-owned strict transaction.
-            command.append("--no-closeout-state")
         commands.append(command)
         return commands
 
@@ -1330,9 +1504,20 @@ def check_paper(
     base: str | None,
     fast: bool,
     allow_missing_source_bytes: bool,
+    lean_only: bool = False,
+    recorded: bool = False,
 ) -> None:
     if not PAPER_ID_RE.fullmatch(paper):
         raise ContributionError(f"invalid paper id {paper!r}")
+    compact = _compact_paper(paper)
+    if compact:
+        _external_or_unknown(paper)
+    if compact and (not (fast or lean_only) or allow_missing_source_bytes or recorded):
+        raise ContributionError(_compact_guidance(paper))
+    if recorded and (fast or lean_only):
+        raise ContributionError("--recorded requires a separate evidence check")
+    if _published_view(paper) and not (recorded or fast or lean_only or allow_missing_source_bytes):
+        raise ContributionError(_published_guidance(paper))
     module_graph_loader = _default_lean_module_graph_loader()
     plan: ContributionPlan | None = None
 
@@ -1341,13 +1526,23 @@ def check_paper(
 
     if base is not None:
         _require_clean_worktree()
-        plan = contribution_plan(base)
-        if plan.mode != "paper" or plan.paper != paper:
+        plan = contribution_plan(base, compact_lean_check=compact)
+        expected_mode = "lean-only" if compact else "paper"
+        if plan.mode != expected_mode or plan.paper != paper:
             detail = "; ".join(plan.reasons) or f"scope is {plan.mode}"
             raise ContributionError(
                 f"candidate is not an isolated {paper} contribution: {detail}"
             )
-        expected_head = plan.head
+        if allow_missing_source_bytes and not (lean_only or fast):
+            # The trusted PR caller checks a projection only when the trusted
+            # base had that projection. Removing it cannot select a new policy.
+            recorded = recorded or _tree_mode(
+                plan.merge_base, f"papers/{paper}/{_PUBLIC_DISPLAY}"
+            ) is not None
+    if plan is not None or recorded:
+        if plan is None:
+            _require_clean_worktree()
+        expected_head = plan.head if plan else _commit("HEAD")
         committed_inputs = _committed_input_snapshot(expected_head, paper)
         trusted_script_root = Path(__file__).resolve().parent
         trusted_scripts = (
@@ -1363,8 +1558,35 @@ def check_paper(
             )
 
         reassert()
-    status = str(_paper_status(paper).get("status") or "").strip()
-    if status in FULL_STATUSES and not fast and not allow_missing_source_bytes:
+    status = "" if compact else str(_paper_status(paper).get("status") or "").strip()
+
+    graph_only_loader = _graph_only_lean_module_graph_loader()
+
+    def built_candidate_graph_loader(
+        root: Path, entry_module: str, timeout_seconds: int
+    ) -> tuple[tuple[str, ...] | None, str]:
+        # A trusted-base graph runs in an isolated checkout. It may build
+        # there without mutating the candidate's compiled inputs.
+        if root.resolve() != ROOT.resolve():
+            return module_graph_loader(root, entry_module, timeout_seconds)
+        return graph_only_loader(root, entry_module, timeout_seconds)
+
+    if recorded:
+        commands = _recorded_commands(paper, plan)
+        for command in commands[:2]:
+            _run(command)
+            reassert()
+        _assert_semantically_isolated_paper(
+            paper,
+            trusted_base=plan.merge_base if plan else None,
+            allow_existing_development_dependencies=plan is None,
+            module_graph_loader=built_candidate_graph_loader,
+        )
+        reassert()
+        for command in commands[2:]:
+            _run(command)
+            reassert()
+    elif status in FULL_STATUSES and not (fast or lean_only or allow_missing_source_bytes):
         _run(
             [
                 PYTHON,
@@ -1376,17 +1598,6 @@ def check_paper(
         )
         reassert()
 
-        graph_only_loader = _graph_only_lean_module_graph_loader()
-
-        def closeout_isolation_graph_loader(
-            root: Path, entry_module: str, timeout_seconds: int
-        ) -> tuple[tuple[str, ...] | None, str]:
-            # A trusted-base graph runs in an isolated checkout. It may build
-            # there without mutating the candidate closeout's compiled inputs.
-            if root.resolve() != ROOT.resolve():
-                return module_graph_loader(root, entry_module, timeout_seconds)
-            return graph_only_loader(root, entry_module, timeout_seconds)
-
         def ensure_semantic_isolation() -> None:
             _assert_semantically_isolated_paper(
                 paper,
@@ -1394,7 +1605,7 @@ def check_paper(
                     plan.merge_base if plan is not None and not plan.new_paper else None
                 ),
                 allow_existing_development_dependencies=plan is None,
-                module_graph_loader=closeout_isolation_graph_loader,
+                module_graph_loader=built_candidate_graph_loader,
             )
 
         _execute_planned_closeout(
@@ -1403,11 +1614,15 @@ def check_paper(
             ensure_semantic_isolation=ensure_semantic_isolation,
         )
     else:
-        commands = _validation_commands(
-            paper,
-            fast=fast,
-            allow_missing_source_bytes=allow_missing_source_bytes,
-        )
+        if compact or lean_only:
+            target = f"+{paper}.PaperInterface" if fast else f"+{paper}"
+            commands = [["lake", "build", target]]
+        else:
+            commands = _validation_commands(
+                paper,
+                fast=fast,
+                allow_missing_source_bytes=allow_missing_source_bytes,
+            )
         _run(commands[0])
         reassert()
         _assert_semantically_isolated_paper(
@@ -1416,7 +1631,8 @@ def check_paper(
                 plan.merge_base if plan is not None and not plan.new_paper else None
             ),
             allow_existing_development_dependencies=plan is None,
-            module_graph_loader=module_graph_loader,
+            # --fast built just PaperInterface. Other modes already built the root.
+            module_graph_loader=module_graph_loader if fast else built_candidate_graph_loader,
         )
         reassert()
         for command in commands[1:]:
@@ -1440,6 +1656,13 @@ def check_paper(
     )
     _run(diff_command)
     reassert()
+    if recorded:
+        print(f"{paper}: recorded public evidence checked. No fresh source review or approval.")
+    if fast or lean_only:
+        print(
+            f"{paper}: Lean build and import checks passed. Builds can contain unfinished proofs. "
+            "No source comparison, proof audit or release approval was performed."
+        )
 
 
 def _require_clean_worktree() -> None:
@@ -1684,7 +1907,10 @@ def _extend_scaffold_source_ignores(paper_dir: Path) -> None:
     ignore = paper_dir / ".gitignore"
     existing = ignore.read_text(encoding="utf-8") if ignore.is_file() else ""
     additions = (
-        "# Local paper sources are audit inputs, not contribution outputs.\n"
+        "# Keep source material and private notes local.\n"
+        "/docs/FORMALIZATION_PLAN.md\n"
+        "/docs/FORMALIZATION_WORKING_MEMO.md\n"
+        "/PAPER_NOTES.md\n"
         "source/\n"
         "sources/\n"
         "source_tex/\n"
@@ -1716,6 +1942,13 @@ def _new_paper(args: argparse.Namespace) -> None:
             "contributor scaffolding requires a new destination; it never merges "
             "or overwrites an existing paper"
         )
+
+    if args.statement_spec is not None:
+        missing = _python_problems()
+        if not _library_artifact().is_file():
+            missing.append(_BUILD_HINT)
+        if missing:
+            raise ContributionError(" ".join(missing))
 
     try:
         from scripts.paper_target_registration import (
@@ -1793,7 +2026,10 @@ def _new_paper(args: argparse.Namespace) -> None:
         if isinstance(exc, PaperTargetRegistrationError):
             raise ContributionError(f"could not register paper target: {exc}") from exc
         raise
-    print(f"paper contribution scaffold ready: papers/{paper}")
+    print(f"Private scaffold ready in papers/{paper}. Keep this branch local.")
+    if args.statement_spec is not None:
+        print("Source text can appear in Lean comments and audit JSON. Review both before sharing.")
+    print(f"Before local staging run python3 scripts/contribution_preflight.py {paper}")
     print(f"next: {PYTHON} scripts/paper_contribution.py check {paper} --fast")
 
 
@@ -1831,60 +2067,74 @@ def _init_spec(args: argparse.Namespace) -> None:
     print("replace every REPLACE field before passing it to `new --statement-spec`")
 
 
-def _doctor() -> None:
-    missing: list[str] = []
-    print(f"required: python: {sys.version.split()[0]}")
+_BUILD_HINT = "Run lake build +AppliedModelingLib before new --statement-spec."
+_PIP_HINT = "In a virtual environment, run python3 -m pip install -r requirements.txt."
+
+
+def _library_artifact() -> Path:
+    return ROOT / ".lake/build/lib/lean/AppliedModelingLib.olean"
+
+
+def _python_problems() -> list[str]:
+    """Probe locally installed packages without importing an audit tool or invoking pip."""
+    problems = []
     if sys.version_info < (3, 10):
-        missing.append("Python >= 3.10")
+        problems.append("Python >= 3.10 is required.")
     if problem := tomllib_dependency_problem():
-        missing.append(problem)
-    for command in ("git", "lake"):
-        path = shutil.which(command)
-        if path:
-            proc = subprocess.run(
-                [command, "--version"],
-                cwd=ROOT,
-                text=True,
-                capture_output=True,
-                check=False,
+        problems.append(problem)
+    # Match the release ranges in requirements.txt without depending on pip.
+    for name, minimum, upper in (
+        ("jsonschema", (4, 18, 0), 5),
+        ("referencing", (0, 28, 4), 1),
+    ):
+        try:
+            installed = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            installed = ""
+        release = re.fullmatch(r"(\d+)\.(\d+)(?:\.(\d+))?(?:\.post\d+|\+[^ ]+)?", installed)
+        if (
+            not release
+            or not minimum <= tuple(map(int, release.groups("0"))) < (upper,)
+            or util.find_spec(name) is None
+        ):
+            problems.append(f"{name}: {installed or 'missing'} (check requirements.txt).")
+    if problems:
+        problems.append(_PIP_HINT)
+    return problems
+
+
+def _doctor() -> None:
+    # Even "lake --version" can auto-install a toolchain through elan.
+    print(f"Python {sys.version.split()[0]} ({sys.executable})")
+    missing = _python_problems()
+    for name in ("git", "lake", "lean"):
+        path = shutil.which(name)
+        print(f"{name}: {path or 'missing'}")
+        if not path:
+            missing.append(
+                "Install Git." if name == "git" else
+                f"Install elan and put its {name} executable on PATH."
             )
-            if proc.returncode == 0:
-                version = (proc.stdout or proc.stderr).strip().splitlines()[0]
-                print(f"required: {command}: {path} ({version})")
-            else:
-                print(f"required command failed: {command}")
-                missing.append(command)
-        else:
-            print(f"missing required command: {command}")
-            missing.append(command)
     for command, purpose in (
         ("pdftotext", "source PDF text extraction"),
         ("latexmk", "dependency-DAG PDF rendering"),
     ):
-        path = shutil.which(command)
-        state = path or f"not installed (optional; used for {purpose})"
-        print(f"optional: {command}: {state}")
-    toolchain = ROOT / "lean-toolchain"
-    if not toolchain.is_file():
-        missing.append("lean-toolchain")
-        print("missing required repository file: lean-toolchain")
+        print(f"optional: {command}: {shutil.which(command) or 'missing'} ({purpose})")
+    try:
+        toolchain = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
+        toolchain = ""
+    if not toolchain:
+        missing.append("Restore the repository's lean-toolchain file.")
+    print(f"Declared toolchain: {toolchain or 'missing'}")
+    print("Offline check only. The first build checks toolchain activation and may download dependencies.")
+    if _library_artifact().is_file():
+        print("Found the local AppliedModelingLib build artifact. Freshness was not checked.")
     else:
-        print(f"toolchain: {toolchain.read_text(encoding='utf-8').strip()}")
-    if "lake" not in missing:
-        lean = subprocess.run(
-            ["lake", "env", "lean", "--version"],
-            cwd=ROOT,
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        if lean.returncode == 0:
-            print(f"required: lean: {lean.stdout.strip().splitlines()[0]}")
-        else:
-            print("required Lean environment failed to start")
-            missing.append("lake env lean")
+        print(_BUILD_HINT)
     if missing:
-        raise ContributionError("missing required prerequisites: " + ", ".join(missing))
+        raise ContributionError(" ".join(missing))
+    print("Required executables and Python packages detected.")
 
 
 def _add_common_check_arguments(parser: argparse.ArgumentParser) -> None:
@@ -1893,10 +2143,20 @@ def _add_common_check_arguments(parser: argparse.ArgumentParser) -> None:
         "--base",
         help="base branch/ref; when supplied, require an exact isolated paper diff",
     )
-    parser.add_argument(
+    build = parser.add_mutually_exclusive_group()
+    build.add_argument(
+        "--lean-only",
+        action="store_true",
+        help="build the paper root and check imports without a source or proof audit",
+    )
+    build.add_argument(
+        "--recorded", action="store_true",
+        help="validate the published evidence in a clean checkout without issuing a fresh review",
+    )
+    build.add_argument(
         "--fast",
         action="store_true",
-        help="run only the focused interface build and semantic import check",
+        help="build the statement interface and check the paper root import graph",
     )
     parser.add_argument(
         "--allow-missing-source-bytes",
@@ -1910,7 +2170,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    subparsers.add_parser("doctor", help="check required and optional local tools")
+    subparsers.add_parser("doctor", help="check local prerequisites without building or downloading")
 
     spec = subparsers.add_parser(
         "init-spec", help="create a SHA-256-pinned statement-spec template"
@@ -1985,22 +2245,38 @@ def main(argv: Sequence[str] | None = None) -> int:
                     args.paper,
                     base=args.base,
                     fast=args.fast,
+                    lean_only=args.lean_only,
+                    recorded=args.recorded,
                     allow_missing_source_bytes=args.allow_missing_source_bytes,
                 )
         elif args.command == "prepare-pr":
             if not args.base:
                 raise ContributionError("prepare-pr requires --base <upstream/main>")
+            if not PAPER_ID_RE.fullmatch(args.paper):
+                raise ContributionError(f"invalid paper id {args.paper!r}")
+            _external_or_unknown(args.paper)
+            if _compact_paper(args.paper):
+                raise ContributionError(_compact_guidance(args.paper))
+            if _published_view(args.paper):
+                raise ContributionError(_published_guidance(args.paper))
+            _require_public_policy(args.paper, _commit(args.base))
             _require_clean_worktree()
             plan = contribution_plan(args.base)
             if plan.mode != "paper" or plan.paper != args.paper:
                 detail = "; ".join(plan.reasons) or f"scope is {plan.mode}"
                 raise ContributionError(detail)
+            if plan.new_paper:
+                raise ContributionError("New papers require maintainer integration. " + _COORDINATE)
             payload = _paper_status(args.paper)
             if payload.get("repository_visibility") != "public":
                 raise ContributionError(
                     "prepare-pr requires status.repository_visibility = `public`; "
                     "make that promotion only when the paper is approved for publication"
                 )
+            if _tree_mode(plan.merge_base, f"papers/{args.paper}/{_PUBLIC_DISPLAY}"):
+                raise ContributionError(_published_guidance(args.paper))
+            checker = Path(__file__).resolve().with_name("public_release_documentation.py")
+            _run([PYTHON, "-I", str(checker), "--repo", str(ROOT)])
             check_paper(
                 args.paper,
                 base=args.base,
@@ -2018,6 +2294,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     except subprocess.CalledProcessError as exc:
         return exc.returncode or 1
+    except FileNotFoundError as exc:
+        print(f"error: missing {exc.filename}. Run python3 scripts/paper_contribution.py doctor.", file=sys.stderr)
+        return 2
     return 0
 
 

@@ -8,11 +8,11 @@ extracting a reusable result, or changing a shared interface.
 
 Read these live repository documents before changing shared ownership:
 
-- `docs/APPLIEDMODELINGLIB_DOMAIN_INDEX.md` for current discoverability and narrow
-  supported imports;
-- `docs/ARCHITECTURE.md` for repository layers and workflow boundaries; and
-- `docs/PROBABILITY_LIBRARY_ROADMAP.md` and
-  `docs/OPTIMIZATION_LIBRARY_ROADMAP.md` for domain APIs and planned extensions.
+- [Domain index](../../../docs/APPLIEDMODELINGLIB_DOMAIN_INDEX.md) for supported imports
+- [Architecture](../../../docs/ARCHITECTURE.md) for repository layers
+- [Probability modules](../../../docs/APPLIEDMODELINGLIB_DOMAIN_INDEX.md#foundations)
+  and [probability proof guidance](proof-foundations-probability.md)
+- [Optimization roadmap](../../../docs/OPTIMIZATION_LIBRARY_ROADMAP.md) for planned extensions
 
 Use `skills/lean-community-conventions/SKILL.md` for new or substantially
 changed Lean APIs. Use the relevant `proof-*.md` reference for domain-specific

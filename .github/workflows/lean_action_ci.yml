@@ -218,6 +218,12 @@ jobs:
           if [[ -f "$CI_SCOPE_TOOL" ]]; then
             python3 "$CI_SCOPE_TOOL" prune-cache --repo "$GITHUB_WORKSPACE" --base HEAD --head HEAD
           fi
+      - name: Install Python audit dependencies
+        if: steps.change-scope.outputs.mode != 'docs'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/aml-audit"
+          "$RUNNER_TEMP/aml-audit/bin/python" -m pip install -r requirements.txt
+          echo "$RUNNER_TEMP/aml-audit/bin" >> "$GITHUB_PATH"
       - name: Check isolated paper contribution
         if: >-
           github.event_name == 'pull_request' &&
@@ -233,14 +239,18 @@ jobs:
       - name: Build changed papers and their dependents
         if: >-
           steps.change-scope.outputs.mode == 'papers' &&
-          (github.event_name != 'pull_request' || steps.contribution-scope.outputs.mode != 'paper')
+          (github.event_name != 'pull_request' || steps.contribution-scope.outputs.mode != 'paper' ||
+          !steps.change-scope.outputs.single_paper ||
+          steps.change-scope.outputs.single_paper != steps.contribution-scope.outputs.paper)
         run: >-
           python3 "$CI_SCOPE_TOOL" build --repo "$GITHUB_WORKSPACE"
           --base "$CI_BASE_SHA" --head HEAD
       - name: Validate selected paper evidence
         if: >-
           steps.change-scope.outputs.mode == 'papers' &&
-          (github.event_name != 'pull_request' || steps.contribution-scope.outputs.mode != 'paper')
+          (github.event_name != 'pull_request' || steps.contribution-scope.outputs.mode != 'paper' ||
+          !steps.change-scope.outputs.single_paper ||
+          steps.change-scope.outputs.single_paper != steps.contribution-scope.outputs.paper)
         run: |
           SOURCE_FLAG=()
           if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--public); fi
@@ -251,6 +261,9 @@ jobs:
         # defaultTargets intentionally excludes some private/new paper targets.
         # Integration must still compile every registered lean_lib.
         run: python3 scripts/paper_target_registration.py build-all
+      - name: Compile the contributor examples
+        if: steps.change-scope.outputs.mode == 'integration'
+        run: python3 scripts/check_smoke.py
       - name: Save trusted main project build cache
         # Persist successful compilation independently of later audit results.
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.change-scope.outputs.mode != 'docs'
@@ -258,12 +271,6 @@ jobs:
         with:
           path: .lake/build
           key: ${{ runner.os }}-aml-project-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
-      - name: Install Python audit dependencies
-        if: steps.change-scope.outputs.mode == 'integration'
-        run: |
-          python3 -m venv "$RUNNER_TEMP/aml-audit"
-          "$RUNNER_TEMP/aml-audit/bin/python" -m pip install -r requirements.txt
-          echo "$RUNNER_TEMP/aml-audit/bin" >> "$GITHUB_PATH"
       - name: Check pending comparison records
         if: steps.change-scope.outputs.mode == 'integration' && github.event.repository.private != true
         run: |

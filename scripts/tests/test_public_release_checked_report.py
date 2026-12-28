@@ -44,7 +44,9 @@ class CheckedReportTest(unittest.TestCase):
                                                  for k in (docs.REPORT, index.INDEX)})
         approval = dict(content=self.index["public_content_sha256"], scope=rows.digest(raw(original)),
                         files=digest(original["report_files"]))
-        self.enterContext(patch.object(docs.review, "reviewed_reports", return_value={"Example": approval}))
+        reviews = patch.object(docs.review, "reviewed_reports", return_value={"Example": approval})
+        reviews.start()
+        self.addCleanup(reviews.stop)
         self.files[docs.POLICY] = raw({"Example":"checked_report"})
         self.scope["public_documentation"] = "checked_report"
         self.files[self.prefix + self.memo] = b"# Notes\n\n## Bid range\n\nAssume positive bids.\n"

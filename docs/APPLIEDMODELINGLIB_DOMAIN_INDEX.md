@@ -22,8 +22,7 @@ optimization extensions.
   `AppliedModelingLib.Foundations.Probability.Concentration`,
   `AppliedModelingLib.Foundations.Probability.Processes`,
   `AppliedModelingLib.Foundations.Probability.PoissonPalm`,
-  `AppliedModelingLib.Foundations.Optimization`,
-  `AppliedModelingLib.Foundations.Econometrics`
+  `AppliedModelingLib.Foundations.Optimization`
 - Modules:
   - `AppliedModelingLib.Foundations.Computation`:
     `ThreeCNF`, `RealReluCircuit`, `BooleanCircuit`
@@ -353,8 +352,6 @@ optimization extensions.
       density measurability/positivity/normalization helpers, finite atom
       density-swap mass comparisons, and continuous `withDensity` swap
       comparisons for measure-preserving score-coordinate maps.
-  - `AppliedModelingLib.Foundations.Econometrics`
-    (`RatingModels`)
 
 ## Queueing
 
@@ -400,7 +397,9 @@ optimization extensions.
 ## Applications
 
 - Entrypoints: `AppliedModelingLib.Applications.Admissions`,
-  `AppliedModelingLib.Applications.RecommenderSystems`
+  `AppliedModelingLib.Applications.RecommenderSystems`,
+  `AppliedModelingLib.Applications.RatingSystems`
+- Rating modules include `BinaryRating`, `OrdinalRating`, `FiniteComparison` and `BinaryLargeDeviations`.
 - Admissions modules:
   - `PolicySurface`: compact policy surfaces for group fairness, individual
     fairness, group academic-merit improvement, and diversity improvement.

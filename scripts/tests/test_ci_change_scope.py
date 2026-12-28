@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
-from scripts.ci_change_scope import run_checks, plan, prune_build_cache, require_clean_head, successful_main_base
+from scripts.ci_change_scope import single_paper, run_checks, plan, prune_build_cache, require_clean_head, successful_main_base
 
 
 class ScopeTests(unittest.TestCase):
@@ -141,6 +141,38 @@ class ScopeTests(unittest.TestCase):
         self.write('papers/status.json', '{}\n')
         self.commit()
         self.assertEqual(plan(self.root, 'base')['mode'], 'docs')
+
+    def test_uncertain_module_routes_never_skip_consumers(self):
+        self.write('papers/AAA24Paper/Main.lean', '-- First change\n')
+        self.write('papers/BBB24Paper/Main.lean', 'import «AAA24Paper».Main\n')
+        self.commit()
+        self.assertEqual(plan(self.root, 'base')['mode'], 'integration')
+        self.git('tag', 'quoted')
+        self.write('papers/BBB24Paper/Main.lean', '-- Removed import\n')
+        self.commit()
+        self.assertEqual(plan(self.root, 'quoted')['mode'], 'integration')
+
+    def test_library_globs_like_the_public_package_stay_broad(self):
+        with (self.root / 'lakefile.toml').open('a') as lake:
+            lake.write('globs = ["DDD24Paper", "Support.+"]\n')
+        self.commit()
+        self.git('tag', 'globs')
+        self.write('papers/AAA24Paper/Main.lean', '-- Edited proof\n')
+        self.commit()
+        self.assertEqual(plan(self.root, 'globs')['mode'], 'integration')
+
+    def test_one_edit_can_require_a_batch_of_checks(self):
+        self.write('papers/DDD24Paper/Main.lean', '-- No consumers\n')
+        self.commit()
+        self.assertEqual(single_paper(plan(self.root, 'base')), 'DDD24Paper')
+        self.git('tag', 'one')
+        self.write('papers/AAA24Paper/Main.lean', '-- Two consumers\n')
+        self.commit()
+        expanded = plan(self.root, 'one')
+        self.assertEqual(expanded['papers'], ['AAA24Paper', 'BBB24Paper', 'CCC24Paper'])
+        self.assertEqual(single_paper(expanded), '')
+        self.assertEqual(single_paper(dict(mode='integration', papers=['AAA24Paper'])), '')
+        self.assertEqual(single_paper(dict(mode='papers', papers=['bad\nmode=docs'])), '')
 
     def test_multiple_papers_and_transitive_dependents(self):
         self.write('papers/AAA24Paper/Main.lean', '-- Updated theorem\n')

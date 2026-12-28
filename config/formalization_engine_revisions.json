@@ -1213,6 +1213,17 @@
         "299 release and reporting tests and five site tests passed.",
         "The report export covers 31 reports, 400 rows, 495 source joins and 346 links."
       ]
+    },
+    {
+      "engine_tree_sha256": "b504346226a89844cb58a5350bd58139cec908bbda80080f106f3d3c4634888b",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Support library examples, local paper development, public evidence checks and read-only report navigation. Preserve statement, proof and approval semantics. Check contribution history, staging boundaries and dependent builds.",
+      "sequence": 107,
+      "verification": [
+        "Ran 288 focused tests on Python 3.10 and the same suite on Python 3.12 with two version-specific skips.",
+        "Verified lookups for 399 rows and 345 memo links. The release table export is byte-identical. The four full reports bound to result indexes pass the pinned checks.",
+        "Checked both library examples and exercised a generated draft and compact public papers with the pinned toolchain. CI also builds the examples."
+      ]
     }
   ],
   "schema": 2

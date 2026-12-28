@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.lean_import_closure import (
-    _candidate_blob_ids, _batch_blob_texts, imported_modules,
+    _candidate_blob_ids, _batch_blob_texts, imported_modules, IMPORT_LINE_RE, MODULE_RE,
 )
 from scripts.tomllib_compat import tomllib
 
@@ -40,6 +40,16 @@ def successful_main_base(repo: Path, head: str, runs: dict, repository: str) -> 
         if ancestor(sha, head) and (not best or ancestor(best, sha)):
             best = sha
     return best
+
+
+def unsupported_import(text: str) -> bool:
+    # Conservatively cover quoted or otherwise unrecognized module names.
+    # A false positive costs a broad build, never a skipped consumer check.
+    for match in IMPORT_LINE_RE.finditer(text):
+        tokens = match[1].split("--", 1)[0].split()
+        if not tokens or any(not MODULE_RE.fullmatch(token) for token in tokens):
+            return True
+    return False
 
 
 def plan(repo: Path, base: str, head: str = "HEAD") -> dict:
@@ -113,6 +123,10 @@ def plan(repo: Path, base: str, head: str = "HEAD") -> dict:
         blobs = {sha for view in views for path, sha in view.items()
                  if source_owner(path) in all_targets}
         texts = _batch_blob_texts(repo, blobs)
+        # The diagnostic scanner accepts ordinary module identifiers. Do not
+        # conclude that an import is absent from unfamiliar syntax.
+        if any(unsupported_import(text) for text in texts.values()):
+            return result
         imports = {sha: {import_owner(name) for name in imported_modules(text)} for sha, text in texts.items()}
         dependents = {}
         for view in views:
@@ -138,21 +152,26 @@ def plan(repo: Path, base: str, head: str = "HEAD") -> dict:
     return {**result, "mode": "papers", "papers": sorted(papers), "targets": sorted(targets)}
 
 
+def paper_check_commands(paper, *, public):
+    """Run the same evidence and repository audits locally and in scoped CI."""
+    source_flag = ["--allow-missing-source-bytes"] if public else []
+    return [
+        [sys.executable, "scripts/audit_paper_evidence.py", "--paper", paper, *source_flag],
+        [sys.executable, "scripts/audit_repository.py", "--paper", paper,
+         "--include-active", "--library-premise-audit", "--info-limit", "0", *source_flag],
+    ]
+
+
 def run_checks(repo, selection, *, public=False):
     if selection["mode"] != "papers":
         raise ValueError("Scoped paper checks require a papers plan")
     if not selection["papers"]:
         raise ValueError("Refusing to validate an empty paper selection")
-    source_flag = ["--allow-missing-source-bytes"] if public else []
     for paper in selection["papers"]:
-        commands = [
-            ["scripts/audit_paper_evidence.py", "--paper", paper, *source_flag],
-            ["scripts/audit_repository.py", "--paper", paper, "--include-active", "--library-premise-audit", "--info-limit", "0", *source_flag],
-        ]
-        for command in commands:
+        for command in paper_check_commands(paper, public=public):
             require_clean_head(repo, selection["head"])
             print("Checking:", " ".join(command), flush=True)
-            subprocess.run([sys.executable, *command], cwd=repo, check=True)
+            subprocess.run(command, cwd=repo, check=True)
             require_clean_head(repo, selection["head"])
 
 
@@ -192,6 +211,15 @@ def prune_build_cache(repo: Path, head: str):
                 break
 
 
+def single_paper(selection):
+    """CI can reuse the isolated check only when no other paper depends on it."""
+    papers = selection["papers"]
+    if (selection["mode"] == "papers" and len(papers) == 1
+            and re.fullmatch(r"[A-Za-z0-9]+", papers[0])):
+        return papers[0]
+    return ""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "build", "check", "prune-cache", "successful-main-base"))
@@ -215,6 +243,7 @@ def main():
     if args.github_output:
         with args.github_output.open("a") as out:
             out.write("mode=" + selection["mode"] + "\n")
+            out.write("single_paper=" + single_paper(selection) + "\n")
             out.write("build_lean=" + str(selection["mode"] == "integration" or bool(selection["targets"])).lower() + "\n")
     if args.action == "build":
         if selection["mode"] != "papers":

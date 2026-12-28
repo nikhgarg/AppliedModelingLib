@@ -139,6 +139,12 @@ reports, findings and review records out of the public tree and site.
 
 ## Lifecycle routing
 
+In a public checkout, follow the [one-paper workflow](../../docs/NEW_CONTRIBUTOR_WORKFLOW.md).
+Use `python3 scripts/report_lookup.py` to find the available evidence before
+planning work. A compact record or external reference can be complete for
+its intended purpose. Keep it in that form. Ask the maintainer to coordinate
+a new review if you need additional sources, changed claims or new registration.
+
 | Stage or task | Read completely | Then use |
 |---|---|---|
 | New paper, resumed paper, source freeze, statement inventory, source coverage | `references/intake-and-source-surface.md` | `templates/FORMALIZATION_PLAN.md` when a plan is needed |
@@ -147,8 +153,8 @@ reports, findings and review records out of the public tree and site.
 | Reusable-library discovery, extraction, consolidation, facade, or API change | `references/shared-library-development.md` | `skills/lean-community-conventions/SKILL.md` for changed APIs |
 | Audit planning, semantic review, graph reuse, closeout, receipt, retention | `references/audit-and-closeout.md` | the current planner/worker selected there |
 | Final validation report, source memo, DAG, review packet, dashboard, website copy/counts | `references/human-facing-artifacts.md` | the current artifact generators selected there |
-| Git/worktree coordination | `references/release-and-sync.md` | `skills/econcs-shared-worktree/SKILL.md` |
-| Public/private projection, PR, or release | `references/release-and-sync.md` and `references/public-private-sync.md` | current projection and release guards |
+| Maintainer worktree coordination | `references/release-and-sync.md` | `skills/econcs-shared-worktree/SKILL.md` |
+| Maintainer projection or release | `references/release-and-sync.md` and `references/public-private-sync.md` | current projection and release guards |
 | "Wiki this", session mining, or promotion of repeated lessons | `skills/econcs-session-insights/SKILL.md` | update the project wiki and executable skills only to the extent the user's wording authorizes |
 
 When a task spans stages, follow lifecycle order and load only the newly

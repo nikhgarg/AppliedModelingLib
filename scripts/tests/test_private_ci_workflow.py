@@ -191,6 +191,8 @@ class PrivateCIWorkflowTests(unittest.TestCase):
         for body in (build, checks):
             self.assertIn("steps.change-scope.outputs.mode == 'papers'", body)
             self.assertIn('"$CI_SCOPE_TOOL"', body)
+            self.assertIn('!steps.change-scope.outputs.single_paper', body)
+            self.assertIn('steps.change-scope.outputs.single_paper != steps.contribution-scope.outputs.paper', body)
             self.assertIn('--base "$CI_BASE_SHA" --head HEAD', body)
         self.assertIn(' build ', build)
         self.assertIn(' check ', checks)

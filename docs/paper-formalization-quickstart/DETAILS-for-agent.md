@@ -1,5 +1,10 @@
 # Paper Formalization Details
 
+For a public checkout follow the [one-paper workflow](../NEW_CONTRIBUTOR_WORKFLOW.md)
+first. Use `python3 scripts/report_lookup.py` to identify a paper and its
+available records. The prompts below assume a source workspace. Keep
+source transcripts, local notes and unfinished branches private.
+
 ## Prompt Variants
 
 New paper intake:
@@ -121,8 +126,7 @@ python3 scripts/sync_paper_status.py --paper "$PAPER"
 python3 scripts/paper_contribution.py check "$PAPER"
 ```
 
-For a one-paper public-ready branch, commit the paper-owned paths and run
-`python3 scripts/paper_contribution.py prepare-pr "$PAPER" --base upstream/main`.
-That contributor lane does not refresh aggregates or audit existing papers.
-Only shared/integration changes use the broader release checks listed in
-[`../AGENT_FORMALIZATION_WORKFLOW.md`](../AGENT_FORMALIZATION_WORKFLOW.md).
+Before staging a local change, follow the
+[file checks and handoff](../NEW_CONTRIBUTOR_WORKFLOW.md#review-files-before-a-local-commit).
+New papers and changes to the reviewed scope require maintainer coordination.
+See the [agent guide](../AGENT_FORMALIZATION_WORKFLOW.md) for integration checks.

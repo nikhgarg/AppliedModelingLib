@@ -19,6 +19,7 @@ for import_root in (ROOT, ROOT / "scripts"):
 
 import audit_repository  # noqa: E402
 import new_paper  # noqa: E402
+from scripts import public_release_checked_report as checked_report  # noqa: E402
 from scripts import public_release_documentation as documentation  # noqa: E402
 from scripts.final_validation_report_sections import final_report_section_errors  # noqa: E402
 from scripts import refresh_validation_report_audit_summaries as report_refresh  # noqa: E402
@@ -90,11 +91,26 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
                             f"papers/{report.parent.name}/{result_index.INDEX}"})
                         self.assertTrue(result_index.table(text))
                         continue
-                    self.assertEqual(policy.get(report.parent.name), "report")
-                    self.assertEqual(scope["public_documentation"], "report")
+                    mode = policy.get(report.parent.name)
+                    self.assertEqual(scope["id"], report.parent.name)
+                    self.assertEqual(scope["public_documentation"], mode)
                     self.assertIn(report.name, scope["report_files"])
                     self.assertEqual(final_report_section_errors(text), ())
-                    expected = COMPACT_FRONT_SECTIONS
+                    if mode == checked_report.MODE:
+                        # These compact scopes pin full reports to a reviewed result index.
+                        paper = report.parent.name
+                        prefix = f"papers/{paper}/"
+                        pinned = {prefix + name for name in scope["report_files"]}
+                        paths = pinned | {f"config/report_links/{paper}.json"}
+                        self.assertEqual(
+                            checked_report.check_files(
+                                scope, paths, lambda name: (ROOT / name).read_bytes(), trusted=True
+                            ),
+                            pinned,
+                        )
+                    else:
+                        self.assertEqual(mode, "report")
+                        expected = COMPACT_FRONT_SECTIONS
                 headings = re.findall(r"(?m)^## (\d+)\. (.+)$", text)
                 self.assertEqual(
                     headings[:4],

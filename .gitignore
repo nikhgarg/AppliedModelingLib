@@ -19,6 +19,7 @@
 !.env.example
 *.log
 /.scratch/
+/.venv/
 /raw/
 
 # Python cache and local tool output

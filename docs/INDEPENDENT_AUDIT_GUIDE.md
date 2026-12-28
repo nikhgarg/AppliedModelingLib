@@ -1,14 +1,14 @@
 # Independent Audit Guide
 
-Updated: 2026-07-31
-
 `config/formalization_audit_protocol.json` is the normative machine-readable
 policy for current audit versions, normal/deep scope, semantic reuse, and build
 selection. This guide defers to it whenever historical sidecar labels or prose
 conflict.
 
-This guide describes how to audit a public paper folder without private
-repository context.
+Start with `python3 scripts/report_lookup.py` in a public checkout. For
+a paper that lists only its covered results, use the listed results and
+the Lean statements. An external paper links to its own repository.
+The detailed review steps below apply where the relevant artifacts are available.
 
 ## 1. Start From The Paper README
 
@@ -45,6 +45,11 @@ The validation report is the human-facing summary. Raw machine ledgers may be
 kept in tracked JSON sidecars instead of repeated in full in the report.
 
 ## 3. Compare Source Claims To The Review Surface
+
+For an assigned review with an authorized packet, use the
+[scoped review template](../skills/econcs-formalizer/templates/SCOPED_AUDIT_PROMPT.md).
+If context is missing, record what is missing and abstain on that claim.
+A review observation does not approve a release.
 
 Inspect `audit/paper_statement_map.json` when present. It may retain a broad
 source-first inventory for traceability, but normal
@@ -128,8 +133,10 @@ correspondence.
 
 ## 6. Run The Repository Checks
 
-For a targeted paper closeout, freeze the reviewed inputs and begin with the
-planner:
+Use the [public checkout checks](NEW_CONTRIBUTOR_WORKFLOW.md#work-on-an-existing-paper)
+to compile a paper or validate its recorded evidence. A new source review
+requires a complete source workspace. In that workspace, freeze the reviewed
+inputs and begin with the planner.
 
 ```bash
 python3 scripts/closeout_reuse_plan.py --paper <Paper>

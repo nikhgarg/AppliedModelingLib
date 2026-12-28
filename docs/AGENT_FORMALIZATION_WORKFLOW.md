@@ -36,9 +36,17 @@ README policy; content hash locks are intentionally not used.
 
 ## Starting A Paper
 
-Ask the agent to use the `econcs-formalizer` skill for paper workflow and the
-`econcs-prover` skill once theorem proof work starts. Give it the source PDF or
-paper URL. A good first prompt is:
+For a public checkout, start with the [one-paper workflow](NEW_CONTRIBUTOR_WORKFLOW.md).
+Pick the guide for the current task. The files work as ordinary Markdown even
+if your agent has no skill discovery.
+
+- [Plan and compare a paper](../skills/econcs-formalizer/SKILL.md#lifecycle-routing)
+- [Select a proof strategy](../skills/econcs-formalizer/references/proof-strategies.md)
+- [Work through a Lean proof](../skills/econcs-prover/SKILL.md#proof-loop)
+- [Review a reusable API](../skills/lean-community-conventions/SKILL.md#local-review-routine)
+
+Use only source material you are allowed to share with the agent. For
+a public paper, give the agent a versioned URL and the scope. For example
 
 ```text
 Get context on this repo using the skill file. Then start formalizing

@@ -45,28 +45,42 @@ Use the [classification guide](../skills/econcs-formalizer/references/classifica
 
 ## Join report rows, proofs and memo links
 
-Each public report has a JSON file in `config/report_links/`. It connects each printed result to its source items, checked proofs and notes in the **More information** column. From the public checkout, run
+To inspect one result directly, run
+`python3 scripts/report_lookup.py LG21TestOptionalPolicies "Theorem 3.1"`.
+The lookup resolves shared memo links to their local Markdown lines.
+For the dataframe example, activate the virtual environment above and run
+`python3 -m pip install -r requirements.txt pandas`.
+
+Each local public report has a JSON file in `config/report_links/`. It connects each printed result to its source items, checked proofs and notes in the **More information** column. From the public checkout, run
 
 ```sh
 python3 -m scripts.public_release_report_rows --check
-python3 -m scripts.public_release_report_rows --export > report-tables.json
+mkdir -p .scratch
+python3 -m scripts.public_release_report_rows --export > .scratch/report-tables.json
 ```
 
-The export has three tables. Use the paper, report version and row digest together as the row key. One row can cover several claims, and one memo can explain several rows. Keep links in their own table when counting results.
+The export has three linked tables and a separate `excluded_sources` list.
+The combination of paper, report digest and row digest identifies one row.
+Keep the source and memo joins separate. Joining them together can count
+each source claim once for every memo. A left join preserves rows with no memo.
 
 ```python
 import json
 from pathlib import Path
 import pandas as pd
 
-tables = json.loads(Path("report-tables.json").read_text())
+tables = json.loads(Path(".scratch/report-tables.json").read_text())
 rows, sources, links = (pd.DataFrame(tables[k]) for k in ("rows", "sources", "links"))
 key = ["paper", "report_sha256", "row_sha256"]
-claims = rows.merge(sources, on=key, validate="one_to_many")
-notes = rows.merge(links, on=key, validate="one_to_many")
+claims = rows.merge(sources, how="left", on=key, validate="one_to_many")
+notes = rows.merge(links, how="left", on=key, validate="one_to_many")
+assert len(notes.drop_duplicates(key)) == len(rows)
 print(claims[["paper", "result", "source_item_id", "proof_relation", "proof_status"]].head())
 print(notes[["paper", "result", "label", "destination"]].head())
 ```
+
+`destination` is relative to the paper folder. Some paragraph anchors
+exist only in the rendered HTML. Use the lookup above for offline navigation.
 
 Use `reader_comparison` for the displayed text and `categories` for analysis.
 For example, `{"corrected_result": "very_minor"}` gives the category and its

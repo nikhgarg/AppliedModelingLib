@@ -101,6 +101,32 @@ using a boundary example to refute an asymptotic claim, check its quantifiers
 and intended domain. An undefined auxiliary expression likewise does not by
 itself refute the theorem's stated endpoint.
 
+## Calibrate a proposed finding
+
+Before recording a new finding, work through these checks.
+
+1. Identify the governing edition, model and definitions. A standing
+   assumption normally continues within its scope. Record an interpretation
+   supported by that context as an ungraded clarification. If the source
+   actually allows a zero denominator and the claim needs positivity,
+   state the additional condition. Routine well-definedness usually has
+   very minor impact.
+2. Distinguish a sufficient condition from a necessary one. For example,
+   if a bound fails at zero and a proof works for every value above two,
+   the counterexample rules out zero. Whether the bound holds between zero
+   and two is still open. Record what the proof covers, what fails and
+   what remains unknown. A shortcut taken in the formalization alone
+   establishes a coverage gap.
+3. Compare the effect with similar findings. A fixed unit conversion that
+   preserves the guarantee can be very minor. A bound with the wrong
+   dependence on a scale parameter can be minor even if the sample-size
+   rate survives. Losing a central model family or changing the optimizer
+   can be substantive. Check the result in context before assigning a grade.
+4. Record a repair to an argument on the proof. Check whether the original
+   conclusion still follows and whether the main result depends on the
+   repaired step. Count a change to the statement only when its own
+   comparison supports that judgment.
+
 ## Impact, evidence and human feedback
 
 Classify type, impact, certainty and evidence separately. Use `very_minor`,

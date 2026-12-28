@@ -1,10 +1,12 @@
 # Repository and Release Safety
 
-Authoritative repository-boundary rules for private work, shared worktrees,
-source caches, and public projection. For the detailed synchronization
-procedure, also read `public-private-sync.md`.
+Public contributors should follow the [one-paper workflow](../../../docs/NEW_CONTRIBUTOR_WORKFLOW.md).
+Use its local file checks before staging. Never add a source cache to a public branch.
 
-## Repository Rules
+The remaining instructions apply only to maintainers working with authorized
+private materials. See [public and private synchronization](public-private-sync.md).
+
+## Maintainer repository rules
 
 - Work in `EconCSLib-private` on `main` unless the user explicitly requests a
   branch. Do not edit, commit, push, or serve the public repository unless the

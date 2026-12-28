@@ -1854,6 +1854,11 @@ def source_unnumbered_iff_restatementSpec : Prop :=
   ∀ {n : ℕ} [Nonempty (Fin n)] (C : CollaborationStrategy n),
     ReliableJointLaw C ↔ NonCollaborative C
 
+/-- Reliability implies non-collaboration on the source prediction domain. -/
+def source_unnumbered_forward_restatementSpec : Prop :=
+  ∀ {n : ℕ} [Nonempty (Fin n)] (C : SourceCollaborationStrategy n),
+    SourceReliableJointLaw C → SourceNonCollaborative C
+
 /-- Transparent v11 source-item target for `source_formula_proposition7_average_mixture`. -/
 def source_formula_proposition7_average_mixtureSpec : Prop :=
   (∀

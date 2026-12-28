@@ -1,26 +1,15 @@
 # Final Validation Report: Capacity Constraints Make Admissions Processes Less Predictable
 
-Updated: 2026-09-08
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-The formalization covers the finite-choice results relating capacity,
-substitutability, instability, and variability, together with fixed- and
-rank-threshold prediction, the abstract NYC priority-queue procedures, and
-real-weight linear-assignment admissions.
-
-The exact nonzero-variability claims use positive capacity smaller than the
-applicant universe. The NYC results concern the paper's abstract procedures;
-they do not verify a program-by-program empirical implementation.
+The paper asks how much an admissions decision can change when one new applicant enters the pool. Lean proves the bounds for priority queues, score thresholds and linear assignments. The New York City results concern the admission rules as modeled in the paper.
 
 ## 2. Closeout Status
 
 - Completion status: formalized.
-- Selected scope: 64 source-facing claims, including all five Proposition 2
-  procedure claims, and the binary-classifier model used by the ML application.
-- The checked mathematical scope includes the real-weight assignment model.
-  Conditions and exact corrected displays are described below; the technical
-  source and proof records remain in Sections 12 onward.
+- The review covers 42 statements, including five for Proposition 2, and the assignment model with real-valued weights.
 
 ## 3. Source and Scope
 
@@ -34,37 +23,49 @@ claims as abstract queue-procedure results.
 
 ## 4. Researcher Summary of Checked Results
 
-| Result | Comparison with source |
+| Result | Comparison with the paper |
 | --- | --- |
-| Theorem 1, substitutability and instability | **Exact.** |
-| Theorem 1, no-zero and exact-one claims | **Necessary domain restriction:** $0<q<\lvert U\rvert$; zero or nonbinding capacity permits instability zero. [Domain](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation). |
-| Proposition 1, fixed-threshold clause | **Exact.** |
-| Proposition 1, rank-threshold clauses | **Exact with source clarification:** a fixed tie order specifies rank selection; the instability/variability bounds and exact-one score construction are proved. [Selector](docs/SOURCE_CLARIFICATIONS.md#scores-strict-orders-and-assignment-choices). |
-| Theorem 2 | **Exact with source clarification:** variability one means representability by one priority order, regardless of redundant queue copies. The range uses positive binding capacity. [Details](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation). |
-| Proposition 2 | **Exact for the abstract queue procedures.** |
-| Lemma A.6, consistency of removable sets | **Exact after correcting the equality typo:** equal choices on two pools imply equality of their removable sets, replacing the printed self-equality. [Correction](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections). |
-| Corollary A.3, no consistent tightly-even instability | **Exact after correcting the parameter typo:** the instability parameter is the positive even value $d=2k$ with $k>0$. [Correction](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections). |
-| Theorems A.1–A.9; Lemmas A.1–A.5 and A.7; Corollaries A.1–A.2 | **Exact under the [capacity conditions above](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation).** |
-| Lemma A.8 and Theorems A.10–A.11, linear-assignment admissions | **Exact with source clarification:** a fixed generic refinement specifies the choice among tied optimal assignments. [Tie rule](docs/SOURCE_CLARIFICATIONS.md#scores-strict-orders-and-assignment-choices). |
+| Theorem 1, tight examples | **Exact.** For every integer from $1$ through $2q$, some rule has exactly that level of instability. |
+| [Theorem 1, zero instability and substitutability](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) | **Exact under additional assumptions (very minor).** The lower bound needs more applicants than seats and at least one seat. With zero seats or room for everyone, rejecting or admitting everyone gives zero instability. With those conditions, instability is one exactly for substitutable rules. |
+| Proposition 1, fixed-threshold clause | **Exact with source clarification.** The prediction concerns an applicant in the pool being evaluated. A fixed score threshold makes that decision independent of the other applicants. |
+| [Proposition 1, rank-threshold clauses](docs/SOURCE_CLARIFICATIONS.md#scores-strict-orders-and-assignment-choices) | **Exact with source clarification.** A fixed order breaks ties at the last seat. The rank cutoff is defined for pools with at least $q$ applicants and $q>0$. |
+| [Theorem 2, one queue](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) | **Exact under additional assumptions (very minor); source clarification.** Variability one means a single priority order can implement the rule. Repeating that order does not change the rule. As in Theorem 1, capacity must be positive and smaller than the number of possible applicants. |
+| [Theorem 2, bounds](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) | **Exact under additional assumptions (very minor).** With $n$ queues, variability is between $1$ and $n$ when $0<q<\lvert U\rvert$. At either capacity extreme it can be zero. |
+| Proposition 2 | **Exact with source clarification.** The four admissions procedures are the abstract queue rules in the paper. The calculations do not describe the implementation at each school. |
+| Theorem A.1 | **Exact.** |
+| Theorem A.2 | **Exact.** |
+| [Theorem A.3](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) | **Exact with source clarification.** The exact-one characterization concerns positive capacity below the size of the applicant pool. |
+| Theorem A.4 | **Exact.** |
+| [Theorem A.5](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections) | **Exact.** **Proof correction (very minor).** The comparison with the admitted set means the new applicant does not belong to it. |
+| [Theorem A.6](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections) | **Exact.** **Proof correction (very minor).** The combined pool consists of the original applicants and all the selected additions. |
+| [Theorem A.7](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) | **Exact with source clarification.** The one-queue characterization uses a positive number of seats, fewer than the number of possible applicants. |
+| Theorem A.8 | **Exact.** |
+| Theorem A.9 | **Exact.** |
+| [Lemma A.1](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) | **Exact.** **Proof correction (very minor).** The proof asks for two disjoint groups of $q$ applicants. Two different groups suffice, so $q+1$ applicants are enough. |
+| Lemma A.2 | **Exact.** |
+| Lemma A.3 | **Exact.** |
+| Lemma A.4 | **Exact.** |
+| Lemma A.5 | **Exact.** |
+| [Lemma A.6, consistency of removable sets](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections) | **Exact with typos (very minor).** The printed equality compares a set with itself. If two pools have the same admitted applicants, the sets of applicants who can be displaced are equal across the two pools. |
+| [Lemma A.7](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections) | **Exact.** **Proof correction (very minor).** Deleting the new applicant from the enlarged pool recovers the original pool. |
+| Corollary A.1 | **Exact.** |
+| [Corollary A.2](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) | **Exact under additional assumptions (very minor).** The impossibility of zero instability requires a positive number of seats below the number of possible applicants. |
+| [Corollary A.3, no consistent tightly-even instability](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections) | **Exact with typos (very minor).** The undefined expression $dk$ should read $d=2k$ with $k>0$. |
+| [Lemma A.8 and Theorems A.10–A.11, linear-assignment admissions](docs/SOURCE_CLARIFICATIONS.md#scores-strict-orders-and-assignment-choices) | **Exact with source clarification.** Two assignments can have the same total weight even if individual weights differ. A fixed tie rule picks one admitted set. **Proof corrections (very minor).** Theorem A.10 compares the admitted sets before and after an addition. Theorem A.11 compares two different applicants. [A.10 comparison](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections); [A.11 indices](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections); [Exchange proof (integer case)](docs/SOURCE_CLARIFICATIONS.md#theorem-a11-exchange-proof). |
 
 ## 5. Remaining Boundaries and Gaps
 
-None within the selected mathematical source-claim scope. The abstract
-Proposition 2 procedures are formalized; empirical implementation and
-simulation claims are outside the paper's mathematical theorem target. Human
-release certification is separate and is not claimed.
+The checks cover the abstract admissions procedures in Proposition 2. The simulations and the implementation at each school are outside their scope.
 
 ## 6. Additional Assumptions Beyond Paper
 
-The exact nonzero-variability results use positive binding capacity
-$0<q<|U|$, where $q$ is capacity and $U$ the applicant universe. Zero or
-nonbinding capacity permits constant admission decisions.
-
-The [memo](docs/SOURCE_CLARIFICATIONS.md) gives the precise domains and examples.
+The exact instability claims in Theorem 1 need [positive capacity smaller than the full applicant population](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation). With zero seats everyone is rejected. With enough seats for every possible applicant everyone is admitted. Either policy can have zero instability.
 
 ## 7. Proof-Strategy Deviations
 
-The memo gives the [size-$(q+1)$ pool argument](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) and [local appendix formula repairs](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections).
+**Proof correction, Lemma A.1.** The proof can use a single pool of $q+1$ people. The [capacity argument](docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation) preserves the statement. The [appendix note](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections) lists the other local repairs.
+
+For Theorem A.11, the proof follows the chain of assignments that changes when one applicant enters. Counting distinct priority orders gives the bound. The [exchange proof for the integer case](docs/LAP_VARIABILITY_CLEAN_PROOF.pdf) assumes integer weights and a unique global optimum.
 
 ## 8. Proof Tricks Worth Reusing
 
@@ -109,7 +110,7 @@ The [appendix corrections](docs/SOURCE_CLARIFICATIONS.md#exact-appendix-correcti
 
 ## 11. Paper Issues or Caveats
 
-None.
+The tie rules and local proof repairs are listed with the results they affect in Section 4. The incompatibility proof needs only one more applicant than the number of seats.
 
 ## 12. Detailed Formalization Evidence
 
@@ -216,16 +217,7 @@ procedure results, and the assignment variability endpoint.
 
 ## 20. Statement Review Evidence
 
-The current source-to-statement assessment and exact review targets are recorded
-in the following artifacts. Mathematical scope and qualifications are explained
-with their named results above.
-
-- [Source statement inventory](audit/paper_statement_map.json)
-- [Source-to-statement review](FINAL_CLOSURE_RECEIPT.md)
-- [Model and definition review](FINAL_CLOSURE_RECEIPT.md)
-- [Reusable definitions review](FINAL_CLOSURE_RECEIPT.md)
-- [Canonical closeout record](FINAL_CLOSURE_RECEIPT.md)
-- [Review packet](docs/HUMAN_REVIEW_PACKET.pdf)
+The [source inventory](audit/paper_statement_map.json) identifies the statements in the [review packet](docs/HUMAN_REVIEW_PACKET.pdf). The [historical closure receipt](FINAL_CLOSURE_RECEIPT.md) identifies the original checks.
 
 ## 21. Source-Coverage Audit Ledger
 

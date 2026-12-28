@@ -5,7 +5,7 @@
 |---|---|
 | Final status | Formalized |
 | Paper reference | [Iterative Local Voting for Collective Decision-making in Continuous Spaces](https://www.jair.org/index.php/jair/article/view/11358) by Nikhil Garg; Vijay Kamble; Ashish Goel; David Marn; Kamesh Munagala; JAIR 64, 2019. |
-| Lines of Code | 55,549 |
+| Lines of Code | 58,216 |
 
 ## Key Links
 

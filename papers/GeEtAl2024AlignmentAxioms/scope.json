@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository_visibility": "public",
-  "public_documentation": "scope_only",
+  "public_documentation": "checked_report",
   "id": "GeEtAl2024AlignmentAxioms",
   "title": "Axioms for AI Alignment from Human Feedback",
   "authors": "Luise Ge, Daniel Halpern, Evi Micha, Ariel D. Procaccia, Itai Shapira, Yevgeniy Vorobeychik, and Junlin Wu",
@@ -11,5 +11,10 @@
   "human_review": "0/27",
   "status": "formalized",
   "results": "Theorems 3.1, 3.6–3.7, 4.3 and C.2–C.6 and Lemmas 3.2–3.5.",
-  "lean_sha256": "d7236b066c34fcb2974b220a90d13164674fba1e83fbc4da9f9457ccd9008750"
+  "lean_sha256": "d7236b066c34fcb2974b220a90d13164674fba1e83fbc4da9f9457ccd9008750",
+  "report_files": {
+    "FINAL_VALIDATION_REPORT.md": "1459d8e3d09c0c6766e9076ab9ef9baf9a59958e75e74cafcec65057441ee98f",
+    "audit/checked_results.json": "40c1a934107b81ab36f2404b13f8930c47f08dd164aa54aca55946c13885838a",
+    "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md": "632659a3805c01fc6cd67cfe2f881e48e9ade0252b5fa9dc79032db933446266"
+  }
 }

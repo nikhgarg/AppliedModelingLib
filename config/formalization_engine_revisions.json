@@ -1156,6 +1156,63 @@
         "Passed CI dispatch, mutation, failure, source policy, workflow and single-paper regressions. The checked-in release data and all Lean sources are unchanged.",
         "All six reviewed reports passed. Repinned target swaps failed in both the document validator and the public comparison validator for each of the six."
       ]
+    },
+    {
+      "engine_tree_sha256": "eca2a9f753bbe2a73452294676fdf93a2176c671d11e36370cb29d88ad355e83",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the verifier that issued the retained paper evidence. This entry records its original protocol without changing the review.",
+      "sequence": 101,
+      "verification": [
+        "Recomputed the verifier digest over 248 production files and matched its registered protocol and selected paper closure."
+      ]
+    },
+    {
+      "engine_tree_sha256": "254bca657945125ccc9f70aa302f8dd97ae9206ab62ed5ba6583e16c6b7fa42a",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the verifier that issued the retained paper evidence. This entry records its original protocol without changing the review.",
+      "sequence": 102,
+      "verification": [
+        "Recomputed the verifier digest over 251 production files and matched its registered protocol and selected paper closure."
+      ]
+    },
+    {
+      "engine_tree_sha256": "57f786021a5e7ff16432dde3ca38dc4cad4a617f384be69ed422cf651934d778",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Register the verifier that issued the retained paper evidence. This entry records its original protocol without changing the review.",
+      "sequence": 103,
+      "verification": [
+        "Recomputed the verifier digest over 258 production files and matched its registered protocol and selected paper closure."
+      ]
+    },
+    {
+      "engine_tree_sha256": "a015ccfd9714784b2c4af75a5182227ae8a82e90ad76d40fcb8a675726172d51",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Bind proof realizations to the selected graph, retain captured inputs when no reusable checkpoint exists, and validate changed collections without granting new review credit.",
+      "sequence": 104,
+      "verification": [
+        "The isolated graph, transaction, bundle, source verdict and projection tests passed, covering 131 cases across eight modules.",
+        "Checked the candidate Lean import closure and matched 494 source references with their earlier source and proof identities."
+      ]
+    },
+    {
+      "engine_tree_sha256": "0360ddbadfb9dcf898d59ddd62981f37a65c3a21bdee24c8dac99240dc8ebbc5",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Keep section scopes separate from namespaces in the review dashboard so anonymous noncomputable sections preserve later declaration names.",
+      "sequence": 105,
+      "verification": [
+        "All 43 dashboard surface tests passed, including six scope and export regression cases.",
+        "Parsed all 31 selected binary rating statement and proof pairs at the recorded lines, including the runtime bound in Theorem 3.2."
+      ]
+    },
+    {
+      "engine_tree_sha256": "c2724fc5a53a525b3ef1e4fe03dada70a7310d14d08a3cf0c166be1089f713a0",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Check statement labels and recorded impact grades against report rows, account for reviewed exclusions, and support full reports linked to checked result indexes. Proofs and human review counts are unchanged.",
+      "sequence": 106,
+      "verification": [
+        "299 release and reporting tests and five site tests passed.",
+        "The report export covers 31 reports, 400 rows, 495 source joins and 346 links."
+      ]
     }
   ],
   "schema": 2

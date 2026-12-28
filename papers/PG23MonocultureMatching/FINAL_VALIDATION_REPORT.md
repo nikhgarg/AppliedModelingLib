@@ -1,15 +1,14 @@
 # Final Validation Report: Monoculture in Matching Markets
-Updated: 2026-09-08
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-The named matching and welfare results are formalized on the domains below.
+Lean proves the matching and welfare comparisons under the conditions below. The weak top-choice comparison still needs the one-college case. The application-game proof covers independent admissions and leaves the common-score case open.
 
 ## 2. Closeout Status
 
 - Completion status: formalized.
-- The [closure receipt](FINAL_CLOSURE_RECEIPT.md) records the earlier selected-target review and strict closeout. The Theorem 1–2 successor comparisons and the application-game source gap remain open as described below.
-- Human review status: 0/13 reviewer annotations recorded.
+- The [closure receipt](FINAL_CLOSURE_RECEIPT.md) records the earlier checks. Theorem 2(i) omits the one-college case. Proposition 6 covers independent admissions only.
 
 ## 3. Source and Scope
 
@@ -33,35 +32,34 @@ prose are outside the mathematical formalization scope.
 
 ## 4. Researcher Summary of Checked Results
 
-| Result | Comparison with source |
+| Result | Comparison with the paper |
 | --- | --- |
-| Supply and Demand | **Exact.** |
-| Clearing-cutoff lattice | **Exact.** |
-| Equal Cutoffs | **Additional assumptions:** zero score-boundary mass and ranking/noise regularity; necessity for the full claim is unknown. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Probability formula | **Source clarification:** atomless noise identifies strict-tail formulas with literal weak matching events. [Identity](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Proposition 7 | **Exact.** |
-| [Proposition 8](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments) | **Domain clarified:** positive mass is asserted for nonempty open intervals meeting the support interior. |
-| Corollary 4 | **Current proof conditions:** zero score-boundary mass and nondegenerate noise for strict cutoff comparison. Necessity is unknown. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Theorem 1 | **Source clarification:** integrable values and atomless value/noise laws; the conclusions use literal weak matching events. [Welfare conditions](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game); [cutoff regularity](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Theorem 2 | **Source clarification:** the strict top-choice comparison uses at least two firms; atomless noise identifies the literal matching events, and eventual advantage also uses atomless values. The positive-mass comparison regions are retained. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Theorem 3 | **Source clarification:** atomless values connect market clearing to equality with unrestricted monoculture matching probability. Polyculture probability increases with applications, strictly on the [support interior](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Differential-access Equal Cutoffs | **Current proof conditions:** score-level nullity for unique equal cutoffs. [Conditions](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments). |
-| Finite application game | **Formalization gap; restricted scope.** The checked ex-ante, same-cardinality result assumes independent equal-cutoff success events. It does not establish the source's shared-noise monoculture branch; broader deviations also remain unproved. Necessity of the same-cardinality restriction is unknown. [Game](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game). |
+| Lemma 1 | **Exact.** |
+| [Lemma 2](docs/SOURCE_CLARIFICATIONS.md#lemma-2) | **Exact under additional assumptions (very minor).** Total capacity lies strictly between zero and the applicant mass. No positive fraction of applicants has exactly the same score at a college. |
+| [Proposition 3](docs/SOURCE_CLARIFICATIONS.md#proposition-3) | **Exact under additional assumptions (very minor).** The paper admits applicants who meet the cutoff but uses a strict inequality in its formula. With no point masses in the noise, these probabilities agree. |
+| [Corollary 4](docs/SOURCE_CLARIFICATIONS.md#corollary-4) | **Exact under additional assumptions (very minor).** Noise must vary, and no individual score may have positive probability. With constant noise the two cutoffs can be equal. |
+| [Theorem 1](docs/SOURCE_CLARIFICATIONS.md#theorem-1) | **Exact under additional assumptions (very minor).** The proof rules out point masses in values and noise. The welfare calculation needs a finite mean absolute value, and strict welfare loss requires variation in noise. |
+| [Theorem 2](docs/SOURCE_CLARIFICATIONS.md#theorem-2) | **Formalization gap (very minor); corrected result (very minor); additional assumptions (very minor).** With one college, both systems give the same chance of a first choice. This rules out strict improvement and leaves the weak case to formalize. The proof uses atomless noise and, for the eventual advantage, atomless values. |
+| [Lemma 5](docs/SOURCE_CLARIFICATIONS.md#lemma-5) | **Exact under additional assumptions (very minor).** Even when students can apply to different numbers of colleges, the proof requires zero probability of any exact score at a college. |
+| [Theorem 3](docs/SOURCE_CLARIFICATIONS.md#theorem-3) | **Exact under additional assumptions (very minor); source clarification.** The proof rules out point masses in applicant values. It compares application counts that occur in the market and holds total capacity fixed. |
+| [Proposition 6](docs/SOURCE_CLARIFICATIONS.md#proposition-6) | **Formalization gap (substantive); source clarification.** Students choose a fixed number of colleges before seeing their scores and value their best offer. The proof covers independent decisions at equal cutoffs. Admissions based on a common score remain open. |
+| [Uniform maximum example](docs/SOURCE_CLARIFICATIONS.md#uniform-maximum-concentration-example) | **Exact with typos (very minor).** The maximum of n independent uniform draws on [0, 1] has mean n/(n+1). The probability bound divides by the square of the tolerance. |
+| [Proposition 7](docs/SOURCE_CLARIFICATIONS.md#proposition-7) | **Exact.** The proof needs a correction at the lower endpoint. The statement concerns only the interior. |
+| [Proposition 8](docs/SOURCE_CLARIFICATIONS.md#proposition-8) | **Exact under additional assumptions (very minor).** The claim applies to open intervals that meet the interior of the support. A single point can have probability zero. |
+| Proposition 9 | **Exact.** |
 | Lemma 10 | **Exact.** |
-| Uniform maximum example | **Typos fixed:** mean and Chebyshev denominator. [Formulas](docs/SOURCE_CLARIFICATIONS.md#uniform-maximum-concentration-example). |
 
 ## 5. Remaining Boundaries and Gaps
 
-The selected application-game result does not establish the shared-noise monoculture branch. Its scope and remaining deviation restriction are stated in [Section 6](#6-additional-assumptions-beyond-paper).
+With one college, the two systems coincide. The [top-choice comparison](docs/SOURCE_CLARIFICATIONS.md#theorem-2) still needs that case for the weak inequality. For [Proposition 6](docs/SOURCE_CLARIFICATIONS.md#proposition-6), the missing case is different. Multiple colleges use the same score, so their decisions can coincide even when the chance of admission at each college lies strictly between zero and one.
 
 ## 6. Additional Assumptions Beyond Paper
 
-- [Equal Cutoffs and Corollary 4](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments): zero score-boundary mass; Corollary 4 also uses nondegenerate noise.
-- [Application incentives](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game): restrict the application game to ex-ante, same-cardinality deviations with ranking-monotone utilities and independent equal-cutoff successes. The source's shared-noise monoculture branch is not established by this target.
+[Proposition 8](docs/SOURCE_CLARIFICATIONS.md#proposition-8) concerns open intervals that meet the interior of the support. The cutoff arguments require zero probability at individual score levels. The strict comparisons require noise that can take at least two values. The welfare limit also requires a finite mean absolute applicant value. The [probability calculations](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments) identify where each condition enters.
 
 ## 7. Proof-Strategy Deviations
 
-None.
+[Proposition 7](docs/SOURCE_CLARIFICATIONS.md#proposition-7) uses only interior points. A direct argument avoids a claim about the distribution function at the lower endpoint.
 
 ## 8. Proof Tricks Worth Reusing
 
@@ -83,19 +81,11 @@ semantics.
 
 ## 10. Source Clarifications and Exact Readings
 
-The Probability Formula and Theorems 1--2 use atomless noise to identify strict
-tails with weak matching events. Theorem 1 also uses integrable, atomless
-values; Theorem 2's eventual-advantage branch and Theorem 3's market-clearing
-bridge use atomless values. Necessity of the complete regularity package for the source conclusions is unresolved. [Clarification](docs/SOURCE_CLARIFICATIONS.md#welfare-and-the-application-game).
-
-The appendix's unqualified interval and endpoint readings become open-interior
-statements; singleton intervals and endpoint atoms explain why. The
-[memo](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments)
-gives the exact probability identities and examples.
+The [cutoff calculations](docs/SOURCE_CLARIFICATIONS.md#cutoff-probabilities-and-support-arguments) distinguish ties at a threshold from positive probability on an interval. In [Proposition 6](docs/SOURCE_CLARIFICATIONS.md#proposition-6), the paper fixes the number of applications and students apply before learning their scores.
 
 ## 11. Paper Issues or Caveats
 
-The qualifications are stated with their results above; necessity of every current-proof condition is not established.
+Constant noise in Corollary 4 and a single college in Theorem 2 can turn a strict inequality into equality. Proposition 8 needs an open interval that meets the interior of the noise distribution’s support. Whether every additional continuity condition is necessary remains open.
 
 ## 12. Detailed Formalization Evidence
 
@@ -107,17 +97,33 @@ market clearing, cutoff characterization, and analytic theorem chain are
 implemented in the paper-local files cited by that interface. Supply and Demand
 and the coordinatewise cutoff lattice cover arbitrary applicant-type probability
 laws under the cited Azevedo--Leshno market assumptions. Lemma 10 derives cutoff
-convergence from weak market clearing, including atoms. Theorem 3 derives
-equality of the baseline and differential monoculture cutoffs from clearing
-at the same supply, then compares the literal iid choice-event probabilities.
-With $k$ applications its polyculture probability is $1-\Pr[X<P-v]^k$, including boundary atoms.
+convergence from weak market clearing, including atoms.
+
+For Theorem 3, the [original target](PaperInterface.lean#L447) assumes the
+baseline demand equation. The [supplement](SourceSupplement.lean#L14)
+derives that equation from market clearing. The [original proof](ProofInterface.lean#L1693)
+then identifies the two monoculture cutoffs at the same supply. Both
+supplementary results use atomless values and connected value and noise
+supports. The [conditional comparison](SourceSupplement.lean#L19) also
+assumes that the differential polyculture market clears at that supply
+and that application counts with positive probability never exceed the
+number of colleges. With $k$ applications the polyculture matching
+probability is $1-\Pr[X<P-v]^k$, including boundary atoms. It increases
+strictly with $k$ when $P-v$ lies in the interior of the noise support.
+
+For Proposition 6, the [application-game target](PaperInterface.lean#L620)
+uses independent admissions with equal success probabilities. The
+[proof](ProofInterface.lean#L1762) compares application sets of the same
+size by expected utility. Utility respects the student’s ranking. The
+payoff is the utility of the best offer, or the outside option when no
+offer arrives. The shared-score case remains open.
 
 ## 13. Paper Assumption Provenance
 
 [Assumptions.lean](Assumptions.lean) selects no standalone paper-facing
 assumption. Source conditions and clarifications appear directly in the
 expanded targets. The governing Azevedo--Leshno assumptions are separately
-source-pinned. The current [paper prerequisite ledger](FINAL_CLOSURE_RECEIPT.md)
+source-pinned. The current paper prerequisite ledger
 records the independent review of all 37 routed model and definition declarations.
 
 ## 14. Displayed Formula Provenance
@@ -126,7 +132,7 @@ The [statement map](audit/paper_statement_map.json) routes the market,
 maximum-order-statistic, cutoff, probability, and differential-access
 definitions and formulas. The corrected-target distinctions are explained in
 the [source clarification memo](docs/SOURCE_CLARIFICATIONS.md) and recorded in
-the [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md).
+the source-to-Spec ledger.
 
 ## 15. Library Lift Pass
 
@@ -137,18 +143,15 @@ paper-numbered conclusion is exported as a reusable assumption or certificate.
 
 ## 16. DAG Audit
 
-[DependencyDAG.tex](docs/DependencyDAG.tex) presents the source-facing
-definitions and results in dependency order, including the Appendix
-observations, Theorems 1--3, differential-access Equal Cutoffs, and the finite
-no-deviation result. The [PDF](docs/DependencyDAG.pdf) was compiled and visually
-inspected: the coordinatewise lattice conclusion and Theorem 3
-matching probabilities are legible, with separated nodes and visible arrowheads.
+The [dependency diagram](docs/DependencyDAG.pdf) marks the one-college case of Theorem 2 and the common-score case of Proposition 6 as open.
+
+The rendered PDF was visually inspected on December 27, 2026.
 
 ## 17. Validation Checks
 
 The recorded source comparisons, build, independent audit, and strict closeout
 cover the earlier selected-target surface. The Theorem 1–2 successor comparisons
-and the application-game source bridge remain pending. The [closure receipt](FINAL_CLOSURE_RECEIPT.md)
+and the application-game source bridge remain pending. The closure receipt
 identifies the recorded evidence; Sections 4–6 state the current scope.
 
 ## 18. Paper Definitions Checked
@@ -170,7 +173,7 @@ reviewed model inputs.
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md)
+The source-to-Spec ledger
 records 13 result comparisons. The two changed Theorem 1--2 endpoints require
 successor review. The [source clarification memo](docs/SOURCE_CLARIFICATIONS.md)
 explains the qualified targets.

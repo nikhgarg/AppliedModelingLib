@@ -516,8 +516,13 @@ COMMENT_START_RE = re.compile(r"^\s*/-[!]?")
 NAMESPACE_OPEN_RE = re.compile(
     r"^\s*namespace\s+([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)\s*$"
 )
-SECTION_OPEN_RE = re.compile(r"^\s*section(?:\s+[A-Za-z_][A-Za-z0-9_']*)?\s*$")
-END_SCOPE_RE = re.compile(r"^\s*end\b(?:\s+([A-Za-z_][A-Za-z0-9_']*)\s*)?$")
+SECTION_OPEN_RE = re.compile(
+    r"^\s*(?:noncomputable\s+)?section"
+    r"(?:\s+([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*))?\s*$"
+)
+END_SCOPE_RE = re.compile(
+    r"^\s*end\b(?:\s+([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*))?\s*$"
+)
 REPORT_CLAUSE_RE = re.compile(
     r"^\s*-\s*`(?:[A-Za-z0-9_]+\.)?(?P<name>[A-Za-z_][A-Za-z0-9_']+)`\s*:\s*(?P<text>.*)"
 )
@@ -7395,8 +7400,9 @@ def parse_review_source_declarations(
         source_text if source_text is not None else _dashboard_read_text(source_path)
     ).splitlines()
     parsed: list[tuple[str, str, str, str, str | None, int, Path]] = []
-    namespace_stack: list[str] = []
-    section_depth = 0
+    # Lean opens one lexical scope per named component, including section labels.
+    # Only namespace frames contribute to declaration names; "" marks an unnamed section.
+    scope_stack: list[tuple[str, str]] = []
     pending_comment: str | None = None
     i = 0
     while i < len(lines):
@@ -7405,29 +7411,25 @@ def parse_review_source_declarations(
 
         namespace_match = NAMESPACE_OPEN_RE.match(stripped)
         if namespace_match:
-            namespace_stack.extend(namespace_match.group(1).split("."))
+            scope_stack.extend(
+                ("namespace", part) for part in namespace_match.group(1).split(".")
+            )
             i += 1
             continue
 
         section_match = SECTION_OPEN_RE.match(stripped)
         if section_match:
-            section_depth += 1
+            scope_stack.extend(
+                ("section", part) for part in (section_match.group(1) or "").split(".")
+            )
             i += 1
             continue
 
         end_match = END_SCOPE_RE.match(stripped)
         if end_match:
-            end_name = end_match.group(1)
-            if end_name and namespace_stack and namespace_stack[-1] == end_name:
-                namespace_stack.pop()
-            elif end_name:
-                if section_depth > 0:
-                    section_depth -= 1
-            else:
-                if section_depth > 0:
-                    section_depth -= 1
-                elif namespace_stack:
-                    namespace_stack.pop()
+            end_parts = (end_match.group(1) or "").split(".")
+            if [name for _kind, name in scope_stack[-len(end_parts):]] == end_parts:
+                del scope_stack[-len(end_parts):]
             i += 1
             continue
 
@@ -7442,11 +7444,12 @@ def parse_review_source_declarations(
             i += 1
             continue
 
+        namespace_parts = [name for kind, name in scope_stack if kind == "namespace"]
         exported = collect_export_names(lines, i)
         if exported is not None:
             names, next_i = exported
             for name in names:
-                full_name = ".".join(namespace_stack + [name]) if namespace_stack else name
+                full_name = ".".join(namespace_parts + [name])
                 parsed.append(
                     (
                         "theorem",
@@ -7466,7 +7469,7 @@ def parse_review_source_declarations(
         if m:
             name = m.group("name")
             kind = m.group("kind")
-            full_name = ".".join(namespace_stack + [name]) if namespace_stack else name
+            full_name = ".".join(namespace_parts + [name])
             collected = collect_review_decl_text(lines, i, kind)
             if collected is not None:
                 raw_sig, next_i = collected

@@ -1,28 +1,17 @@
 # Final Validation Report: Who is in Your Top Three? Optimizing Learning in Elections with Many Candidates
 
-Updated: 2026-09-06
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-The formalization covers ordered-tier design invariance, pairwise and
-aggregate convergence results, randomized approval rules, the Mallows special
-case, and the exact dynamic program for two candidates' joint locations.
-The dynamic program has a degree-six bound on arithmetic operations in its
-stated unit-cost model.
+A fixed scoring rule can match or improve on randomization for the whole election. For a single pair of candidates, one fixed approval cutoff can do at least as well as a random choice of cutoffs. The best cutoff can depend on the pair. When several pairs matter, randomizing over cutoffs can help. An average scoring rule need not be an approval cutoff.
 
-Propositions 2 and 4 include their finite-sample bounds. The source
-clarifications record the one-sided score-gap cases that make their rate
-conventions explicit.
+The bounds apply to any positive number of voters. If every ballot gives A more points than B, their probability of a reversal or tie is zero.
 
 ## 2. Closeout Status
 
 - Completion status: formalized.
-- Mathematical scope: the named definitions, theory, formulas, finite examples,
-  and Mallows joint-location algorithm summarized in Section 4.
-- The inventory contains 66 mathematical items. The technical evidence below
-  records the declaration-level source correspondence and proof checks.
-- The algorithm's complexity guarantee counts exact scalar arithmetic
-  operations; it is not a rational bit-complexity or compiled-runtime claim.
+- The dynamic program uses at most $(N+1)^6$ arithmetic operations in the unit-cost model.
 
 ## 3. Source and Scope
 
@@ -37,32 +26,31 @@ The canonical pinned source is
 The independent source inventory covers the finite ranking model, all three
 definitions, all nine named theoretical results, displayed probability and
 rate formulas, appendix proof steps, fixed mathematical examples, and the
-advertised Mallows joint-location algorithm. Raw datasets, fitted empirical
-estimates, figure pixels, and qualitative deployment recommendations are not
-mathematical theorem targets. The Durham numerical comparison is nevertheless
-checked exactly from the printed thousandths because it supports a source
-mathematical claim.
+advertised Mallows joint-location algorithm. Empirical examples, numerical comparisons, datasets and figures are outside scope.
 
 ## 4. Researcher Summary of Checked Results
 
-| Result | Comparison with source |
+| Result | Comparison with the paper |
 | --- | --- |
-| Definitions 1–3 | **Exact.** |
 | Proposition 1 | **Exact.** |
-| [Proposition 2](docs/SOURCE_CLARIFICATIONS.md#proposition-2-pairwise-rate-and-finite-sample-bound) | **Exact.** |
-| Proposition 3 | **Exact.** |
-| [Proposition 4](docs/SOURCE_CLARIFICATIONS.md#proposition-4-outcome-rate-and-m2-bound) | **Exact.** |
-| Theorems 1–2; Mallows corollary | **Exact.** |
-| W-selection, Durham, and high-noise examples | **Exact.** |
+| [Proposition 2](docs/SOURCE_CLARIFICATIONS.md#proposition-2-pairwise-rate-and-finite-sample-bound) | **Exact with source clarification.** Counting every tie as an error gives an upper bound. Breaking ties uniformly gives the same rate of decay. |
+| [Proposition 3](docs/SOURCE_CLARIFICATIONS.md#proposition-3-approval-scores) | **Exact with source clarification.** Each ballot contributes +1, 0 or −1 to the score gap. Approving both candidates or neither leaves the gap unchanged. |
+| [Proposition 4](docs/SOURCE_CLARIFICATIONS.md#proposition-4-outcome-rate-and-m2-bound) | **Exact with source clarification.** The slowest pair determines the election rate. Pairs that are always in the right order contribute zero to the error bound. |
+| [Theorem 1](docs/SOURCE_CLARIFICATIONS.md#theorem-1-scoring-rules) | **Exact.** |
+| [Theorem 2](docs/SOURCE_CLARIFICATIONS.md#theorem-2-approval-cutoffs) | **Exact with source clarification.** The comparison fixes a pair and breaks ties uniformly. A different pair may need a different approval cutoff. |
+| [Corollary 1](docs/SOURCE_CLARIFICATIONS.md#mallows-corollary) | **Exact with source clarification.** At intermediate noise the last winner and first loser determine the rate. At zero noise approving the top $W$ candidates gives zero error. At maximal noise the strict ordering fails. |
+| Theorem 3 — Randomizing approval cutoffs can help select $W$ winners | **Exact.** |
+| Theorem 4 — Approving the top $W$ candidates can be suboptimal at high noise | **Exact.** |
+| Definitions 1–3 | **Exact.** |
 | Joint-location dynamic program | **Exact.** |
 
 ## 5. Remaining Boundaries and Gaps
 
-None.
+The [pairwise bound](FiniteSampleBound.lean#L18) assigns zero error to any pair that is always in the right order. The [election bound](FiniteSampleBound.lean#L66) uses the slowest rate among pairs that can tie or reverse. It is zero if every pair is always in order.
 
 ## 6. Additional Assumptions Beyond Paper
 
-None.
+The [extended-rate proof](docs/SOURCE_CLARIFICATIONS.md#theorem-1-scoring-rules) covers pairs with zero error. Theorem 2 compares a finite menu of valid approval cutoffs.
 
 ## 7. Proof-Strategy Deviations
 
@@ -96,27 +84,15 @@ that would be an engineering extension rather than an unproved paper endpoint.
 
 ## 10. Mathematical Typos or Other Fixes Suggested in the Source Paper
 
-None.
+None for the selected results.
 
 ## 11. Paper Issues or Caveats
 
-No source-theorem correction is claimed. The source's word “efficient” is
-made precise by a degree-six dense arithmetic-operation bound for the exact
-joint-location recurrence. Proposition 1 uses the source's uniform random tie
-rule, including equality cases; it does not add a generic no-ties condition.
+The dynamic program uses at most $(N+1)^6$ arithmetic operations. Proposition 1 includes the paper’s uniform tie-breaking rule.
 
 ## 12. Detailed Formalization Evidence
 
-The source-curated inventory retains 66 mathematical items. The current
-selected source map retains 15 result contracts. Current review records cover
-the selected statements and their governing definitions. Definitions and
-algorithms are reviewed through their actual predicates, functions, and
-execution rules.
-
-The [source map](audit/paper_statement_map.json) connects the exact source
-passages to the expanded statements and models. Each selected result has a
-separate proof endpoint; the typed Lean graph checks its dependencies and
-axiom closure. Section 20 links the current review ledgers.
+The [statement map](audit/paper_statement_map.json) identifies the selected targets. The [proof interface](ProofInterface.lean) links them to the original proofs. The extensions cover [finite samples and infinite rates](FiniteSampleBound.lean#L18), [randomized scoring](Theorem1ExtendedRateBridge.lean#L54) and [approval voting with uniform tie-breaking](Theorem2SourceRateBridge.lean#L861).
 
 ## 13. Paper Assumption Provenance
 
@@ -127,12 +103,7 @@ no algorithm-correctness conclusion is assumed.
 
 ## 14. Displayed Formula Provenance
 
-The selected rate results retain the Chernoff expressions and finite-sample
-bounds. The [source clarifications](docs/SOURCE_CLARIFICATIONS.md) state the
-one-sided score-gap readings. The example and algorithm routes include the
-printed Durham arithmetic, Mallows insertion probabilities, and pair-location
-recurrence. Supporting formula presentations remain source context rather than
-additional named result claims.
+The [pairwise note](docs/SOURCE_CLARIFICATIONS.md#proposition-2-pairwise-rate-and-finite-sample-bound) distinguishes ties from mistakes. The [outcome note](docs/SOURCE_CLARIFICATIONS.md#proposition-4-outcome-rate-and-m2-bound) explains the effect of an error-free pair.
 
 ## 15. Library Lift Pass
 
@@ -142,19 +113,13 @@ certificate supports a final paper conclusion.
 
 ## 16. DAG Audit
 
-`docs/DependencyDAG.tex` shows the dynamic program as a green formalized
-algorithm node downstream of the Mallows repeated-insertion support. The fixed
-counterexample remains a separate green result because its mathematical proof
-does not rely on trusting historical plotting code. The rendered
-`docs/DependencyDAG.pdf` is rebuilt from that TeX source and visually inspected
-after the update.
+The [dependency diagram](docs/DependencyDAG.pdf) shows how the pairwise bound leads to the bound for the whole election.
+
+The rendered PDF was visually inspected on December 27, 2026.
 
 ## 17. Validation Checks
 
-The proof endpoints include the displayed rate and finite-sample clauses. The
-[closeout record](FINAL_CLOSURE_RECEIPT.md) records build and acceptance
-evidence for its pinned inputs. The targeted closeout command is
-`python3 scripts/run_paper_closeout.py --paper GGSG19TopThree --plan-identity <current-plan-identity>`.
+The [closure receipt](FINAL_CLOSURE_RECEIPT.md) records checks on the original selected statements. Section 12 links the additional proofs.
 
 ## 18. Paper Definitions Checked
 
@@ -164,27 +129,14 @@ the repeated-insertion pair-location process and dynamic program.
 
 ## 19. Named Theorem Statements Checked
 
-Propositions 1–4, Theorems 1–2, the Mallows no-randomization corollary, the
-selected randomization results and counterexample, and the arbitrary-pair
-dynamic-program correctness and operation bound have checked endpoints.
+The checked statements include the four propositions, Theorems 1–4, the Mallows corollary and the joint-location algorithm.
 
 ## 20. Statement Review Evidence
 
-The current source-to-statement assessment and exact review targets are recorded
-in the following artifacts. Mathematical scope and qualifications are explained
-with their named results above.
-
-- [Source statement inventory](audit/paper_statement_map.json)
-- [Source-to-statement review](FINAL_CLOSURE_RECEIPT.md)
-- [Model and definition review](FINAL_CLOSURE_RECEIPT.md)
-- [Reusable definitions review](FINAL_CLOSURE_RECEIPT.md)
-- [Canonical closeout record](FINAL_CLOSURE_RECEIPT.md)
-- [Review packet](docs/HUMAN_REVIEW_PACKET.pdf)
+The [historical closure receipt](FINAL_CLOSURE_RECEIPT.md) identifies the original checks. The [review packet](docs/HUMAN_REVIEW_PACKET.pdf) shows the statements. Section 12 links the extended proofs.
 
 ## 21. Source-Coverage Audit Ledger
 
 The 66-item source inventory distinguishes selected result contracts, source
 models, repeated presentations, and proof support. The selected comparison
-surface has 15 direct result judgments and 20 prerequisite judgments. Raw
-empirical data and plots are outside normal theorem scope; the printed Durham
-arithmetic is retained as a mathematical example.
+surface has 15 direct result judgments and 20 prerequisite judgments. Empirical calculations and figures are outside scope.

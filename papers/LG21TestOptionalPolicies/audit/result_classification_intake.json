@@ -1,0 +1,671 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "LG21TestOptionalPolicies",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06",
+    "audit/paper_statement_map.json": "fa02972f5708ddff672b96c9cd78bbf51c1eafab69a5c3d1bb6ef22a233fa0a1",
+    "PaperInterface.lean": "6a2a77314a1562e72908025a85929d44c50221278b3ff7a3be2158b52ed890e7",
+    "ProofInterface.lean": "08acd4a7ad4e8ad5eaa3f5813a8572384cf0557bab59a29d956bdb5c423a830e"
+  },
+  "source_map_item_ids": [
+    "lg21_access_action_constraints",
+    "lg21_access_observation_regimes",
+    "lg21_admission_probability_objective_generalization",
+    "lg21_approximate_fairness_future_work",
+    "lg21_cross_student_noise_independence",
+    "lg21_definition1_best_response",
+    "lg21_definition1_estimation_consistency",
+    "lg21_definition1_feasibility",
+    "lg21_definition1_hidden_access_optional_protocol",
+    "lg21_definition2_latent_skill_fair",
+    "lg21_definition3_observable_fair",
+    "lg21_definition4_demographic_fair",
+    "lg21_definition5_test_blank",
+    "lg21_definition6_access_estimator",
+    "lg21_definition6_no_access_resampling",
+    "lg21_distributional_equality_notation",
+    "lg21_fairness_implication_chain",
+    "lg21_hidden_access_demographic_question",
+    "lg21_ignoring_test_scores_achieves_fairness",
+    "lg21_known_parameters_cutoff_model",
+    "lg21_lemma41_lower_tail_reporting_deviation",
+    "lg21_lemma41_no_taker_lower_tail_deviation",
+    "lg21_lemma41_observed_test_law",
+    "lg21_lemma41_proof_presentation",
+    "lg21_lemma41_reporting_monotonicity",
+    "lg21_lemma41_strategy_proofness",
+    "lg21_lemma41_taking_indifference_equation",
+    "lg21_nongaussian_generality_expectation",
+    "lg21_observed_access_gaussian_nondegeneracy_domain",
+    "lg21_pbo_posterior_mean_formula",
+    "lg21_proposition42_access_gaussian_laws",
+    "lg21_proposition42_four_group_argument",
+    "lg21_proposition42_gaussian_pbo_source_model",
+    "lg21_proposition42_not_latent_skill_fair",
+    "lg21_proposition42_proof_presentation",
+    "lg21_proposition43_access_gaussian_law",
+    "lg21_proposition43_demographic_marginal_step",
+    "lg21_proposition43_no_access_point_estimate",
+    "lg21_proposition43_not_observable_or_demographic_fair",
+    "lg21_proposition43_proof_presentation",
+    "lg21_report_decision_skill_independence",
+    "lg21_reporting_conditioned_generalization",
+    "lg21_requirement_policies",
+    "lg21_requirement_policy_scope_generalization",
+    "lg21_school_information_and_policy",
+    "lg21_student_decision_objective",
+    "lg21_student_gaussian_signal_model",
+    "lg21_test_taking_probability_preference",
+    "lg21_theorem31_all_fairness_fail",
+    "lg21_theorem31_cutoff_best_response",
+    "lg21_theorem31_cutoff_fixed_point",
+    "lg21_theorem31_extreme_reporting_profiles_unstable",
+    "lg21_theorem31_no_report_decomposition",
+    "lg21_theorem31_no_take_mixture",
+    "lg21_theorem31_nonreport_mixture_weights",
+    "lg21_theorem31_optional_reporting",
+    "lg21_theorem31_pooled_no_report_estimate",
+    "lg21_theorem31_proof_presentation",
+    "lg21_theorem31_report_required",
+    "lg21_theorem31_report_required_expected_posterior",
+    "lg21_theorem31_report_required_threshold_fixed_point",
+    "lg21_theorem31_reported_posterior_formula",
+    "lg21_theorem31_reporting_monotonicity_cutoff",
+    "lg21_theorem31_reporting_share_A",
+    "lg21_theorem31_strategic_dominance_unfairness",
+    "lg21_theorem31_truncated_no_report_integral",
+    "lg21_theorem32_fairness_impossibility",
+    "lg21_theorem32_observable_fairness_identity",
+    "lg21_theorem32_observable_summary",
+    "lg21_theorem32_optional_profitable_deviation",
+    "lg21_theorem32_proof_presentation",
+    "lg21_theorem32_report_required_profitable_deviation",
+    "lg21_theorem32_report_required_proof_conclusion",
+    "lg21_theorem32_report_required_source_statement",
+    "lg21_theorem32_reporter_nonreporter_laws",
+    "lg21_theorem44_common_gaussian_law_equation2",
+    "lg21_theorem44_proof_presentation",
+    "lg21_theorem44_resampling_fairness",
+    "lg21_thompson_acceptance_interpretation",
+    "model_theorem31_optional_local_candidate_stability_refinement",
+    "model_theorem31_report_required_local_tail_stability_refinement"
+  ],
+  "transport_state": "historical_only",
+  "reason": "Theorem 3.2 uses a restricted class of estimators. The example for randomized estimates does not resolve the theorem in the full policy class. The earlier contrary reading is superseded.",
+  "blocker_codes": [
+    "legacy_protocol_not_migrated"
+  ],
+  "resolution_needed": [
+    "Review both reporting rules and the separate appendix summary, distinguishing the estimator restriction from the proof example."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs",
+      "kind": "unavailable_evidence",
+      "stage": "intake",
+      "affected_scopes": [
+        {
+          "paper": "LG21TestOptionalPolicies",
+          "source_item_ids": [
+            "lg21_access_action_constraints",
+            "lg21_access_observation_regimes",
+            "lg21_admission_probability_objective_generalization",
+            "lg21_approximate_fairness_future_work",
+            "lg21_cross_student_noise_independence",
+            "lg21_definition1_best_response",
+            "lg21_definition1_estimation_consistency",
+            "lg21_definition1_feasibility",
+            "lg21_definition1_hidden_access_optional_protocol",
+            "lg21_definition2_latent_skill_fair",
+            "lg21_definition3_observable_fair",
+            "lg21_definition4_demographic_fair",
+            "lg21_definition5_test_blank",
+            "lg21_definition6_access_estimator",
+            "lg21_definition6_no_access_resampling",
+            "lg21_distributional_equality_notation",
+            "lg21_fairness_implication_chain",
+            "lg21_hidden_access_demographic_question",
+            "lg21_ignoring_test_scores_achieves_fairness",
+            "lg21_known_parameters_cutoff_model",
+            "lg21_lemma41_lower_tail_reporting_deviation",
+            "lg21_lemma41_no_taker_lower_tail_deviation",
+            "lg21_lemma41_observed_test_law",
+            "lg21_lemma41_proof_presentation",
+            "lg21_lemma41_reporting_monotonicity",
+            "lg21_lemma41_strategy_proofness",
+            "lg21_lemma41_taking_indifference_equation",
+            "lg21_nongaussian_generality_expectation",
+            "lg21_observed_access_gaussian_nondegeneracy_domain",
+            "lg21_pbo_posterior_mean_formula",
+            "lg21_proposition42_access_gaussian_laws",
+            "lg21_proposition42_four_group_argument",
+            "lg21_proposition42_gaussian_pbo_source_model",
+            "lg21_proposition42_not_latent_skill_fair",
+            "lg21_proposition42_proof_presentation",
+            "lg21_proposition43_access_gaussian_law",
+            "lg21_proposition43_demographic_marginal_step",
+            "lg21_proposition43_no_access_point_estimate",
+            "lg21_proposition43_not_observable_or_demographic_fair",
+            "lg21_proposition43_proof_presentation",
+            "lg21_report_decision_skill_independence",
+            "lg21_reporting_conditioned_generalization",
+            "lg21_requirement_policies",
+            "lg21_requirement_policy_scope_generalization",
+            "lg21_school_information_and_policy",
+            "lg21_student_decision_objective",
+            "lg21_student_gaussian_signal_model",
+            "lg21_test_taking_probability_preference",
+            "lg21_theorem31_all_fairness_fail",
+            "lg21_theorem31_cutoff_best_response",
+            "lg21_theorem31_cutoff_fixed_point",
+            "lg21_theorem31_extreme_reporting_profiles_unstable",
+            "lg21_theorem31_no_report_decomposition",
+            "lg21_theorem31_no_take_mixture",
+            "lg21_theorem31_nonreport_mixture_weights",
+            "lg21_theorem31_optional_reporting",
+            "lg21_theorem31_pooled_no_report_estimate",
+            "lg21_theorem31_proof_presentation",
+            "lg21_theorem31_report_required",
+            "lg21_theorem31_report_required_expected_posterior",
+            "lg21_theorem31_report_required_threshold_fixed_point",
+            "lg21_theorem31_reported_posterior_formula",
+            "lg21_theorem31_reporting_monotonicity_cutoff",
+            "lg21_theorem31_reporting_share_A",
+            "lg21_theorem31_strategic_dominance_unfairness",
+            "lg21_theorem31_truncated_no_report_integral",
+            "lg21_theorem32_fairness_impossibility",
+            "lg21_theorem32_observable_fairness_identity",
+            "lg21_theorem32_observable_summary",
+            "lg21_theorem32_optional_profitable_deviation",
+            "lg21_theorem32_proof_presentation",
+            "lg21_theorem32_report_required_profitable_deviation",
+            "lg21_theorem32_report_required_proof_conclusion",
+            "lg21_theorem32_report_required_source_statement",
+            "lg21_theorem32_reporter_nonreporter_laws",
+            "lg21_theorem44_common_gaussian_law_equation2",
+            "lg21_theorem44_proof_presentation",
+            "lg21_theorem44_resampling_fairness",
+            "lg21_thompson_acceptance_interpretation",
+            "model_theorem31_optional_local_candidate_stability_refinement",
+            "model_theorem31_report_required_local_tail_stability_refinement"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
+            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/audit/paper_statement_map.json",
+            "sha256": "fa02972f5708ddff672b96c9cd78bbf51c1eafab69a5c3d1bb6ef22a233fa0a1"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/PaperInterface.lean",
+            "sha256": "6a2a77314a1562e72908025a85929d44c50221278b3ff7a3be2158b52ed890e7"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/ProofInterface.lean",
+            "sha256": "08acd4a7ad4e8ad5eaa3f5813a8572384cf0557bab59a29d956bdb5c423a830e"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Theorem 3.2 uses a restricted class of estimators. The example for randomized estimates does not resolve the theorem in the full policy class. The earlier contrary reading is superseded."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "LG21TestOptionalPolicies:optional-policy-scope",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "LG21TestOptionalPolicies",
+          "source_item_ids": [
+            "lg21_theorem32_fairness_impossibility"
+          ],
+          "clause_ids": [
+            "theorem3_2.archival_fairness_impossibility"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "LG21TestOptionalPolicies.PaperInterface.theorem3_2_optional_reporting_clarified_modelSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
+            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+          },
+          "selector": "Section 4, Theorem 3.2",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/PaperInterface.lean",
+            "sha256": "6a2a77314a1562e72908025a85929d44c50221278b3ff7a3be2158b52ed890e7"
+          },
+          "selector": "theorem3_2_optional_reporting_clarified_modelSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Extend the optional-reporting argument from deterministic reported estimates and realized scores to the paper’s general policy definition."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "LG21TestOptionalPolicies:required-policy-scope",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "LG21TestOptionalPolicies",
+          "source_item_ids": [
+            "lg21_theorem32_report_required_proof_conclusion"
+          ],
+          "clause_ids": [
+            "lg21.theorem32.report.required.proof.conclusion"
+          ]
+        },
+        {
+          "paper": "LG21TestOptionalPolicies",
+          "source_item_ids": [
+            "lg21_theorem32_report_required_source_statement"
+          ],
+          "clause_ids": [
+            "theorem3_2.archival_fairness_impossibility_report_required"
+          ]
+        },
+        {
+          "paper": "LG21TestOptionalPolicies",
+          "source_item_ids": [
+            "lg21_theorem32_observable_summary"
+          ],
+          "clause_ids": [
+            "lg21.theorem32.observable.summary"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "LG21TestOptionalPolicies.PaperInterface.theorem3_2_report_required_clarified_modelSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
+            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+          },
+          "selector": "Section 4, Theorem 3.2",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/PaperInterface.lean",
+            "sha256": "6a2a77314a1562e72908025a85929d44c50221278b3ff7a3be2158b52ed890e7"
+          },
+          "selector": "theorem3_2_report_required_clarified_modelSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Prove the full required-reporting conclusion, including the appendix claim of a unique no-taking equilibrium, from the paper’s policy assumptions."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-conditioned-extension",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "LG21TestOptionalPolicies",
+          "source_item_ids": [
+            "lg21_reporting_conditioned_generalization"
+          ],
+          "clause_ids": [
+            "lg21.reporting.conditioned.generalization"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "LG21TestOptionalPolicies.PaperInterface.reporting_conditioned_generalizationSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
+            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+          },
+          "selector": "Section 4, Reporting-conditioned fairness generalization",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/LG21TestOptionalPolicies/PaperInterface.lean",
+            "sha256": "6a2a77314a1562e72908025a85929d44c50221278b3ff7a3be2158b52ed890e7"
+          },
+          "selector": "reporting_conditioned_generalizationSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Prove that each result still holds when fairness conditions on reporting instead of access. The current identity only renames the predicates."
+      },
+      "capture_mode": "contemporaneous"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-1",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "retained_graph",
+      "supplier_owner": "retained Lean audit evidence",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_access_action_constraints",
+          "lg21_access_observation_regimes",
+          "lg21_admission_probability_objective_generalization",
+          "lg21_approximate_fairness_future_work",
+          "lg21_cross_student_noise_independence",
+          "lg21_definition1_best_response",
+          "lg21_definition1_estimation_consistency",
+          "lg21_definition1_feasibility",
+          "lg21_definition1_hidden_access_optional_protocol",
+          "lg21_definition2_latent_skill_fair",
+          "lg21_definition3_observable_fair",
+          "lg21_definition4_demographic_fair",
+          "lg21_definition5_test_blank",
+          "lg21_definition6_access_estimator",
+          "lg21_definition6_no_access_resampling",
+          "lg21_distributional_equality_notation",
+          "lg21_fairness_implication_chain",
+          "lg21_hidden_access_demographic_question",
+          "lg21_ignoring_test_scores_achieves_fairness",
+          "lg21_known_parameters_cutoff_model",
+          "lg21_lemma41_lower_tail_reporting_deviation",
+          "lg21_lemma41_no_taker_lower_tail_deviation",
+          "lg21_lemma41_observed_test_law",
+          "lg21_lemma41_proof_presentation",
+          "lg21_lemma41_reporting_monotonicity",
+          "lg21_lemma41_strategy_proofness",
+          "lg21_lemma41_taking_indifference_equation",
+          "lg21_nongaussian_generality_expectation",
+          "lg21_observed_access_gaussian_nondegeneracy_domain",
+          "lg21_pbo_posterior_mean_formula",
+          "lg21_proposition42_access_gaussian_laws",
+          "lg21_proposition42_four_group_argument",
+          "lg21_proposition42_gaussian_pbo_source_model",
+          "lg21_proposition42_not_latent_skill_fair",
+          "lg21_proposition42_proof_presentation",
+          "lg21_proposition43_access_gaussian_law",
+          "lg21_proposition43_demographic_marginal_step",
+          "lg21_proposition43_no_access_point_estimate",
+          "lg21_proposition43_not_observable_or_demographic_fair",
+          "lg21_proposition43_proof_presentation",
+          "lg21_report_decision_skill_independence",
+          "lg21_reporting_conditioned_generalization",
+          "lg21_requirement_policies",
+          "lg21_requirement_policy_scope_generalization",
+          "lg21_school_information_and_policy",
+          "lg21_student_decision_objective",
+          "lg21_student_gaussian_signal_model",
+          "lg21_test_taking_probability_preference",
+          "lg21_theorem31_all_fairness_fail",
+          "lg21_theorem31_cutoff_best_response",
+          "lg21_theorem31_cutoff_fixed_point",
+          "lg21_theorem31_extreme_reporting_profiles_unstable",
+          "lg21_theorem31_no_report_decomposition",
+          "lg21_theorem31_no_take_mixture",
+          "lg21_theorem31_nonreport_mixture_weights",
+          "lg21_theorem31_optional_reporting",
+          "lg21_theorem31_pooled_no_report_estimate",
+          "lg21_theorem31_proof_presentation",
+          "lg21_theorem31_report_required",
+          "lg21_theorem31_report_required_expected_posterior",
+          "lg21_theorem31_report_required_threshold_fixed_point",
+          "lg21_theorem31_reported_posterior_formula",
+          "lg21_theorem31_reporting_monotonicity_cutoff",
+          "lg21_theorem31_reporting_share_A",
+          "lg21_theorem31_strategic_dominance_unfairness",
+          "lg21_theorem31_truncated_no_report_integral",
+          "lg21_theorem32_fairness_impossibility",
+          "lg21_theorem32_observable_fairness_identity",
+          "lg21_theorem32_observable_summary",
+          "lg21_theorem32_optional_profitable_deviation",
+          "lg21_theorem32_proof_presentation",
+          "lg21_theorem32_report_required_profitable_deviation",
+          "lg21_theorem32_report_required_proof_conclusion",
+          "lg21_theorem32_report_required_source_statement",
+          "lg21_theorem32_reporter_nonreporter_laws",
+          "lg21_theorem44_common_gaussian_law_equation2",
+          "lg21_theorem44_proof_presentation",
+          "lg21_theorem44_resampling_fairness",
+          "lg21_thompson_acceptance_interpretation",
+          "model_theorem31_optional_local_candidate_stability_refinement",
+          "model_theorem31_report_required_local_tail_stability_refinement"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [],
+        "artifact_path": null,
+        "expected_sha256": null
+      },
+      "reason": "Theorem 3.2 uses a restricted class of estimators. The example for randomized estimates does not resolve the theorem in the full policy class. The earlier contrary reading is superseded."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-2",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_theorem31_all_fairness_fail"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.source_hiddenAccess_actualPopulation_not_fair_with_both_equilibria"
+        ],
+        "artifact_path": "HiddenAccessTheorem31OptionalEquilibriumExistence.lean",
+        "expected_sha256": "e411448298d9de648ac3332fe4f094dd30ee5db9ec2a48391bb8fd01d4bd6852"
+      },
+      "reason": "Theorem 3.2 uses a restricted class of estimators. The example for randomized estimates does not resolve the theorem in the full policy class. The earlier contrary reading is superseded."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-3",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_theorem31_all_fairness_fail"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.lg21ContinuousGaussianPopulation_exists_optional_unfairEquilibrium"
+        ],
+        "artifact_path": "HiddenAccessTheorem31OptionalEquilibriumExistence.lean",
+        "expected_sha256": "e411448298d9de648ac3332fe4f094dd30ee5db9ec2a48391bb8fd01d4bd6852"
+      },
+      "reason": "Theorem 3.2 uses a restricted class of estimators. The example for randomized estimates does not resolve the theorem in the full policy class. The earlier contrary reading is superseded."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-4",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_theorem31_all_fairness_fail"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.lg21ContinuousGaussianPopulation_exists_reportRequired_unfairEquilibrium"
+        ],
+        "artifact_path": "HiddenAccessTheorem31ReportRequiredEquilibriumExistence.lean",
+        "expected_sha256": "940f420fb70ad42d2f1fa745164bcf5003e95fecaf797dfa98dba34ff3923063"
+      },
+      "reason": "Theorem 3.2 uses a restricted class of estimators. The example for randomized estimates does not resolve the theorem in the full policy class. The earlier contrary reading is superseded."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-5",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_theorem31_all_fairness_fail"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.source_hiddenAccess_actualPopulation_not_fair"
+        ],
+        "artifact_path": "GeneralSourceBridge.lean",
+        "expected_sha256": "5fbb5645c0e6ddebc068780a0a56e0e8b0da0746315b99e5a2f693ad079b5444"
+      },
+      "reason": "Theorem 3.2 uses a restricted class of estimators. The example for randomized estimates does not resolve the theorem in the full policy class. The earlier contrary reading is superseded."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-6",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_theorem31_optional_reporting"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.SourceSupplement.theorem3_1_optional_reporting_source_timed_proof"
+        ],
+        "artifact_path": "SourceSupplement.lean",
+        "expected_sha256": "4e6117f9bc329b6e2e350a432adb646626c968b02fd4456c35230d824409d46e"
+      },
+      "reason": "Compare the Gaussian cutoff statements and examples against the intended local recalibration rule. In the optional example distinguish individual best responses from stability when a group changes its reports. Keep the restrictions in Theorem 3.2 separate."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-7",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_theorem31_report_required"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.SourceSupplement.theorem3_1_report_required_source_timed_proof"
+        ],
+        "artifact_path": "SourceSupplement.lean",
+        "expected_sha256": "4e6117f9bc329b6e2e350a432adb646626c968b02fd4456c35230d824409d46e"
+      },
+      "reason": "Compare the Gaussian cutoff statements and examples against the intended local recalibration rule. In the optional example distinguish individual best responses from stability when a group changes its reports. Keep the restrictions in Theorem 3.2 separate."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-8",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_theorem31_all_fairness_fail"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.SourceSupplement.theorem3_1_hidden_access_pbo_fails_all_fairness_definitions_proof"
+        ],
+        "artifact_path": "SourceSupplement.lean",
+        "expected_sha256": "4e6117f9bc329b6e2e350a432adb646626c968b02fd4456c35230d824409d46e"
+      },
+      "reason": "Compare the Gaussian cutoff statements and examples against the intended local recalibration rule. In the optional example distinguish individual best responses from stability when a group changes its reports. Keep the restrictions in Theorem 3.2 separate."
+    },
+    {
+      "id": "LG21TestOptionalPolicies:reporting-inputs:request-9",
+      "finding_id": "LG21TestOptionalPolicies:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "LG21TestOptionalPolicies",
+        "source_item_ids": [
+          "lg21_requirement_policy_scope_generalization"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "LG21TestOptionalPolicies.SourceSupplement.requirement_policy_scope_generalization_proof"
+        ],
+        "artifact_path": "SourceSupplement.lean",
+        "expected_sha256": "4e6117f9bc329b6e2e350a432adb646626c968b02fd4456c35230d824409d46e"
+      },
+      "reason": "Compare the Gaussian cutoff statements and examples against the intended local recalibration rule. In the optional example distinguish individual best responses from stability when a group changes its reports. Keep the restrictions in Theorem 3.2 separate."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "papers/LG21TestOptionalPolicies/GeneralSourceBridge.lean",
+      "sha256": "5fbb5645c0e6ddebc068780a0a56e0e8b0da0746315b99e5a2f693ad079b5444"
+    },
+    {
+      "path": "papers/LG21TestOptionalPolicies/HiddenAccessTheorem31OptionalEquilibriumExistence.lean",
+      "sha256": "e411448298d9de648ac3332fe4f094dd30ee5db9ec2a48391bb8fd01d4bd6852"
+    },
+    {
+      "path": "papers/LG21TestOptionalPolicies/HiddenAccessTheorem31ReportRequiredEquilibriumExistence.lean",
+      "sha256": "940f420fb70ad42d2f1fa745164bcf5003e95fecaf797dfa98dba34ff3923063"
+    },
+    {
+      "path": "papers/LG21TestOptionalPolicies/SourceSupplement.lean",
+      "sha256": "4e6117f9bc329b6e2e350a432adb646626c968b02fd4456c35230d824409d46e"
+    }
+  ]
+}

@@ -25,7 +25,7 @@
   "main_caveat": "",
   "paper_interface": {
     "declaration_rows": 51,
-    "line_count": 495,
+    "line_count": 497,
     "maintainability_issue": null,
     "oversized": false,
     "path": "papers/GCG24UserItemFairness/PaperInterface.lean",

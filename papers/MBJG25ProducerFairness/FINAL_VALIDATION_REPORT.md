@@ -1,10 +1,10 @@
 # Final Validation Report: Balancing Producer Fairness and Efficiency via Prior-Weighted Rating System Design
 
-Updated: 2026-09-08
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-Formalized. Theorems 3.1–3.2 establish the fixed binary rating model's prior-strength and quality comparisons, with weak variance decrease at Bernoulli endpoints.
+Squared bias is nondecreasing as prior strength increases. A stronger prior reduces variance strictly when true quality lies between zero and one. At either endpoint the variance is already zero.
 
 ## 2. Closeout Status
 
@@ -19,38 +19,18 @@ Formalized. Theorems 3.1–3.2 establish the fixed binary rating model's prior-s
 - Authors: Thomas Ma, Michael S. Bernstein, Ramesh Johari, and Nikhil Garg.
 - Published source: ICWSM 2025, DOI
   [`10.1609/icwsm.v19i1.35865`](https://doi.org/10.1609/icwsm.v19i1.35865).
-- Pinned published PDF:
-  `cited publication`, SHA-256
-  `cad80c0adb745f89aab8324ba42f5570150875885b6074bca6ec5cd9fc128422`.
-- Pinned extraction:
-  `cited publication`, SHA-256
-  `c5ae8e229ea8033e636af335e5d63f5dd27e098492c9fb013f333e71edd5c1f9`.
+Theorems 3.1 and 3.2 compare ratings as the prior changes. The model in Section 2 and Appendix A adds one binary rating at each time step. Time therefore counts a positive whole number of ratings. The prior has positive Beta parameters and nonnegative strength. True quality lies between zero and one, including both endpoints.
 
-The closeout's ordinary named-theorem scope is Theorems 3.1--3.2. The
-fixed-model formula family in Section 2 and Appendix A is a source-mapped
-semantic prerequisite. Appendix D and Appendix E corrections below are
-explicit supplementary formula records; they do not inflate the named-result
-inventory.
-
-The source describes discrete time and one accumulated binary rating per
-fixed-model timestep. The formalization therefore uses `t : Nat` and `0 < t`
-for these source-facing fixed-model statements, rather than silently extending
-time to an arbitrary positive real. This is a source-supported model reading,
-not an extra proof assumption; it is bound to the direct and prerequisite
-review targets.
-
-The named results explicitly retain the source's positive Beta-shape,
-nonnegative prior-strength, ordered-strength, and Bernoulli-quality-domain
-conditions. No additional substantive model premise is used.
+Section 4 also covers the formulas in Appendices D and E.
 
 ## 4. Researcher Summary of Checked Results
 
 | Result | Comparison with the paper |
 | --- | --- |
-| Beta–Bernoulli model and posterior identities; Theorem 3.2 | **Exact.** |
-| [Theorem 3.1](docs/SOURCE_CLARIFICATIONS.md#theorem-31-variance-at-bernoulli-endpoints) | **Exact with source clarification:** variance decreases weakly on the closed Bernoulli interval `0 <= q_v <= 1`. |
-| [Appendix D, Equation (20)](docs/SOURCE_CLARIFICATIONS.md#appendix-d-equation-20-beta-prior-shape) | **Exact after correcting the prior typo:** `Beta(C,1-C)` replaces `Beta(C,1)`. |
-| [Appendix E, Equation (21)](docs/SOURCE_CLARIFICATIONS.md#appendix-e-equation-21-dirichlet-posterior-average) | **Formula corrected:** include prior pseudo-counts in numerator and denominator. |
+| [Theorem 3.1](docs/SOURCE_CLARIFICATIONS.md#theorem-31-variance-at-bernoulli-endpoints) | **Corrected result (very minor); source clarification.** The paper claims that as prior strength increases, variance falls strictly for every quality $0 \le q_v \le 1$. This holds only for $0 < q_v < 1$. At $q_v=0$ or $1$, variance stays zero. Time counts a positive number of reviews. |
+| Theorem 3.2 | **Exact with source clarification.** Time counts a positive number of reviews. |
+| [Appendix D, Equation (20)](docs/SOURCE_CLARIFICATIONS.md#appendix-d-equation-20-beta-prior-shape) | **Exact with typos (very minor).** The second parameter of the Beta prior is $1-C$, where the paper prints $1$. |
+| [Appendix E, Equation (21)](docs/SOURCE_CLARIFICATIONS.md#appendix-e-equation-21-dirichlet-posterior-average) | **Corrected result (very minor).** The printed average counts only observed ratings. The posterior average also counts the prior ratings in both the numerator and denominator. |
 
 ## 5. Remaining Boundaries and Gaps
 
@@ -70,21 +50,15 @@ None.
 
 ## 9. Generalizations, Conjectures, and Extensions
 
-No generalization is used to prove the source-facing named results. The
-underlying real-analytic lemmas are reusable support after the natural review
-count is embedded in `Real`, but they are not presented as a broadened
-paper-facing time model.
+The proofs use bounds for real numbers and apply them to whole numbers of ratings. Both theorems keep the paper’s discrete time steps.
 
 ## 10. Source Clarifications and Exact Readings
 
-The [source clarifications](docs/SOURCE_CLARIFICATIONS.md) give the
-quality-endpoint variance correction and the Beta/Dirichlet formula repairs.
-They preserve the named comparisons on the stated domains.
+In the fixed binary model, time counts reviews. The two theorems concern a product with at least one review.
 
 ## 11. Paper Issues or Caveats
 
-None. The three localized source corrections are formalized and disclosed;
-they are not unresolved caveats or claims of archival equivalence.
+[Theorem 3.1](docs/SOURCE_CLARIFICATIONS.md#theorem-31-variance-at-bernoulli-endpoints) needs an exception at endpoint qualities. The appendix also contains a [Beta parameter typo](docs/SOURCE_CLARIFICATIONS.md#appendix-d-equation-20-beta-prior-shape) and a [missing prior term](docs/SOURCE_CLARIFICATIONS.md#appendix-e-equation-21-dirichlet-posterior-average).
 
 ## 12. Detailed Formalization Evidence
 
@@ -99,7 +73,7 @@ are checked supplemental endpoints rather than extra named results.
 No additional assumption is used. The fixed-model prerequisite carries the
 source's discrete positive time, Beta-shape, prior-strength, and Bernoulli
 quality domains and has a current matching judgment in the
-[paper-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md). No
+paper-prerequisite ledger. No
 material library prerequisite is selected.
 
 ## 14. Displayed Formula Provenance
@@ -140,7 +114,7 @@ and Bernoulli quality domain.
 
 ## 19. Named Theorem Statements Checked
 
-- **Theorem 3.1:** squared bias decreases with prior strength, while variance
+- **Theorem 3.1:** squared bias is nondecreasing in prior strength, while variance
   decreases weakly on the closed Bernoulli interval and strictly in its
   interior.
 - **Theorem 3.2:** the source quality comparison on the fixed binary model.
@@ -148,14 +122,14 @@ and Bernoulli quality domain.
 ## 20. Paper-Facing Statement Validator Ledger
 
 The two direct comparisons are in the
-[source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md); the model
-premise is in the [paper-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md),
+source-to-Spec ledger; the model
+premise is in the paper-prerequisite ledger,
 and correction provenance is in the
-[source-fidelity ledger](FINAL_CLOSURE_RECEIPT.md).
+source-fidelity ledger.
 
 ## 21. Source-Coverage Audit Ledger
 
-The [coverage ledger](FINAL_CLOSURE_RECEIPT.md) records the current source
+The coverage ledger records the current source
 presentations as covered. [The source map](audit/paper_statement_map.json)
 distinguishes the two named results, the fixed-model prerequisite, and the
 supplemental Appendix D/E correction records; the latter do not inflate named

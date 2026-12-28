@@ -1,0 +1,89 @@
+{
+  "schema": 2,
+  "paper": "MendelsonWhang1990PriorityPricing",
+  "report_sha256": "297138a363e3822426b6e024e103b98fb033dd607ed12ebaec0d7219fc108219",
+  "source_files": {
+    "audit/result_classification.json": "c4b23d5f90e27ba1cc85760c91f9eda37bf9b321544da31fef5f41d000125738"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "78f1ecb41800d194f8bd0486457685c990f0a4cba56b40cf27595b8b69a6bf6d"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1",
+      "row_sha256": "e9a9f3f4513672c851dc9149c4ea58027b936b10c2106e094669738156be29be",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#positive-flow-interior-reading",
+          "label": "Positive flow",
+          "paragraph_sha256": "661bc1724a72a24c7afae2e4d22de730094cc39100b159f70d7fac100375493e"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stationary-welfare-domain",
+          "label": "Stationary welfare"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "996056617597900df82b7d432d1d3010d32a491d9e8672952f79bdb487f04c35",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#positive-flow-interior-reading",
+          "label": "Positive flow",
+          "paragraph_sha256": "a3eb6abc8251a16c4cf08f0ad6abd89771e30027246b69a0455278eb76b9a12a"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-cost-difference",
+          "label": "Cost difference"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "355211852a3f5139f2c07cfb7b050b5182be766a91ba65e219abc10c9c91da2c",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#positive-flow-interior-reading",
+          "label": "Positive flow",
+          "paragraph_sha256": "a3eb6abc8251a16c4cf08f0ad6abd89771e30027246b69a0455278eb76b9a12a"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stationary-welfare-domain",
+          "label": "Stationary welfare"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 4",
+      "row_sha256": "d54d170955ca2db6dc159553b26bb4daa6a0fd61a89f0f0c5447365b3f0cec1e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#positive-flow-interior-reading",
+          "label": "Positive flow",
+          "paragraph_sha256": "a3eb6abc8251a16c4cf08f0ad6abd89771e30027246b69a0455278eb76b9a12a"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix (A-1)",
+      "row_sha256": "47d92963ab71b06b6fd2e64c93fc16ad1541a3a9151c68d71c5aa4690a81faae",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

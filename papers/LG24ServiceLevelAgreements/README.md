@@ -4,7 +4,7 @@
 | Field | Value |
 |---|---|
 | Final status | Formalized |
-| Paper reference | [Redesigning Service Level Agreements: Equity and Efficiency in City Government Operations](https://arxiv.org/abs/2410.14825) by Zhi Liu and Nikhil Garg; ACM EC, 2024. |
+| Paper reference | [Redesigning Service Level Agreements: Equity and Efficiency in City Government Operations](https://arxiv.org/abs/2410.14825v2) by Zhi Liu and Nikhil Garg; ACM EC, 2024. |
 | Lines of Code | 70,448 |
 
 ## Key Links

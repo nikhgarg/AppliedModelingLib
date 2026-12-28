@@ -1,6 +1,5 @@
 {
   "artifacts": {
-    "pending_result_classification_intake": "papers/PKG25NoFreeLunch/audit/result_classification_intake.json",
     "assumptions": "papers/PKG25NoFreeLunch/Assumptions.lean",
     "dependency_dag_pdf": "papers/PKG25NoFreeLunch/docs/DependencyDAG.pdf",
     "dependency_dag_tex": "papers/PKG25NoFreeLunch/docs/DependencyDAG.tex",
@@ -17,8 +16,8 @@
     "readme": "papers/PKG25NoFreeLunch/README.md",
     "source_archive": "papers/PKG25NoFreeLunch/cited publication",
     "source_audit": "papers/PKG25NoFreeLunch/SourceAudit.lean",
-    "source_proof_fidelity": "papers/PKG25NoFreeLunch/audit/source_proof_fidelity.json",
-    "statement_map": "papers/PKG25NoFreeLunch/audit/paper_statement_map.json"
+    "statement_map": "papers/PKG25NoFreeLunch/audit/paper_statement_map.json",
+    "source_proof_fidelity": "papers/PKG25NoFreeLunch/audit/source_proof_fidelity.json"
   },
   "authors": "Kenny Peng, Nikhil Garg, Jon Kleinberg",
   "build_target": "lake build PKG25NoFreeLunch",
@@ -27,7 +26,7 @@
     "reviewed_rows": 0,
     "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
     "stale_rows": 0,
-    "total_rows": 5,
+    "total_rows": 7,
     "uncertain_rows": 0
   },
   "human_summary": "",
@@ -39,11 +38,11 @@
   "main_caveat": "",
   "paper_interface": {
     "declaration_rows": 68,
-    "line_count": 1950,
+    "line_count": 1955,
     "maintainability_issue": "The interface includes the transparent result Specs and the paper-local semantic declarations needed to inspect their model.",
     "oversized": true,
     "path": "papers/PKG25NoFreeLunch/PaperInterface.lean",
-    "review_rows": 5
+    "review_rows": 7
   },
   "repository_visibility": "public",
   "review_entrypoint": "papers/PKG25NoFreeLunch/FINAL_VALIDATION_REPORT.md",
@@ -51,7 +50,9 @@
   "review_surface": {
     "include_names": [
       "source_theorem1_no_free_lunchSpec",
+      "source_correctness_strict_gap_correctedSpec",
       "source_proposition6_linear_combinationSpec",
+      "source_unnumbered_forward_restatementSpec",
       "source_proposition7_fixed_deferralSpec",
       "source_lemma8_bad_tupleSpec",
       "source_proposition9_constant_tie_labelSpec"
@@ -63,11 +64,13 @@
     "proof_file": "papers/PKG25NoFreeLunch/ProofInterface.lean",
     "proof_module": "PKG25NoFreeLunch.ProofInterface",
     "proposition_spec_proofs": {
+      "source_correctness_strict_gap_correctedSpec": "source_correctness_strict_gap_corrected",
       "source_lemma8_bad_tupleSpec": "source_lemma8_bad_tuple_provesSpec",
       "source_proposition6_linear_combinationSpec": "source_proposition6_linear_combination_provesSpec",
       "source_proposition7_fixed_deferralSpec": "source_proposition7_fixed_deferral_provesSpec",
       "source_proposition9_constant_tie_labelSpec": "source_proposition9_constant_tie_label_provesSpec",
-      "source_theorem1_no_free_lunchSpec": "source_theorem1_no_free_lunch_provesSpec"
+      "source_theorem1_no_free_lunchSpec": "source_theorem1_no_free_lunch_provesSpec",
+      "source_unnumbered_forward_restatementSpec": "source_unnumbered_forward_restatement_provesSpec"
     },
     "require_source_spec_correspondence": true,
     "require_v11_raw_source_spec_screening": true,
@@ -82,6 +85,20 @@
           "source_proposition9_constant_tie_labelSpec"
         ],
         "title": "Main-paper results"
+      },
+      {
+        "id": "additional_source_results",
+        "names": [
+          "source_correctness_strict_gap_correctedSpec"
+        ],
+        "title": "Additional source results"
+      },
+      {
+        "id": "additional_source_results",
+        "names": [
+          "source_unnumbered_forward_restatementSpec"
+        ],
+        "title": "Additional source results"
       }
     ],
     "source_file": "papers/PKG25NoFreeLunch/PaperInterface.lean",

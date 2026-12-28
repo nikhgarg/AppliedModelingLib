@@ -3,18 +3,20 @@
 
 \begin{document}
 \begin{tikzpicture}[node distance=1.05cm and 1.8cm,
-  every node/.style={font=\sffamily\small}]
+  every node/.style={font=\sffamily\small},
+  dag_supplement/.style={dag_partial,solid,draw=teal!70!black,fill=teal!7}]
 
 \dagPaperMetadata{Addressing Discretization-Induced Bias in Demographic Prediction}{Evan Dong, Aaron Schein, Yixin Wang, and Nikhil Garg}{ACM FAccT 2024}{2024}{https://arxiv.org/pdf/2405.16762}
 \dagPaperLegendRightOfMetadata{
 \node[dag_result, dag_template_legend] (legRes) {\textbf{Closed}\\paper result};
 \node[dag_model, right=0.35cm of legRes, dag_template_legend] (legDef) {\textbf{Definition}\\model/setup};
-\node[dag_partial, right=0.35cm of legDef, dag_template_legend] (legGap) {\textbf{Formalization}\\gap};
+\node[dag_supplement, right=0.35cm of legDef, dag_template_legend] (legSupplement) {\textbf{Supplementary}\\proof};
+\node[dag_partial, right=0.35cm of legSupplement, dag_template_legend] (legGap) {\textbf{Open}\\question};
 }
-\daglegend{(legRes)(legDef)(legGap)}{Legend}
+\daglegend{(legRes)(legDef)(legSupplement)(legGap)}{Legend}
 
 \begin{dagPaperBody}
-\begin{scope}[yshift=1.20cm]
+\begin{scope}[xshift=5.5cm,yshift=-0.25cm]
 
 \node[dag_model, text width=5.4cm] (Model) at (7,0)
   {\textbf{Theorem 1 Setup}\\classifier, bias, MAE, calibration};
@@ -23,18 +25,18 @@
   {\textbf{Theorem 1(i)}\\no-information argmax bias formula};
 \node[dag_result, text width=4.0cm] (Thm1ii) at (7,-2.7)
   {\textbf{Theorem 1(ii)}\\perfect classifier has zero prior and aggregate-reference bias};
-\node[dag_result, text width=4.0cm] (Thm1iii) at (12.4,-2.7)
-  {\textbf{Theorem 1(iii)}\\MAE bound under standard event calibration; tightness witness proved};
+\node[dag_partial, text width=4.0cm] (Thm1iii) at (12.4,-2.7)
+  {\textbf{Theorem 1(iii)}\\error identity and tightness with varying features remain open};
 
 \node[dag_model, text width=5.4cm] (Objective) at (7,-6.2)
   {\textbf{Theorem 2 Setup}\\Equations (1)--(3), Bayes identity, and dataset-indexed $P_N^q$};
 
-\node[dag_partial, text width=4.0cm] (Thm2i) at (1.6,-8.9)
-  {\textbf{Theorem 2(i)}\\restricted optimizer proved; general-law and randomized-rule bridges remain open};
-\node[dag_result, text width=4.0cm] (Thm2ii) at (7,-8.9)
-  {\textbf{Theorem 2(ii)}\\argmax maximizes expected accuracy for $K\ge2$};
-\node[dag_result, text width=4.0cm] (Thm2iii) at (12.4,-8.9)
-  {\textbf{Theorem 2(iii)}\\Pareto or weighted optimality ($0\le\gamma<1$) requires argmax agreement};
+\node[dag_supplement, text width=4.0cm] (Thm2i) at (1.6,-8.9)
+  {\textbf{Theorem 2(i)}\\a joint rule maximizes the expected score even against randomized decisions};
+\node[dag_supplement, text width=4.0cm] (Thm2ii) at (7,-8.9)
+  {\textbf{Theorem 2(ii)}\\choosing a most likely label maximizes expected accuracy};
+\node[dag_partial, text width=4.0cm] (Thm2iii) at (12.4,-8.9)
+  {\textbf{Theorem 2(iii)}\\below full weight, optimality implies agreement. At full weight, uniqueness is open};
 
 \begin{scope}[on background layer]
 \node[draw=orange!70!black, fill=orange!5, rounded corners, inner sep=0.35cm,
@@ -60,7 +62,7 @@
 
 \node[dag_template_note, text width=14.2cm] (AuditNote) at (7,-12.1)
   {\textbf{Scope.} Theorem 1(iii) uses the standard score-event calibration reading intended by its proof.
-  Theorem 2(i)--(ii) retain the source model's $K\ge2$ premise.
+  The supplementary proofs of Theorem 2(i)--(ii) use measurable Bayes probabilities. The comparison with a separately supplied classifier remains open.
   Theorem 2(iii)'s domination and weighted-objective comparisons are proved separately;
   no generic equivalence between nondominance and weighted optimality is credited.};
 

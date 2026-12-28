@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "GCG24UserItemFairness",
-  "report_sha256": "0a2bf8846de599ef68fe1debf9b3d6695980d52ee71e5afc7b4db3caa8aa2bf1",
-  "source_items_sha256": "81325d635bea35ab0dacc78477cc5e60637a206bcbb5572b128bd796b5571d6d",
-  "all_selected_semantic_review_sha256": "0c7a02121f89617cf81ea04cc60477d13fc6a555cf06752acaccd73aa117f9b6",
+  "report_sha256": "4b703629a0a9ee6ffc06dcc453ac1b200e67993833e4a87e8fb18b40a0f79b91",
+  "source_items_sha256": "293211b566aecb4bc63f0ad3d1ea2e85c1ccf95c8cf0b6d1f7c80ec57f367da3",
+  "all_selected_semantic_review_sha256": "b813b6aee34b3e49c1d6713d74e3d6fb241676018b62768575a89ed85acbdc89",
   "report_inventory_complete": true,
   "items": {
     "defect/GCG24-T4-POPULATION-MASS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f5d8b4ae748534f9fe064338e44f64515d5eea912c6f49d0910813713f1a8248",
+      "memo_sha256": "d52353b1308a9a2772293b1d9931e11d858ad0224916234ff14d73f067073c5d",
       "source_reading": "The main-text setup assigns mass beta to each known opposing group and prints mass 1 - beta for the new-user group.",
       "memo_heading": "Theorem 4: population masses and positive tolerance ([Section 5, p. 7](https://openreview.net/pdf?id=ZOZjMs3JTs#page=7); [Appendix E, p. 39](https://openreview.net/pdf?id=ZOZjMs3JTs#page=39))",
       "memo_anchor": "theorem-4-population-masses-and-positive-tolerance-section-5-p-7-appendix-e-p-39",
@@ -18,10 +18,10 @@
     "defect/GCG24-E15-CENTER-MIRROR-01": {
       "disposition": "memo",
       "memo": "docs/APPENDIX_E_LEMMA15_SOURCE_NOTE.md",
-      "memo_sha256": "54f52245a171c6f9e0b78c7df54a7d29a421fee5aea189ebd6b07fd48274fa92",
+      "memo_sha256": "3b6d442aab04af24d7261aeda3ff9d560ce5a5d7b91a68f594649559e8514da0",
       "source_reading": "At the center pivot, the source displays lambda = (2 beta q_t + (1 - 2 beta)) / (1 + q_t L_t).",
-      "memo_heading": "Appendix E Lemma 15 Source Clarification",
-      "memo_anchor": "appendix-e-lemma-15-source-clarification",
+      "memo_heading": "Center formula correction in Appendix E, Lemma 15",
+      "memo_anchor": "center-formula-correction-in-appendix-e-lemma-15",
       "report_home": 4
     },
     "convention/GCG24-P2-EQUALITY-DEFINED-TYPE-PARTITION-01": {
@@ -31,7 +31,7 @@
     "convention/GCG24-T4-POPULATION-MASS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f5d8b4ae748534f9fe064338e44f64515d5eea912c6f49d0910813713f1a8248",
+      "memo_sha256": "d52353b1308a9a2772293b1d9931e11d858ad0224916234ff14d73f067073c5d",
       "source_reading": "The two known opposing types have masses beta and beta, and the cold-start type has mass 1 - 2 beta. The source's printed 1 - beta cold-start mass is replaced only for this normalized three-type construction; beta < 1/2 keeps that mass positive.",
       "memo_heading": "Theorem 4: population masses and positive tolerance ([Section 5, p. 7](https://openreview.net/pdf?id=ZOZjMs3JTs#page=7); [Appendix E, p. 39](https://openreview.net/pdf?id=ZOZjMs3JTs#page=39))",
       "memo_anchor": "theorem-4-population-masses-and-positive-tolerance-section-5-p-7-appendix-e-p-39",
@@ -44,21 +44,27 @@
     "source/source_appendix_e_lemma15_closed_formula/corrected_target": {
       "disposition": "memo",
       "memo": "docs/APPENDIX_E_LEMMA15_SOURCE_NOTE.md",
-      "memo_sha256": "54f52245a171c6f9e0b78c7df54a7d29a421fee5aea189ebd6b07fd48274fa92",
+      "memo_sha256": "3b6d442aab04af24d7261aeda3ff9d560ce5a5d7b91a68f594649559e8514da0",
       "source_reading": "source_appendix_e_lemma15_closed_formula",
-      "memo_heading": "Appendix E Lemma 15 Source Clarification",
-      "memo_anchor": "appendix-e-lemma-15-source-clarification",
+      "memo_heading": "Center formula correction in Appendix E, Lemma 15",
+      "memo_anchor": "center-formula-correction-in-appendix-e-lemma-15",
       "report_home": 4
+    },
+    "report/theorem-4-realized-proportions": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Theorem 4: realized true-type proportions and proof route",
+      "memo_anchor": "theorem-4-realized-true-type-proportions-and-proof-route",
+      "report_home": 4,
+      "source_reading": "The argument for realized populations uses a mirror pair without item fairness and a bound that allows unequal shares under item fairness.",
+      "memo_sha256": "d52353b1308a9a2772293b1d9931e11d858ad0224916234ff14d73f067073c5d"
     }
   },
   "result_table": {
     "schema": 1,
     "complete": true,
     "source_inventory": {
-      "schema": 1,
-      "source_artifact_sha256": "7a0981ed1c26b7e69886e093b37d24b7778a645fe205c301ee14928ddd9c81ea",
       "discovered_named_result_sha256": "94cd2afd33108268c51306ce0cf5fe24813a9964bdec145f3eb8b816f6fb578e",
-      "source_format": "text",
       "results": {
         "appendix_c_lemma2_item_fairness_equality_lp_solution_set": {
           "kind": "lemma",
@@ -615,7 +621,10 @@
             "theorem4_misestimation_without_fairness_universal"
           ]
         }
-      }
+      },
+      "schema": 1,
+      "source_artifact_sha256": "7a0981ed1c26b7e69886e093b37d24b7778a645fe205c301ee14928ddd9c81ea",
+      "source_format": "text"
     },
     "source_inventory_sha256": "43b67ba8da24f6d3ebe62f77845d87faa8ebb74271bccf6df5b3ae9ab18e12f4",
     "results": {
@@ -818,7 +827,7 @@
         "row_mappings": [
           {
             "report_label": "Appendix E Lemma 15",
-            "row_sha256": "25e60b901ee428788199947c11f24fe7bc40b0725c4e9cee8da40cd04839a4d7"
+            "row_sha256": "ec341d21eeb720a58d33bb1eb284b94729dc820dfbb6080c5a7c4c25760026ad"
           }
         ],
         "grouping_reason": "The report spells out the appendix location in its result label; it refers to the single printed Lemma 15."
@@ -865,7 +874,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 4",
-            "row_sha256": "eea7c65b3ceae07abe4649fd846f21a246ba46d81d4ea5e58ab80ee6c22f858d"
+            "row_sha256": "4f07d2e0bdf2fa84e778c86bb9ac869aca6e09d2d117c9c761a42b6b9a1c01b1"
           }
         ]
       }
@@ -879,8 +888,10 @@
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "eea7c65b3ceae07abe4649fd846f21a246ba46d81d4ea5e58ab80ee6c22f858d": {
-        "explanation_keys": [],
+      "4f07d2e0bdf2fa84e778c86bb9ac869aca6e09d2d117c9c761a42b6b9a1c01b1": {
+        "explanation_keys": [
+          "report/theorem-4-realized-proportions"
+        ],
         "supplemental_reason": ""
       },
       "02c2e6866ec59aebc0409afd21f60913b47def5d8a747bd63ffc3096fc168797": {
@@ -895,7 +906,7 @@
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "25e60b901ee428788199947c11f24fe7bc40b0725c4e9cee8da40cd04839a4d7": {
+      "ec341d21eeb720a58d33bb1eb284b94729dc820dfbb6080c5a7c4c25760026ad": {
         "explanation_keys": [
           "defect/GCG24-E15-CENTER-MIRROR-01",
           "source/source_appendix_e_lemma15_closed_formula/corrected_target"

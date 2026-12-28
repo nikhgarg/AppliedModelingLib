@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "2d23c422be6555b786fc2a4b62806a9eda8775fea5d8487d143c0aa7e8fd3347",
+    "FINAL_VALIDATION_REPORT.md": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582",
     "audit/paper_statement_map.json": "c4b16584e9dddb354e8a0fe89ed69ed2f04b927fa07009118e0d512aefc9a9f3",
     "PaperInterface.lean": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc",
     "ProofInterface.lean": "df99e74541fcb3f948c5d20726b12313588d9f0822848d04b019d748488063ce"
@@ -112,12 +112,12 @@
     "thresholdRule"
   ],
   "transport_state": "historical_only",
-  "reason": "The recorded source-to-target graph predates the current statement-correction description; the current classification needs its own documented review.",
+  "reason": "The current report separates the two clauses of Theorem 1(iii) and the correction to Theorem 2(iii). The supplementary proofs do not have a comparison for the entire revised set of claims.",
   "blocker_codes": [
-    "retained_basis_unavailable"
+    "legacy_protocol_not_migrated"
   ],
   "resolution_needed": [
-    "Review the correction and its relationship to the public Lean target."
+    "Bind separate comparisons for calibration, tightness, identification of the given classifier and uniqueness at ties."
   ],
   "assessment": null,
   "findings": [
@@ -238,7 +238,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "2d23c422be6555b786fc2a4b62806a9eda8775fea5d8487d143c0aa7e8fd3347"
+            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
           },
           "selector": "whole artifact",
           "kind": "transport"
@@ -271,7 +271,7 @@
       "consequence": "review_blocked",
       "uncertainty": {
         "state": "missing_evidence",
-        "reason": "The recorded source-to-target graph predates the current statement-correction description; the current classification needs its own documented review."
+        "reason": "The current report separates the two clauses of Theorem 1(iii) and the correction to Theorem 2(iii). The supplementary proofs do not have a comparison for the entire revised set of claims."
       },
       "capture_mode": "contemporaneous"
     },
@@ -309,7 +309,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/docs/SOURCE_CLARIFICATIONS.md",
-            "sha256": "1bdfc8e212f8574cb0f2ef1a0cfa56b373c333308ac2ea5b9c7793b9a475cc20"
+            "sha256": "6ede94ee7b595d74d33d295a6f661cee7f109cc8cc2818d9d8f624c0021b6631"
           },
           "selector": "Theorem 2(iii) weighted-objective wording",
           "kind": "report"
@@ -363,9 +363,9 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "2d23c422be6555b786fc2a4b62806a9eda8775fea5d8487d143c0aa7e8fd3347"
+            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
           },
-          "selector": "Sections 4\u20136",
+          "selector": "Section 4, Theorem 2(i)",
           "kind": "report"
         },
         {
@@ -380,9 +380,197 @@
       "consequence": "possible_formalization_mismatch",
       "uncertainty": {
         "state": "missing_evidence",
-        "reason": "The checked optimizer uses supplied linear expectation and Bayes identity; the general population-law bridge and comparison with randomized rules remain unproved. No source error is asserted."
+        "reason": "The earlier statement assumes an expectation and a Bayes identity for every selector. The supplement constructs a measurable optimum for the original finite-label law against randomized competitors. Check the match to a separately supplied Bayes classifier and the measurability of the reference and rules."
       },
       "capture_mode": "retrospective_backfill"
+    },
+    {
+      "id": "DSWG24DiscretizationBias:prediction-error",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "DSWG24DiscretizationBias",
+          "source_item_ids": [
+            "theorem1iii_argmax_bias_le_mae"
+          ],
+          "clause_ids": [
+            "theorem1iii.argmax.bias.le.mae"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "DSWG24DiscretizationBias.PaperInterface.theorem1iii_argmax_bias_le_maeSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+          },
+          "selector": "Section 4, Theorem 1(iii) general bound",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+            "sha256": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc"
+          },
+          "selector": "theorem1iii_argmax_bias_le_maeSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Prove equality of the score-based error and the true-label error under event calibration."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "DSWG24DiscretizationBias:feature-variation",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "DSWG24DiscretizationBias",
+          "source_item_ids": [
+            "theorem1iii_tight_binary_example"
+          ],
+          "clause_ids": [
+            "theorem1iii.tight.binary.example"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "DSWG24DiscretizationBias.PaperInterface.theorem1iii_tight_binary_exampleSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+          },
+          "selector": "Section 4, Theorem 1(iii), tightness",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+            "sha256": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc"
+          },
+          "selector": "theorem1iii_tight_binary_exampleSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Give a tight example with a nonconstant feature."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "DSWG24DiscretizationBias:admissible-rules",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "DSWG24DiscretizationBias",
+          "source_item_ids": [
+            "theorem2ii_argmax_accuracy_maximizing"
+          ],
+          "clause_ids": [
+            "theorem2ii.argmax.accuracy.maximizing"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "DSWG24DiscretizationBias.PaperInterface.theorem2ii_argmax_accuracy_maximizingSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+          },
+          "selector": "Section 4, Theorem 2(ii)",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+            "sha256": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc"
+          },
+          "selector": "theorem2ii_argmax_accuracy_maximizingSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The supplementary accuracy proof covers measurable randomized rules using all class probabilities. Check that the supplied Bayes probabilities and the information available to these competitors match Theorem 2(ii)."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "DSWG24DiscretizationBias:full-weight-ties",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "DSWG24DiscretizationBias",
+          "source_item_ids": [
+            "theorem2iii_non_argmax_not_pareto"
+          ],
+          "clause_ids": [
+            "theorem2iii.non.argmax.not.pareto"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "DSWG24DiscretizationBias.PaperInterface.theorem2iii_randomized_non_argmax_not_paretoSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
+            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+          },
+          "selector": "Section 4, Theorem 2(iii), independent rules",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/DSWG24DiscretizationBias/PaperInterface.lean",
+            "sha256": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc"
+          },
+          "selector": "theorem2iii_randomized_non_argmax_not_paretoSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The supplement permits tied maximizers. Compare the printed uniqueness claim at full accuracy weight separately from the improvement in fidelity."
+      },
+      "capture_mode": "contemporaneous"
     }
   ],
   "context_requests": [
@@ -499,13 +687,257 @@
         "artifact_path": null,
         "expected_sha256": null
       },
-      "reason": "The recorded source-to-target graph predates the current statement-correction description; the current classification needs its own documented review."
+      "reason": "The current report separates the two clauses of Theorem 1(iii) and the correction to Theorem 2(iii). The supplementary proofs do not have a comparison for the entire revised set of claims."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-2",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem1i_no_information_bias"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.PaperInterface.theorem1i_source_joint_expected_bias"
+        ],
+        "artifact_path": "SupplementaryResults.lean",
+        "expected_sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-3",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem1ii_prior_reference_zero_bias"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.PaperInterface.theorem1ii_source_joint_expected_zero_bias"
+        ],
+        "artifact_path": "SupplementaryResults.lean",
+        "expected_sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-4",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2i_joint_rule_exists"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.FiniteLabelSourceLawBridge.finiteSourceLaw_theorem2i_candidate"
+        ],
+        "artifact_path": "FiniteLabelSourceLawBridge.lean",
+        "expected_sha256": "20d6b3e2e3ef7820d3c9d8e029088342a8de6e1820ee0e65fb241f0a7c6b49e0"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-5",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2i_joint_rule_exists"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.FiniteLabelSourceLawBridge.sourceLaw_eq_repaired_compProd"
+        ],
+        "artifact_path": "FiniteLabelSourceLawBridge.lean",
+        "expected_sha256": "20d6b3e2e3ef7820d3c9d8e029088342a8de6e1820ee0e65fb241f0a7c6b49e0"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-6",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2ii_argmax_accuracy_maximizing"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.FiniteLabelSourceLawBridge.sourceIidLaw_eq_repaired_bayes_dataset_law"
+        ],
+        "artifact_path": "FiniteLabelSourceLawBridge.lean",
+        "expected_sha256": "20d6b3e2e3ef7820d3c9d8e029088342a8de6e1820ee0e65fb241f0a7c6b49e0"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-7",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2i_joint_rule_exists"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.PaperInterface.theorem2i_source_joint_rule_exists"
+        ],
+        "artifact_path": "SupplementaryResults.lean",
+        "expected_sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-8",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2ii_argmax_accuracy_maximizing"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.PaperInterface.theorem2ii_source_argmax_accuracy_maximizing"
+        ],
+        "artifact_path": "SupplementaryResults.lean",
+        "expected_sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-9",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2iii_non_argmax_not_pareto"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.PaperInterface.theorem2iii_admissible_joint_dominance"
+        ],
+        "artifact_path": "SupplementaryResults.lean",
+        "expected_sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-10",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "paretoOptimal"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.PaperInterface.source_weighted_pareto_optimality_definition"
+        ],
+        "artifact_path": "SupplementaryResults.lean",
+        "expected_sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-11",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2iii_weighted_objective_maximizer_agrees_argmax"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.PaperInterface.theorem2iii_weighted_optimizer_criterion"
+        ],
+        "artifact_path": "SupplementaryResults.lean",
+        "expected_sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-12",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2iii_weighted_objective_maximizer_agrees_argmax"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.SourceWeightedNecessityRepair.weighted_maximal_necessity"
+        ],
+        "artifact_path": "SourceWeightedNecessityRepair.lean",
+        "expected_sha256": "31349d9dba3acb447e22cb1f44f0b2d413a29245f020c57ee77c86e4926422ee"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
+    },
+    {
+      "id": "DSWG24DiscretizationBias:reporting-inputs:request-13",
+      "finding_id": "DSWG24DiscretizationBias:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "DSWG24DiscretizationBias",
+        "source_item_ids": [
+          "theorem2iii_weighted_objective_maximizer_agrees_argmax"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "DSWG24DiscretizationBias.AggregateReferenceWitness.continuous_example_interior_weight_maximal"
+        ],
+        "artifact_path": "SourceAggregateReferenceWitness.lean",
+        "expected_sha256": "36244e83627dacbc01cc6ec41e436aa85c5ce9f659c9a9d2ef4250461170a634"
+      },
+      "reason": "Compare the supplementary results with the original population model and the paper’s definitions. Check the information available to decision rules, the version of the conditional probabilities, the weight correction and the separate full-weight uniqueness question."
     }
   ],
   "evidence_refs": [
     {
       "path": "papers/DSWG24DiscretizationBias/docs/SOURCE_CLARIFICATIONS.md",
-      "sha256": "1bdfc8e212f8574cb0f2ef1a0cfa56b373c333308ac2ea5b9c7793b9a475cc20"
+      "sha256": "6ede94ee7b595d74d33d295a6f661cee7f109cc8cc2818d9d8f624c0021b6631"
+    },
+    {
+      "path": "papers/DSWG24DiscretizationBias/FiniteLabelSourceLawBridge.lean",
+      "sha256": "20d6b3e2e3ef7820d3c9d8e029088342a8de6e1820ee0e65fb241f0a7c6b49e0"
+    },
+    {
+      "path": "papers/DSWG24DiscretizationBias/SourceAggregateReferenceWitness.lean",
+      "sha256": "36244e83627dacbc01cc6ec41e436aa85c5ce9f659c9a9d2ef4250461170a634"
+    },
+    {
+      "path": "papers/DSWG24DiscretizationBias/SourceWeightedNecessityRepair.lean",
+      "sha256": "31349d9dba3acb447e22cb1f44f0b2d413a29245f020c57ee77c86e4926422ee"
+    },
+    {
+      "path": "papers/DSWG24DiscretizationBias/SupplementaryResults.lean",
+      "sha256": "cdcb59a81a75b24e03bdbe727211ca585aa98155d03ad46f31dfec0822340ced"
     }
   ]
 }

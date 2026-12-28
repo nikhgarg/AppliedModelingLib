@@ -43,10 +43,50 @@ This checks every existing `papers/*/audit/result_classification_intake.json` ag
 
 Use the [classification guide](../skills/econcs-formalizer/references/classification-and-reporting.md) to distinguish a statement change, a proof repair and a gap in the formalization. The [feedback guide](../skills/econcs-formalizer/references/judge-feedback-learning.md) explains how to record a decision without treating it as approval of other claims.
 
+## Join report rows, proofs and memo links
+
+Each public report has a JSON file in `config/report_links/`. It connects each printed result to its source items, checked proofs and notes in the **More information** column. From the public checkout, run
+
+```sh
+python3 -m scripts.public_release_report_rows --check
+python3 -m scripts.public_release_report_rows --export > report-tables.json
+```
+
+The export has three tables. Use the paper, report version and row digest together as the row key. One row can cover several claims, and one memo can explain several rows. Keep links in their own table when counting results.
+
+```python
+import json
+from pathlib import Path
+import pandas as pd
+
+tables = json.loads(Path("report-tables.json").read_text())
+rows, sources, links = (pd.DataFrame(tables[k]) for k in ("rows", "sources", "links"))
+key = ["paper", "report_sha256", "row_sha256"]
+claims = rows.merge(sources, on=key, validate="one_to_many")
+notes = rows.merge(links, on=key, validate="one_to_many")
+print(claims[["paper", "result", "source_item_id", "proof_relation", "proof_status"]].head())
+print(notes[["paper", "result", "label", "destination"]].head())
+```
+
+Use `reader_comparison` for the displayed text and `categories` for analysis.
+For example, `{"corrected_result": "very_minor"}` gives the category and its
+impact. A row can have several categories. A null value means no grade is
+recorded for that category. Exact and source clarifications have no grade.
+Keep the source-level denominator when counting results. Inspect
+`excluded_sources` when present for material outside the report's scope.
+
+A proof link tells you which proof realizes a statement. It does not say whether the paper’s argument needed a repair. A blank proof entry can identify supporting material such as a definition. The `result_index` format lists checked statements and proofs and leaves the comparison field empty. A `checked_report` also maps its report rows to that list. Reader labels describe the report. Check the underlying review state before counting any judgment as accepted.
+
+### Prepare a row file
+
+Generate a draft with `python3 -m scripts.public_release_report_rows --template PAPER`. Match each result to its source identifiers. A full report row starts with a standard statement label. Use `scripts.report_statement_labels.format_heading` to render it. The `categories` keys match those labels. A recorded impact follows the category in parentheses. Check the proof note separately. The optional `display_order` must contain each row digest exactly once. Put main-text results first. Use the memo’s exact section anchor and a short label such as “Endpoint case” or “Proof of Proposition 2”. For a shared section, pin the line that explains this result with `paragraph_sha256`. Keep the section anchor as a fallback.
+
+Check the export against the reviewed records before updating a release registry. A digest generated from the proposed files alone cannot establish review. Build the site with `--preview` to inspect drafts locally. Then run the normal site build on the registered version and follow the links in the rendered table.
+
 ## Join the reviewed public reports
 
-Install pandas for this example. Each report selected in `config/public_documentation.json`
-has a public comparison record. Section 4 may group several results in one row.
+Install pandas for this example. This example selects the `report` mode in
+`config/public_documentation.json`, where each paper has a public comparison record. Section 4 may group several results in one row.
 The following builds one row per comparison component and keeps proof notes
 in a separate table. Its primary key includes the version of the comparison record.
 

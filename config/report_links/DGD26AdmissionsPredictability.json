@@ -1,0 +1,373 @@
+{
+  "schema": 2,
+  "paper": "DGD26AdmissionsPredictability",
+  "report_sha256": "40d0cc678644e2acd12a4005547674f448fe778ad1502461ebaf2092e37c7797",
+  "source_files": {
+    "audit/paper_statement_map.json": "086ef880804db944dbe8c8543f06053a0c1e445aef5fb5fa463e31a68a74c8e6",
+    "audit/obligation_evidence/current_accepted_graph.json": "6cc7132cedf04eed6419955036c31d9010e24aafa10cffe8b95fa19b37353315",
+    "audit/obligation_evidence/accepted_graphs/sha256/5e/5ef3a4b2e88009d2e3039d2bb6b33c236e21e18f82ce3349e822d8af49913c69.json": "6a06125027139ae135565d2e23ee7cffc2ae93b4466d84540d6fa808c10b1a14",
+    "docs/REPORT_MEMO_COVERAGE.json": "204e71ff2aa521ae54080b4e10d1b10d07ace34300ec394a55d67a3df29c8402"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "17b2191c7b19176421d111e07873ec082b3c9f524a0a5fc7874d11e4b450bc6c"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1, tight examples",
+      "row_sha256": "3105970b9a2bcc8413b5624667d598fbe66400fe1d8a77e43231cbec65088a65",
+      "links": [],
+      "proof_item_ids": [
+        "result_theorem1_tight_all_d"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 1, zero instability and substitutability",
+      "row_sha256": "50386d11023ea314279e4b2ebea06695e6e61672f1b5e6b3309935f375fa4287",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation",
+          "label": "Capacity conditions",
+          "paragraph_sha256": "b9dd3bce693c5003eb277ce82a366250d4327fcd7c711b5d831c3146ca9e22ed"
+        }
+      ],
+      "proof_item_ids": [
+        "result_theorem1_no_zero",
+        "result_theorem1_substitutability_iff_one"
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 1, fixed-threshold clause",
+      "row_sha256": "bdee9dbafa9526acb264d46bf97f606757db49ee49d8d15abc8201a04ecd825c",
+      "links": [],
+      "proof_item_ids": [
+        "result_ml_independent_only_zero",
+        "definition_choice_label_formula",
+        "definition_fixed_threshold_score_formula"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 1, rank-threshold clauses",
+      "row_sha256": "a303c35485fb660aebe8f9133193ca98706848386441418497c3a12b2fc41a2d",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#scores-strict-orders-and-assignment-choices",
+          "label": "Tie order",
+          "paragraph_sha256": "f2e32b2e7b108a009670e76358496016d91aea68265a201e6e3f5f5611fb76f3"
+        }
+      ],
+      "proof_item_ids": [
+        "definition_rank_threshold_formula",
+        "result_ml_rank_can_represent_one_one",
+        "result_ml_rank_cannot_instability_gt_one",
+        "result_ml_rank_cannot_variability_gt_one"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2, one queue",
+      "row_sha256": "7f150b0a249500eeee12eee0589e0c05d767bfb4168fc519f5d47bb5a312c020",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation",
+          "label": "Queue representation",
+          "paragraph_sha256": "09d3375f196fe3f8a19f21ab110b36107a471e135eeb3eb1b2edfce926d4e69f"
+        }
+      ],
+      "proof_item_ids": [
+        "result_theorem2_one_iff_single_order"
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2, bounds",
+      "row_sha256": "1898d0eb1d4fa850bf73f79ab57871718b87a20efffca2ed0a074f3c9b45e59e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation",
+          "label": "Queue representation",
+          "paragraph_sha256": "09d3375f196fe3f8a19f21ab110b36107a471e135eeb3eb1b2edfce926d4e69f"
+        }
+      ],
+      "proof_item_ids": [
+        "result_theorem2_variability_range"
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 2",
+      "row_sha256": "dec0ccd9ea8af9b94dd79549abc050a7ef7e89fae440b57427f1349ca3c093a0",
+      "links": [],
+      "proof_item_ids": [
+        "result_edopt_dia_variability_six",
+        "result_edopt_variability_three",
+        "result_screened_open_variability_one",
+        "result_screened_open_dia_variability_two",
+        "result_program_classes_one_instability"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem A.1",
+      "row_sha256": "6c5d5b6f916561f2c7edba3713249b149ce7d34d9ce8630179fac99878847324",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem A.2",
+      "row_sha256": "070195dde70dbc240b970aa9ffc02b4dc5d88be303ee080a25f79e6afb6181aa",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem A.3",
+      "row_sha256": "e49b37f3ebc14baba88cd2848f906c594c37c5d5ce2cf59ce002c14a1a408d58",
+      "links": [
+        {
+          "label": "Capacity conditions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem A.4",
+      "row_sha256": "c23603b27d4d348d760fdfb3c3e0dcb1a910ff0e4c588cd33ea71e91e0b478c6",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem A.5",
+      "row_sha256": "450fa98d132792327750a76c9b96425e9eb17524324f3adf4b469756b75877ae",
+      "links": [
+        {
+          "label": "Proof notation",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections",
+          "paragraph_sha256": "e448f9b961f7eae23007c7ce225124ce5854dbc5996662472e29c9bd73f2ce80"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem A.6",
+      "row_sha256": "9214243990d7d4d1e0b4072d43244617e0a8afdf5cc8be0325653694cd45156d",
+      "links": [
+        {
+          "label": "Proof notation",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections",
+          "paragraph_sha256": "28582f1ba0a3af9f43624e4ed66088432eb4b85841112115bb61cf32b8def22c"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem A.7",
+      "row_sha256": "711f4337dc0196677b254f8c00a87a1f2f33d5ee4319da71e03b4f56c0712cd6",
+      "links": [
+        {
+          "label": "Capacity conditions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation"
+        }
+      ],
+      "proof_item_ids": [
+        "result_qrepresentative_converse",
+        "result_qrepresentative_forward"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem A.8",
+      "row_sha256": "e7727b62499666e1e5584aa67e6d7cfe1f741003e27a714feb511d9efba80090",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem A.9",
+      "row_sha256": "ae009db85c6d20620db970a810d1176dd4fc0bec9bb07c2d07d9bd9d8036ae6d",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma A.1",
+      "row_sha256": "407e2753b11f008d3389e14fe8ec7f1936d3b2dc97166a6890e72d00176ed378",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation",
+          "label": "Lemma A.1 proof",
+          "paragraph_sha256": "d36f980ba0769528a95f77ca0a7a23b721dc0482f5391e9c27ed88d3d44d884b"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma A.2",
+      "row_sha256": "89f04da7e578a9efde786fb915d8271490516702a0fb564c43abd4a7f1744abe",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma A.3",
+      "row_sha256": "ccd402cb29e5ed96a726156e2017143960726cd202c9533c91700f7592aa0f2e",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma A.4",
+      "row_sha256": "4dc779e45e7d3697f3fcefc7a5a5c6e7947040a10bb44165edd501dbae2fa78a",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma A.5",
+      "row_sha256": "5b034d78dea3c95421eb0f33de6f1e133d8636fb8544a9e1e0ea89de1c122912",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma A.6, consistency of removable sets",
+      "row_sha256": "884a3060ff63a9b03c8c33974425c21e46a43dca977c2708fae63e8da68650f4",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections",
+          "label": "Equality correction",
+          "paragraph_sha256": "70feaa3cd0a1f9bc0d34018cb1fa2ba145669a0b4f84162ff4dae3a55e96dc33"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma A.7",
+      "row_sha256": "381fb07baee5b4cbc1b135aed12cd27470fd5563a1af34e5320444d88822600d",
+      "links": [
+        {
+          "label": "Proof notation",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections",
+          "paragraph_sha256": "44c589a63df47c35fff50abc24cb23adb6cf9f9440e9a01f5778b0f238460c5c"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary A.1",
+      "row_sha256": "4c46788255939353fd3b764688adbe05ab0bf87ec1aedd50ee8ba444b5758d03",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary A.2",
+      "row_sha256": "15147243ef1f3f2a7ecac00d0d2f803406571aa708389bf741c86d9621397abd",
+      "links": [
+        {
+          "label": "Capacity conditions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#capacity-variability-and-queue-representation"
+        }
+      ],
+      "proof_item_ids": [
+        "result_independence_iff_zero_instability",
+        "result_no_qacceptant_zero_instability_corollary"
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Corollary A.3, no consistent tightly-even instability",
+      "row_sha256": "df183450dffc9e49686359cc9721ded251487540ccd5832d0c35d1f2691ca10e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections",
+          "label": "Parameter correction",
+          "paragraph_sha256": "24977dd6b6163a76f71891bbf9afaf0fd1b4c8171815d3ac931615bd8c2e8304"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma A.8 and Theorems A.10–A.11, linear-assignment admissions",
+      "row_sha256": "32101b3556350ae32a6eb444ab6183cbf1c5ad06e2d829033e5e6710edef719f",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#scores-strict-orders-and-assignment-choices",
+          "label": "Assignment ties",
+          "paragraph_sha256": "0e2960f4f6adbc8c2e034270c878391391ac709643fba86104485f4827c4ffb3"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections",
+          "label": "A.10 comparison",
+          "paragraph_sha256": "864d64282d76f51044dcbf05456e1275b065f3cd5d6a69a84d10bc67d0d203bf"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#exact-appendix-corrections",
+          "label": "A.11 indices",
+          "paragraph_sha256": "ced277a8ece2dde3c0b50b622b95902ae938f6962d2a21ac3c3faef1c65c21fe"
+        },
+        {
+          "label": "Exchange proof (integer case)",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-a11-exchange-proof"
+        }
+      ],
+      "proof_item_ids": [
+        "result_lap_assigned_outranks_rejected",
+        "result_lap_distinct_order_variability",
+        "result_lap_one_instability",
+        "result_lap_higher_applicant_chosen"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    }
+  ]
+}

@@ -1,40 +1,51 @@
-# Source clarifications: Wisdom and Foolishness of Noisy Matching Markets
+# Wisdom and Foolishness of Noisy Matching Markets
 
-Source: [*Wisdom and Foolishness of Noisy Matching Markets*](https://arxiv.org/abs/2402.16771). Proposition and lemma numbers below are the numbers rendered in the paper's attenuation and amplification appendices.
+**The four main conclusions are unchanged.** The proof repairs concern intermediate steps. The appendix also has two formula corrections, extra assumptions for some rates and an open question about how the proof orders colleges.
 
 ## Appendix Proposition 1: lower-tail orientation and polynomial rate
 
-- **What changes:** the displayed integral from `vS` to infinity → the matched mass at values at or below `vS`, with the displayed `O(C^{-K(β,γ)})` rate. The sentence immediately after the display, the preceding reduction, and Theorem 1 all concern students below `vS`; by contrast, the displayed upper-tail integral converges to the positive supply when match probability converges to one above `vS`.
-- **Additional condition:** beta-max concentration alone → beta-max concentration plus `MemLp (fun x : ℝ => x) 2 D` for one iid noise draw. The Case-2 lower-tail Chebyshev calculation is a statement about a single draw, whereas beta-max concentration controls maxima. Under this explicit finite-second-moment condition, the formalization proves the stated polynomial lower-tail rate uniformly over the literal stable-market instances.
+**Typo (very minor).** Here $v_S$ is the cutoff that would fill the available seats without noise. The displayed integral counts students above that cutoff. The following sentence and the argument need the mass of students who match despite having value below the cutoff. The checked integral runs over the lower tail, with the printed polynomial rate.
+
+**Additional assumption.** The rate uses a finite second moment for a single draw of the noise. The paper controls the variability of the maximum of many draws. The calculation here needs a bound for one draw.
 
 ## Appendix Propositions 7(ii) and 8: one-draw Chebyshev condition
 
-- **What changes:** the Proposition 7(ii) near-one rate under beta-max concentration alone → the same rate with the finite iid one-draw second moment above. The proof applies Chebyshev to one draw. The formalization uses the lower-tail complement valid in the presence of atoms and the squared Chebyshev denominator; it retains the displayed exponent.
-- **What changes:** the Proposition 8 lower-tail high-cutoff integral rate under beta-max concentration alone → the same `O(C^{-K(β,γ)})` rate with that inherited one-draw finite-second-moment condition. Proposition 8 invokes Proposition 7(ii), so it needs the same condition. The corrected result retains the paper's below-`vS` integral and exponent.
+**Additional assumption for Proposition 7(ii).** The probability estimate applies Chebyshev’s inequality to one noise draw. The proof assumes its second moment is finite. It uses a squared denominator and counts equality on the correct side of the cutoff. The rate is unchanged.
+
+**Additional assumption for Proposition 8.** Integrating the estimate from Proposition 7(ii) over students below $v_S$ uses the same second moment. The exponent in the paper is unchanged.
 
 ## Appendix Propositions 3 and 4: the high-cutoff block at the pivot
 
-- **What changes:** the initially defined open block `C((P*, infinity))` → the closed block `C([P*, infinity))` used by the dense-cluster proof. At a cutoff tie, the two sets differ. The proof's dense cluster begins at `P*`, and its subsequent integral argument also uses the closed block. The formalization retains Proposition 3's two displayed rates and Proposition 4's lower-tail integral rate. Proposition 4 additionally assumes eventual strict separation between the dense-group center plus deviation radius and the pivot minus `vS`; the supplied source comparison does not establish that this assumption is necessary.
+**Source clarification.** Both calculations include colleges at the pivot cutoff in the high-cutoff group. The dense group in the proof starts at the pivot. Excluding colleges tied there would change the group being counted.
+
+**Proposition 4, formalization gap (substantive).** The proof of the rate assumes that in large enough markets the upper bound on noise in the dense group lies strictly below the pivot minus $v_S$. Whether the rate holds without this separation is open. None of the four main theorems uses the rate.
 
 ## Appendix Propositions 10, 14, and 15: actual affordance probabilities and local inputs
 
-- **What changes:** an informal use of `p_mu(v,F_i)` with immediately preceding calculations left implicit → the actual iid cutoff-affordance probability together with precisely the endpoint, capacity, and tail-ratio estimates used in the local derivation. Proposition 10 retains its positive `sigma` witness, positive `epsilon`, and strict open interval. Proposition 14 retains its strict large-firm probability-difference bound. Proposition 15 retains the `eta((v*,v_+)) = sqrt(epsilon)` selection and its small-firm bound below `v*`. These are explicit hypotheses in the checked targets. For Propositions 10 and 15, related source-model derivations exist, but their exact connection to the printed statements remains under review. For Proposition 14, the bridge from every source stable matching to the supplied cutoff data, including cutoff sorting, remains unproved.
+**Proposition 10.** A student clears a group of colleges if the student’s noisy score passes at least one of their cutoffs. The [first proof](../Theorem2EndpointEstimates.lean#L406) takes bounds at the two ends of a range of student values as inputs. The [market proof](../Theorem2LiteralSortedLargeFirmAdapter.lean#L168) derives a bound throughout that range when it contains at least $1-\epsilon$ of the population. Colleges are ordered by cutoff, and the share of seats $S$ satisfies $S+\epsilon<1$. It remains to match the group of colleges and the constants in this bound to the choices in the paper.
+
+**Formalization gap in Proposition 14.** The [strict probability bound](../Theorem2TrueValueSourceTransport.lean#L80) now starts with a market, capacities, preferences and a clearing cutoff vector. The colleges must already be in order of increasing cutoff. For $m$ colleges the [formal split](../Theorem2SourceIndexBridge.lean#L24) rounds $\epsilon m$ down. The proof still needs to identify the paper’s block after sorting an arbitrary stable matching.
+
+**Proof correction in Proposition 14.** If the noise has positive probability exactly at the cutoff, the complement of “strictly above” includes equality. The [probability calculation](../Theorem2EndpointEstimates.lean#L175) keeps this boundary in the complement.
+
+**Proposition 15.** The [market proof](../Theorem2LiteralSortedSmallFirmAdapter.lean#L149) bounds the probability of clearing a college in the smaller group. It uses the same ordering and seat constraint. At least $1-\epsilon$ of students must lie at or above the lower value bound and at least $\sqrt{\epsilon}$ must lie in a specified interval. The two proofs may choose different constants. It remains to check the groups and constants against the paper.
 
 ## Other appendix proof corrections
 
-- **What changes:** the printed capacity algebra in Appendix Propositions 2 and 5 → the correctly signed capacity calculation. The displayed rates are unchanged.
-- **What changes:** the intermediate event comparisons in Appendix Propositions 3 and 4 → the valid Chebyshev inclusions at the stated endpoints. The displayed rates are unchanged.
-- **What changes:** the maximum-growth equality in Appendix Lemma 6 → a triangle-inequality and independent-sample argument, with atom-safe tail events. Its `o(log n)` conclusion is unchanged.
-- **What changes:** the central-window and all-real bridge in the amplification appendix → the displayed central interval together with a finite long-tail shift argument from an interior anchor. Theorem 2's all-real conclusion is retained.
+**Theorem 1.** The attenuation proof considers colleges whose cutoffs are clustered together and the complementary case with a large gap. It repairs the intermediate estimates below. The final conclusion still separates students above and below the efficient threshold.
+
+**Propositions 2 and 5 and Lemma 6.** The capacity calculation uses the corrected sign. The maximum-growth proof uses a triangle inequality and independent samples to get the same $o(\log n)$ conclusion.
+
+**Propositions 3 and 4.** The probability bound uses the correct inclusion of events at the cutoff before applying Chebyshev’s inequality.
+
+**Theorem 2 and Proposition 9.** A bound on a central interval extends to any fixed real value by shifting the threshold a finite distance and using the long tail of the noise. The [proof for stable matchings](../Theorem2CanonicalSourceUniverse.lean#L640) starts from student values and rankings, capacities and the clearing rule. The probability of matching tends to the share of seats.
+
+**Lemmas 11–13.** The preliminary bounds control the ordered cutoffs and the probability of crossing one of them. The later proof uses those bounds for the colleges with higher cutoffs.
 
 ## Coalition conditional laws
 
-- **What changes:** a conditional-noise description stated for every value vector → a conditional law on the student-law support, almost everywhere. This is the measure-theoretic reading needed for the affordability probabilities and integrals in Theorems 3 and 4.
+**Source clarification for Theorems 3 and 4.** The noise law conditional on students’ values needs to hold for almost every value profile that the model generates. Choices on sets of probability zero do not affect the matching probabilities.
 
 ## Appendix Proposition 9: epsilon order and upper endpoint
 
-- **Very minor typos:** choose $\epsilon$ before the sufficiently large
-  market threshold, as in the main theorem and the argument immediately
-  following the proposition. The checked result uses this order.
-- In the upper-tail equation, the endpoint is $v_\epsilon^+$, matching
-  the upper endpoint of the displayed central interval.
+**Very minor typos.** Choose the desired accuracy $\epsilon$ first. The market size needed to reach that accuracy may depend on $\epsilon$, as in the main theorem and its proof. The upper endpoint in the tail equation is $v_\epsilon^+$.

@@ -20,7 +20,7 @@
 
 \begin{dagPaperBody}
 
-\node[dag_model] (Model) at (0,0) {
+\node[dag_model] (Model) at (-0.9,0) {
   \textbf{Finite Ranking Model} \\
   i.i.d. strict rankings, ordered-tier goals, positional scores, uniform ties
 };
@@ -50,9 +50,9 @@
   strict prefix separation iff almost-sure recovery, including equality cases
 };
 
-\node[dag_partial] (Prop2) at (7.0,-7.0) {
+\node[dag_result] (Prop2) at (7.0,-7.0) {
   \textbf{Proposition 2} \\
-  pairwise rate proved; finite-N bound remains unproved
+  the pairwise bound gives zero error when every vote puts the pair in order
 };
 
 \node[dag_result] (Prop3) at (14.0,-7.0) {
@@ -62,12 +62,12 @@
 
 \node[dag_result] (Theorem1) at (0,-10.5) {
   \textbf{Theorem 1} \\
-  one static convex combination dominates randomized scoring for any finite goal
+  averaging the scores matches or improves the rate, including infinite pair rates
 };
 
-\node[dag_partial] (Prop4) at (7.0,-10.5) {
+\node[dag_result] (Prop4) at (7.0,-10.5) {
   \textbf{Proposition 4} \\
-  minimum rate and finite-N bound proved with negative-gap mass for every pair
+  the slowest relevant pair determines the rate and the finite-sample bound
 };
 
 \node[dag_result] (Theorem2) at (14.0,-10.5) {
@@ -87,7 +87,7 @@
 
 \node[dag_result] (MallowsNoRandom) at (14.0,-14.0) {
   \textbf{Mallows Corollary} \\
-  static approval dominates randomization at zero and positive noise
+  a fixed cutoff is optimal at zero and intermediate noise
 };
 
 \node[dag_result] (MallowsNotWK) at (21.0,-14.0) {

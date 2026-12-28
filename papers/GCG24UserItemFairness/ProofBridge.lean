@@ -1,6 +1,7 @@
 import GCG24UserItemFairness.MainTheorems
 import GCG24UserItemFairness.Examples
 import GCG24UserItemFairness.Assumptions
+import GCG24UserItemFairness.UnbalancedMisestimation
 import Mathlib.Analysis.Convex.Extreme
 
 /-!
@@ -594,18 +595,21 @@ Appendix D, Lemma 9: the `q_j`/pair-share algebra.
 Source status: direct paper-facing Appendix D Lemma 9 algebra row.
 -/
 theorem appendix_d_lemma9_pair_share_algebra
-    {n : ℕ} {alpha alpha' : ℝ} {v : Item n → ℝ} {i j : Item n}
+    {n : ℕ} {alpha : ℝ} {v : Item n → ℝ}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (halpha0' : 0 < alpha') (halpha1' : alpha' < 1)
-    (halpha_lt : alpha < alpha') (hpos : ∀ j : Item n, 0 < v j)
-    (hdec : OpposingTypes.StrictlyDecreasingByIndex v)
-    (hij : i.val < j.val) :
-    OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha' v j ∧
-      OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha v i := by
+    (hpos : ∀ j : Item n, 0 < v j)
+    (hdec : OpposingTypes.StrictlyDecreasingByIndex v) :
+    (∀ (j : Item n) (alpha' : ℝ),
+      0 < alpha' → alpha' < 1 → alpha < alpha' →
+        OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha' v j) ∧
+      (∀ i j : Item n, i.val < j.val →
+        OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha v i) := by
   constructor
-  · exact OpposingTypes.paper_lemma9_pairShare_strictly_increases_in_alpha
+  · intro j alpha' halpha0' halpha1' halpha_lt
+    exact OpposingTypes.paper_lemma9_pairShare_strictly_increases_in_alpha
       j halpha0 halpha1 halpha0' halpha1' halpha_lt hpos
-  · exact OpposingTypes.paper_lemma9_pairShare_strictly_decreases_in_index
+  · intro i j hij
+    exact OpposingTypes.paper_lemma9_pairShare_strictly_decreases_in_index
       halpha0 halpha1 hpos hdec hij
 
 /--
@@ -1312,10 +1316,7 @@ theorem proposition2_symmetric_optimum_exists
     (hTypes : Function.Surjective S.types.toType)
     (hPos : assumption_positive_recommendation_utilities S.model)
     (hRowsDetermineTypes :
-      assumption_proposition2_utility_rows_determine_types S)
-    (ρsrc : Policy m n) (ell : ℝ)
-    (hsource : RecommendationModel.UserSymmetricEqualityLP.ActiveBasis
-      (RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S) ρsrc ell) :
+      assumption_proposition2_utility_rows_determine_types S) :
     (∀ ρ : Policy m n,
       RecommendationModel.UtilityRowSymmetric S.model ρ ↔
         ∀ c : UserTypeAssignment.TypeSymmetryLinearConstraintIndex m n,
@@ -1325,6 +1326,9 @@ theorem proposition2_symmetric_optimum_exists
       (∃ ρsym : Policy m n,
         RecommendationModel.UtilityRowSymmetric S.model ρsym ∧
           RecommendationModel.IsOptimalAtLevel S.model 1 ρsym) ∧
+      ∀ (ρsrc : Policy m n) (ell : ℝ),
+        RecommendationModel.UserSymmetricEqualityLP.ActiveBasis
+          (RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S) ρsrc ell →
       TypePolicy.ActivePairsBound
         (UserTypeAssignment.descendTypePolicy S.types
           (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc) ∧
@@ -1337,12 +1341,6 @@ theorem proposition2_symmetric_optimum_exists
   let reps : UserTypeAssignment.TypeRepresentatives S.types :=
     AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes
   let R : ReductionWitness m n K := S.canonicalReductionOfSurjective hTypes
-  let ρ : TypePolicy K n :=
-    UserTypeAssignment.descendTypePolicy S.types reps ρsrc
-  have hbfs :
-      R.reduced.IsEqualityLPBasicFeasible ρ ell := by
-    exact ReductionWitness.sourceActiveBasis_reducedBasicFeasible_descend
-      (R := R) (reps := reps) hPos hsource
   obtain ⟨D, hsym, hactive, hshared⟩ :=
     paper_proposition2_reduced_lp_conclusions S reps hPos
   have hlinear : ∀ ρ : Policy m n,
@@ -1355,11 +1353,7 @@ theorem proposition2_symmetric_optimum_exists
     simpa [UserTypeAssignment.symmetricPoliciesFiniteLinearDescription] using
       (UserTypeAssignment.symmetricPoliciesFiniteLinearDescription
         (n := n) S.types).mem_iff ρ
-  refine ⟨?_, ?_,
-    by simpa [ρ, reps, R] using hactive ρ ell hbfs,
-    by
-      intro hLPOptimal
-      simpa [ρ, reps, R] using hshared ρ ell hbfs hLPOptimal⟩
+  refine ⟨?_, ?_, ?_⟩
   · intro ρ
     calc
       RecommendationModel.UtilityRowSymmetric S.model ρ ↔
@@ -1376,6 +1370,16 @@ theorem proposition2_symmetric_optimum_exists
     refine ⟨ρsym, ?_, hopt⟩
     exact (UserTypeAssignment.utilityRowSymmetric_iff_isTypeSymmetric
       S hRowsDetermineTypes ρsym).mpr hsym
+  · intro ρsrc ell hsource
+    let ρ : TypePolicy K n :=
+      UserTypeAssignment.descendTypePolicy S.types reps ρsrc
+    have hbfs : R.reduced.IsEqualityLPBasicFeasible ρ ell :=
+      ReductionWitness.sourceActiveBasis_reducedBasicFeasible_descend
+        (R := R) (reps := reps) hPos hsource
+    constructor
+    · simpa [ρ, reps, R] using hactive ρ ell hbfs
+    · intro hLPOptimal
+      simpa [ρ, reps, R] using hshared ρ ell hbfs hLPOptimal
 
 /--
 Theorem 3, first half: in the opposing two-type model, increasing `alpha`
@@ -1483,7 +1487,7 @@ theorem theorem3_price_increases_second_half
 /--
 Theorem 4's first bullet: for every positive, strictly decreasing source value
 vector, the displayed no-item-fairness estimated optimum has misestimation
-price at most `1 / 2`.
+price at most `1 / 2`, for arbitrary realized proportions of the true types.
 
 The source's universal value-vector quantifier is deliberately separate from
 the second bullet's existential construction.  The corrected estimated masses
@@ -1497,12 +1501,12 @@ theorem theorem4_misestimation_without_fairness_universal
     (Sest : RecommendationModel.SymmetricData m n 3)
     (hTypesTrue : Function.Surjective Strue.types.toType)
     (hTypesEst : Function.Surjective Sest.types.toType)
-    {beta : ℝ} {v : Item n → ℝ}
+    {alpha beta : ℝ} {v : Item n → ℝ}
     (htrue : assumption_theorem4_true_model_reduction E Strue)
     (hestimated : assumption_theorem4_estimated_model_reduction E Sest)
     (hredTrue :
       (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-        OpposingTypes.twoTypeReducedModel (1 / 2 : ℝ) v)
+        OpposingTypes.twoTypeReducedModel alpha v)
     (hredEst :
       (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
         OpposingTypes.theorem4EstimatedReducedModel beta v)
@@ -1533,7 +1537,7 @@ theorem theorem4_misestimation_without_fairness_universal
   have hcold_nonneg : 0 ≤ 1 - 2 * beta := by
     nlinarith
   exact
-    E.theorem4_misestimation_without_fairness_le_half_trueHalf_collapsed_from_reductions
+    E.theorem4_noFairness_le_half_without_balance
       (Strue.canonicalReduction repsTrue) (Sest.canonicalReduction repsEst)
       repsEst htrue hestimated hredTrue hredEst hknown0 hknown1 hbeta_nonneg
       hcold_nonneg hvalue.1 hvalue.2

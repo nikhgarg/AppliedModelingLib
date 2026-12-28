@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from scripts import source_manifest_validation as source_validation
-from scripts.current_closeout.lean_review_graph import graph_context_input_sha256
+from scripts.current_closeout.lean_review_graph import realization_context_sha256
 from scripts.current_closeout.realization import (
     graph_native_realization_receipts_from_inventory,
 )
@@ -137,8 +137,8 @@ def current_source_spec_correspondence_inventory_findings(
         receipts, errors = graph_native_realization_receipts_from_inventory(
             source_map=payload,
             inventory=surface.declaration_inventory,
-            context_input_sha256=graph_context_input_sha256(
-                context, repository_root=repository_root
+            context_input_sha256=realization_context_sha256(
+                context, surface, repository_root=repository_root
             ),
             expected_paper_declarations=surface.paper_semantic_targets,
             expected_library_declarations=surface.library_semantic_targets,

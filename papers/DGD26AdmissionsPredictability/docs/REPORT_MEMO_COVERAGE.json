@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "DGD26AdmissionsPredictability",
-  "report_sha256": "b158dd1261e51db173c7dafde5197c71d78521762df4388751a89c6ae8227c68",
-  "source_items_sha256": "4bfb88532bbe5908d7d7de731b3378c525a1f5e9cd5ca3ba247b844cf4555a57",
+  "report_sha256": "ef8c629e44beac55f1ed47baba35788a8e61c25db7388a177eedb02f6d72cf18",
+  "source_items_sha256": "941d3bbec77ef976bddb6645ce206dd3391932c891c96abfa74170e149a49bc1",
   "all_selected_semantic_review_sha256": "d2a4d05e77eac45049310310dead17ae519af9e6f414db85a2073bff42a80322",
   "report_inventory_complete": true,
   "items": {
     "defect/DGD26-NOZERO-NONTRIVIAL-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "The printed no-zero-instability clause omits q>0 and a nontrivial universe with more than q applicants.",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
@@ -18,8 +18,8 @@
     "defect/DGD26-INCOMPATIBILITY-DISJOINT-SETS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "The proof assumes two disjoint q-element sets although |U|>q alone does not imply |U|\u22652q.",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "The proof assumes two disjoint q-element sets although |U|>q alone does not imply |U|≥2q.",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
       "report_home": 7
@@ -27,8 +27,8 @@
     "defect/DGD26-REMOVABLE-SELF-EQUALITY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "The lemma conclusion prints V_C(X\u2081)=V_C(X\u2081), while the proof and use require V_C(X\u2081)=V_C(X\u2082).",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "The lemma conclusion prints V_C(X₁)=V_C(X₁), while the proof and use require V_C(X₁)=V_C(X₂).",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
       "report_home": 4
@@ -36,7 +36,7 @@
     "defect/DGD26-TIGHT-DK-TYPO-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "The corollary says tightly dk-unstable although d is the even instability parameter and k is not part of the statement.",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -45,7 +45,7 @@
     "defect/DGD26-APPEND-REMOVE-SLASH-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "The union expression contains the stray token /X'_i instead of X'_i.",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -54,7 +54,7 @@
     "defect/DGD26-RANKING-M-PAREN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "The proof prints X'\\{x'})=X with an unmatched closing parenthesis.",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -63,7 +63,7 @@
     "defect/DGD26-LAP-SELF-CARDINALITY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "The LAP instability proof ends with |C(X')|>|C(X')|, an impossible self-comparison; the intended comparison is |C(X')|>|C(X)|=q.",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -72,8 +72,8 @@
     "defect/DGD26-EVEN-MEMBERSHIP-TYPO-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "The proof writes x'\u2260C(X') where the required assertion is x'\u2209C(X').",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "The proof writes x'≠C(X') where the required assertion is x'∉C(X').",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
       "report_home": 7
@@ -81,7 +81,7 @@
     "defect/DGD26-LAP-REPEATED-INDEX-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "The proof says one of x_{s_j} or x_{s_j} is excluded; the first occurrence should be x_{s_i}.",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -90,8 +90,8 @@
     "defect/DGD26-TOTAL-ORDER-DISTINCT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "Completeness is printed for all x\u2081,x\u2082, which conflicts with asymmetry when x\u2081=x\u2082; the standard strict-order condition compares distinct pairs.",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "Completeness is printed for all x₁,x₂, which conflicts with asymmetry when x₁=x₂; the standard strict-order condition compares distinct pairs.",
       "memo_heading": "Scores, strict orders, and assignment choices",
       "memo_anchor": "scores-strict-orders-and-assignment-choices",
       "report_home": 10
@@ -107,7 +107,7 @@
     "defect/DGD26-QREP-DISPLACEMENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "Exact variability one for a q-representative rule requires a nondegenerate displacement witness in Lean, while the source theorem omits that condition.",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
@@ -116,8 +116,8 @@
     "defect/DGD26-THEOREM2-LOWER-QUEUE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "Theorem 2 states 1\u2264m\u2264n and identifies m=1 with n=1, but the lower bound and n=1 language require a nondegenerate/minimal queue representation that is not specified.",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "Theorem 2 states 1≤m≤n and identifies m=1 with n=1, but the lower bound and n=1 language require a nondegenerate/minimal queue representation that is not specified.",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
       "report_home": 4
@@ -145,8 +145,8 @@
     "convention/DGD26-RANK-ORDER-STATISTIC-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "The displayed cohort threshold `t_q(X)` is used only on pools with positive capacity `0 < q` and `q \u2264 |X|`. Equal raw scores are resolved by a fixed generic ex-ante order; Lean's injective `operationalScore` represents that refinement, so exactly `q` offered applicants weakly exceed the q-th operational score.",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "The displayed cohort threshold `t_q(X)` is used only on pools with positive capacity `0 < q` and `q ≤ |X|`. Equal raw scores are resolved by a fixed generic ex-ante order; Lean's injective `operationalScore` represents that refinement, so exactly `q` offered applicants weakly exceed the q-th operational score.",
       "memo_heading": "Scores, strict orders, and assignment choices",
       "memo_anchor": "scores-strict-orders-and-assignment-choices",
       "report_home": 4
@@ -154,8 +154,8 @@
     "convention/DGD26-LAP-DETERMINATE-TIEFREE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "The source LAP model is a feasible maximum-real-weight matching, with its objective compared against every feasible matching, and its slot orders are real-weight orders with no within-slot ties. Its q-acceptant assignment convention selects every offered applicant below slot capacity and one applicant per slot at or above capacity; Lean's `CapacityFilling` states exactly those two cases. The displayed choice rule uses a fixed generic objective refinement for primary-score ties. Lean's `operationalWeight` is that refined score, and its unique globally optimal chosen set is asserted only for that operational objective\u2014not for the unrepresented raw-primary optimum correspondence.",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "The source LAP model is a feasible maximum-real-weight matching, with its objective compared against every feasible matching, and its slot orders are real-weight orders with no within-slot ties. Its q-acceptant assignment convention selects every offered applicant below slot capacity and one applicant per slot at or above capacity; Lean's `CapacityFilling` states exactly those two cases. The displayed choice rule uses a fixed generic objective refinement for primary-score ties. Lean's `operationalWeight` is that refined score, and its unique globally optimal chosen set is asserted only for that operational objective—not for the unrepresented raw-primary optimum correspondence.",
       "memo_heading": "Scores, strict orders, and assignment choices",
       "memo_anchor": "scores-strict-orders-and-assignment-choices",
       "report_home": 4
@@ -163,8 +163,8 @@
     "convention/DGD26-QREP-NONDEGENERATE-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
-      "source_reading": "The exact-variability-one q-representative equivalence is scoped to positive, nontrivial capacity: `0 < q` and `q < Fintype.card \u03b1`. The zero-capacity and capacity-at-least-universe cases are excluded because no displacement witness exists there.",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
+      "source_reading": "The exact-variability-one q-representative equivalence is scoped to positive, nontrivial capacity: `0 < q` and `q < Fintype.card α`. The zero-capacity and capacity-at-least-universe cases are excluded because no displacement witness exists there.",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
       "report_home": 4
@@ -172,7 +172,7 @@
     "convention/DGD26-TIGHT-POSITIVE-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "The phrase 'not (d-1)-unstable' is interpreted only for positive integer d. The source-facing tight-instability contract therefore states the defining equivalence under `0 < d`; the reusable predicate remains available at zero but is not asserted to be the paper's tightly-zero notion.",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -193,7 +193,7 @@
     "convention/DGD26-THEOREM1-NONDEGENERATE-EXACT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "Theorem 1's phrase 'exactly 1-unstable' is stated on positive, nontrivial capacity: `0 < q` and some offered pool has cardinality greater than `q`. Its direct target is the conjunction of the one-step `1` bound and non-zero instability, so the source's separate no-zero bullet supplies the exactness component.",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
@@ -202,7 +202,7 @@
     "source/definition_total_order/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "definition_total_order",
       "memo_heading": "Scores, strict orders, and assignment choices",
       "memo_anchor": "scores-strict-orders-and-assignment-choices",
@@ -211,7 +211,7 @@
     "source/result_corrected_removable_sets/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "result_corrected_removable_sets",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -220,7 +220,7 @@
     "source/result_no_consistent_tightly_even/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "result_no_consistent_tightly_even",
       "memo_heading": "Exact appendix corrections",
       "memo_anchor": "exact-appendix-corrections",
@@ -229,7 +229,7 @@
     "source/result_no_qacceptant_zero_instability_corollary/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "result_no_qacceptant_zero_instability_corollary",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
@@ -238,7 +238,7 @@
     "source/result_theorem1_no_zero/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "result_theorem1_no_zero",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
@@ -247,7 +247,7 @@
     "source/result_theorem2_one_iff_single_order/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "result_theorem2_one_iff_single_order",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
@@ -256,7 +256,7 @@
     "source/result_theorem2_variability_range/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d80bb384be09c82cdf60f87a924a2e17312560ef7788961832991301f367f325",
+      "memo_sha256": "79c747d830d75cd8d595af5701153bd8b30a68e90027bee930ea73c820f15e87",
       "source_reading": "result_theorem2_variability_range",
       "memo_heading": "Capacity, variability, and queue representation",
       "memo_anchor": "capacity-variability-and-queue-representation",
@@ -738,11 +738,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.9",
+            "row_sha256": "ae009db85c6d20620db970a810d1176dd4fc0bec9bb07c2d07d9bd9d8036ae6d"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_append_remove_max_equality": {
         "numbering": "numbered",
@@ -750,11 +749,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.6",
+            "row_sha256": "9214243990d7d4d1e0b4072d43244617e0a8afdf5cc8be0325653694cd45156d"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_calculating_instability": {
         "numbering": "numbered",
@@ -762,11 +760,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Lemma A.5",
+            "row_sha256": "5b034d78dea3c95421eb0f33de6f1e133d8636fb8544a9e1e0ea89de1c122912"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_choice_distance_triangle": {
         "numbering": "numbered",
@@ -774,11 +771,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.1",
+            "row_sha256": "6c5d5b6f916561f2c7edba3713249b149ce7d34d9ce8630179fac99878847324"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_corrected_removable_sets": {
         "numbering": "numbered",
@@ -787,10 +783,9 @@
         "row_mappings": [
           {
             "report_label": "Lemma A.6",
-            "row_sha256": "eac51eb646b622e3c8c4dcf310564e9cd9ef74edfd2ddb08fc6e8686a18385be"
+            "row_sha256": "884a3060ff63a9b03c8c33974425c21e46a43dca977c2708fae63e8da68650f4"
           }
-        ],
-        "grouping_reason": "The report isolates corrected Lemma A.6 from the otherwise exact appendix group."
+        ]
       },
       "result_edopt_dia_variability_six": {
         "numbering": "numbered",
@@ -799,7 +794,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 2",
-            "row_sha256": "43e2f545181e29f72ca51197a2c5f1343cadc46e5c2f98d8733a9491ef7b65c1"
+            "row_sha256": "dec0ccd9ea8af9b94dd79549abc050a7ef7e89fae440b57427f1349ca3c093a0"
           }
         ]
       },
@@ -809,11 +804,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.5",
+            "row_sha256": "450fa98d132792327750a76c9b96425e9eb17524324f3adf4b469756b75877ae"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_independence_iff_substitutable_monotonic": {
         "numbering": "numbered",
@@ -821,11 +815,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.2",
+            "row_sha256": "070195dde70dbc240b970aa9ffc02b4dc5d88be303ee080a25f79e6afb6181aa"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_independence_iff_zero_instability": {
         "numbering": "numbered",
@@ -833,11 +826,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Corollary A.2",
+            "row_sha256": "15147243ef1f3f2a7ecac00d0d2f803406571aa708389bf741c86d9621397abd"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_lap_assigned_outranks_rejected": {
         "numbering": "numbered",
@@ -845,8 +837,8 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemma A.8 and Theorems A.10\u2013A.11, linear-assignment admissions",
-            "row_sha256": "6ea53114ee108c96f43b27ee40dd9b72616e74d29b978981fa8a63775287fb57"
+            "report_label": "Lemma A.8 and Theorems A.10–A.11, linear-assignment admissions",
+            "row_sha256": "32101b3556350ae32a6eb444ab6183cbf1c5ad06e2d829033e5e6710edef719f"
           }
         ],
         "grouping_reason": "The report groups the linear-assignment choice lemma with its instability and variability theorems because they share the same real-weight assignment and tie-refinement model."
@@ -857,8 +849,8 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemma A.8 and Theorems A.10\u2013A.11, linear-assignment admissions",
-            "row_sha256": "6ea53114ee108c96f43b27ee40dd9b72616e74d29b978981fa8a63775287fb57"
+            "report_label": "Lemma A.8 and Theorems A.10–A.11, linear-assignment admissions",
+            "row_sha256": "32101b3556350ae32a6eb444ab6183cbf1c5ad06e2d829033e5e6710edef719f"
           }
         ],
         "grouping_reason": "The report groups the linear-assignment choice lemma with its instability and variability theorems because they share the same real-weight assignment and tie-refinement model."
@@ -869,8 +861,8 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemma A.8 and Theorems A.10\u2013A.11, linear-assignment admissions",
-            "row_sha256": "6ea53114ee108c96f43b27ee40dd9b72616e74d29b978981fa8a63775287fb57"
+            "report_label": "Lemma A.8 and Theorems A.10–A.11, linear-assignment admissions",
+            "row_sha256": "32101b3556350ae32a6eb444ab6183cbf1c5ad06e2d829033e5e6710edef719f"
           }
         ],
         "grouping_reason": "The report groups the linear-assignment choice lemma with its instability and variability theorems because they share the same real-weight assignment and tie-refinement model."
@@ -882,14 +874,14 @@
         "row_mappings": [
           {
             "report_label": "Proposition 1",
-            "row_sha256": "0bb6fe96f6fe1fef89c89086a4ad1c27ce3182c705f7ca9e537bbea81eb51415"
+            "row_sha256": "bdee9dbafa9526acb264d46bf97f606757db49ee49d8d15abc8201a04ecd825c"
           },
           {
             "report_label": "Proposition 1",
-            "row_sha256": "b074d1d65a7259db9b89087f7840a22e93a2b974e7caee5e2f02007dfdb77c91"
+            "row_sha256": "a303c35485fb660aebe8f9133193ca98706848386441418497c3a12b2fc41a2d"
           }
         ],
-        "split_reason": "The report assesses Proposition 1\u2019s fixed-threshold clause separately from its rank-threshold clauses because only the latter require a specified tie order."
+        "split_reason": "The report assesses Proposition 1’s fixed-threshold clause separately from its rank-threshold clauses because only the latter require a specified tie order."
       },
       "result_monotonicity_distance_term": {
         "numbering": "numbered",
@@ -897,11 +889,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Lemma A.4",
+            "row_sha256": "4dc779e45e7d3697f3fcefc7a5a5c6e7947040a10bb44165edd501dbae2fa78a"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_monotonicity_qacceptance_incompatibility": {
         "numbering": "numbered",
@@ -909,11 +900,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Lemma A.1",
+            "row_sha256": "407e2753b11f008d3389e14fe8ec7f1936d3b2dc97166a6890e72d00176ed378"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_no_consistent_tightly_even": {
         "numbering": "numbered",
@@ -922,10 +912,9 @@
         "row_mappings": [
           {
             "report_label": "Corollary A.3",
-            "row_sha256": "71eddefd682feab1a8d19865176953ddab00e188ef806c6b07f30ed2e5ce08af"
+            "row_sha256": "df183450dffc9e49686359cc9721ded251487540ccd5832d0c35d1f2691ca10e"
           }
-        ],
-        "grouping_reason": "The report isolates corrected Corollary A.3 from the otherwise exact appendix group."
+        ]
       },
       "result_non_substitutable_single_add": {
         "numbering": "numbered",
@@ -933,11 +922,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Lemma A.2",
+            "row_sha256": "89f04da7e578a9efde786fb915d8271490516702a0fb564c43abd4a7f1744abe"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_qacceptant_substitutable_consistent": {
         "numbering": "numbered",
@@ -945,11 +933,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.4",
+            "row_sha256": "c23603b27d4d348d760fdfb3c3e0dcb1a910ff0e4c588cd33ea71e91e0b478c6"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_qacceptant_substitutable_iff_one": {
         "numbering": "numbered",
@@ -957,11 +944,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.3",
+            "row_sha256": "e49b37f3ebc14baba88cd2848f906c594c37c5d5ce2cf59ce002c14a1a408d58"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_qrepresentative_converse": {
         "numbering": "numbered",
@@ -969,11 +955,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.7",
+            "row_sha256": "711f4337dc0196677b254f8c00a87a1f2f33d5ee4319da71e03b4f56c0712cd6"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_ranking_m_borderline_waitlisted": {
         "numbering": "numbered",
@@ -981,11 +966,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Lemma A.7",
+            "row_sha256": "381fb07baee5b4cbc1b135aed12cd27470fd5563a1af34e5320444d88822600d"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_sequential_preserves_substitutability": {
         "numbering": "numbered",
@@ -993,11 +977,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Theorem A.8",
+            "row_sha256": "e7727b62499666e1e5584aa67e6d7cfe1f741003e27a714feb511d9efba80090"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_substitutability_distance_term": {
         "numbering": "numbered",
@@ -1005,11 +988,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Lemma A.3",
+            "row_sha256": "ccd402cb29e5ed96a726156e2017143960726cd202c9533c91700f7592aa0f2e"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       },
       "result_theorem1_no_zero": {
         "numbering": "numbered",
@@ -1018,14 +1000,14 @@
         "row_mappings": [
           {
             "report_label": "Theorem 1",
-            "row_sha256": "a84f55ef59ed18155ccbc9b02b9cc1e793b4c81c906f4fe3f2374960172051c1"
+            "row_sha256": "3105970b9a2bcc8413b5624667d598fbe66400fe1d8a77e43231cbec65088a65"
           },
           {
             "report_label": "Theorem 1",
-            "row_sha256": "c67b4b2b849b97ac15296a62e4efe8d31cf9b5292eb6def51d7f6f855ccfc902"
+            "row_sha256": "50386d11023ea314279e4b2ebea06695e6e61672f1b5e6b3309935f375fa4287"
           }
         ],
-        "split_reason": "The report separates Theorem 1\u2019s exact substitutability/instability clauses from its no-zero and exact-one clauses, whose nondegenerate capacity domain is necessary."
+        "split_reason": "One row gives the tight examples for every feasible instability level. The other states the capacity conditions for the zero and exact-one claims."
       },
       "result_theorem2_one_iff_single_order": {
         "numbering": "numbered",
@@ -1034,9 +1016,14 @@
         "row_mappings": [
           {
             "report_label": "Theorem 2",
-            "row_sha256": "53a690a0ee2732c30c2896c195049bb314c40a10b5c050c5bb2e9019ccf1cd3a"
+            "row_sha256": "7f150b0a249500eeee12eee0589e0c05d767bfb4168fc519f5d47bb5a312c020"
+          },
+          {
+            "report_label": "Theorem 2",
+            "row_sha256": "1898d0eb1d4fa850bf73f79ab57871718b87a20efffca2ed0a074f3c9b45e59e"
           }
-        ]
+        ],
+        "split_reason": "The representation uses a single effective priority order. The positive lower bound has a separate capacity restriction."
       },
       "result_zero_iff_substitutable_monotonic": {
         "numbering": "numbered",
@@ -1044,19 +1031,18 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems A.1\u2013A.9; Lemmas A.1\u2013A.5 and A.7; Corollaries A.1\u2013A.2",
-            "row_sha256": "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674"
+            "report_label": "Corollary A.1",
+            "row_sha256": "4c46788255939353fd3b764688adbe05ab0bf87ec1aedd50ee8ba444b5758d03"
           }
-        ],
-        "grouping_reason": "The report groups the exact Appendix Theorems A.1\u2013A.9, Lemmas A.1\u2013A.5 and A.7, and Corollaries A.1\u2013A.2 under their shared capacity conditions."
+        ]
       }
     },
     "rows": {
-      "a84f55ef59ed18155ccbc9b02b9cc1e793b4c81c906f4fe3f2374960172051c1": {
+      "3105970b9a2bcc8413b5624667d598fbe66400fe1d8a77e43231cbec65088a65": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "c67b4b2b849b97ac15296a62e4efe8d31cf9b5292eb6def51d7f6f855ccfc902": {
+      "50386d11023ea314279e4b2ebea06695e6e61672f1b5e6b3309935f375fa4287": {
         "explanation_keys": [
           "defect/DGD26-NOZERO-NONTRIVIAL-01",
           "convention/DGD26-THEOREM1-NONDEGENERATE-EXACT-01",
@@ -1064,36 +1050,117 @@
         ],
         "supplemental_reason": ""
       },
-      "0bb6fe96f6fe1fef89c89086a4ad1c27ce3182c705f7ca9e537bbea81eb51415": {
+      "bdee9dbafa9526acb264d46bf97f606757db49ee49d8d15abc8201a04ecd825c": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "b074d1d65a7259db9b89087f7840a22e93a2b974e7caee5e2f02007dfdb77c91": {
+      "a303c35485fb660aebe8f9133193ca98706848386441418497c3a12b2fc41a2d": {
         "explanation_keys": [
           "convention/DGD26-RANK-ORDER-STATISTIC-01"
         ],
         "supplemental_reason": ""
       },
-      "53a690a0ee2732c30c2896c195049bb314c40a10b5c050c5bb2e9019ccf1cd3a": {
+      "7f150b0a249500eeee12eee0589e0c05d767bfb4168fc519f5d47bb5a312c020": {
         "explanation_keys": [
           "defect/DGD26-THEOREM2-LOWER-QUEUE-01",
-          "source/result_theorem2_one_iff_single_order/corrected_target",
+          "source/result_theorem2_one_iff_single_order/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "1898d0eb1d4fa850bf73f79ab57871718b87a20efffca2ed0a074f3c9b45e59e": {
+        "explanation_keys": [
           "source/result_theorem2_variability_range/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "43e2f545181e29f72ca51197a2c5f1343cadc46e5c2f98d8733a9491ef7b65c1": {
+      "dec0ccd9ea8af9b94dd79549abc050a7ef7e89fae440b57427f1349ca3c093a0": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "eac51eb646b622e3c8c4dcf310564e9cd9ef74edfd2ddb08fc6e8686a18385be": {
+      "6c5d5b6f916561f2c7edba3713249b149ce7d34d9ce8630179fac99878847324": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "070195dde70dbc240b970aa9ffc02b4dc5d88be303ee080a25f79e6afb6181aa": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "e49b37f3ebc14baba88cd2848f906c594c37c5d5ce2cf59ce002c14a1a408d58": {
+        "explanation_keys": [
+          "convention/DGD26-THEOREM1-NONDEGENERATE-EXACT-01"
+        ],
+        "supplemental_reason": ""
+      },
+      "c23603b27d4d348d760fdfb3c3e0dcb1a910ff0e4c588cd33ea71e91e0b478c6": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "450fa98d132792327750a76c9b96425e9eb17524324f3adf4b469756b75877ae": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "9214243990d7d4d1e0b4072d43244617e0a8afdf5cc8be0325653694cd45156d": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "711f4337dc0196677b254f8c00a87a1f2f33d5ee4319da71e03b4f56c0712cd6": {
+        "explanation_keys": [
+          "convention/DGD26-QREP-NONDEGENERATE-DOMAIN-01",
+          "defect/DGD26-THEOREM2-LOWER-QUEUE-01"
+        ],
+        "supplemental_reason": ""
+      },
+      "e7727b62499666e1e5584aa67e6d7cfe1f741003e27a714feb511d9efba80090": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "ae009db85c6d20620db970a810d1176dd4fc0bec9bb07c2d07d9bd9d8036ae6d": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "407e2753b11f008d3389e14fe8ec7f1936d3b2dc97166a6890e72d00176ed378": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "89f04da7e578a9efde786fb915d8271490516702a0fb564c43abd4a7f1744abe": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "ccd402cb29e5ed96a726156e2017143960726cd202c9533c91700f7592aa0f2e": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "4dc779e45e7d3697f3fcefc7a5a5c6e7947040a10bb44165edd501dbae2fa78a": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "5b034d78dea3c95421eb0f33de6f1e133d8636fb8544a9e1e0ea89de1c122912": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "884a3060ff63a9b03c8c33974425c21e46a43dca977c2708fae63e8da68650f4": {
         "explanation_keys": [
           "defect/DGD26-REMOVABLE-SELF-EQUALITY-01",
           "source/result_corrected_removable_sets/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "71eddefd682feab1a8d19865176953ddab00e188ef806c6b07f30ed2e5ce08af": {
+      "381fb07baee5b4cbc1b135aed12cd27470fd5563a1af34e5320444d88822600d": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "4c46788255939353fd3b764688adbe05ab0bf87ec1aedd50ee8ba444b5758d03": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "15147243ef1f3f2a7ecac00d0d2f803406571aa708389bf741c86d9621397abd": {
+        "explanation_keys": [
+          "defect/DGD26-NOZERO-NONTRIVIAL-01",
+          "source/result_no_qacceptant_zero_instability_corollary/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "df183450dffc9e49686359cc9721ded251487540ccd5832d0c35d1f2691ca10e": {
         "explanation_keys": [
           "defect/DGD26-TIGHT-DK-TYPO-01",
           "convention/DGD26-TIGHT-POSITIVE-DOMAIN-01",
@@ -1101,17 +1168,7 @@
         ],
         "supplemental_reason": ""
       },
-      "c24f7d28046735e905e2d074e9e398d7ff26910ddd381a99c2dfcb82ff5cb674": {
-        "explanation_keys": [
-          "defect/DGD26-NOZERO-NONTRIVIAL-01",
-          "convention/DGD26-THEOREM1-NONDEGENERATE-EXACT-01",
-          "convention/DGD26-QREP-NONDEGENERATE-DOMAIN-01",
-          "defect/DGD26-THEOREM2-LOWER-QUEUE-01",
-          "source/result_no_qacceptant_zero_instability_corollary/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "6ea53114ee108c96f43b27ee40dd9b72616e74d29b978981fa8a63775287fb57": {
+      "32101b3556350ae32a6eb444ab6183cbf1c5ad06e2d829033e5e6710edef719f": {
         "explanation_keys": [
           "convention/DGD26-LAP-DETERMINATE-TIEFREE-01"
         ],

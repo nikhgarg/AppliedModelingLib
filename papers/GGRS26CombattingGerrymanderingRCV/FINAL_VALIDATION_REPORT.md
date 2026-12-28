@@ -1,6 +1,6 @@
 # Final Validation Report: Combatting Gerrymandering with Ranked Choice Voting: An Experimental Analysis of Multi-member Districts in the United States
 
-Updated: 2026-09-02
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
@@ -25,28 +25,16 @@ The audited source is the published paper, *Combatting Gerrymandering with
 Ranked Choice Voting: an Experimental Analysis of Multi-member Districts in the
 United States*, available from [Operations Research](https://doi.org/10.1287/opre.2024.1167).
 
-The selected normal paper surface contains two named results. Four source
-definitions—the Thiele/PAV rule, STV rule, solid-coalition voter model, and
-party-seat selector—are retained only as the material semantic context needed
-to interpret those results. Footnote 10 repeats the PAV characterization later
-labelled Lemma C.1, and Appendix C repeats Proposition 1; these are alternate
-presentations of the same claims, not additional results.
+We checked Proposition 1 and Lemma C.1. The journal’s online appendix calls the latter Lemma 1. Footnote 10 repeats the same characterization of proportional approval voting. Both statements use the voting rules and voter model defined in the paper.
 
-Section 2.1 states the population-ratio band as `(N_k +/- epsilon)/N`. Its
-attached footnote specifies `P_ideal = P_total/N`,
-`P_k in [N_k P_ideal +/- tau P_ideal/L]`, and
-`delta_k = tau/(L N_k)`. These exact clauses are preserved as source-only
-deep-audit context at `cited publication:310-319` and `cited publication:348-355`; neither
-selected result materially depends on them. Empirical data, map generation,
-simulations, figures, and runtime measurements likewise remain outside the
-selected theorem-formalization scope.
+The population tolerances for districts, map generation, simulations and empirical results fall outside these two claims.
 
 ## 4. Researcher Summary of Checked Results
 
 | Result | Comparison with the paper |
 | --- | --- |
+| [Proposition 1](docs/SOURCE_CLARIFICATIONS.md#initial-candidate-list) | **Exact with source clarification.** The paper names two parties but leaves the starting field implicit. We take the initial ballot to include every candidate on the two party lists, with no independents or candidates on both lists. [Quota proof](docs/SOURCE_CLARIFICATIONS.md#proposition-1-floor-droop-arithmetic). |
 | Lemma C.1 | **Exact.** |
-| Proposition 1 | **Exact.** |
 
 ## 5. Remaining Boundaries and Gaps
 
@@ -93,7 +81,7 @@ support, but they do not enlarge the selected result surface.
 
 ## 10. Source Clarifications and Exact Readings
 
-The turnout-divisibility proof change is described in Section 7 and the [quota note](docs/SOURCE_CLARIFICATIONS.md).
+The [two-party convention](docs/SOURCE_CLARIFICATIONS.md#initial-candidate-list) specifies who stands for election. Section 7 explains the separate rounding argument.
 
 ## 11. Paper Issues or Caveats
 
@@ -118,8 +106,8 @@ is assumed.
 No paper-facing axiom or added formalization assumption supplies either
 conclusion. The visible premises are the paper's vote-share, turnout,
 candidate-count, ballot, tie-breaking, and transfer-rule conditions. The
-[paper-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) and
-[library ledger](FINAL_CLOSURE_RECEIPT.md) record current matches for
+paper-prerequisite ledger and
+library ledger record current matches for
 the graph-selected prerequisites.
 
 ## 14. Displayed Formula Provenance
@@ -169,9 +157,9 @@ terminal states, and the solid-coalition electorate.
 ## 20. Paper-Facing Statement Validator Ledger
 
 The two direct comparisons are in the
-[source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md). Their model
+source-to-Spec ledger. Their model
 and library dependencies are reviewed in the prerequisite ledgers, and the
-[source-fidelity record](FINAL_CLOSURE_RECEIPT.md) documents the
+source-fidelity record documents the
 turnout-arithmetic proof replacement.
 
 ## 21. Source-Coverage Audit Ledger

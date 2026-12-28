@@ -1,0 +1,153 @@
+{
+  "schema": 2,
+  "paper": "GGSG19TopThree",
+  "report_sha256": "198ac2da37fea81d65c4d11f7b70f32702fb73ecf7833555e20f3d0743fc2892",
+  "source_files": {
+    "audit/paper_statement_map.json": "dd603b13942186c41e168c2f6b62f8ddc78fd56a0eb75dd2e221ad2f72dcd3dd",
+    "audit/obligation_evidence/current_accepted_graph.json": "a8d15f7852dc5d5fcc56e395b4d7451fe5ce2d5e10942ebd279896d739e5db18",
+    "audit/obligation_evidence/accepted_graphs/sha256/be/be8f45b12fa946920d80e8b0995e44f1b7557987f2c91ac8d85fec352d5427bf.json": "4413495c977a3694274737ca6e40b2640f782461101fa59bbafe43580d2464e6",
+    "docs/REPORT_MEMO_COVERAGE.json": "d2a1f4e0e2129405d4b60f0bba44e378f051b2939c5e2afa37c16b176ccb19e7"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "6d98faeab8fba258c9c8985b12baf8ac078ca4e227e131c7ae2080df61ac824a"
+  },
+  "rows": [
+    {
+      "result": "Proposition 1",
+      "row_sha256": "423c3c37daa9e2ffc58bc1448966ee089c4cc54c148bf7e3a86b6fe5aacf50dc",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 2",
+      "row_sha256": "d89ed34f1adea48394223fb6f578ef90307bf45ab6cbdffca459a4320131c933",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-2-pairwise-rate-and-finite-sample-bound",
+          "label": "Pairwise bound"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 3",
+      "row_sha256": "51d299a30ef1584c6767aaffbddaf5f51237a764370fe9eb80377619d0ba6363",
+      "links": [
+        {
+          "label": "Scoring ties",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-3-approval-scores"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 4",
+      "row_sha256": "33c66dee5287368d6fa4262332dc5be1b70f8d16598ad4d4c06b08cb26904c9b",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-4-outcome-rate-and-m2-bound",
+          "label": "Three-candidate example"
+        }
+      ],
+      "proof_item_ids": [
+        "source_proposition4_finite_sample_M_sq_bound",
+        "source_proposition4_outcome_exact_minimum_rate"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 1",
+      "row_sha256": "ec14c3f4233468fb71d5ef55543e32a7cf0185f9fc4dc23d9798e28bb5902109",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1-scoring-rules",
+          "label": "Theorem 1 proof"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "c62663b9990901edc929637b7f85cdbb3325e760312327dc8a7071156b2b851c",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-approval-cutoffs",
+          "label": "Theorem 2 proof"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Corollary 1",
+      "row_sha256": "b37b8f2fbb33c0712cab401d58b4d7729e54692db3b94f2510b19469813c66fa",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#mallows-corollary",
+          "label": "Mallows corollary"
+        }
+      ],
+      "proof_item_ids": [
+        "source_corollary_mallows_randomization_no_improvement_positive_noise",
+        "proof_mallows_common_pivotal_pair",
+        "source_corollary_mallows_randomization_no_improvement_zero_noise"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3 — Randomizing approval cutoffs can help select $W$ winners",
+      "row_sha256": "cbf2536ac1202c0bf06ac80014c60f591885d1f5924bc2c16750b9c93c624636",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 4 — Approving the top $W$ candidates can be suboptimal at high noise",
+      "row_sha256": "96b160225f1183cc6063844772519dd525485f538639759edeeb6569d8011aeb",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Definitions 1–3",
+      "row_sha256": "b2d94c0279a50af27fd6ef18cf55047e47956058f4457d3a731852c29262561d",
+      "links": [],
+      "source_item_ids": [
+        "source_definition1_design_invariance",
+        "source_definition2_large_deviation_rate",
+        "source_definition3_rate_optimality"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Joint-location dynamic program",
+      "row_sha256": "c5907a3a98ff63908262ad02f4715f6c03fd2099401f96a55020b1f90c2ba60c",
+      "links": [],
+      "source_item_ids": [
+        "algorithm_efficient_mallows_arbitrary_pair_joint_location_dp",
+        "proof_mallows_four_candidate_joint_location_matrix",
+        "proof_mallows_repeated_insertion_probability"
+      ],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

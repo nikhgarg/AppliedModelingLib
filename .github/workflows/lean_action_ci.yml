@@ -266,7 +266,9 @@ jobs:
           echo "$RUNNER_TEMP/aml-audit/bin" >> "$GITHUB_PATH"
       - name: Check pending comparison records
         if: steps.change-scope.outputs.mode == 'integration' && github.event.repository.private != true
-        run: python3 -m scripts.result_classification_intake
+        run: |
+          python3 -m scripts.result_classification_intake
+          python3 -m scripts.public_release_report_rows --check
       - name: Test semantic provenance audits
         if: steps.change-scope.outputs.mode == 'integration'
         run: python3 scripts/run_isolated_audit_tests.py

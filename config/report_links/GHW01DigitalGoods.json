@@ -1,0 +1,245 @@
+{
+  "schema": 3,
+  "paper": "GHW01DigitalGoods",
+  "report_sha256": "f98fd69e91ded54484ffce63c4f95c8a266dbe15939d964c8f7082ce7df74ea2",
+  "scope_sha256": "c0466c613888899522486483b97cc490aab7d97c10b82ef3d4d088a38c21d648",
+  "source_files": {
+    "audit/checked_results.json": "b8888e1b7829b0fd460fd3a21326f1aa16ad14b412a2abdf4e6b9bb2d9abd47b"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "045e57718539cdcbde120f6ad9d959a9552b7e60ca8bc7d70a32710447ff88c7"
+  },
+  "rows": [
+    {
+      "row_sha256": "c72a84a325a040346404e71a83f560d54679a22c11fc537bfa110a3a890662bd",
+      "result": "Theorem 4.1",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Bid range",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#finite-bid-range"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem4_1"
+      ],
+      "component_ids": [
+        "result_theorem4_1"
+      ]
+    },
+    {
+      "row_sha256": "9a7b34d65dba449c011ebc802b2b8625d9cf23fe477c4961befe4f841d7b7c66",
+      "result": "Theorem 6.2",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Sampling convention",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#sampling-convention"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem6_2_random_sampling"
+      ],
+      "component_ids": [
+        "result_theorem6_2_random_sampling"
+      ]
+    },
+    {
+      "row_sha256": "0b812fd3621ad4111a5e4ca9eb5e8048e59c18a0fa03dc7e5e8f0ebc638959d1",
+      "result": "Theorem 7.1 (weighted pairing)",
+      "categories": {
+        "exact": null
+      },
+      "links": [
+        {
+          "label": "Total bid bound",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#total-bid-bound"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem7_1_weighted_pairing"
+      ],
+      "component_ids": [
+        "result_theorem7_1_weighted_pairing"
+      ]
+    },
+    {
+      "row_sha256": "a12d0bd5df1d1f309d72336298e314e7a948fadc2b6e96b31ac009a7cf7f98a8",
+      "result": "Theorem 7.2 (lower bound)",
+      "categories": {
+        "exact": null
+      },
+      "links": [
+        {
+          "label": "Fixed-price bound",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#fixed-price-bound"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem7_2_lower_bound"
+      ],
+      "component_ids": [
+        "result_theorem7_2_lower_bound"
+      ]
+    },
+    {
+      "row_sha256": "49fe79ca744eb2dea52c240d37d95bbeb7d90d7b3b43802ac36a282a61cac57f",
+      "result": "Theorem 7.2 (tightness)",
+      "categories": {
+        "exact": null
+      },
+      "links": [
+        {
+          "label": "Matching example",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#matching-example"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem7_2_tightness"
+      ],
+      "component_ids": [
+        "result_theorem7_2_tightness"
+      ]
+    },
+    {
+      "row_sha256": "72300fef4e23167cfd1f9d11c80d1b05b478161b2cfc3cf1e739490ba6374ce6",
+      "result": "Theorem 8.2",
+      "categories": {
+        "exact": null
+      },
+      "links": [
+        {
+          "label": "Journal version",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#revenue-bound"
+        },
+        {
+          "label": "Proof correction",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#jumps-in-offer-prices"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem8_2_journal_revenue_upper_bound"
+      ],
+      "component_ids": [
+        "result_theorem8_2_journal_revenue_upper_bound"
+      ]
+    },
+    {
+      "row_sha256": "292ac9bd8db9448a1102085413597bcffd158ad8aa23c29e9e5658bc1a84ef61",
+      "result": "Theorem 9.1",
+      "categories": {
+        "exact": null
+      },
+      "links": [
+        {
+          "label": "Two-bid example",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#two-bid-example"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem9_1_bid_independent_lower_bound"
+      ],
+      "component_ids": [
+        "result_theorem9_1_bid_independent_lower_bound"
+      ]
+    },
+    {
+      "row_sha256": "bee7d18970ba094996bf619e576d1f290baba32ac48b171ef0f087c573f54cef",
+      "result": "Theorem 9.3",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Anonymous bidding",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#anonymous-bidding"
+        },
+        {
+          "label": "Sale prices",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#nonnegative-sale-prices"
+        }
+      ],
+      "source_item_ids": [
+        "result_theorem9_3_deterministic_lower_bound"
+      ],
+      "component_ids": [
+        "result_theorem9_3_deterministic_lower_bound"
+      ]
+    },
+    {
+      "row_sha256": "b1833b4d7598a747a9199a9db70526b82c0a4642e391830892b86dd7c0a92c24",
+      "result": "Lemma 6.1",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "result_lemma6_1_fixed_size_lower_tail"
+      ],
+      "component_ids": [
+        "result_lemma6_1_fixed_size_lower_tail"
+      ]
+    },
+    {
+      "row_sha256": "46e23eb653a46fb45fb5dc6ee7f28c23d1a9a223355fea509e83a454688c8c83",
+      "result": "Lemma 8.1",
+      "categories": {
+        "exact": null
+      },
+      "links": [
+        {
+          "label": "Journal Definition 8.1",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#winning-probabilities"
+        }
+      ],
+      "source_item_ids": [
+        "result_lemma8_1_monotone_allocation"
+      ],
+      "component_ids": [
+        "result_lemma8_1_monotone_allocation"
+      ]
+    },
+    {
+      "row_sha256": "8dbba42ad796f2a201a9d4ce260eda6db4818ea0febaf7d3842f79121481ed81",
+      "result": "Lemma 9.2",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Sale prices",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#nonnegative-sale-prices"
+        }
+      ],
+      "source_item_ids": [
+        "result_lemma9_2_bid_independence"
+      ],
+      "component_ids": [
+        "result_lemma9_2_bid_independence"
+      ]
+    },
+    {
+      "row_sha256": "8aa90179060a90a1eece6e2d8d494197a699df1c89696cfb1c201ed5660edf30",
+      "result": "Corollary 4.2",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Bidder count",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#number-of-bidders"
+        }
+      ],
+      "source_item_ids": [
+        "result_corollary4_2"
+      ],
+      "component_ids": [
+        "result_corollary4_2"
+      ]
+    }
+  ]
+}

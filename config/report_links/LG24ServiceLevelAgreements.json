@@ -1,0 +1,85 @@
+{
+  "schema": 2,
+  "paper": "LG24ServiceLevelAgreements",
+  "report_sha256": "fd84e6ad15329581e76d754f2c4fcbe277a4f648ebc4cd0cc849becb4dcc61b8",
+  "source_files": {
+    "audit/paper_statement_map.json": "838e6f4ab58838f815e8a8d406bb92df0298e16cb644cf8f7127ca32b1df634e",
+    "audit/obligation_evidence/current_accepted_graph.json": "8d5b08f579094554cfb83557dc51066c2ffb32f033b12eb64a38f31e00da0432",
+    "audit/obligation_evidence/accepted_graphs/sha256/58/58d8317cf8ef69bf4bb4461e1427ede9dfc61e605ba5082c1aff8a8cd51e788d.json": "f9864b4537346ba2979ef6662fcd39fe60da0dfc0895ad2f060f24cf06e97ef9",
+    "docs/REPORT_MEMO_COVERAGE.json": "2817abcd5a9fa68d9b63f72fb8ecdd1298320e27c6b7d15ccd8aa67d228746be"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "a3e588b25d827a38da1bd26acac8a9e03dcbd1862d15f8301830773c27ec6b7f"
+  },
+  "rows": [
+    {
+      "result": "Proposition 2.1 (equivalent reciprocal-capacity representation)",
+      "row_sha256": "b90b22c56fa82035ffa41670e544d670fd688dc06a4ef6d2faabc663e49a0e00",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Propositions 2.2 and 2.3 (extreme efficiency and extreme equity)",
+      "row_sha256": "aaf21b205aab86fa15516d393b57c6bd3458ee9b607849c4ee72b112ad1d1f68",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 2.4 (price of equity)",
+      "row_sha256": "38972e97d0fa8c6da6fe749cb3cb10063e1fb389e245b838ef562c039d5eded8",
+      "links": [],
+      "proof_item_ids": [
+        "prop_price_of_equity",
+        "relative_price_of_equity_nonnegative_context"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 2.5 (centralization gain)",
+      "row_sha256": "bb2b89c86142a3d8844460fd1ea2b8ab1d541839e1e4be2f93f3759eb35ed947",
+      "links": [],
+      "proof_item_ids": [
+        "prop_centralization_gain",
+        "centralization_gain_relative_identity",
+        "city_extreme_efficiency_context"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Equation (1) (stationary response-time tail)",
+      "row_sha256": "27ac9c16833c5250c5ec145a53f8270d22643bbfb016e494807a7c4067a85422",
+      "links": [],
+      "source_item_ids": [
+        "stationary_gps_response_tail_context"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Unnumbered all-request fraction consequence following Equation (2)",
+      "row_sha256": "95d7d38c3678529f68ba410970ca5536ab8752035eeacffe980c5e8292368444",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#meaning-of-the-all-request-fraction",
+          "label": "Stationary fraction"
+        }
+      ],
+      "source_item_ids": [
+        "source_context_all_request_response_fraction",
+        "sla_rate_fraction_context"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    }
+  ]
+}

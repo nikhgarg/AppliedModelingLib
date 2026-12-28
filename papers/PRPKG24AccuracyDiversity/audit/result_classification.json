@@ -1,0 +1,2486 @@
+{
+  "annotations": {},
+  "components": {
+    "prpkg_corollary1_any_gamma": {
+      "comparison_sha256": "532fb31fcc57c3a94875bcc5f3a7187f18afa418c118275115583978431c3f9c",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked construction is stated only for strictly positive preferred-type probabilities, whereas the archival model permits zero-probability types.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "corollary1.any_gamma"
+      ],
+      "source_item_id": "prpkg_corollary1_any_gamma",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source setup and the target binder directly exhibit the domain difference; the supplied approved context also describes it as an additional regularity condition.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "corollary1.any_gamma"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_corollary3_iid_bernoulli": {
+      "comparison_sha256": "f8f48d1d1286be8f596fa40ddc8b2f6f9397d2db9780e293a39adf0d7f30025f",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "With 0 < q < 1 and all p_t positive, every optimal sequence approaches equal shares. Equality is asymptotic. At q = 1, covering each type once suffices, and a type with p_t = 0 can be ignored.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "source_clarification": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "corollary3.iid_bernoulli"
+      ],
+      "source_item_id": "prpkg_corollary3_iid_bernoulli",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "At q = 1 the objective is flat once every type is covered. Optimal shares can then be arbitrarily unequal.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "corollary3.iid_bernoulli"
+            ],
+            "target_claim_atom_refs": [
+              "b/6"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "With only type 1 preferred and success probability 1/2, all N slots go to type 1 at every optimum.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "corollary3.iid_bernoulli"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The paper describes this as a direct corollary of Theorem 1(i) and immediately refers to large n. Definition 2 supplies the sequence reading. Exact equal counts would already be impossible at odd totals for two types.",
+          "finding_kind": "quantifier",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "corollary3.iid_bernoulli"
+            ],
+            "target_claim_atom_refs": [
+              "result/expanded_body/expanded_body/body/left",
+              "result/expanded_body/expanded_body/body/right"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_eq18_uniform_minimizes_gamma": {
+      "comparison_sha256": "cc9b48d819135e285cd1fcd36c5fa8e32ba5e41ead9b996f6548a96a79c0761b",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "typos"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The target repairs Equation (18)'s malformed membership symbol, but it proves the minimization statement only with added density and continuity assumptions and through a supremum-functional formulation not printed in the source.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "typos": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "proposition4.uniform_minimizes_gamma"
+      ],
+      "source_item_id": "prpkg_eq18_uniform_minimizes_gamma",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The printed assumptions and the target's four explicit assumptions differ on their face; the supplied text does not state the added regularity conditions.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "proposition4.uniform_minimizes_gamma"
+            ],
+            "target_claim_atom_refs": [
+              "b/12",
+              "b/13",
+              "b/14",
+              "b/15"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The offending membership glyph and its scalar operands are directly visible in the printed statement.",
+          "finding_kind": "formula",
+          "finding_label": "typos",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "proposition4.uniform_minimizes_gamma"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_eq8_proposition2_uniform_finite": {
+      "comparison_sha256": "81a9129bfc8a1912de112d015a9a6f4b18a50bbb15e47f5378ed89c2266100d8",
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result",
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The printed finite constant (m+1)/n is replaced by (2m+1)/n; the former fails for an eligible iid uniform instance. The bound and asymptotic convergence use the source-proof reading in which p_m is a least-likely type after relabeling; the source setup does not explicitly state this ordering.",
+      "qualification_certainty": {
+        "corrected_result": "confirmed",
+        "source_clarification": "confirmed"
+      },
+      "relationship": "changed_conclusion",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "proposition2.uniform_finite_bound"
+      ],
+      "source_item_id": "prpkg_eq8_proposition2_uniform_finite",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The explicit rational source-domain instance in source_error_evidence violates the printed finite constant. The distinct repaired pointwise replacement has fixed checked proof coverage and applies to individually eligible inputs.",
+          "finding_kind": "constant",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "proposition2.uniform_finite_bound"
+            ],
+            "target_claim_atom_refs": [
+              "result/left/body/body/consequent/consequent/body/consequent/consequent/expanded_body/expanded_body/body"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The appendix uses the p_m threshold to ensure every type’s relaxed count is above k, supporting the reading that m is a least-likely type after relabeling. The setup does not explicitly state that ordering, and the printed eligibility condition under an arbitrary fixed labeling is not equivalent to a minimum-share condition.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "proposition2.uniform_finite_bound"
+            ],
+            "target_claim_atom_refs": [
+              "result/left/body/body/consequent/consequent/body/antecedent"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_eq9_theorem3_log_share": {
+      "comparison_sha256": "548bf01e7778cf7fc4f2bc85e329ade34486c98a4e4e779e3f6147fbf1711135",
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The printed theorem omits q_t in (0,1) and positive preference support. Its logarithmic display is not finite at Bernoulli endpoints, and a zero-probability type yields an optimal zero share contrary to the displayed all-type share formula.",
+      "qualification_certainty": {
+        "corrected_result": "confirmed"
+      },
+      "relationship": "changed_conclusion",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem3.log_share"
+      ],
+      "source_item_id": "prpkg_eq9_theorem3_log_share",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "Substitution of either permitted endpoint makes the printed reciprocal-log weight non-finite or undefined.",
+          "finding_kind": "domain",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem3.log_share"
+            ],
+            "target_claim_atom_refs": [
+              "b/5",
+              "b/6",
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The explicit zero-probability-type model has a unique nonuniform optimum although the printed equal-q formula assigns equal shares.",
+          "finding_kind": "domain",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem3.log_share"
+            ],
+            "target_claim_atom_refs": [
+              "b/7",
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_example1_top_one_calibration": {
+      "comparison_sha256": "ff98c2ec05e1ca63521929ed6499c32ef7a6beffc0095383fce9f35881f989cb",
+      "label": "formalization_gap",
+      "labels": [
+        "formalization_gap"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The formal result verifies the continuous log-relaxation step, not the source's discrete stochastic calibration conclusion.",
+      "relationship": "unresolved",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "prpkg.example1.top.one.calibration"
+      ],
+      "source_item_id": "prpkg_example1_top_one_calibration",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source and target visibly concern different statement surfaces: stochastic/discrete recommendation optimality versus a continuous log-objective inequality.",
+          "finding_kind": "conclusion",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "prpkg.example1.top.one.calibration"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_lemma1_bounded_tail": {
+      "comparison_sha256": "544c7d6f3e48e2fa2e3664e4ff8e9f3fba58794b3c389886d1b0165640857177",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked bounded-tail lemma adds an a.s. finite lower-support condition beyond the archival upper-bound hypothesis.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemma1.bounded_topk_loss"
+      ],
+      "source_item_id": "prpkg_lemma1_bounded_tail",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source and target exhibit upper-only and finite-interval support conditions respectively, and the supplied context expressly records the latter as an additional assumption for Lemma 1.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemma1.bounded_topk_loss"
+            ],
+            "target_claim_atom_refs": [
+              "b/7",
+              "b/8"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_lemmaD1_i_exponential_limit": {
+      "comparison_sha256": "6af163c6c0d588126ceb8b4e659d60599fa4f2a64dfcf6639e651805856d5c6c",
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The printed signs and zero-weight scope do not imply uniform shares. The checked target uses the sign-consistent saturation regime and strictly positive type weights.",
+      "qualification_certainty": {
+        "corrected_result": "confirmed"
+      },
+      "relationship": "changed_conclusion",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD1.i.exponential_saturation"
+      ],
+      "source_item_id": "prpkg_lemmaD1_i_exponential_limit",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The displayed counterexample satisfies the printed monotonicity, signs, asymptotic condition, and nonnegative-weight domain while its optimizer shares are nonuniform.",
+          "finding_kind": "formula",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD1.i.exponential_saturation"
+            ],
+            "target_claim_atom_refs": [
+              "b/10",
+              "b/11",
+              "b/12",
+              "b/13"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The source explicitly permits zero weights, and the supplied in-domain example makes the asserted all-type uniform conclusion fail.",
+          "finding_kind": "domain",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD1.i.exponential_saturation"
+            ],
+            "target_claim_atom_refs": [
+              "b/8"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_lemmaD1_ii_power_limit": {
+      "comparison_sha256": "dfce490975ab0055ad7a24f083bf19f75e4e40472db42f8510638a66ec0c794d",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked power-tail result is stated on an all-positive-weight domain; it also does not need the archival A>0 restriction.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD1.ii.appendix_power_tail"
+      ],
+      "source_item_id": "prpkg_lemmaD1_ii_power_limit",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source and target state nonnegative and strictly positive weight domains respectively; the supplied target context confirms the restriction is not archival equivalence.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD1.ii.appendix_power_tail"
+            ],
+            "target_claim_atom_refs": [
+              "b/8"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_lemmaD1_iii_log_limit": {
+      "comparison_sha256": "fef30c34a443fc714e1ce4476ed347a2393c37b74339c6940f2fa1c4e39b3dc6",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked result is the all-positive-weight version of the source claim.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD1.iii.log_limit"
+      ],
+      "source_item_id": "prpkg_lemmaD1_iii_log_limit",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The displayed source and target state different weight-domain conditions.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD1.iii.log_limit"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_lemmaD1_iv_sublinear_power_limit": {
+      "comparison_sha256": "2ee364b3929147fe6b66ab6784323b6785dacbb601e586e97f678b3924d1b32c",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked power-limit result assumes full-support type weights.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD1.iv.sublinear_power"
+      ],
+      "source_item_id": "prpkg_lemmaD1_iv_sublinear_power_limit",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source and target expressly differ on whether zero weights are permitted.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD1.iv.sublinear_power"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_lemmaD2_bounded_integral": {
+      "comparison_sha256": "4cce0ed4d04c8622fc80adf65794e7b6de61a4ce13ce6f36b3e4c53cb0a36092",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked bounded-tail integral result uses a finite-interval support assumption in addition to the source's upper-tail condition.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD2.bounded_integral"
+      ],
+      "source_item_id": "prpkg_lemmaD2_bounded_integral",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The two displayed statements have different support hypotheses.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD2.bounded_integral"
+            ],
+            "target_claim_atom_refs": [
+              "b/7",
+              "b/8"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_lemmaD3_exponential_order_stats": {
+      "comparison_sha256": "d35d0324b4809699a50fe3bdd104d9edb158dfb97ccf541503012da359003d40",
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The exponential order-statistic statement needs the 1/lambda scale and a valid-rank formulation. The checked target supplies the exact scaled identity, limit, and valid-rank marginal statement.",
+      "qualification_certainty": {
+        "corrected_result": "confirmed"
+      },
+      "relationship": "changed_conclusion",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD3.exponential_order_statistics"
+      ],
+      "source_item_id": "prpkg_lemmaD3_exponential_order_stats",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The source's own harmonic-sum expression exposes the missing 1/lambda factor and supplies a counterexample for lambda=2.",
+          "finding_kind": "formula",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD3.exponential_order_statistics"
+            ],
+            "target_claim_atom_refs": [
+              "result/left/body/consequent",
+              "result/right/left"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The governing definition fixes the rank meaning, while the printed concavity sentence supplies no valid-rank condition.",
+          "finding_kind": "domain",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD3.exponential_order_statistics"
+            ],
+            "target_claim_atom_refs": [
+              "result/right/right"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_lemmaD4_pareto_order_stats": {
+      "comparison_sha256": "75884aa1d2eb99eee155b16173b1c7aaae445d4da15977cd6d0bdaf9b0f4ec96",
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The printed Pareto density is unnormalized and its concavity wording lacks a valid-rank qualification. The checked target uses the normalized law, rank-dependent asymptotic coefficient, and valid-rank marginal statement.",
+      "qualification_certainty": {
+        "corrected_result": "confirmed"
+      },
+      "relationship": "changed_conclusion",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD4.pareto_order_statistics"
+      ],
+      "source_item_id": "prpkg_lemmaD4_pareto_order_stats",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The normalization calculation applies for the full printed alpha>1 domain and directly contradicts the printed pdf claim.",
+          "finding_kind": "formula",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD4.pareto_order_statistics"
+            ],
+            "target_claim_atom_refs": [
+              "result/left"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source definition supplies the rank domain and the printed lemma omits it.",
+          "finding_kind": "domain",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD4.pareto_order_statistics"
+            ],
+            "target_claim_atom_refs": [
+              "result/right"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_lemmaD5_rounding": {
+      "comparison_sha256": "e769764d9ceb5c4d94d00c524c332c64248f8764141a7890f747be10bba159ab",
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The rounding theorem is checked under strict concavity rather than the source's strict-convexity maximization premise.",
+      "qualification_certainty": {
+        "corrected_result": "confirmed"
+      },
+      "relationship": "changed_conclusion",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaD5.rounding"
+      ],
+      "source_item_id": "prpkg_lemmaD5_rounding",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The supplied two-coordinate strictly convex example satisfies the source hypotheses and violates its lower floor-window bound.",
+          "finding_kind": "hypothesis",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaD5.rounding"
+            ],
+            "target_claim_atom_refs": [
+              "b/6",
+              "result/left"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_proposition5_uniform_order_statistic": {
+      "comparison_sha256": "a088be8e69646b22fe04cee1e22b86222c7d61f24adc149124e3eecb18756eb6",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "proposition5.iid_topk_identity"
+      ],
+      "source_item_id": "prpkg_proposition5_uniform_order_statistic"
+    },
+    "prpkg_theorem1_i_finite_discrete": {
+      "comparison_sha256": "aaf5819e0c396f7a3fa84894eb7e06a595934bb82fe0371efd7bcc8efe4a15fd",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "For fixed positive k, the uniform limit holds for a nonconstant finite law of nonnegative values and positive probability for every type. A point mass allows unequal optimal shares. Nonnegativity makes the at-most-k and exact top-k objectives agree.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "source_clarification": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem1.i.finite_discrete"
+      ],
+      "source_item_id": "prpkg_theorem1_i_finite_discrete",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "A point mass at one can make very unequal counts exactly optimal at every large total.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.i.finite_discrete"
+            ],
+            "target_claim_atom_refs": [
+              "b/21"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "For one type, one draw, k = 1 and equal masses at −1 and 1, the exact expected sum is zero. Allowing the empty subset raises it to 1/2. With nonnegative values an optimum can always be filled to min(k,a) without loss. This establishes sufficiency for the objective identity and leaves necessity for the limit alone open.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.i.finite_discrete"
+            ],
+            "target_claim_atom_refs": [
+              "b/17"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "With only type 1 preferred and success probability 1/2, all N slots go to type 1 at every optimum.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.i.finite_discrete"
+            ],
+            "target_claim_atom_refs": [
+              "b/22"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The consumption examples start at one and the positive top-k scale in the appendix presupposes k > 0. The theorem header gives no explicit lower bound.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.i.finite_discrete"
+            ],
+            "target_claim_atom_refs": [
+              "b/12"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem1_ii_bounded": {
+      "comparison_sha256": "b54c07ba5ac032ecfe9dfe6804e18fff96ef4c39ff0c83df17a4e6024f25818e",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked formula is restricted to positive type support and a nonnegative bounded value domain not stated in the archival bounded-tail clause.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem1.ii.bounded_tail"
+      ],
+      "source_item_id": "prpkg_theorem1_ii_bounded",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The selected source text gives probabilities p_t without an all-positive condition; the target explicitly quantifies strict positivity for every type.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.ii.bounded_tail"
+            ],
+            "target_claim_atom_refs": [
+              "b/21"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The contrast is explicit between the source's upper-support wording and the target's a.e. interval and nonnegativity antecedents.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.ii.bounded_tail"
+            ],
+            "target_claim_atom_refs": [
+              "b/11",
+              "b/12",
+              "b/13",
+              "b/23"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem1_iii_exponential": {
+      "comparison_sha256": "77330c7fa31d11955f9f1395e28b48f991be6e9f91e350122a0fda9153f25133",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked exponential endpoint is limited to a full-support preference law, a restriction not stated in the archival theorem clause.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem1.iii.exponential"
+      ],
+      "source_item_id": "prpkg_theorem1_iii_exponential",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The target's b/7 antecedent is absent from the selected source statement and governing source setup.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.iii.exponential"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem1_iv_pareto": {
+      "comparison_sha256": "2a836c3fc7d6edf8d61f688600e0971b6481ed6e9bc66e850673cc2db39733f4",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The checked Pareto endpoint is limited to a full-support preference law, a restriction not stated in the archival theorem clause.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem1.iv.pareto"
+      ],
+      "source_item_id": "prpkg_theorem1_iv_pareto",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "Strict all-coordinate positivity is explicit in the target and absent from the selected source clause and governing setup.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.iv.pareto"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem1_v_all_consumed": {
+      "comparison_sha256": "2fd27c016df8cbfb6b0510b94dfc87e2f0d9e45189cad816e3771b6d8f353a36",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "For nonnegative common mean, putting every item on any one most likely type is optimal. Other optimal allocations may coexist when types tie or the mean is zero. A negative mean reverses the ranking.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "source_clarification": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem1.v.all_consumed_argmax"
+      ],
+      "source_item_id": "prpkg_theorem1_v_all_consumed",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "At negative common mean, the most likely type can be strictly worse even for a single recommendation.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.v.all_consumed_argmax"
+            ],
+            "target_claim_atom_refs": [
+              "b/5"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The model names a maximizing set and ranks individual expected values. Choosing one all-on maximizer is consistent with this wording. With equal type probabilities and positive mean, a mixed allocation can also maximize. At zero mean all allocations tie.",
+          "finding_kind": "quantifier",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem1.v.all_consumed_argmax"
+            ],
+            "target_claim_atom_refs": [
+              "b/7",
+              "b/8",
+              "result/expanded_body/right"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "prpkg_theorem2_i_subunit_decay": {
+      "comparison_sha256": "0f2ea542e0010b889663be3e05ad560bcf196bb7079c6a02a51cced99b155db5",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "For 0 ≤ α < 1, the limiting shares use exponent γ = 0. The target takes c > 0, q₁ < 1 and all p_t positive. Draws are independent, with a common law across types at each rank. A type with zero probability gets no items at an optimum under these success bounds.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "source_clarification": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem2.i.subunit_decay"
+      ],
+      "source_item_id": "prpkg_theorem2_i_subunit_decay",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "At zero scale, concentrating on one of two equally likely types gives an optimum with the wrong limiting shares.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.i.subunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/8"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "Once both types have their certain first item, assigning every further item to one type retains optimality and destroys the specified limit.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.i.subunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/10"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "With only type 1 preferred and success probability 1/2, all N slots go to type 1 at every optimum.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.i.subunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/11"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "For c > 0 and α > 0, the first two marginal probabilities differ. The source’s fixed-rank wording and product formula determine how to read the unqualified iid phrase in the header. At α = 0 the probabilities also coincide across ranks.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.i.subunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/12/field/1",
+              "result/left/body"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem2_ii_unit_decay": {
+      "comparison_sha256": "5595b77e5fd594dd5b33eedc8da06d850a092aead62c9d29f98b5521aedac2d3",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "For α = 1, the limiting shares use exponent γ = 1/(1+c). The target takes c > 0, q₁ < 1 and all p_t positive. Draws are independent, with a common law across types at each rank. The positive exponent lets the same limit extend to types with zero probability, which receive zero items.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "source_clarification": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem2.ii.unit_decay"
+      ],
+      "source_item_id": "prpkg_theorem2_ii_unit_decay",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "At zero scale, concentrating on one of two equally likely types gives an optimum with the wrong limiting shares.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.ii.unit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/5"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "Once both types have their certain first item, assigning every further item to one type retains optimality and destroys the specified limit.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.ii.unit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "For c > 0 and q₁ < 1, adding rank a+1 to a positive-mass type gains p_t q_(a+1) ∏_(i≤a)(1−q_i) > 0. Moving an item away from a null type therefore improves any allocation using it. Relabel the nonempty support as a finite type set and apply the target there. Because 1/(1+c) is positive, restoring zero weights leaves the denominator unchanged. Full support suffices and is dispensable for the limit.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.ii.unit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/8"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "For c > 0 and α > 0, the first two marginal probabilities differ. The source’s fixed-rank wording and product formula determine how to read the unqualified iid phrase in the header.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.ii.unit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/9/field/1",
+              "result/left/body"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem2_iii_superunit_decay": {
+      "comparison_sha256": "2b803a6fadd893095618c27e0d9b353bc32ad64639463b5e50aaaaf5393804f2",
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "For α > 1, the limiting shares use exponent γ = 1/α. The target takes c > 0, q₁ < 1 and all p_t positive. Draws are independent, with a common law across types at each rank. The positive exponent lets the same limit extend to types with zero probability, which receive zero items.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "source_clarification": "confirmed"
+      },
+      "relationship": "additional_assumptions",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem2.iii.superunit_decay"
+      ],
+      "source_item_id": "prpkg_theorem2_iii_superunit_decay",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "At zero scale, concentrating on one of two equally likely types gives an optimum with the wrong limiting shares.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.iii.superunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/7"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "Once both types have their certain first item, assigning every further item to one type retains optimality and destroys the specified limit.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.iii.superunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/9"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "For c > 0 and q₁ < 1, adding rank a+1 to a positive-mass type gains p_t q_(a+1) ∏_(i≤a)(1−q_i) > 0. Moving an item away from a null type therefore improves any allocation using it. Relabel the nonempty support as a finite type set and apply the target there. Because 1/α is positive, restoring zero weights leaves the denominator unchanged. Full support suffices and is dispensable for the limit.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.iii.superunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/10"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "For c > 0 and α > 0, the first two marginal probabilities differ. The source’s fixed-rank wording and product formula determine how to read the unqualified iid phrase in the header.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.iii.superunit_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/11/field/1",
+              "result/left/body"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem2_iv_all_consumed_decay": {
+      "comparison_sha256": "91616e7faddcebbc54eaa3b600edb8a616bb822988613e9299f870bbd4899772",
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result",
+        "additional_assumptions"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The all-consumed statement is represented under a corrected independent rank-varying Bernoulli model; its alpha=0 case is separately stated as a likelihood-argmax all-on optimum, with explicit support and positive-alpha domain conditions.",
+      "qualification_certainty": {
+        "additional_assumptions": "confirmed",
+        "corrected_result": "confirmed"
+      },
+      "relationship": "changed_conclusion",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem2.iv.all_consumed_decay"
+      ],
+      "source_item_id": "prpkg_theorem2_iv_all_consumed_decay",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The source itself contrasts independent rank-varying coordinates with the later iid header, and the displayed admissible parameter point gives distinct Bernoulli marginals.",
+          "finding_kind": "formula",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.iv.all_consumed_decay"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "mathematical_argument",
+          "explanation": "The source includes alpha=0 while printing 1/alpha; the boundary calculation establishes the target's distinct endpoint on an admissible source-domain instance.",
+          "finding_kind": "domain",
+          "finding_label": "corrected_result",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.iv.all_consumed_decay"
+            ],
+            "target_claim_atom_refs": [
+              "result/right"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source header visibly uses nonnegative parameters, while the target adds the displayed full-support condition and the c>0 antecedent inside its positive-alpha branch.",
+          "finding_kind": "additional",
+          "finding_label": "additional_assumptions",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem2.iv.all_consumed_decay"
+            ],
+            "target_claim_atom_refs": [
+              "b/10",
+              "result/left/consequent/antecedent"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "prpkg_theorem3_all_consumed_argmax": {
+      "comparison_sha256": "728c6cbc4992a4349ed357194770c9a2a7212b4a84a51b267b2e9468c6090e00",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem3.all_consumed_argmax"
+      ],
+      "source_item_id": "prpkg_theorem3_all_consumed_argmax"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact under additional assumptions.** The checked construction is stated only for strictly positive preferred-type probabilities, whereas the archival model permits zero-probability types.",
+      "component_ids": [
+        "prpkg_corollary1_any_gamma"
+      ],
+      "label": "additional_assumptions",
+      "result": "Corollary 1"
+    },
+    {
+      "comparison": "**Exact under additional assumptions; source clarification.** Shares become equal in the limit. Each type must have positive probability, and the success probability must lie strictly between 0 and 1. If success is certain, one item per type suffices and the rest can be split unevenly.",
+      "component_ids": [
+        "prpkg_corollary3_iid_bernoulli"
+      ],
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "result": "Corollary 3"
+    },
+    {
+      "comparison": "**Exact under additional assumptions; typos.** The target repairs Equation (18)'s malformed membership symbol, but it proves the minimization statement only with added density and continuity assumptions and through a supremum-functional formulation not printed in the source.",
+      "component_ids": [
+        "prpkg_eq18_uniform_minimizes_gamma"
+      ],
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "typos"
+      ],
+      "result": "Proposition 4, Equation (18)"
+    },
+    {
+      "comparison": "**Corrected result; source clarification.** The printed finite constant (m+1)/n is replaced by (2m+1)/n; the former fails for an eligible iid uniform instance. The bound and asymptotic convergence use the source-proof reading in which p_m is a least-likely type after relabeling; the source setup does not explicitly state this ordering.",
+      "component_ids": [
+        "prpkg_eq8_proposition2_uniform_finite"
+      ],
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result",
+        "source_clarification"
+      ],
+      "result": "[Proposition 2](docs/SOURCE_CLARIFICATIONS.md#proposition-2-and-the-finite-uniform-model)"
+    },
+    {
+      "comparison": "**Corrected result.** The printed theorem omits q_t in (0,1) and positive preference support. Its logarithmic display is not finite at Bernoulli endpoints, and a zero-probability type yields an optimal zero share contrary to the displayed all-type share formula.",
+      "component_ids": [
+        "prpkg_eq9_theorem3_log_share"
+      ],
+      "label": "corrected_result",
+      "result": "Theorem 3 — logarithmic shares"
+    },
+    {
+      "comparison": "**Formalization gap.** The formal result verifies the continuous log-relaxation step, not the source's discrete stochastic calibration conclusion.",
+      "component_ids": [
+        "prpkg_example1_top_one_calibration"
+      ],
+      "label": "formalization_gap",
+      "result": "Example 1 (top-one calibration)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked bounded-tail lemma adds an a.s. finite lower-support condition beyond the archival upper-bound hypothesis.",
+      "component_ids": [
+        "prpkg_lemma1_bounded_tail"
+      ],
+      "label": "additional_assumptions",
+      "result": "Lemma 1"
+    },
+    {
+      "comparison": "**Corrected result.** The printed signs and zero-weight scope do not imply uniform shares. The checked target uses the sign-consistent saturation regime and strictly positive type weights.",
+      "component_ids": [
+        "prpkg_lemmaD1_i_exponential_limit"
+      ],
+      "label": "corrected_result",
+      "result": "Lemma D.1(i)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked power-tail result is stated on an all-positive-weight domain; it also does not need the archival A>0 restriction.",
+      "component_ids": [
+        "prpkg_lemmaD1_ii_power_limit"
+      ],
+      "label": "additional_assumptions",
+      "result": "Lemma D.1(ii)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked result is the all-positive-weight version of the source claim.",
+      "component_ids": [
+        "prpkg_lemmaD1_iii_log_limit"
+      ],
+      "label": "additional_assumptions",
+      "result": "Lemma D.1(iii)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked power-limit result assumes full-support type weights.",
+      "component_ids": [
+        "prpkg_lemmaD1_iv_sublinear_power_limit"
+      ],
+      "label": "additional_assumptions",
+      "result": "Lemma D.1(iv)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked bounded-tail integral result uses a finite-interval support assumption in addition to the source's upper-tail condition.",
+      "component_ids": [
+        "prpkg_lemmaD2_bounded_integral"
+      ],
+      "label": "additional_assumptions",
+      "result": "Lemma D.2"
+    },
+    {
+      "comparison": "**Corrected result.** For an exponential rate $\\lambda$, center by $(\\log q)/\\lambda$ at sample size $q$. The limiting constant need not be positive. Marginal gains eventually decrease for valid ranks.",
+      "component_ids": [
+        "prpkg_lemmaD3_exponential_order_stats"
+      ],
+      "label": "corrected_result",
+      "result": "Lemma D.3"
+    },
+    {
+      "comparison": "**Corrected result.** The printed Pareto density is unnormalized and its concavity wording lacks a valid-rank qualification. The checked target uses the normalized law, rank-dependent asymptotic coefficient, and valid-rank marginal statement.",
+      "component_ids": [
+        "prpkg_lemmaD4_pareto_order_stats"
+      ],
+      "label": "corrected_result",
+      "result": "Lemma D.4"
+    },
+    {
+      "comparison": "**Corrected result.** The rounding theorem is checked under strict concavity rather than the source's strict-convexity maximization premise.",
+      "component_ids": [
+        "prpkg_lemmaD5_rounding"
+      ],
+      "label": "corrected_result",
+      "result": "Lemma D.5"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "prpkg_proposition5_uniform_order_statistic"
+      ],
+      "label": "exact",
+      "result": "Proposition 5"
+    },
+    {
+      "comparison": "**Exact under additional assumptions; source clarification.** Each user consumes a fixed positive number of items. The proof assumes that each type has positive probability and that item values are nonnegative. Values must have positive probability both at the maximum and below it. If all values coincide, optimal shares can be unequal.",
+      "component_ids": [
+        "prpkg_theorem1_i_finite_discrete"
+      ],
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "result": "Theorem 1(i)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked formula is restricted to positive type support and a nonnegative bounded value domain not stated in the archival bounded-tail clause.",
+      "component_ids": [
+        "prpkg_theorem1_ii_bounded"
+      ],
+      "label": "additional_assumptions",
+      "result": "Theorem 1(ii)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked exponential endpoint is limited to a full-support preference law, a restriction not stated in the archival theorem clause.",
+      "component_ids": [
+        "prpkg_theorem1_iii_exponential"
+      ],
+      "label": "additional_assumptions",
+      "result": "Theorem 1(iii)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions.** The checked Pareto endpoint is limited to a full-support preference law, a restriction not stated in the archival theorem clause.",
+      "component_ids": [
+        "prpkg_theorem1_iv_pareto"
+      ],
+      "label": "additional_assumptions",
+      "result": "Theorem 1(iv)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions; source clarification.** The common mean value must be nonnegative. Allocating everything to a most likely type is one optimum. Other allocations can tie. A negative mean reverses the ordering.",
+      "component_ids": [
+        "prpkg_theorem1_v_all_consumed"
+      ],
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "result": "Theorem 1(v)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions; source clarification.** For decay below 1, every type must have positive probability. The first item’s success probability must lie strictly between 0 and 1. Items succeed independently, with probabilities given by rank.",
+      "component_ids": [
+        "prpkg_theorem2_i_subunit_decay"
+      ],
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "result": "Theorem 2(i)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions; source clarification.** For decay equal to 1, items succeed independently, with probabilities given by rank. The first probability must lie strictly between 0 and 1. Lean assumes each type has positive probability. A type with zero probability has limiting share zero.",
+      "component_ids": [
+        "prpkg_theorem2_ii_unit_decay"
+      ],
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "result": "Theorem 2(ii)"
+    },
+    {
+      "comparison": "**Exact under additional assumptions; source clarification.** For decay above 1, items succeed independently, with probabilities given by rank. The first probability must lie strictly between 0 and 1. Lean assumes each type has positive probability. A type with zero probability has limiting share zero.",
+      "component_ids": [
+        "prpkg_theorem2_iii_superunit_decay"
+      ],
+      "label": "additional_assumptions",
+      "labels": [
+        "additional_assumptions",
+        "source_clarification"
+      ],
+      "result": "Theorem 2(iii)"
+    },
+    {
+      "comparison": "**Corrected result; additional assumptions.** Independent Bernoulli values can have different probabilities by rank. For $\\alpha>0$, the power law uses positive type masses and scale $c>0$. The first probability may equal one. At $\\alpha=0$, assigning every item to a most likely type is optimal.",
+      "component_ids": [
+        "prpkg_theorem2_iv_all_consumed_decay"
+      ],
+      "label": "corrected_result",
+      "labels": [
+        "corrected_result",
+        "additional_assumptions"
+      ],
+      "result": "Theorem 2(iv)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "prpkg_theorem3_all_consumed_argmax"
+      ],
+      "label": "exact",
+      "result": "Theorem 3 — all-consumed allocation"
+    }
+  ],
+  "evidence_items": {
+    "prpkg_corollary1_any_gamma": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "76e690d3a833b890105380e14693d8485a81004ce20e805e42b5cf8906e4a311",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.corollary1Spec_proof",
+      "proof_endpoint_sha256": "d0658cbf11357f7ac0406ff6529759826eb75b89b675a3baf4d8fcc3793a1f65",
+      "proof_realization_sha256": "9429f7aeabf9c6119b53c5da21504ffb9cbbbf53414de0575544641cea59d642",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "f7c9cd82030ec90488f46b545ffae095a9688f7ed4cede732d9f0c16070308a5",
+      "source_component_sha256s": {
+        "corollary1.any_gamma": "d55430c1352705b2d2eed5ac4640b8f77156d9a1041f95a3e826a3764553f660"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.corollary1Spec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "76e690d3a833b890105380e14693d8485a81004ce20e805e42b5cf8906e4a311",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_corollary3_iid_bernoulli": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "1c16e6881988e030dd603b2da83423b33f8e5978733fc872766acddaabdcb5d1",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.corollary3_iid_bernoulli_conclusionSpec_proof",
+      "proof_endpoint_sha256": "51b2e570f5dca680ca8f991bdd6052a80fbd29af04e53b94b1b47a11c8241243",
+      "proof_realization_sha256": "cdc31cc8aa4130619c9721f6bb1cc916a14a101d8b2bf1de5a4a8a44fc4ca860",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "f21d5f89244c1d9b4cdddb1a025b38c2eb741f6803ec1c061769bdf1c31c6a3c",
+      "source_component_sha256s": {
+        "corollary3.iid_bernoulli": "8642812267f74ad5d1e96765b53c5824e19e7eccf3ca90d57cb26b325a0f0391"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.corollary3_iid_bernoulli_conclusionSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "1c16e6881988e030dd603b2da83423b33f8e5978733fc872766acddaabdcb5d1",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_eq18_uniform_minimizes_gamma": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f8de8b6f6ecb50d06407f28b98bc2b64fc9ad1dc829e005218c8919773ea28f6",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.proposition4Spec_proof",
+      "proof_endpoint_sha256": "7e79ce89cba64d4c1df5bbc3b9b76b07bde2aff943ff233545543163cd43eda9",
+      "proof_realization_sha256": "9c077edbbe48290a26b58f214b7211eeae24ddcffb99ace3ddb050c35a8925eb",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "c0ba588daa058565184164e8cbd18bf6eba354f8967f2e80b46a95e32697c2c4",
+      "source_component_sha256s": {
+        "proposition4.uniform_minimizes_gamma": "7e8e785337fb267d5430e7274a595f3e3d9f679973167a21236d8d6c0113b0e1"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.proposition4Spec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f8de8b6f6ecb50d06407f28b98bc2b64fc9ad1dc829e005218c8919773ea28f6",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_eq8_proposition2_uniform_finite": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "aa552d587a2ef627e7c5d851ef72a4f74754d390598cbf87497aa3eee93dad03",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.proposition2_corrected_finite_and_sequence_sourceSpec_proof",
+      "proof_endpoint_sha256": "05aad4e878a395851bcab6887cb398d00c46ae97218529a0c73591fa4ec00a3a",
+      "proof_realization_sha256": "7c3f9acdb20770b25cb06a15b7edefc961e4669bebf95d48214cbdf6107334a5",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "b03b4ad672d43edf31595a3d138fff9426958382c753b93679b95aec13c8b6a9",
+      "source_component_sha256s": {
+        "proposition2.uniform_finite_bound": "c2b519b7f6fa8669f0d76b6b422cdd0c0ecf1d1f3e2ea9a00c9925ed442d2527"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.proposition2_corrected_finite_and_sequence_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "aa552d587a2ef627e7c5d851ef72a4f74754d390598cbf87497aa3eee93dad03",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_eq9_theorem3_log_share": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ae2843ec29c653a61b64ae5fdb6169c5f0fc4e954006bcfe8155202c0ddae0fd",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem3_log_share_conclusionSpec_proof",
+      "proof_endpoint_sha256": "569d0a4518109a3583a63aa52f03e020aae8f06cfd91e064e3d50ed8067b652f",
+      "proof_realization_sha256": "b301bec9c7548d0f0ebab4b537e5cd8cf042e1dd6f7476a6fa1eff9dce9645c9",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "490dc28ab8556dc066d007e8aaca0d0bc43444f6e36eb39466e89a7812af0c8d",
+      "source_component_sha256s": {
+        "theorem3.log_share": "4af0322b64e2ee9a93d82e291aaf712f51a59a89540156778c319d62187295d4"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem3_log_share_conclusionSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ae2843ec29c653a61b64ae5fdb6169c5f0fc4e954006bcfe8155202c0ddae0fd",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_example1_top_one_calibration": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "204cc9ac4da5351fc1de4837d3adce25d75f75b6b85b1332d1f31693455f7caf",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.example1_calibrated_log_relaxationSpec_proof",
+      "proof_endpoint_sha256": "525dad3887d8e1245834623cd45b736280dca86698871b358d89a1e5a9e58a10",
+      "proof_realization_sha256": "e4f4ae52c0ace754ecc8d5093f1acc94b5898705a7e46cab60794c99841b6949",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "70ffb75b3c32fcba531044fb0a134b6f03beed58ca77604d7034754b8bedaacb",
+      "source_component_sha256s": {
+        "prpkg.example1.top.one.calibration": "47ed2e5092d505482dd52c5dbabcc39128542e4b1c89cc7e70037cc4e3232ee0"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.example1_calibrated_log_relaxationSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "204cc9ac4da5351fc1de4837d3adce25d75f75b6b85b1332d1f31693455f7caf",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemma1_bounded_tail": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "7f6ce358ae4482cdf0e800a00b09ee17c86aab0380079b6ba8b0fa37f84b543a",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemma1_bounded_topk_loss_asymptotic_of_pdf_sourceSpec_proof",
+      "proof_endpoint_sha256": "3367f1f73e4587e3a1d4c84615c56aef0d5aad4c662f1409e7fd808e558c8d4d",
+      "proof_realization_sha256": "7fff71ccdd6991139b1774a77c2f61ace1d4f9716a6045bb1b852e68926efe69",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "81840e50002e2404dbddeb8c28cdeb2d197122cbbe55ec4a218e3161464e589d",
+      "source_component_sha256s": {
+        "lemma1.bounded_topk_loss": "384f244169076ab7328abde243f811b481cdc99e0ca813ddb1be64f11fbfc430"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemma1_bounded_topk_loss_asymptotic_of_pdf_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "7f6ce358ae4482cdf0e800a00b09ee17c86aab0380079b6ba8b0fa37f84b543a",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD1_i_exponential_limit": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "3c920a684f912a7b09f7271022b48aebcdc07689d5132fbcca4c796db2d34607",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_i_corrected_uniform_optimizer_shares_sourceSpec_proof",
+      "proof_endpoint_sha256": "cd03dec0b64f6680ea23c6c4ef383170d97f2e1e675cb56b9006b1b3fc9f04e7",
+      "proof_realization_sha256": "e1f4e99c65966acfac5b4bf8058c116add2645b6166dc42404b4e83a1e382fc0",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "78d11b4b4d4eb24ef38a691c0e57a0756928d6d8394d52470eab5e0a5863c5bd",
+      "source_component_sha256s": {
+        "lemmaD1.i.exponential_saturation": "4e929f3c6fc1064c5f650b76ad311a9529841009ea85cd4a461b1e5745d28b81"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_i_corrected_uniform_optimizer_shares_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "3c920a684f912a7b09f7271022b48aebcdc07689d5132fbcca4c796db2d34607",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD1_ii_power_limit": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "1df6aca771829d814cc3eba6d56ae5aec83c5b584ddae6badec816ef254dffb9",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_ii_corrected_powerTail_optimizer_shares_sourceSpec_proof",
+      "proof_endpoint_sha256": "e9ca545841b3e38379f9d44a0a9dee6a8db7c12b4193066b3f87497496fd6e8b",
+      "proof_realization_sha256": "bb372da887982e461e5c504a8e67a5362d2c4898a4ec5379ab73d5dd908e9ff7",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "ddec10d8564cfc1d7d60887565cebd43400aee7f15115678dbd7644c73f6665b",
+      "source_component_sha256s": {
+        "lemmaD1.ii.appendix_power_tail": "3ab1a107b54b49069c3ef02c86a9ebc6174e9f94ffc68cca4745b6c9bca689a9"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_ii_corrected_powerTail_optimizer_shares_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "1df6aca771829d814cc3eba6d56ae5aec83c5b584ddae6badec816ef254dffb9",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD1_iii_log_limit": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "cd86e7f6cef8931367f79c56ac3a83f766ae19dc679340ccd200ae34b0cb7a5c",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_iii_corrected_probability_optimizer_shares_sourceSpec_proof",
+      "proof_endpoint_sha256": "2f988cd982f199317c873f15ce00e4c676652f3570212f77f091c5bb8b036166",
+      "proof_realization_sha256": "64c3f92612758a3631b487d1fc1cb0552a4351254ada41c3773fdb638da9cc2f",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "19aea5e7d3f44493a2ab9153eeaaf218f91bad6001a36f36c649b4a4021dd8c3",
+      "source_component_sha256s": {
+        "lemmaD1.iii.log_limit": "7f36831df23e3ded7ec5ba1b5b9f9529a1064734150e1f3e61f1ad25effdc672"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_iii_corrected_probability_optimizer_shares_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "cd86e7f6cef8931367f79c56ac3a83f766ae19dc679340ccd200ae34b0cb7a5c",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD1_iv_sublinear_power_limit": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f9d8118b5d1e4a6dc11f3a01bea892b5a77286070c43a5f6c528750fff3744b6",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_iv_corrected_powerTail_optimizer_shares_sourceSpec_proof",
+      "proof_endpoint_sha256": "5f3486e1c1fa89f61029853267485f0eb1f1809884ef7f369501c91802ad2ff8",
+      "proof_realization_sha256": "4a87180adaf23dda6ab7917810dfd100e6bf5c4c500ef99729d1de543ef70b89",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "80ae0901015996f3958f5bf3dd83a2d92b8ed0f52ed4574de13cb3067838be70",
+      "source_component_sha256s": {
+        "lemmaD1.iv.sublinear_power": "b7ec9445a5b1d41d77850485a9339d6120a422520cc837fdd86cac6862c0fc7b"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_iv_corrected_powerTail_optimizer_shares_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f9d8118b5d1e4a6dc11f3a01bea892b5a77286070c43a5f6c528750fff3744b6",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD2_bounded_integral": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "21b56995c42fc504117ff4f8e15656c31d5d4b27249c9f6124054f4f9b562895",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD2_bounded_fixed_rank_integral_asymptotic_of_pdf_sourceSpec_proof",
+      "proof_endpoint_sha256": "0369c085d41aa1a6c2343757b16ab29a4f298bbdf5ea9b50b84692eae3c37e72",
+      "proof_realization_sha256": "b2f391f580829f23f06ce54f26fd573df97ba6ba3404944fdd668e60273156e0",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "aa471aa4c559ff281fef2ec6ae7b240c9cd9df426ea9d421f4680e215a4b8cf2",
+      "source_component_sha256s": {
+        "lemmaD2.bounded_integral": "28dd9c0ca9f4083f1025812c339431d3a5fbbae19e3abffb857412842f9c6733"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD2_bounded_fixed_rank_integral_asymptotic_of_pdf_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "21b56995c42fc504117ff4f8e15656c31d5d4b27249c9f6124054f4f9b562895",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD3_exponential_order_stats": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f2659a79f95e2e4c3aef84eb737f6130f4d1da0e0f512c5bc5d5e50017248ba5",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD3_corrected_exponential_fixed_rank_sourceSpec_proof",
+      "proof_endpoint_sha256": "fa5fe10571e23027d5b8e89e4b9d97e89bb8fc942df0d605e271a4585bcb1a6c",
+      "proof_realization_sha256": "c9192cbe96485f580a6d915b7fec009a6c55aa12794eb249c27e7347242e63f5",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "def635c862e1214d10297c1858a396726b2a695d605caf4e7200e6da61287995",
+      "source_component_sha256s": {
+        "lemmaD3.exponential_order_statistics": "236cfc7ac8d2bc419c5ba208d8891237a4cc30a8499ebf8e7bbe5b7b74c9fc4c"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD3_corrected_exponential_fixed_rank_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f2659a79f95e2e4c3aef84eb737f6130f4d1da0e0f512c5bc5d5e50017248ba5",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD4_pareto_order_stats": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "440d79badfb049a3a60e78b51f5df3f763d457dcfe50fc24374b012d7b056ef8",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD4_corrected_pareto_fixed_rank_sourceSpec_proof",
+      "proof_endpoint_sha256": "50b5b0470f60153ce89e75cb0fc77e532adc21e0f783f63eefe373f6678196b8",
+      "proof_realization_sha256": "63de6e3c3cd86799c765616ae6d8ba29cf2eb5b1315103a8874e5ae7d24d9148",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "59204a7cdd90eeb12c86d2337960c61ab43c306a582a9fe8522d6d3e370d4e8d",
+      "source_component_sha256s": {
+        "lemmaD4.pareto_order_statistics": "2422c124c760c7f502259a58feef6e3ab0d9f855fae56d0e9d585c88a2f6e4e8"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD4_corrected_pareto_fixed_rank_sourceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "440d79badfb049a3a60e78b51f5df3f763d457dcfe50fc24374b012d7b056ef8",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_lemmaD5_rounding": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "c92c0ab223dd3c31095cbf2e78e0cdb3126d5abe616e692e08f527b4a1f802d3",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD5Spec_proof",
+      "proof_endpoint_sha256": "5df2970c9d425167968e0f6c593a04e9d318400aabd7a7b93c9321c64103562f",
+      "proof_realization_sha256": "9235abfccf7c702c2ef14946984eb9792df98c7bea7d6b817bdca420bca2429d",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "91d664c747c61faadf3650bb00df50446b215cacfa375f7012ae56d90b433be2",
+      "source_component_sha256s": {
+        "lemmaD5.rounding": "95b28973122c87c112741ec8636fedd867dba91711c1ce97f4b1e774ae442538"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.lemmaD5Spec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "c92c0ab223dd3c31095cbf2e78e0cdb3126d5abe616e692e08f527b4a1f802d3",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_proposition5_uniform_order_statistic": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f41893b2aa06aac658df5766b0b66585b01868f7d17eb56b43edc8ef32c0f96f",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.proposition5_iid_topk_identitySpec_proof",
+      "proof_endpoint_sha256": "e6610c82a519356cf10482092ddda823389a8ad993b8ce34c50dc947d8af652f",
+      "proof_realization_sha256": "71b537941e4fcd8fadfc67c4440589625f2f228e349013a3b7913eb207fde234",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "4e1b09ec046399f144734b319061820dda27fbf4b958f768589ba8a198c7452b",
+      "source_component_sha256s": {
+        "proposition5.iid_topk_identity": "562d76fe77f909a4e8ba0cc71d03ae0dd325b983c240382177ae72c9e32ebd33"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.proposition5_iid_topk_identitySpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f41893b2aa06aac658df5766b0b66585b01868f7d17eb56b43edc8ef32c0f96f",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem1_i_finite_discrete": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "2bbc98daeb3463d23d7f87006a38df16dd9ff7cc873fb85a4f21c395891e451e",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_i_formulaSpec_proof",
+      "proof_endpoint_sha256": "62667fd694a747de7340a76c7f8d3dc2fa2a8b9f28422e057bc0faa4b45052d2",
+      "proof_realization_sha256": "04ac675f304330b9f51a06ed35835fc1688a7a636fa9e3e1e55019e65978894c",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "dadeb7b569a7fa232993a14b6e396dc6599e412cbcc793b00211b05ff57e5842",
+      "source_component_sha256s": {
+        "theorem1.i.finite_discrete": "9cef1218abcf71c381dac32c1c9bb1dce3c6cce9c8ab1ea68cb12707845600b9"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_i_formulaSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "2bbc98daeb3463d23d7f87006a38df16dd9ff7cc873fb85a4f21c395891e451e",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem1_ii_bounded": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "882ebe0f754fddf7d4d8cdfb8bcfaa0c9e4ebc744c6163b0c083389161e2c5e2",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_ii_formulaSpec_proof",
+      "proof_endpoint_sha256": "30dc1f480eb3aa050343825e8506ef4bb46fe4a5a18d233310788e6a15208362",
+      "proof_realization_sha256": "fce404b2f350f148470ed09afa7965401adcc5333c0b6ed0117d764165287c12",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "a2a7da16fad1c631c59d47db4e39e8e4f6362852cab638ac0b47015696345c28",
+      "source_component_sha256s": {
+        "theorem1.ii.bounded_tail": "0f5cb6499b966a410274d30a09d7ada533e6ce16582b35ea6e12571715786400"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_ii_formulaSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "882ebe0f754fddf7d4d8cdfb8bcfaa0c9e4ebc744c6163b0c083389161e2c5e2",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem1_iii_exponential": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "85fd3b3ecfc969aa1cd0e68a44f8b583ee57834d8377185c96ad1bb01d9cae77",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_iii_formulaSpec_proof",
+      "proof_endpoint_sha256": "23dc4a910a1efe71a49e24fe368915b202d6e1d3905953b22ea76e53d425af22",
+      "proof_realization_sha256": "0d5cc962b2b6825db847cc209d550b95b53f92ca5e0d8cc605db1cab93f0b593",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "d454f6c6dd2a0e937750038d4e89b9a769d97c850d03a8d68be675116ec191af",
+      "source_component_sha256s": {
+        "theorem1.iii.exponential": "9a1c080afd9ed7a932194c9016436c4991fc3318e7c451428795991345923807"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_iii_formulaSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "85fd3b3ecfc969aa1cd0e68a44f8b583ee57834d8377185c96ad1bb01d9cae77",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem1_iv_pareto": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "835fca8251b12080f131be3fdab931532f34d146c8a756d5d52b3fc067093f7c",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_iv_formulaSpec_proof",
+      "proof_endpoint_sha256": "b8c8433fe7bb9894c3bc241fdee816dcadd18cd29456b000de51838b0a92044a",
+      "proof_realization_sha256": "7c5ed027c7c3f3bf24caa7f8404b0e2685e97b58ddab4f3027dac56562917f60",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "a0e5a3965ef34df0bb1a3bb200c13155983c814d479358f7fab7ee63206951c5",
+      "source_component_sha256s": {
+        "theorem1.iv.pareto": "40d4d617167d1589f7b4ac59485ed162efd3c4f817f300e471598b3ba617ab5c"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_iv_formulaSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "835fca8251b12080f131be3fdab931532f34d146c8a756d5d52b3fc067093f7c",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem1_v_all_consumed": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "215b4740971ab12fbf4c2630f0102816b60e14bdf36d2d81a00eb30be051df87",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_v_selected_maximizer_conclusionSpec_proof",
+      "proof_endpoint_sha256": "f281b34ef9e39021f69ce0abad3b65e455a068647a8049d8a833c18dbf2a8177",
+      "proof_realization_sha256": "4d0dc92240a748bbb88c7619f9356227677a5771e5bc02bf967b753dee3d0f40",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "157f3de49ff3fc35661a0c669a2380eedc49e095ca988b7a89e6a2c91ad15e00",
+      "source_component_sha256s": {
+        "theorem1.v.all_consumed_argmax": "728aa4926d4002544f26790a19ce3d46ca70304ecc1a774297622b828107d62d"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem1_v_selected_maximizer_conclusionSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "215b4740971ab12fbf4c2630f0102816b60e14bdf36d2d81a00eb30be051df87",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem2_i_subunit_decay": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "5032372696c666438af55a330a4c6c216bb6cb4c5d660bb0e5c341b805244aeb",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_i_corrected_pmf_source_model_endpointSpec_proof",
+      "proof_endpoint_sha256": "92f665f7d794eda5821096907085e4ad788f35d8fecf5f2034045f8cc6d46c39",
+      "proof_realization_sha256": "1fed9b75527513cd28907a102d6248dcecb04d80e9080d53415dbae31147edc2",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "e7e8de4e2137fef011aa5b91b9330a72fadfe7a98a3537e426035b09c3606c30",
+      "source_component_sha256s": {
+        "theorem2.i.subunit_decay": "769c4fe8dbb3ae3e19d1db02b4b1c412ab3eb49f721035e9e46bfa3b1211a7b0"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_i_corrected_pmf_source_model_endpointSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "5032372696c666438af55a330a4c6c216bb6cb4c5d660bb0e5c341b805244aeb",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem2_ii_unit_decay": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "b8818255265c5b2a9be2f9e61e6d0494d262cff76d46782504b76febe5988fa2",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_ii_corrected_pmf_source_model_endpointSpec_proof",
+      "proof_endpoint_sha256": "eb6dc8f38774553dc94af07d5a7623b770fc26f1494eba39fd1cfc8957e3304f",
+      "proof_realization_sha256": "775c23afcafb4cb69295ba3004d52cf3a67568c0f50a96a2030dc92036fbfaa4",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "b99a26aed9cb2f526858cd5406f4c9dcf502198fab6f3c157e2dad72234aac26",
+      "source_component_sha256s": {
+        "theorem2.ii.unit_decay": "33f33afe5e100e69c68f16b1722e713d6f82e59c0410635b8eab7cc69a112e5e"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_ii_corrected_pmf_source_model_endpointSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "b8818255265c5b2a9be2f9e61e6d0494d262cff76d46782504b76febe5988fa2",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem2_iii_superunit_decay": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "de6f85f32854dca974b2a1408df1afc30d4e69ae8e82226655b00a6a5ecf964f",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_iii_corrected_pmf_source_model_endpointSpec_proof",
+      "proof_endpoint_sha256": "bff23b6068b50debe52545d06380d10c8b72c170d3d7c235bef1c3eb1ca70c5d",
+      "proof_realization_sha256": "d3a070b8dabdafc88eea295a9b0f90a74020ea63f863c408c28ab01e86ef0185",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "ff3246cc77ec16cf203bd1f0736b2c44d53a4ff4eb25c7c8e42802511634f241",
+      "source_component_sha256s": {
+        "theorem2.iii.superunit_decay": "32e467afc1117c0b83bcddd5c53371876ff92cd9cee85d0646e7341670189530"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_iii_corrected_pmf_source_model_endpointSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "de6f85f32854dca974b2a1408df1afc30d4e69ae8e82226655b00a6a5ecf964f",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem2_iv_all_consumed_decay": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "8d72d245ff47d520eea60b87159bc221f1951ee5b700463f86eccf7dcae75764",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_iv_corrected_pmf_source_model_endpointSpec_proof",
+      "proof_endpoint_sha256": "3f6aac7df75dbfa7c7e949edbb0853555f6b25522a06c57301e6f2639d3a57b6",
+      "proof_realization_sha256": "d4a566c57384061332a4c271a8b46773e6f589e4095f8b31b528e3f46a0450e9",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "1777a736511ae95a32ad730d0d0874e528b9445f06e1ebdd157676e12726161a",
+      "source_component_sha256s": {
+        "theorem2.iv.all_consumed_decay": "16f803c83e02e036cc58a7d5dee9616904c8e527d3029c1894a99c30671da3c8"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem2_iv_corrected_pmf_source_model_endpointSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "8d72d245ff47d520eea60b87159bc221f1951ee5b700463f86eccf7dcae75764",
+          "kind": "whole"
+        }
+      }
+    },
+    "prpkg_theorem3_all_consumed_argmax": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "17d51cbe6452f7476e468ff0dd9e4d0e3bdd1b5de6ef2bb16b2ca99dab17d8cd",
+      "lean_declaration": "PRPKG24AccuracyDiversity.PaperInterface.theorem3_all_consumed_argmax_conclusionSpec_proof",
+      "proof_endpoint_sha256": "23fa15f05b30daada69c2c62086a7bce33782485a40dd961c5e7946a45a3c684",
+      "proof_realization_sha256": "367496668bf79aa9d65d0cf917bd96c93049ef4249be16965dcdfa9d8a6f94f3",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "f82bff8cf84c727ec019b912320a992cc62e4ec56433679fe9f1270b7addebad",
+      "source_component_sha256s": {
+        "theorem3.all_consumed_argmax": "7a52fea6cfa297cad24bb1d8af3775e9763088b482ac9039384b3c93d75b6669"
+      },
+      "target_id": "PRPKG24AccuracyDiversity.PaperInterface.theorem3_all_consumed_argmax_conclusionSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "17d51cbe6452f7476e468ff0dd9e4d0e3bdd1b5de6ef2bb16b2ca99dab17d8cd",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "PRPKG24AccuracyDiversity",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "d7bf36bd51caeb1d3ee83c89fe52936272d973c019afb755ea197b28caf814a5",
+  "report_rows": [
+    {
+      "component_ids": [
+        "prpkg_corollary1_any_gamma"
+      ],
+      "result": "Corollary 1"
+    },
+    {
+      "component_ids": [
+        "prpkg_corollary3_iid_bernoulli"
+      ],
+      "explanations": {
+        "prpkg_corollary3_iid_bernoulli": "Shares become equal in the limit. Each type must have positive probability, and the success probability must lie strictly between 0 and 1. If success is certain, one item per type suffices and the rest can be split unevenly."
+      },
+      "result": "Corollary 3"
+    },
+    {
+      "component_ids": [
+        "prpkg_eq18_uniform_minimizes_gamma"
+      ],
+      "result": "Proposition 4, Equation (18)"
+    },
+    {
+      "component_ids": [
+        "prpkg_eq8_proposition2_uniform_finite"
+      ],
+      "result": "[Proposition 2](docs/SOURCE_CLARIFICATIONS.md#proposition-2-and-the-finite-uniform-model)"
+    },
+    {
+      "component_ids": [
+        "prpkg_eq9_theorem3_log_share"
+      ],
+      "result": "Theorem 3 — logarithmic shares"
+    },
+    {
+      "component_ids": [
+        "prpkg_example1_top_one_calibration"
+      ],
+      "result": "Example 1 (top-one calibration)"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemma1_bounded_tail"
+      ],
+      "result": "Lemma 1"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD1_i_exponential_limit"
+      ],
+      "result": "Lemma D.1(i)"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD1_ii_power_limit"
+      ],
+      "result": "Lemma D.1(ii)"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD1_iii_log_limit"
+      ],
+      "result": "Lemma D.1(iii)"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD1_iv_sublinear_power_limit"
+      ],
+      "result": "Lemma D.1(iv)"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD2_bounded_integral"
+      ],
+      "result": "Lemma D.2"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD3_exponential_order_stats"
+      ],
+      "explanations": {
+        "prpkg_lemmaD3_exponential_order_stats": "For an exponential rate $\\lambda$, center by $(\\log q)/\\lambda$ at sample size $q$. The limiting constant need not be positive. Marginal gains eventually decrease for valid ranks."
+      },
+      "result": "Lemma D.3"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD4_pareto_order_stats"
+      ],
+      "result": "Lemma D.4"
+    },
+    {
+      "component_ids": [
+        "prpkg_lemmaD5_rounding"
+      ],
+      "result": "Lemma D.5"
+    },
+    {
+      "component_ids": [
+        "prpkg_proposition5_uniform_order_statistic"
+      ],
+      "result": "Proposition 5"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem1_i_finite_discrete"
+      ],
+      "explanations": {
+        "prpkg_theorem1_i_finite_discrete": "Each user consumes a fixed positive number of items. The proof assumes that each type has positive probability and that item values are nonnegative. Values must have positive probability both at the maximum and below it. If all values coincide, optimal shares can be unequal."
+      },
+      "result": "Theorem 1(i)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem1_ii_bounded"
+      ],
+      "result": "Theorem 1(ii)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem1_iii_exponential"
+      ],
+      "result": "Theorem 1(iii)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem1_iv_pareto"
+      ],
+      "result": "Theorem 1(iv)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem1_v_all_consumed"
+      ],
+      "explanations": {
+        "prpkg_theorem1_v_all_consumed": "The common mean value must be nonnegative. Allocating everything to a most likely type is one optimum. Other allocations can tie. A negative mean reverses the ordering."
+      },
+      "result": "Theorem 1(v)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem2_i_subunit_decay"
+      ],
+      "explanations": {
+        "prpkg_theorem2_i_subunit_decay": "For decay below 1, every type must have positive probability. The first item’s success probability must lie strictly between 0 and 1. Items succeed independently, with probabilities given by rank."
+      },
+      "result": "Theorem 2(i)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem2_ii_unit_decay"
+      ],
+      "explanations": {
+        "prpkg_theorem2_ii_unit_decay": "For decay equal to 1, items succeed independently, with probabilities given by rank. The first probability must lie strictly between 0 and 1. Lean assumes each type has positive probability. A type with zero probability has limiting share zero."
+      },
+      "result": "Theorem 2(ii)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem2_iii_superunit_decay"
+      ],
+      "explanations": {
+        "prpkg_theorem2_iii_superunit_decay": "For decay above 1, items succeed independently, with probabilities given by rank. The first probability must lie strictly between 0 and 1. Lean assumes each type has positive probability. A type with zero probability has limiting share zero."
+      },
+      "result": "Theorem 2(iii)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem2_iv_all_consumed_decay"
+      ],
+      "explanations": {
+        "prpkg_theorem2_iv_all_consumed_decay": "Independent Bernoulli values can have different probabilities by rank. For $\\alpha>0$, the power law uses positive type masses and scale $c>0$. The first probability may equal one. At $\\alpha=0$, assigning every item to a most likely type is optimal."
+      },
+      "result": "Theorem 2(iv)"
+    },
+    {
+      "component_ids": [
+        "prpkg_theorem3_all_consumed_argmax"
+      ],
+      "result": "Theorem 3 — all-consumed allocation"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {}
+}

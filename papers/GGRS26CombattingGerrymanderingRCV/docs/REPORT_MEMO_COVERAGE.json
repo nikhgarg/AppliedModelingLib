@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "GGRS26CombattingGerrymanderingRCV",
-  "report_sha256": "f61eb3fc0fe6916550d7611fa997bc29b347314ff91a730cef17c333a2888b93",
-  "source_items_sha256": "9caee8cdb58ea8dadb85540a515bb4d83f29ff92934a26ee4c457816558ff3ee",
+  "report_sha256": "e4dfe09fb9d14bf4a42164919c95f8ca3c76c1e460261f566353ee567c180dce",
+  "source_items_sha256": "06e2c7b242cf2c3ce93c1074ae86ebe4b09230d79592143fad11eec4b305f207",
   "all_selected_semantic_review_sha256": "76735d9cc52b610cd063cbcbf28b3db530153b9754e553a4a59aa5673e517bd5",
   "report_inventory_complete": true,
   "items": {
     "defect/GGRS26-P1-DIVISIBILITY-PROOF-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "b1760d176aac78b562959a068b775d74e9d1f446db9114ddf52c0aeaef076d25",
+      "memo_sha256": "4369a4b5e569d94d4162612317ca42fdce23fdb11cc51c0fb1099eba30457f0d",
       "memo_heading": "Proposition 1: floor-Droop arithmetic",
       "memo_anchor": "proposition-1-floor-droop-arithmetic",
       "report_home": 7
@@ -37,6 +37,15 @@
     "convention/GGRS26-TWO-PARTY-ACTIVE-CANDIDATE-UNIVERSE-01": {
       "disposition": "not_material",
       "reason": "The two-party source model already excludes third-party active candidates."
+    },
+    "report/initial-candidate-list": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Initial candidate list",
+      "memo_anchor": "initial-candidate-list",
+      "report_home": 4,
+      "source_reading": "The two party rosters partition the initial active set.",
+      "memo_sha256": "4369a4b5e569d94d4162612317ca42fdce23fdb11cc51c0fb1099eba30457f0d"
     }
   },
   "result_table": {
@@ -114,17 +123,19 @@
         "row_mappings": [
           {
             "report_label": "Proposition 1",
-            "row_sha256": "423c3c37daa9e2ffc58bc1448966ee089c4cc54c148bf7e3a86b6fe5aacf50dc"
+            "row_sha256": "4aa4257ef87df0db79d914496f8e2d1ed8e9db9748eb82f518cb97bfd8bf2d4e"
           }
         ]
       }
     },
     "rows": {
-      "4ebe5ae979a74d43c02f1ce7de0ecfee1a266e0371058a3937ae20f42d1770de": {
-        "explanation_keys": [],
+      "4aa4257ef87df0db79d914496f8e2d1ed8e9db9748eb82f518cb97bfd8bf2d4e": {
+        "explanation_keys": [
+          "report/initial-candidate-list"
+        ],
         "supplemental_reason": ""
       },
-      "423c3c37daa9e2ffc58bc1448966ee089c4cc54c148bf7e3a86b6fe5aacf50dc": {
+      "4ebe5ae979a74d43c02f1ce7de0ecfee1a266e0371058a3937ae20f42d1770de": {
         "explanation_keys": [],
         "supplemental_reason": ""
       }

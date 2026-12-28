@@ -1,120 +1,791 @@
 {
-  "schema": 2,
-  "paper": "GJ19OptimalBinaryRatingSystems",
-  "report_sha256": "2dc41199eb1d8a4156e634905815b6c90a3f0670561934bfdeaf83d977dfdd1d",
-  "source_items_sha256": "253b39937ccc127d32bca27608de68cc9864b4c7a9979fc527c02031becc401b",
-  "all_selected_semantic_review_sha256": "d43991e64626bf5b478b8045936e86594114ca92bf94f25d2d6a3d79709f8c79",
-  "report_inventory_complete": true,
+  "all_selected_semantic_review_sha256": "5ff3be20e486aedd01a973914f9a455fbe3df44fafbfc9a96d495935e7c2638b",
   "items": {
-    "defect/GJ19-C5-ENDPOINT-TYPO-01": {
+    "convention/GJ19-B1-ONE-TIME-DISTRIBUTIONAL-READING-01": {
       "disposition": "memo",
-      "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_heading": "Local formulas and proof clarifications",
-      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo": "docs/STATE_EVOLUTION.md",
+      "memo_anchor": "appendix-b1-the-forward-state-law",
+      "memo_heading": "Appendix B.1: the forward state law",
+      "memo_sha256": "15532204de16cf368ad86d0203fd5d1bf5404b0ad1e5e29b6297bb103e98e34c",
       "report_home": 10
     },
-    "defect/GJ19-ALG1-PSEUDOCODE-TYPO-01": {
+    "convention/GJ19-BERNOULLI-KL-SIGN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_heading": "Local formulas and proof clarifications",
       "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
       "report_home": 10
     },
-    "defect/GJ19-T32-FIRST-RATE-TYPO-01": {
+    "convention/GJ19-C7-FINITE-RATE-DOMAIN-CLARIFICATION-20261026": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_heading": "Local formulas and proof clarifications",
-      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_anchor": "lemma-c7-finite-rate-refinement",
+      "memo_heading": "Lemma C.7: finite-rate refinement",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
       "report_home": 10
     },
-    "defect/GJ19-C3-TIE-COMPLEMENT-01": {
+    "convention/GJ19-CELL-COEFFICIENT-REPRESENTATIVE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
+      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
       "memo_heading": "Theorem 3.1 and Lemmas C.3–C.4: cross-bin ranking rates",
-      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates"
-    },
-    "defect/GJ19-C5-LANDAU-LOWER-BOUND-01": {
-      "disposition": "memo",
-      "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_heading": "Local formulas and proof clarifications",
-      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
       "report_home": 10
     },
-    "defect/GJ19-C1-UNIFORM-REMARK-01": {
+    "convention/GJ19-CROSS-BIN-OBJECTIVE-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_heading": "Local formulas and proof clarifications",
-      "memo_anchor": "local-formulas-and-proof-clarifications",
-      "report_home": 7
-    },
-    "defect/GJ19-T31-GENERAL-G-CLOSURE-01": {
-      "disposition": "memo",
-      "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
+      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
       "memo_heading": "Theorem 3.1 and Lemmas C.3–C.4: cross-bin ranking rates",
-      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates"
-    },
-    "defect/GJ19-T32-EXECUTABLE-ALGORITHM-01": {
-      "disposition": "not_material",
-      "reason": "The exact bisection runner and loss/runtime derivation supply missing formal coverage of the advertised algorithm rather than a changed mathematical endpoint."
-    },
-    "defect/GJ19-B3-RANKING-IDENTIFIABILITY-01": {
-      "disposition": "not_material",
-      "reason": "Appendix B's learning proof uses question-response functions increasing in quality and a question distribution assigning positive mass to every question. Under that intended strict reading, their weighted expected score is strictly increasing. Exposing this consequence in Lemma B.3 adds no source condition; a constant-response diagnostic does not satisfy the source proof's reading."
-    },
-    "defect/GJ19-C2-JOINT-STRICT-CONVEXITY-01": {
-      "disposition": "memo",
-      "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_heading": "Local formulas and proof clarifications",
-      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
       "report_home": 10
     },
-    "report/lemma-c4-objectives": {
+    "convention/GJ19-ESSENTIAL-CELL-INFIMUM-CLARIFICATION-20261021": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
+      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
       "memo_heading": "Theorem 3.1 and Lemmas C.3–C.4: cross-bin ranking rates",
-      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates"
-    },
-    "report/theorem32-explicit-grid": {
-      "disposition": "memo",
-      "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_heading": "Theorem 3.2: an explicit grid and runtime bound",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_anchor": "theorem-32-an-explicit-grid-and-runtime-bound"
-    },
-    "report/learning-identifiability": {
-      "disposition": "not_material",
-      "reason": "Appendix B's learning proof uses question-response functions increasing in quality and a question distribution assigning positive mass to every question. Under that intended strict reading, their weighted expected score is strictly increasing. Exposing this consequence in Lemma B.3 adds no source condition; a constant-response diagnostic does not satisfy the source proof's reading."
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
     },
     "convention/GJ19-OPTIMAL-ENDPOINT-DOMAIN-01": {
       "disposition": "not_material",
       "reason": "The normalized vector is the optimal-design domain already supplied by Lemma 3.1. It is not a new theorem assumption or a definition of every general step rule."
     },
-    "convention/GJ19-BERNOULLI-KL-SIGN-01": {
+    "defect/GJ19-ALG1-PSEUDOCODE-TYPO-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "f363c5044d82f4a9ad53b818fa7502c46d3dce70917214a3a1a9c6d6171e7086",
-      "memo_heading": "Local formulas and proof clarifications",
       "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "defect/GJ19-B1-LOCAL-FORWARD-DISPLAY-01": {
+      "disposition": "memo",
+      "memo": "docs/STATE_EVOLUTION.md",
+      "memo_anchor": "appendix-b1-the-forward-state-law",
+      "memo_heading": "Appendix B.1: the forward state law",
+      "memo_sha256": "15532204de16cf368ad86d0203fd5d1bf5404b0ad1e5e29b6297bb103e98e34c",
+      "report_home": 10
+    },
+    "defect/GJ19-B3-RANKING-IDENTIFIABILITY-01": {
+      "disposition": "not_material",
+      "reason": "Appendix B's learning proof uses question-response functions increasing in quality and a question distribution assigning positive mass to every question. Under that intended strict reading, their weighted expected score is strictly increasing. Exposing this consequence in Lemma B.3 adds no source condition; a constant-response diagnostic does not satisfy the source proof's reading."
+    },
+    "defect/GJ19-C1-UNIFORM-REMARK-01": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 7
+    },
+    "defect/GJ19-C2-JOINT-STRICT-CONVEXITY-01": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "defect/GJ19-C3-TIE-COMPLEMENT-01": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+      "memo_heading": "Theorem 3.1 and Lemmas C.3–C.4: cross-bin ranking rates",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "defect/GJ19-C5-ENDPOINT-TYPO-01": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "defect/GJ19-C5-LANDAU-LOWER-BOUND-01": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "defect/GJ19-T31-GENERAL-G-CLOSURE-01": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+      "memo_heading": "Theorem 3.1 and Lemmas C.3–C.4: cross-bin ranking rates",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "defect/GJ19-T32-EXECUTABLE-ALGORITHM-01": {
+      "disposition": "not_material",
+      "reason": "The exact bisection runner and loss/runtime derivation supply missing formal coverage of the advertised algorithm rather than a changed mathematical endpoint."
+    },
+    "defect/GJ19-T32-FIRST-RATE-TYPO-01": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "report/learning-identifiability": {
+      "disposition": "not_material",
+      "reason": "Appendix B's learning proof uses question-response functions increasing in quality and a question distribution assigning positive mass to every question. Under that intended strict reading, their weighted expected score is strictly increasing. Exposing this consequence in Lemma B.3 adds no source condition; a constant-response diagnostic does not satisfy the source proof's reading."
+    },
+    "report/lemma-c4-objectives": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+      "memo_heading": "Theorem 3.1 and Lemmas C.3–C.4: cross-bin ranking rates",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "report/theorem32-explicit-grid": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "theorem-32-an-explicit-grid-and-runtime-bound",
+      "memo_heading": "Theorem 3.2: an explicit grid and runtime bound",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 5
+    },
+    "source/algorithm1_bisect_next_level/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "source/algorithm1_calculate_other_levels/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "source/algorithm1_detailed_main/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "source/algorithm1_pairwise_rate/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "local-formulas-and-proof-clarifications",
+      "memo_heading": "Local formulas and proof clarifications",
+      "memo_sha256": "7123cd938cbb935bc63d852442c01cd28e1744522ea4dceac6c7cda3bfb9c9e3",
+      "report_home": 10
+    },
+    "source/appendixB1_state_update/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/STATE_EVOLUTION.md",
+      "memo_anchor": "appendix-b1-the-forward-state-law",
+      "memo_heading": "Appendix B.1: the forward state law",
+      "memo_sha256": "15532204de16cf368ad86d0203fd5d1bf5404b0ad1e5e29b6297bb103e98e34c",
       "report_home": 10
     }
   },
-  "result_table": {
+  "paper": "GJ19OptimalBinaryRatingSystems",
+  "report_inventory_complete": true,
+  "report_sha256": "d268742111cb18afb3c6d18cfb4d1b0e9be193abe05cc8f43939569026695ce7",
+  "result_classification": {
+    "annotation_homes": {
+      "coordinatewise_separation_argument": {
+        "memo": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+        "report_home": 7
+      },
+      "separated_domain_rate_argument": {
+        "memo": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+        "report_home": 7
+      },
+      "uniform_witness_multiplicative_rescaling": {
+        "memo": "docs/SOURCE_CLARIFICATIONS.md#uniform-matching-proof-witness",
+        "report_home": 8
+      }
+    },
+    "component_rows": {
+      "appendixB1_state_update": {
+        "report_home": 4,
+        "row_sha256": "30f17dbb6d43de72e16bfaf67353ebfab6be9202f86ca58b23e5c9f82864ba91"
+      },
+      "corollaryC1_rate_tends_to_zero": {
+        "report_home": 4,
+        "row_sha256": "31ca8c3171864437b8627f8c2597f5d89dc735fc6f91a2e3cc3188bfe186078c"
+      },
+      "corollaryC2_mesh_tends_to_zero": {
+        "report_home": 4,
+        "row_sha256": "3b2220ed14e3b870f6719f7fb80ac1e513de18d23406e82b8baec271ca451f0e"
+      },
+      "corollaryC3_monotone_first_level_bound": {
+        "report_home": 4,
+        "row_sha256": "345cf992bf9256c2b6dc8be627950b44a313d1d18805ff72f68d7686091ef8e4"
+      },
+      "corollaryC4_kendall_spearman_subsequence": {
+        "report_home": 4,
+        "row_sha256": "e201b23dcbbcb6ad01ec66cc259350d96a0afea1ab14bdd57d79748fcdf9f579"
+      },
+      "lemma31_closed_adjacent_rate": {
+        "report_home": 4,
+        "row_sha256": "c09238ff0cc94be4a6235b0f8529094ee6feb97f282a989f13e031d8be3bb1e8"
+      },
+      "lemma31_equalization_eq4": {
+        "report_home": 4,
+        "row_sha256": "3e902bf42fae2387323efb01dcbc24c4f4d7d708e7e8e94a6b5f56d834081ff4"
+      },
+      "lemmaB1_matching_rate_shift": {
+        "report_home": 4,
+        "row_sha256": "66334cd8e7e6fc6c2dc91ff5ca54d0815e9d5dcc1824dc1b8a9b742265f2bfdb"
+      },
+      "lemmaB2_fixed_finite_slln_step": {
+        "report_home": 4,
+        "row_sha256": "d49f785151d5073c221b0bbedea8dd49bb011e09a0f288f1f46fbb37a745198f"
+      },
+      "lemmaB2_known_type_learning": {
+        "report_home": 4,
+        "row_sha256": "a3d19e28931901da5bf51859e1c1ebded870bd773ac3ff6bff9ebcf4ce230765"
+      },
+      "lemmaB3_unknown_type_learning": {
+        "report_home": 4,
+        "row_sha256": "b7d85e9532fd2218b0471edf8bbbc60bb9ccd1b5a88a7de81e77e0ffebe690dd"
+      },
+      "lemmaC10_spearman_reduction": {
+        "report_home": 4,
+        "row_sha256": "0279cd17cb1f544d6c0cc076d552e76894b8eaeb7ccea9f06ef6fb9e0fb5fbdc"
+      },
+      "lemmaC11_kendall_equispaced": {
+        "report_home": 4,
+        "row_sha256": "a96bb3d0d36f80ff59942fd5ebb46dca1e79d462fb98403693011a3242ec47ba"
+      },
+      "lemmaC12_spearman_equispaced": {
+        "report_home": 4,
+        "row_sha256": "1ebac7a80771502aa1a6b99ea04953532aab645c2d596d1dd71b734b34a95b0d"
+      },
+      "lemmaC1_pairwise_error_rate": {
+        "report_home": 4,
+        "row_sha256": "4ebe5ae979a74d43c02f1ce7de0ecfee1a266e0371058a3937ae20f42d1770de"
+      },
+      "lemmaC2_binary_complement_rate": {
+        "report_home": 4,
+        "row_sha256": "f72afbabdc1841be0aa28acd996266e871a746fcb6e1e55c1b591e491d6a8a56"
+      },
+      "lemmaC3_piecewise_constant_rate": {
+        "report_home": 4,
+        "row_sha256": "0204908c40bd62248f0d7e36618167304c39350df63c1ff2435508931f2671cb"
+      },
+      "lemmaC4_positive_rate_iff_step": {
+        "report_home": 4,
+        "row_sha256": "970d76b9f079cca519c9de78c510cd9b380e8f7739ce035c81de1121ff061b41"
+      },
+      "lemmaC5_uniform_doubled_chain": {
+        "report_home": 4,
+        "row_sha256": "9bb9d5f6ce0ae6807cf0d27ecd5986af22f026b9112cdb8c46497b34cbf2f708"
+      },
+      "lemmaC6_monotone_penultimate_bound": {
+        "report_home": 4,
+        "row_sha256": "9cd153a2697249b34d954fd392827e220171fadb71b49deff87be1dbaa8c7ffa"
+      },
+      "lemmaC7_uniform_refinement_rate": {
+        "report_home": 4,
+        "row_sha256": "847c3b812e36cc6416d13ecf569b0904ac69a6309ce55ffda9c5c6752d9d92f3"
+      },
+      "lemmaC8_uniform_first_level_bound": {
+        "report_home": 4,
+        "row_sha256": "bb6498f115053e402864b3b80b5a791e32932636e104b27f3142b8ff6aef4aeb"
+      },
+      "lemmaC9_nested_bisection_runtime": {
+        "report_home": 4,
+        "row_sha256": "1331fa8b48d93ca69bfd792f24b51ddb9585b31983f3822be710b4e02615bbc0"
+      },
+      "section4_induced_binary_response": {
+        "report_home": 4,
+        "row_sha256": "f7db325183a0bee988b136ca5b0cdc0dedcd59da387f9626a9375d2f74bf675d"
+      },
+      "section4_l1_design_eq5": {
+        "report_home": 4,
+        "row_sha256": "715e33ebd115739df8de83a6f74c02df2ee87a06936d2a0b5ef0f41fc6f37b6b"
+      },
+      "theorem31_adjacent_rate_eq3": {
+        "report_home": 4,
+        "row_sha256": "568d72b78c2eb446f9ec2be87f8bec6a2e62d3eb828e77c4e1b850266d7404a4"
+      },
+      "theorem31_cell_matching_rate_definition": {
+        "report_home": 4,
+        "row_sha256": "bacf108ebd072c61593f91e624157af0e3eabcaa56579af8f0a89a22c2dd0da5"
+      },
+      "theorem31_discretization_value": {
+        "report_home": 4,
+        "row_sha256": "a5762196755bb2e35fdf19fe7970af14bb8b9c85bb2049831f3e853d8d8b3f6a"
+      },
+      "theorem32_approximation_runtime": {
+        "report_home": 4,
+        "row_sha256": "7471fadb584183cd1c6dcd17c27fa77c685032ba7d0b3ffd63feec36b561b80c"
+      },
+      "theoremB1_uniform_subsequence": {
+        "report_home": 4,
+        "row_sha256": "724a1d353bed9699cec5f64f7be591184b294b304f3745a85857ea63608def37"
+      },
+      "theoremC1_laplace_principle": {
+        "report_home": 4,
+        "row_sha256": "2577653a375ef8e81603966bdca4dff0d2179b2619343e8f9f1298a43db4c589"
+      }
+    },
+    "mathematical_facts_sha256": "6561b221585ce58559b2203c30e4d8dfe25fc0173718deae55ca5cfc913ba1a2",
     "schema": 1,
+    "supplement_homes": {
+      "conditional_whole_integer_level_sequence": {
+        "memo": "docs/UNIFORM_QUANTILE_LIMIT.md",
+        "report_home": 9
+      },
+      "known_type_positive_atom_questionwise_learning": {
+        "memo": "PositiveAtomQualityMesh.lean",
+        "report_home": 9
+      },
+      "unknown_type_positive_atom_questionwise_learning": {
+        "memo": "PositiveAtomQualityMesh.lean",
+        "report_home": 9
+      }
+    }
+  },
+  "result_table": {
     "complete": true,
+    "results": {
+      "corollaryC1_rate_tends_to_zero": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Corollary C.1",
+            "row_sha256": "31ca8c3171864437b8627f8c2597f5d89dc735fc6f91a2e3cc3188bfe186078c"
+          }
+        ]
+      },
+      "corollaryC2_mesh_tends_to_zero": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Corollary C.2",
+            "row_sha256": "3b2220ed14e3b870f6719f7fb80ac1e513de18d23406e82b8baec271ca451f0e"
+          }
+        ]
+      },
+      "corollaryC3_monotone_first_level_bound": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Corollary C.3",
+            "row_sha256": "345cf992bf9256c2b6dc8be627950b44a313d1d18805ff72f68d7686091ef8e4"
+          }
+        ]
+      },
+      "corollaryC4_kendall_spearman_subsequence": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Corollary C.4",
+            "row_sha256": "e201b23dcbbcb6ad01ec66cc259350d96a0afea1ab14bdd57d79748fcdf9f579"
+          }
+        ]
+      },
+      "lemma31_equalization_eq4": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma 3.1 (equalization)",
+            "row_sha256": "3e902bf42fae2387323efb01dcbc24c4f4d7d708e7e8e94a6b5f56d834081ff4"
+          }
+        ]
+      },
+      "lemmaB1_matching_rate_shift": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma B.1 (matching-rate shift)",
+            "row_sha256": "66334cd8e7e6fc6c2dc91ff5ca54d0815e9d5dcc1824dc1b8a9b742265f2bfdb"
+          }
+        ]
+      },
+      "lemmaB2_fixed_finite_slln_step": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma B.2 proof: fixed-mesh learning",
+            "row_sha256": "d49f785151d5073c221b0bbedea8dd49bb011e09a0f288f1f46fbb37a745198f"
+          },
+          {
+            "report_label": "Lemma B.2 (learning)",
+            "row_sha256": "a3d19e28931901da5bf51859e1c1ebded870bd773ac3ff6bff9ebcf4ce230765"
+          }
+        ],
+        "split_reason": "Separate rows distinguish the selected statement clauses of this printed result."
+      },
+      "lemmaB3_unknown_type_learning": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma B.3 (learning)",
+            "row_sha256": "b7d85e9532fd2218b0471edf8bbbc60bb9ccd1b5a88a7de81e77e0ffebe690dd"
+          }
+        ]
+      },
+      "lemmaC10_spearman_reduction": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.10",
+            "row_sha256": "0279cd17cb1f544d6c0cc076d552e76894b8eaeb7ccea9f06ef6fb9e0fb5fbdc"
+          }
+        ]
+      },
+      "lemmaC11_kendall_equispaced": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.11",
+            "row_sha256": "a96bb3d0d36f80ff59942fd5ebb46dca1e79d462fb98403693011a3242ec47ba"
+          }
+        ]
+      },
+      "lemmaC12_spearman_equispaced": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.12",
+            "row_sha256": "1ebac7a80771502aa1a6b99ea04953532aab645c2d596d1dd71b734b34a95b0d"
+          }
+        ]
+      },
+      "lemmaC1_pairwise_error_rate": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.1",
+            "row_sha256": "4ebe5ae979a74d43c02f1ce7de0ecfee1a266e0371058a3937ae20f42d1770de"
+          }
+        ]
+      },
+      "lemmaC2_binary_complement_rate": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.2",
+            "row_sha256": "f72afbabdc1841be0aa28acd996266e871a746fcb6e1e55c1b591e491d6a8a56"
+          }
+        ]
+      },
+      "lemmaC3_piecewise_constant_rate": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.3",
+            "row_sha256": "0204908c40bd62248f0d7e36618167304c39350df63c1ff2435508931f2671cb"
+          }
+        ]
+      },
+      "lemmaC4_positive_rate_iff_step": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.4",
+            "row_sha256": "970d76b9f079cca519c9de78c510cd9b380e8f7739ce035c81de1121ff061b41"
+          }
+        ]
+      },
+      "lemmaC5_uniform_doubled_chain": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.5",
+            "row_sha256": "9bb9d5f6ce0ae6807cf0d27ecd5986af22f026b9112cdb8c46497b34cbf2f708"
+          }
+        ]
+      },
+      "lemmaC6_monotone_penultimate_bound": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.6",
+            "row_sha256": "9cd153a2697249b34d954fd392827e220171fadb71b49deff87be1dbaa8c7ffa"
+          }
+        ]
+      },
+      "lemmaC7_uniform_refinement_rate": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.7",
+            "row_sha256": "847c3b812e36cc6416d13ecf569b0904ac69a6309ce55ffda9c5c6752d9d92f3"
+          }
+        ]
+      },
+      "lemmaC8_uniform_first_level_bound": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.8",
+            "row_sha256": "bb6498f115053e402864b3b80b5a791e32932636e104b27f3142b8ff6aef4aeb"
+          }
+        ]
+      },
+      "lemmaC9_nested_bisection_runtime": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Lemma C.9",
+            "row_sha256": "1331fa8b48d93ca69bfd792f24b51ddb9585b31983f3822be710b4e02615bbc0"
+          }
+        ]
+      },
+      "theorem31_adjacent_rate_eq3": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Theorem 3.1: equation (3)",
+            "row_sha256": "568d72b78c2eb446f9ec2be87f8bec6a2e62d3eb828e77c4e1b850266d7404a4"
+          },
+          {
+            "report_label": "Theorem 3.1: optimal discretization",
+            "row_sha256": "a5762196755bb2e35fdf19fe7970af14bb8b9c85bb2049831f3e853d8d8b3f6a"
+          }
+        ],
+        "split_reason": "Separate rows distinguish the selected statement clauses of this printed result."
+      },
+      "theorem32_approximation_runtime": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Theorem 3.2",
+            "row_sha256": "7471fadb584183cd1c6dcd17c27fa77c685032ba7d0b3ffd63feec36b561b80c"
+          }
+        ]
+      },
+      "theoremB1_uniform_subsequence": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Theorem B.1",
+            "row_sha256": "724a1d353bed9699cec5f64f7be591184b294b304f3745a85857ea63608def37"
+          }
+        ]
+      },
+      "theoremC1_laplace_principle": {
+        "grouping_reason": "The printed source result is reported by its selected clause-specific contract names.",
+        "numbering": "numbered",
+        "printed_label": "",
+        "printed_label_basis": "needs_review",
+        "row_mappings": [
+          {
+            "report_label": "Theorem C.1",
+            "row_sha256": "2577653a375ef8e81603966bdca4dff0d2179b2619343e8f9f1298a43db4c589"
+          }
+        ]
+      }
+    },
+    "rows": {
+      "0204908c40bd62248f0d7e36618167304c39350df63c1ff2435508931f2671cb": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "0279cd17cb1f544d6c0cc076d552e76894b8eaeb7ccea9f06ef6fb9e0fb5fbdc": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "1331fa8b48d93ca69bfd792f24b51ddb9585b31983f3822be710b4e02615bbc0": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "1ebac7a80771502aa1a6b99ea04953532aab645c2d596d1dd71b734b34a95b0d": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "2577653a375ef8e81603966bdca4dff0d2179b2619343e8f9f1298a43db4c589": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "30f17dbb6d43de72e16bfaf67353ebfab6be9202f86ca58b23e5c9f82864ba91": {
+        "explanation_keys": [],
+        "supplemental_reason": "Selected source definition contract, rather than a separately indexed named result: appendixB1_state_update."
+      },
+      "31ca8c3171864437b8627f8c2597f5d89dc735fc6f91a2e3cc3188bfe186078c": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "345cf992bf9256c2b6dc8be627950b44a313d1d18805ff72f68d7686091ef8e4": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "3b2220ed14e3b870f6719f7fb80ac1e513de18d23406e82b8baec271ca451f0e": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "3e902bf42fae2387323efb01dcbc24c4f4d7d708e7e8e94a6b5f56d834081ff4": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "4ebe5ae979a74d43c02f1ce7de0ecfee1a266e0371058a3937ae20f42d1770de": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "568d72b78c2eb446f9ec2be87f8bec6a2e62d3eb828e77c4e1b850266d7404a4": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "66334cd8e7e6fc6c2dc91ff5ca54d0815e9d5dcc1824dc1b8a9b742265f2bfdb": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "715e33ebd115739df8de83a6f74c02df2ee87a06936d2a0b5ef0f41fc6f37b6b": {
+        "explanation_keys": [],
+        "supplemental_reason": "Selected source definition contract, rather than a separately indexed named result: section4_l1_design_eq5."
+      },
+      "724a1d353bed9699cec5f64f7be591184b294b304f3745a85857ea63608def37": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "7471fadb584183cd1c6dcd17c27fa77c685032ba7d0b3ffd63feec36b561b80c": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "847c3b812e36cc6416d13ecf569b0904ac69a6309ce55ffda9c5c6752d9d92f3": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "970d76b9f079cca519c9de78c510cd9b380e8f7739ce035c81de1121ff061b41": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "9bb9d5f6ce0ae6807cf0d27ecd5986af22f026b9112cdb8c46497b34cbf2f708": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "9cd153a2697249b34d954fd392827e220171fadb71b49deff87be1dbaa8c7ffa": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "a3d19e28931901da5bf51859e1c1ebded870bd773ac3ff6bff9ebcf4ce230765": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "a5762196755bb2e35fdf19fe7970af14bb8b9c85bb2049831f3e853d8d8b3f6a": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "a96bb3d0d36f80ff59942fd5ebb46dca1e79d462fb98403693011a3242ec47ba": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "b7d85e9532fd2218b0471edf8bbbc60bb9ccd1b5a88a7de81e77e0ffebe690dd": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "bacf108ebd072c61593f91e624157af0e3eabcaa56579af8f0a89a22c2dd0da5": {
+        "explanation_keys": [],
+        "supplemental_reason": "Selected source definition contract, rather than a separately indexed named result: theorem31_cell_matching_rate_definition."
+      },
+      "bb6498f115053e402864b3b80b5a791e32932636e104b27f3142b8ff6aef4aeb": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "c09238ff0cc94be4a6235b0f8529094ee6feb97f282a989f13e031d8be3bb1e8": {
+        "explanation_keys": [],
+        "supplemental_reason": "Selected source definition contract, rather than a separately indexed named result: lemma31_closed_adjacent_rate."
+      },
+      "d49f785151d5073c221b0bbedea8dd49bb011e09a0f288f1f46fbb37a745198f": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "e201b23dcbbcb6ad01ec66cc259350d96a0afea1ab14bdd57d79748fcdf9f579": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "f72afbabdc1841be0aa28acd996266e871a746fcb6e1e55c1b591e491d6a8a56": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "f7db325183a0bee988b136ca5b0cdc0dedcd59da387f9626a9375d2f74bf675d": {
+        "explanation_keys": [],
+        "supplemental_reason": "Selected source definition contract, rather than a separately indexed named result: section4_induced_binary_response."
+      }
+    },
+    "schema": 1,
     "source_inventory": {
-      "schema": 1,
-      "source_artifact_sha256": "d0575ebda40cce734106cc22a7da0bd8c5eb4dd04925c82af8fc6d30dc85a870",
       "discovered_named_result_sha256": "cdc718d374ff7e0f284b53662439639f7a5216d13cd6fff9245723ca7b7f4cd0",
-      "source_format": "tex",
       "results": {
         "corollaryC1_rate_tends_to_zero": {
           "kind": "corollary",
@@ -240,24 +911,11 @@
             "lemmaB2_known_type_learning"
           ]
         },
-        "lemmaB3_fixed_finite_slln_ranking_step": {
+        "lemmaB3_unknown_type_learning": {
           "kind": "lemma",
-          "presentations": [
-            {
-              "kind": "lemma",
-              "line_end": 2044,
-              "line_start": 2043,
-              "presentation": "text_heading",
-              "presentation_sha256": "9485bfb16bcccc37adecc4e41e3a547553b9eb04deca23b1f5a1e68769b882fd",
-              "source_item_id": "lemmaB3_fixed_finite_slln_ranking_step",
-              "source_label": "Lemma B.3"
-            }
-          ],
+          "presentations": [],
           "source_item_ids": [
-            "lemmaB3_fixed_finite_slln_ranking_step",
-            "lemmaB3_unknown_type_learning",
-            "unknown_type_experiment_definition",
-            "unknown_type_percentile_extension"
+            "lemmaB3_unknown_type_learning"
           ]
         },
         "lemmaC10_spearman_reduction": {
@@ -514,6 +1172,24 @@
             "lemmaC9_nested_bisection_runtime"
           ]
         },
+        "theorem31_adjacent_rate_eq3": {
+          "kind": "theorem",
+          "presentations": [
+            {
+              "kind": "theorem",
+              "line_end": 534,
+              "line_start": 488,
+              "presentation": "text_heading",
+              "presentation_sha256": "1613da35e4875655915bf7b48c5f2ce2e77e29064b063d84ac03afa9b828ea76",
+              "source_item_id": "theorem31_adjacent_rate_eq3",
+              "source_label": "Theorem 3.1"
+            }
+          ],
+          "source_item_ids": [
+            "theorem31_adjacent_rate_eq3",
+            "theorem31_discretization_value"
+          ]
+        },
         "theorem32_approximation_runtime": {
           "kind": "theorem",
           "presentations": [
@@ -574,351 +1250,14 @@
           "source_item_ids": [
             "theoremC1_laplace_principle"
           ]
-        },
-        "theorem31_adjacent_rate_eq3": {
-          "kind": "theorem",
-          "presentations": [],
-          "source_item_ids": [
-            "theorem31_adjacent_rate_eq3"
-          ]
         }
-      }
+      },
+      "schema": 1,
+      "source_artifact_sha256": "d0575ebda40cce734106cc22a7da0bd8c5eb4dd04925c82af8fc6d30dc85a870",
+      "source_format": "tex"
     },
-    "source_inventory_sha256": "fe0a5be1dd5bea904e2d4d1f04d172d985127adc354885f0046c8d7b205c2718",
-    "results": {
-      "corollaryC1_rate_tends_to_zero": {
-        "numbering": "numbered",
-        "printed_label": "Corollary C.1",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "corollaryC2_mesh_tends_to_zero": {
-        "numbering": "numbered",
-        "printed_label": "Corollary C.2",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "corollaryC3_monotone_first_level_bound": {
-        "numbering": "numbered",
-        "printed_label": "Corollary C.3",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "corollaryC4_kendall_spearman_subsequence": {
-        "numbering": "numbered",
-        "printed_label": "Corollary C.4",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.10–C.12; Corollary C.4",
-            "row_sha256": "35b7f7e5a6d7463aed2afc2812aca5c795db47d96b9a8c8c5b57e5e9021cb61d"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemma31_equalization_eq4": {
-        "numbering": "numbered",
-        "printed_label": "Lemma 3.1",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemma 3.1",
-            "row_sha256": "d94d82a4ad969898954e5e4f2cbb4ea9b974270d6565d4399f3b2d824f66b29e"
-          }
-        ]
-      },
-      "lemmaB1_matching_rate_shift": {
-        "numbering": "numbered",
-        "printed_label": "Lemma B.1",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas B.1–B.2",
-            "row_sha256": "d40b9c2932fa93493ac32bb21bc1efed9dafcb7db05b5f7fb40aa0e4470f0892"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaB2_fixed_finite_slln_step": {
-        "numbering": "numbered",
-        "printed_label": "Lemma B.2",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas B.1–B.2",
-            "row_sha256": "d40b9c2932fa93493ac32bb21bc1efed9dafcb7db05b5f7fb40aa0e4470f0892"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaB3_fixed_finite_slln_ranking_step": {
-        "numbering": "numbered",
-        "printed_label": "Lemma B.3",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemma B.3",
-            "row_sha256": "3ec615bd40b5f90c8479f69a8c607261548f90eaa0e468661abfe10d7b1e933b"
-          }
-        ]
-      },
-      "lemmaC10_spearman_reduction": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.10",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.10–C.12; Corollary C.4",
-            "row_sha256": "35b7f7e5a6d7463aed2afc2812aca5c795db47d96b9a8c8c5b57e5e9021cb61d"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC11_kendall_equispaced": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.11",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.10–C.12; Corollary C.4",
-            "row_sha256": "35b7f7e5a6d7463aed2afc2812aca5c795db47d96b9a8c8c5b57e5e9021cb61d"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC12_spearman_equispaced": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.12",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.10–C.12; Corollary C.4",
-            "row_sha256": "35b7f7e5a6d7463aed2afc2812aca5c795db47d96b9a8c8c5b57e5e9021cb61d"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC1_pairwise_error_rate": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.1",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem C.1; Lemmas C.1–C.2",
-            "row_sha256": "616a911c9785480042251755c1bee89c10b00e3303d6dc9d2cf7df37817eba4c"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC2_binary_complement_rate": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.2",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem C.1; Lemmas C.1–C.2",
-            "row_sha256": "616a911c9785480042251755c1bee89c10b00e3303d6dc9d2cf7df37817eba4c"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC3_piecewise_constant_rate": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.3",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem 3.1; Lemmas C.3–C.4",
-            "row_sha256": "b889f29f4705213b9b33a929ada82fb2117bca48689f83ef88632f5b8c6fc7d7"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC4_positive_rate_iff_step": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.4",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem 3.1; Lemmas C.3–C.4",
-            "row_sha256": "b889f29f4705213b9b33a929ada82fb2117bca48689f83ef88632f5b8c6fc7d7"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC5_uniform_doubled_chain": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.5",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC6_monotone_penultimate_bound": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.6",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC7_uniform_refinement_rate": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.7",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC8_uniform_first_level_bound": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.8",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "lemmaC9_nested_bisection_runtime": {
-        "numbering": "numbered",
-        "printed_label": "Lemma C.9",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Lemmas C.5–C.9; Corollaries C.1–C.3",
-            "row_sha256": "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "theorem32_approximation_runtime": {
-        "numbering": "numbered",
-        "printed_label": "Theorem 3.2",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem 3.2",
-            "row_sha256": "8d6f1994fec2ca99934de9034399c9dce21de6dd087727cd5c70b0d658db6fc0"
-          }
-        ]
-      },
-      "theoremB1_uniform_subsequence": {
-        "numbering": "numbered",
-        "printed_label": "Theorem B.1",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem B.1",
-            "row_sha256": "724a1d353bed9699cec5f64f7be591184b294b304f3745a85857ea63608def37"
-          }
-        ]
-      },
-      "theoremC1_laplace_principle": {
-        "numbering": "numbered",
-        "printed_label": "Theorem C.1",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem C.1; Lemmas C.1–C.2",
-            "row_sha256": "616a911c9785480042251755c1bee89c10b00e3303d6dc9d2cf7df37817eba4c"
-          }
-        ],
-        "grouping_reason": "The indicated source results share the stated mathematical comparison."
-      },
-      "theorem31_adjacent_rate_eq3": {
-        "numbering": "numbered",
-        "printed_label": "Theorem 3.1",
-        "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "Theorem 3.1; Lemmas C.3–C.4",
-            "row_sha256": "b889f29f4705213b9b33a929ada82fb2117bca48689f83ef88632f5b8c6fc7d7"
-          }
-        ],
-        "grouping_reason": "Theorem 3.1 equation (3) and Lemmas C.3–C.4 share the stated exponent-identification boundary; the broader value-then-rate theorem is uncredited."
-      }
-    },
-    "rows": {
-      "b889f29f4705213b9b33a929ada82fb2117bca48689f83ef88632f5b8c6fc7d7": {
-        "explanation_keys": [
-          "defect/GJ19-C3-TIE-COMPLEMENT-01",
-          "defect/GJ19-T31-GENERAL-G-CLOSURE-01"
-        ],
-        "supplemental_reason": ""
-      },
-      "d94d82a4ad969898954e5e4f2cbb4ea9b974270d6565d4399f3b2d824f66b29e": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "1023307f46b25f0fcd1f293d3250858e32a8232c8b7c9ae72404ddbc98decbd4": {
-        "explanation_keys": [],
-        "supplemental_reason": "Algorithm 1 is selected algorithmic content, including its local pseudocode clarifications."
-      },
-      "8d6f1994fec2ca99934de9034399c9dce21de6dd087727cd5c70b0d658db6fc0": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "d40b9c2932fa93493ac32bb21bc1efed9dafcb7db05b5f7fb40aa0e4470f0892": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "3ec615bd40b5f90c8479f69a8c607261548f90eaa0e468661abfe10d7b1e933b": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "724a1d353bed9699cec5f64f7be591184b294b304f3745a85857ea63608def37": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "616a911c9785480042251755c1bee89c10b00e3303d6dc9d2cf7df37817eba4c": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "db45c0cb745ae12b3f01de12234c7005369e662bc81da878e2325c36a6af9009": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "a8c00c1e33073db8a9606cfcc9e6a21a584b0ae1bfc45cce6392ed64b540aa39": {
-        "explanation_keys": [],
-        "supplemental_reason": "Remark C.2 is a reader-relevant supporting source clarification, separately disclosed without adding a named theorem claim."
-      },
-      "35b7f7e5a6d7463aed2afc2812aca5c795db47d96b9a8c8c5b57e5e9021cb61d": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      }
-    }
-  }
+    "source_inventory_sha256": "ebdbc4ea14d71d5735e2567dd750009f1d9aaddc56df3d4c3827170b3f6d5023"
+  },
+  "schema": 3,
+  "source_items_sha256": "903d88eb257fda4218ff856e4f0980bae649a9da68027ea6cce5f6503bab0df4"
 }

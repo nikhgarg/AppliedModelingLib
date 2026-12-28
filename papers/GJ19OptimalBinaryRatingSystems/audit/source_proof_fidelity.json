@@ -1,7 +1,7 @@
 {
   "defects": [
     {
-      "acceptance_condition": "All checked finite-level statements impose the lower endpoint zero and upper endpoint one.",
+      "acceptance_condition": "The optimal-design proof setup uses t_0=0 and t_(M-1)=1, and the selected C.5 refinement theorem proves the printed numerical construction from its existing endpoint-normalized equalizer hypotheses. Do not claim literal verification of the inconsistent setup or endpoint normalization for every step rule.",
       "affected_source_locators": [
         "cited publication member cited publication, extracted lines 534-548; Main paper Section 3",
         "cited publication member cited publication, extracted lines 1593-1599; Supplement Appendix C"
@@ -9,30 +9,30 @@
       "defect_kind": "domain_or_endpoint",
       "id": "GJ19-C5-ENDPOINT-TYPO-01",
       "repair_obligation": "Use t_0 = 0 and t_{M-1} = 1 in the Appendix C.5 refinement setup.",
-      "resolution": "corrected_source_statement",
-      "resolution_evidence": "BinaryEndpointLevelVector and the Lemma 3.1/C.5 paper-facing rows enforce levels 0 = 0 and levels (m+1) = 1.",
-      "source_claim": "The Appendix C.5 setup prints both t_0 = 1 and t_{M-1} = 1, although the binary step rule everywhere else has lower endpoint t_0 = 0.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "The retained source fixes the optimal endpoints in audit/source_archive_surface.tex:529-541 and 2483-2487; the isolated erroneous setup is at 2672-2681. The existing source_lemmaC5_uniform_doubled_chainSpec takes BinaryEndpointLevelVector and an equalizer as hypotheses and proves the refinement. The retained model-definition judgment matches only the explicitly recorded optimal-design domain. This is a local supporting-proof repair, not a new corrected named result or an approval of the archival typo.",
+      "source_claim": "The Appendix C.5 proof setup repeats t_0=1 and t_(M-1)=1 while recalling the optimal-design levels. Lemma 3.1 explicitly fixes the optimal endpoints at zero and one. The general step-rule definition does not normalize every admissible rule to those endpoints.",
       "source_locator": "cited publication member cited publication, extracted lines 1593-1599; Supplement Appendix C",
-      "statement_impact": "source_statement",
+      "statement_impact": "proof_only",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "The surrounding source, Lemma 3.1, and every endpoint-aware Lean vector use the unique intended endpoints 0 and 1, so this is a local typographical correction with no change to an advertised result."
+      "status_impact_rationale": "The bad endpoint is in the local setup of the Appendix C.5 proof development supporting Theorem 3.2 and Theorem B.1. The named refinement conclusion is unchanged. The checked endpoint vector uses zero and one in the source optimal-design domain, as already disclosed by GJ19-OPTIMAL-ENDPOINT-DOMAIN-01; it does not impose endpoint normalization on arbitrary step rules."
     },
     {
-      "acceptance_condition": "A source-shaped runner uses the candidate vector consistently and calls each helper with all declared inputs.",
+      "acceptance_condition": "Keep the selected runner bound to the main-text weighted-rate algorithm; expose all four local pseudocode repairs and preserve the archival text. Require independent comparison of affected implementation helpers against the explicit corrected routine; infer no theorem-statement correction, approximation/runtime proof or acceptance from this record.",
       "affected_source_locators": [
         "cited publication member cited publication, extracted lines 549-566; Main paper Section 3",
         "cited publication member cited publication, extracted lines 779-837; Supplement Appendix B"
       ],
       "defect_kind": "index_or_integrality",
       "id": "GJ19-ALG1-PSEUDOCODE-TYPO-01",
-      "repair_obligation": "Use j_{M-2} = (u+ell)/2, compute both endpoint rates from the candidate j-vector, and pass the last rate as the final CalculateOtherLevels target.",
+      "repair_obligation": "Use the current outer midpoint and candidate levels, pass the final last-pair target to reconstruction, and order the PairwiseRate formal coefficients as lower then upper while preserving its weighted formula.",
       "resolution": "corrected_source_statement",
-      "resolution_evidence": "The high-level Algorithm 1 at source/garg19a.txt:549-566 fixes the candidate last level, reconstructs the remaining candidate levels at that target rate, and then compares the candidate first and last rates.",
-      "source_claim": "The detailed pseudocode uses an undefined r in the outer midpoint, evaluates last and first rates at t rather than the candidate j, and omits the target-rate argument in the final CalculateOtherLevels call.",
+      "resolution_evidence": "The four selected local pseudocode repairs are documented in docs/corrected_target_decisions/2026-10-24_algorithm1_coefficient_order.md and the existing corrected_target records. Current independent prerequisite decisions for literalT32OuterAbove, literalT32ReturnedHigh, literalT32OuterDepth, literalT32Candidate, literalT32BackwardFromTop and literalT32StopDepth in audit/paper_semantic_prerequisites.json match those approved corrected routines. Historical mismatches remain retained. This resolution describes the selected corrected pseudocode, not a change to Theorem 3.2, archival equivalence or paper acceptance. The explicit PairwiseRate-to-library declaration link is a proposed documentary binding and still requires normal current source validation; it creates no judgment.",
+      "source_claim": "The detailed pseudocode has an undefined outer midpoint variable, stale rather than candidate levels in its endpoint rates, a missing final reconstruction target argument, and an inconsistent PairwiseRate coefficient order between its formal header and caller.",
       "source_locator": "cited publication member cited publication, extracted lines 779-837; Supplement Appendix B",
       "statement_impact": "source_statement",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "The variable scope and the main-paper description uniquely determine the candidate midpoint and rate arguments. The literal weighted outer/inner runner, its correctness theorem, and its optimizer-independent polynomial runtime route now implement that intended procedure, so these pseudocode slips remain local typographical notes rather than a formalization boundary."
+      "status_impact_rationale": "The main-text equalization algorithm and weighted rate are retained. The selected detailed routine repairs four local pseudocode variable/argument defects, including associating each coefficient with its own level. This records an algorithm-pseudocode repair, not an error or amendment of Theorem 3.2’s mathematical endpoint. Literal execution of the unmodified appendix is not claimed. The separate essential-infimum clarification governs coefficient values only."
     },
     {
       "acceptance_condition": "The endpoint-rate definition and every checked use have the complement 1-t_1.",
@@ -103,7 +103,7 @@
       "status_impact_rationale": "The finite cross-cell Laplace route and the weighted essential-infimum theorem avoid the false global uniformity assertion and preserve the advertised piecewise-constant rate conclusions."
     },
     {
-      "acceptance_condition": "A paper-facing theorem proves the value-then-rate design endpoint with the project-approved cross-bin rate objective, without a hidden cellwise matching restriction or supplied optimization conclusion.",
+      "acceptance_condition": "Current source comparisons for Equation(3), LemmaC.3 and the inherited Theorem3.2 coefficient input must bind the clarified essential-coefficient target. Whole-result labels, proof-strategy correspondence, algorithm-pseudocode repairs and technical closeout remain their own reviews.",
       "affected_source_locators": [
         "cited publication member cited publication, extracted lines 320-367; Main paper Section 2",
         "cited publication member cited publication, extracted lines 458-517; Main paper Section 3",
@@ -111,14 +111,14 @@
       ],
       "defect_kind": "logical_dependency",
       "id": "GJ19-T31-GENERAL-G-CLOSURE-01",
-      "repair_obligation": "Make the cross-bin rate-objective convention explicit and compose its exact Appendix-C error bridge with the existing finite-level rate certificate.",
-      "resolution": "corrected_source_statement",
-      "resolution_evidence": "PaperInterface.theorem31_source_matching_function_lexicographic_formula constructs strict finite cutpoints, the full all-cross-cell value maximizer, and a globally rate-formula-optimal equalized design without uniqueness or supplied optimization conclusions. SourceStrictUpperPairCrossBinObjectiveRealization and source_clarified_crossBin_objective_rate_from_tieErasedSourceWbar identify its corrected rate target with the Appendix-C tie-erased error; sourceTwoLevelWError_hasExtendedExponentialRate_top covers the two-level endpoint.",
+      "repair_obligation": "Use the separately recorded essential-cell-infimum reading on its exact scope. Do not substitute a changed sampling function, add continuity/right-continuity, infer pointwise/essential equality, or reuse the cross-bin decision as this clarification’s authority.",
+      "resolution": "resolved_in_current_source",
+      "resolution_evidence": "The exact coauthor decision is retained in docs/source_clarification_decisions/2026-10-21_essential_cell_infimum.md and model convention GJ19-ESSENTIAL-CELL-INFIMUM-CLARIFICATION-20261021. Current v11_raw_source_spec_screening.json records matches for theorem31_adjacent_rate_eq3, lemmaC3_piecewise_constant_rate and theorem32_approximation_runtime under that context. The source archive is unchanged: resolved_in_current_source denotes the documented current coauthor reading, not a published replacement edition. Root created no result grade or proof-strategy judgment by this disposition.",
       "source_claim": "Theorem 3.1 claims the continuum discretization and level choices jointly give the value-then-rate optimal binary system for the source nondecreasing matching function g.",
       "source_locator": "cited publication member cited publication, extracted lines 487-517; Main paper Section 3",
       "statement_impact": "source_statement",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "Global maximization of the cross-cell value and the adjacent-rate formula is proved across all tied primary optimizers for M >= 3. Under the project-approved cross-bin correction, the rate formula governs the explicitly defined cross-bin ranking gap rather than the archival all-pairs W-W_k display. The two-level endpoint is separately formalized with extended rate +infinity."
+      "status_impact_rationale": "The former pointwise-versus-essential coefficient uncertainty is resolved under the explicitly recorded coauthor source clarification GJ19-ESSENTIAL-CELL-INFIMUM-CLARIFICATION-20261021. Sampling coefficients are Lebesgue essential infima of the original g on each bin. This is a very minor source reading, not a proof that the named theorem is false or a newly necessary continuity assumption. The archival text and old uncertainty remain retained; unrelated source and proof boundaries are unchanged."
     },
     {
       "acceptance_condition": "A paper-facing executable or operational theorem analyzes the returned output of Algorithm 1 itself and proves the source epsilon and runtime guarantees without reading the optimum as an input.",
@@ -155,20 +155,36 @@
       "status_impact_rationale": "Lean now derives response tracking and eventual empirical rank recovery jointly from the literal random-question observations. The required strict monotonicity of the mixed expected score is the identifiability condition used implicitly by the printed proof's increasing-response sentence; exposing it repairs a minor omitted hypothesis without changing the learning conclusion."
     },
     {
-      "acceptance_condition": "No checked theorem asserts literal joint strict convexity on a set containing two distinct diagonal points, and the coordinatewise separation facts used by Lemma 3.1 are proved directly.",
+      "acceptance_condition": "Use the retained checked coordinatewise-separation facts only in their positive-weight, ordered-interior domain. Preserve the false joint-strict-convexity wording as a localized supporting-proof issue; do not claim it was proved or infer a correction of a named theorem endpoint.",
       "affected_source_locators": [
         "cited publication member cited publication, extracted lines 1321-1325; Supplement Appendix C"
       ],
       "defect_kind": "logical_dependency",
       "id": "GJ19-C2-JOINT-STRICT-CONVEXITY-01",
       "repair_obligation": "Read the strictness coordinatewise: prove joint interior continuity, zero rate on the diagonal, positive rate off the diagonal, and strict monotonic separation in either endpoint when the other is fixed.",
-      "resolution": "corrected_source_statement",
-      "resolution_evidence": "The direct Remark C.2 PaperInterface row proves joint continuity, diagonal zero, off-diagonal positivity, and strict high-endpoint/low-endpoint monotonicity from positive weights and ordered interior probabilities.",
+      "resolution": "repaired_in_lean",
+      "resolution_evidence": "The exact assertion and its stated monotonic-separation use are at audit/source_archive_surface.tex:2405-2409. source_remarkC2_weighted_kl_separation_monotonicitySpec at PaperInterface.lean:1104 states continuity at an ordered interior pair, zero on the interior diagonal, positive off-diagonal rate, StrictMonoOn in the high endpoint and StrictAntiOn in the low endpoint. ProofInterface.lean:1043-1047 delegates to the retained checked ProofBridge theorem. The existing unselected_item_dispositions.remarkC2_kl_convexity owner already records proof_support and formalized_note_coordinatewise_separation. Neither that checked route nor this proposal asserts joint strict convexity. The existing selected all-level Lemma 3.1 contract, PaperInterface.source_lemma31_all_levels_equalization_eq4Spec with its source_lemma31_all_levels_equalization_eq4 evidence, is the downstream repaired-proof route. SourceAllLevelContracts.lean:70 proves its equalizer and maximizer conclusions using endpoint cases, shooting and strict rate comparisons rather than joint strict convexity. This contract does not assert the false remark and does not call the separate bundled coordinatewise-support theorem by name.",
       "source_claim": "Remark C.2 calls the weighted two-endpoint Bernoulli separation objective strictly convex in both endpoints while also saying that every point with t_i = t_{i+1} is a minimum.",
       "source_locator": "cited publication member cited publication, extracted lines 1321-1325; Supplement Appendix C",
+      "statement_impact": "proof_only",
+      "status_impact": "formalized_note",
+      "status_impact_rationale": "The mathematically false joint-strict-convexity assertion remains recorded in the source remark. The current normal map already assigns that remark to unselected proof_support. The used proof dependency is repaired by continuity, diagonal zero, positivity and strict coordinatewise separation for positive weights and ordered interior probabilities. No selected theorem concludes joint strict convexity, and no replacement of the remark is being credited as a newly corrected source result."
+    },
+    {
+      "acceptance_condition": "The selected transparent Spec must state the actual uniform-quality/conditional-score state law on Borel rectangles and its separately checked proof must derive the forward equation from the source floor counts. A current approved-corrected-target review must compare that Spec to the exact documented replacement, retaining archival non-equivalence and this defect pin; documentary preparation alone does not meet this condition.",
+      "affected_source_locators": [
+        "audit/cited publication:1823-1852"
+      ],
+      "defect_kind": "event_or_measure",
+      "id": "GJ19-B1-LOCAL-FORWARD-DISPLAY-01",
+      "repair_obligation": "For k to k+1 use A_k=E_(k+1)={theta:n_(k+1)=n_k+1}, K_(n,p)(x_prime,.)=p delta_((n*x_prime+1)/(n+1))+(1-p) delta_(n*x_prime/(n+1)), and active/inactive quality restrictions Theta intersect A_k and Theta minus A_k. Integrate K_(n_k(theta),beta(theta))(x_prime,X) against the actual old joint state.",
+      "resolution": "corrected_source_statement",
+      "resolution_evidence": "Existing retained SourceStateEvolution.lean and its compile_09/import-check evidence prove the actual one-time evolution endpoint; the independent bounded diagnostic identifies three finite failures of the literal display. With g=beta=1 and full quality/score sets the literal Lebesgue integral of singleton values is zero instead of total mass one. After atomic interpretation, g=beta=1/2, k=3 and X={1/2} distinguish E_3 (empty; old mass zero at 1/2) from the time-4 two-rating law (mass 1/2). After atomic/time repair, g=beta=1 with Theta empty distinguishes the unrestricted right-hand side from a zero queried rectangle. Root recorded the narrow local correction on 2026-10-21T00:14:30+00:00 in docs/corrected_target_decisions/2026-10-20_appendix_b1_forward_law.md. That record supplies the replacement target, not a current native comparison or acceptance.",
+      "source_claim": "The Appendix B.1 forward rectangle display integrates the two-point omega values against dx, advances mu_k to mu_(k+1) using E_k and the old n_(k-1)/new n_k branches, and omits the queried quality set Theta on the right-hand side.",
+      "source_locator": "audit/cited publication:1823-1852",
       "statement_impact": "source_statement",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "The literal joint-convexity wording is incompatible with the stated continuum of diagonal minima, but the continuity and strict one-coordinate separation properties actually used in the proof are correct and formalized. This is a local prose overstatement, not a change to any advertised theorem endpoint."
+      "status_impact_rationale": "This is one local supporting model/display correction, not a finding that a named theorem endpoint is false. The atomic forward law preserves the source matching schedule, binary rating primitive, conditional scaled-Binomial one-time state and intended population evolution. It changes no selected design algorithm or advertised asymptotic rate. Borel regularity and the exact-n/empty-zero interpretation are stated separately as model conventions, not bundled into this source-error claim."
     }
   ],
   "model_conventions": [
@@ -189,6 +205,51 @@
       "report_summary": "In the KL footnote, reverse both logarithm ratios to obtain the standard nonnegative Bernoulli divergence used by the proof.",
       "source_locator": "audit/cited publication:519-526; audit/cited publication:2404-2408; audit/cited publication:2452-2489",
       "why_needed": "The displayed footnote has the opposite sign from the named divergence and the surrounding rate calculation. Reversing both ratios is a local formula clarification, not an added assumption or a claim that the main large-deviation result is false."
+    },
+    {
+      "checked_scope": "The objective-domain reading for Theorem 3.1, Lemmas C.3-C.4 and Theorem 3.2. It supplies no rate, optimizer, sampling-law bridge or semantic acceptance, and does not equate ordinary cell infima with essential infima or decide finite-versus-extended endpoint conventions.",
+      "classification": "source_objective_domain",
+      "formal_meaning": "The convergence objective evaluates strictly ordered quality pairs assigned different rating probabilities. Its limiting value is their weighted mass and its finite value is their weighted signed ranking accuracy; their gap is the cross-bin integral of w(1-P_k). Same-bin pairs are excluded because the rating system cannot asymptotically distinguish them.",
+      "id": "GJ19-CROSS-BIN-OBJECTIVE-DOMAIN-01",
+      "report_summary": "The rate objective compares different rating bins; same-bin pairs are excluded.",
+      "source_locator": "docs/SOURCE_CLARIFICATIONS.md:79-110; docs/FORMALIZATION_WORKING_MEMO.md:421-469; explicit user clarification 2026-10-14",
+      "why_needed": "The user explicitly confirmed the intended statement: \"yes, we definitely are excluding them as the intended statement in the paper\"; \"since it is convergence to the achievable welfare objective, and you can't separate things in teh same bin\"; \"the paper definitely intends to exclude tehm\". This agrees with the existing 2026-09-09 cross-bin decision and source clarification memo. Literal unrestricted same-bin recovery is not a prerequisite for this target."
+    },
+    {
+      "checked_scope": "Only the one-time joint state and its Appendix B.1 forward rectangle law for Borel beta. No arbitrary supplied-state reconstruction, every-process conditional transition, multi-time law, random-continuum pathwise identity, nonmeasurable beta theorem or completed-measure a.e.-replacement bridge is claimed. No mathematical gap was identified within the constructed Borel one-time model; the wider claims listed here are outside this selected scope.",
+      "classification": "source_distributional_representation_and_definedness",
+      "formal_meaning": "Represent mu_k by the uniform-quality mixture of the source conditional scaled-Binomial score laws at n_k(theta)=floor(k*g(theta)). The score uses exactly n received ratings and is zero when n=0, including times before the first match. For the forward step k to k+1, the Lean helper activeSet(k) denotes the source E_(k+1); the transition kernel argument n is the old count n_k. Its two atoms represent the source Bernoulli transition probabilities, not a Lebesgue density; these supporting definitions accompany the single local display correction. Beta is a Borel measurable probability function on actual qualities [0,1]; rectangles are Borel. Source monotone/stepwise designs satisfy this measurability, and source matching monotonicity supplies matching measurability. Finite iid samples realize the stated conditional Binomial laws for the proof; no necessary iid-history or cross-item independence premise is added.",
+      "id": "GJ19-B1-ONE-TIME-DISTRIBUTIONAL-READING-01",
+      "report_summary": "The state is the one-time uniform-quality mixture of the source conditional Binomial scores, with exactly n ratings and empty score zero; beta and rectangles are Borel, as for the source monotone/stepwise designs.",
+      "source_locator": "audit/cited publication:199-237; audit/cited publication:246-252; audit/cited publication:354-366",
+      "why_needed": "The main text specifies a fraction of received ratings, Binomial(n,beta), initial zero and evolution of the joint distribution. Those govern the representation and resolve the printed n+1-term sum/empty denominator notation. Numeric probability bounds alone do not make an arbitrary raw beta map measurable; the regularity boundary is explicit rather than attributed to all raw maps."
+    },
+    {
+      "checked_scope": "The current represented-cell-coefficient interpretation in the T31 adjacent-rate, T32 runtime and Lemma C.3 population rate interfaces, with their actual prerequisite closure. The archival pointwise source formula remains the comparison target absent a separately selected corrected target. All prior typed suspected-correction, necessity and uncertainty qualifications are preserved. Review input changes and requires genuinely affected independent review; no prior opinion is mechanically rebound across this move.",
+      "classification": "formalizer_representation_with_unresolved_source_correspondence",
+      "formal_meaning": "The current Lean population rate representation uses the canonical right-limit representative g^+ of the source nondecreasing matching function. On a positive-length cell S_i=[s_i,s_(i+1)), its represented coefficient is g^+(s_i), the essential infimum of g on that cell. Monotonicity makes g^+=g almost everywhere for uniform quality, retaining the source matching bounds. The actual population conditional score-gap law and cross-bin welfare gap are unchanged by this almost-everywhere representative. The archival ordinary pointwise infimum remains g(s_i) and may differ at a right jump; no archival equivalence of the printed rate formula is asserted.",
+      "id": "GJ19-CELL-COEFFICIENT-REPRESENTATIVE-01",
+      "report_summary": "The checked population-rate representation uses right-limit/essential cell coefficients. Correspondence to the archival pointwise formula remains suspected and necessity unresolved; this representation record settles neither.",
+      "source_locator": "audit/cited publication:199-218; audit/cited publication:487-526",
+      "why_needed": "For a nondecreasing matching function, the ordinary infimum on a cell containing its lower cutpoint is the value at that cutpoint and can differ from the essential infimum at a right jump. The canonical right-limit representative identifies the represented positive-length cell coefficient with that essential infimum. It agrees with the original function almost everywhere under uniform quality, so the population conditional score-gap law and cross-bin welfare gap are unchanged. This explains the Lean representation; correspondence with the archival ordinary-pointwise-infimum rate formula remains unresolved."
+    },
+    {
+      "checked_scope": "Only the bin sampling coefficient used by C.3, Theorem3.1/Equation(3), their source coefficient definition/proof, and the inherited Theorem3.2/Algorithm1 coefficient input. No approval is given to unrelated Gamma, zero-mass response-bin, finite-step representation, endpoint or extended-rate choices. No optimal-design/printed-procedure bridge or semantic/proof adoption is supplied by this decision. Existing literal pointwise-infimum refutations are historical evidence, not independent substantive events for each downstream consequence.",
+      "classification": "coauthor_confirmed_source_cell_coefficient_clarification",
+      "formal_meaning": "Read each sampling-rate bin coefficient as the Lebesgue essential infimum of the original source matching function g within that bin. Measure-zero exceptional values do not determine a population-integral rate. This clarifies the coefficient, without adding continuity/right-continuity, changing g in floor(k*g), or selecting a different sampling law.",
+      "id": "GJ19-ESSENTIAL-CELL-INFIMUM-CLARIFICATION-20261021",
+      "report_summary": "The sampling coefficient within each rating bin is its essential infimum; this coauthor-confirmed source clarification adds no continuity assumption and is outside error counts.",
+      "source_locator": "docs/source_clarification_decisions/2026-10-21_essential_cell_infimum.md; audit/cited publication:499-518; audit/cited publication:2227-2364; exact coauthor decision 2026-10-21",
+      "why_needed": "Nikhil Garg, a coauthor, explicitly confirmed: \"oh yeah ess inf is a source clarification, very minor\" after the explanation that essential infimum ignores measure-zero exceptions and matches the population integral. This settles the coefficient-intent uncertainty in historical GJ19-CELL-COEFFICIENT-REPRESENTATIVE-01, whose original bytes are retained; it does not broaden that old record or convert a formalizer representation into source evidence. This is coauthor-confirmed intent, not a published erratum."
+    },
+    {
+      "checked_scope": "Only Lemma C.7 and source atom lemmaC7.uniform.refinement.rate. The source quote, selected Lean Spec/proof, existing native evidence and all unrelated source items are unchanged. This decision supplies intended domain context; it supplies no source-to-Spec, mathematical relationship, report, final or strict acceptance.",
+      "classification": "coauthor_confirmed_finite_rate_endpoint_domain_clarification",
+      "formal_meaning": "Read Lemma C.7 on the nondegenerate finite-rate domain: an endpoint level design has at least three levels (M>=3). In its dyadic displayed comparison K=2^N, this means N>=2. The two-level deterministic endpoint design has zero ordering error and extended rate positive infinity and is treated separately. The existing Lean target has m>0 for M=m+2, and proves the refined objective bound on that domain.",
+      "id": "GJ19-C7-FINITE-RATE-DOMAIN-CLARIFICATION-20261026",
+      "report_summary": "Lemma C.7 uses the finite-rate domain (at least three endpoint levels); the deterministic two-level case is separate. This coauthor-confirmed Very minor endpoint-domain source clarification is outside mathematical-error counts.",
+      "source_locator": "docs/source_clarification_decisions/2026-10-26_c7_finite_rate_domain.json; audit/cited publication:3160-3230; exact coauthor decision 2026-10-26",
+      "why_needed": "Nikhil Garg, a coauthor, confirmed \"yes this is intended domain\" and allowed recording a \"very minor endpoint domain clarification if not already in the paper\". No explicit exclusion was found in the retained source statement or surrounding/global setup. The supplied interpretation resolves GJ19-C7-FINITE-RATE-CONTEXT-REQUEST-126 without a new mathematical proof or a source-falsity claim."
     }
   ],
   "paper": "GJ19OptimalBinaryRatingSystems",

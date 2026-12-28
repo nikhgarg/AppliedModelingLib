@@ -1,0 +1,51 @@
+{
+  "schema": 2,
+  "paper": "Roth82StableMatching",
+  "report_sha256": "6c096f50d7f8ef72daf4c13228b3db46c45d281eed2e4526e73d88d3a44f3972",
+  "source_files": {
+    "audit/result_classification.json": "f7dd0fbd766c4381c3e57cfd91b9e76c0ff627cd4dbe8801125080c9ad468eae"
+  },
+  "documents": {},
+  "rows": [
+    {
+      "result": "Theorems 1–2",
+      "row_sha256": "662db78b8bde617ec5651dc721e8072daca8d7f52c670a569cd46d1e7f27ca20",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorems 3–5",
+      "row_sha256": "1a6c92e71615ec0198b47943e19da7b5efdeedb9220511a246803464da704262",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary 5.1",
+      "row_sha256": "216f78ca655e2a140a4efe176f0df6f61380d0ca664c588326e3b990211a597e",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemmas 1–2",
+      "row_sha256": "21dae037bdbe2f72b14b97f2c526c63472069944b4866a72c252bfad6b391b62",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorems 6–7",
+      "row_sha256": "90c67258a3cb53a65d4777b64ad3e4a49666d211e538a6b5c7149149330235d3",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

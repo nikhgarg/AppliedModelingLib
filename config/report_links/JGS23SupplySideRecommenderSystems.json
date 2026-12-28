@@ -1,0 +1,491 @@
+{
+  "schema": 2,
+  "paper": "JGS23SupplySideRecommenderSystems",
+  "report_sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702",
+  "source_files": {
+    "audit/paper_statement_map.json": "b7048140852bffb4bfb2f36f76b472ec80bb4713b9511918f409ca2c75b658fc",
+    "audit/obligation_evidence/current_accepted_graph.json": "4df05133f5c4f9dedbf0eeacc4ff0a4fe97167a4a0d82aa918fd7559dd231572",
+    "audit/obligation_evidence/accepted_graphs/sha256/f8/f825def2b812cbaf52202f4247d79e998502cfd8aff9c64e284a49c697bf0c78.json": "5bd5bb929013b0486c2099253ac64e21f65f80e97c8953af9d74cb9c49d5e843",
+    "docs/REPORT_MEMO_COVERAGE.json": "c5abd5a12a9fa3e72807ab61e14ef971a705e90cd870c2dfc4269d9c9b66a203"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "c0a00f9429758dc2240773bb1770e5d937610ff91a8ddfd89a30f395307fa30f"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1",
+      "row_sha256": "aa848356a930a704c67bded09ece51bfefdc34663991dad1208776188e8f7ea2",
+      "links": [
+        {
+          "label": "Genre convention",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "b5cfa6fe4b4e8a9fedc1acf1c9439da7c25736a16b3fd38d6342b333e6e1825f",
+      "links": [
+        {
+          "label": "Smoothness",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-and-proposition-9"
+        },
+        {
+          "label": "Proof correction",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-reduction-to-the-two-user-plane"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "97052e4151b48cc499e24e3da6e872714cb56211536cab2c75f6a0d2d6ddecd0",
+      "links": [
+        {
+          "label": "Two genres",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-3"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "very_minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 1",
+      "row_sha256": "e63ddf4a5a6eb12dbcbe33f696344419a17261a53261c0dd40bc5bda5ca1f275",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#propositions-1-to-3",
+          "label": "Finite-dimensional proof"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 2",
+      "row_sha256": "d0fe19ac385af4f6ad2cd7587fbc73673161f661e58e91b1b98b665251b06473",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#propositions-1-to-3",
+          "label": "Finite-dimensional proof"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 3",
+      "row_sha256": "ef46669f28df5c8356d4e71b0843445f504e10837b15bb3b6d37e85084f8f79e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#propositions-1-to-3",
+          "label": "Finite-dimensional proof"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary 1",
+      "row_sha256": "8b89cded8b6d2da9f1723560afb71f14aee5b70676dfa359331d42e2a47e4b99",
+      "links": [
+        {
+          "label": "Corrected formula",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-1-and-lemma-3"
+        }
+      ],
+      "categories": {
+        "typos": "minor"
+      }
+    },
+    {
+      "result": "Example 1",
+      "row_sha256": "be396775b6fa6c4283cdd2ddf37363e9d66d213dc5714bb8db857ad7939871c8",
+      "links": [
+        {
+          "label": "Quality distribution",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#example-1"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 1",
+      "row_sha256": "f175fe1b336f5a7bf567f6fc2162ddc5031ecd9a1361b6a67bbc26af1e8b3ee8",
+      "links": [
+        {
+          "label": "Positive denominators",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemmas-1-and-5-to-7"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary 2",
+      "row_sha256": "953536dd33a9f743580095dba9e4c84296431617a687831756c22e3da7b68f99",
+      "links": [
+        {
+          "label": "Existence",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-2"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary 3",
+      "row_sha256": "d15136e0fcb1e5d7d37f35c5fc2661c2ab95192a5547329b4fb9a450569db951",
+      "links": [
+        {
+          "label": "Threshold cases",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-3"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Corollary 4",
+      "row_sha256": "86b629fcbcd017e40678db9cdf1f6bece673d30ad6d444d32229835d31075f5d",
+      "links": [
+        {
+          "label": "Threshold",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-4"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary 5",
+      "row_sha256": "ab5c9641d940fae571634118b7fefa78a146788f6bfb66b956392ea1830e5163",
+      "links": [
+        {
+          "label": "Maximization",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-5"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Corollary 6",
+      "row_sha256": "9b926bb5da19d1170f51d578db388c8df40cbafc9b71e895b36ae1a887a23e57",
+      "links": [
+        {
+          "label": "Tied maximum",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-6"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor"
+      }
+    },
+    {
+      "result": "Proposition 4",
+      "row_sha256": "4914083f27637550e456cefc9aa4de11632b0a220cea5c36c495c61c442d3894",
+      "links": [
+        {
+          "label": "Support",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-4"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 5",
+      "row_sha256": "1462f3336f08ef73f3e282932001d74eb904e8526ffa8ad72296925e5d086cae",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 6",
+      "row_sha256": "39379ab72ada287bf4b6650b2450c41ea9011b6413d242d60726b75598939655",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary 7",
+      "row_sha256": "41f7c91647d6187245d870cc30715384982720ae0f4dda0de8336d1d6e866e4b",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 7",
+      "row_sha256": "4c29a10fb3364b6e226055371117f221052402e6911eeaabf69188fb97b9e7c9",
+      "links": [
+        {
+          "label": "Profit example",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-7"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor"
+      }
+    },
+    {
+      "result": "Proposition 8",
+      "row_sha256": "0ca5cd74ca9dd512d91a5244722e4190654cbbb6616d3ae12cd8ba58c60d5a96",
+      "links": [
+        {
+          "label": "Zero profit",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-8"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 2",
+      "row_sha256": "b0aa539a62c3ce9001ddbbe7bb2b3bf77fc13691de0326d9daf85313ce544e06",
+      "links": [
+        {
+          "label": "Profitable deviation",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-2"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Claim 1",
+      "row_sha256": "fefb297b90d8a598c303745dd6d9e85da445224616de6ddb6b0c6eb840ecbcfd",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Definition 1",
+      "row_sha256": "0d6018028955faa927c192b734e86e6eb2570358014a26ccf4b56e9e9e350e4d",
+      "links": [
+        {
+          "label": "Payoff formula",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#definition-1"
+        }
+      ],
+      "source_item_ids": [
+        "definition_infinitegenre",
+        "infinite_producer_model"
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma 3",
+      "row_sha256": "2ccac68fe917595eeea4b8350db471218e950d271d8b148bbeb710104a38cc04",
+      "links": [
+        {
+          "label": "Quality distribution",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-1-and-lemma-3"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 4",
+      "row_sha256": "aa66d5f4313322d7fcc567cc2ad987eb004923d03206acf2b27589e9cbae8431",
+      "links": [
+        {
+          "label": "Counterexample",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-4"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor"
+      }
+    },
+    {
+      "result": "Lemma 5",
+      "row_sha256": "3fa535ec0fe10009056708ff0e6e374953ced4c647d2691c71266cf330885191",
+      "links": [
+        {
+          "label": "Optimization",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemmas-1-and-5-to-7"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 6",
+      "row_sha256": "7e71326b57264731eb0777f8757a74b107a8b81a0d866c06e54c1fc6fa592b45",
+      "links": [
+        {
+          "label": "Optimization",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemmas-1-and-5-to-7"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 7",
+      "row_sha256": "5208134fbe6aa314db18f41f5ea2c6155ed99cc8ec193b4c74a39493bc098f06",
+      "links": [
+        {
+          "label": "Optimization",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemmas-1-and-5-to-7"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 8",
+      "row_sha256": "7c3256106a7fd48acdceefffda35868f7d1643b70623dd073447be4aa25995dc",
+      "links": [
+        {
+          "label": "Why it holds here",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-8"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma 9",
+      "row_sha256": "593bda86b77bb998df657f4e365ab1901b37a8cc2999f013e163f47558b74644",
+      "links": [
+        {
+          "label": "Cost example",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-9"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor"
+      }
+    },
+    {
+      "result": "Proposition 9",
+      "row_sha256": "714e991bb06b62c9f19f3b295b307cc5a764a5b38ced04df413ed14cb5c76608",
+      "links": [
+        {
+          "label": "Smoothness",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-and-proposition-9"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Proposition 10",
+      "row_sha256": "99040e2e0127372f7ab94345c03f627b66648036ce2be68e47f8e1bf6a5f788e",
+      "links": [
+        {
+          "label": "Higher dimensions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-10"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "minor",
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Lemma 10",
+      "row_sha256": "503134649d93dba7f4e6618a05927d4eef7eb5b7bbb37943ef1315424ca897a9",
+      "links": [
+        {
+          "label": "Scope of the proof",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-10"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "substantive",
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Lemma 11",
+      "row_sha256": "cf5bfc9ebdd8fb8bf0b81c52620ff447fb8d2c7a65d1808c7ef96e647d3f703c",
+      "links": [
+        {
+          "label": "Missing steps",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-11"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma 12",
+      "row_sha256": "0191fdb31dae13bdb7f90a234afcf0f444ce048292513e50fc038136de85b722",
+      "links": [
+        {
+          "label": "Slope bound",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-12"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "substantive",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma 13",
+      "row_sha256": "e93a80205c7c574a0f7b0a3419932692f22b0af189751d3f2dbee4406066db27",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 4",
+      "row_sha256": "d89a6fb805facfc38ef3689d9e93e2c388c24013277199d3608aa2b9e2c73676",
+      "links": [
+        {
+          "label": "Distribution formula",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-4"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor",
+        "additional_assumptions": "very_minor",
+        "typos": "very_minor"
+      }
+    }
+  ]
+}

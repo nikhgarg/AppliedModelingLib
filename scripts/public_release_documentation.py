@@ -13,10 +13,12 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import public_release_review as review
+from scripts.public_release_result_index import INDEX
 
 REPORT = "FINAL_VALIDATION_REPORT.md"
 COMPARISON = "audit/result_classification.json"
-SCOPE_MODES = ("scope_only", "report")
+REPORT_MODES = ("report", "result_index", "checked_report")
+SCOPE_MODES = ("scope_only", *REPORT_MODES)
 POLICY = "config/public_documentation.json"
 SUPPORT = "config/public_support_dependencies.json"
 FIELDS = {
@@ -49,7 +51,7 @@ def validate_results(text: object) -> str:
 
 
 def render_readme(row: dict) -> str:
-    report = f" · [Report]({REPORT})" if row.get("public_documentation") == "report" else ""
+    report = f" · [Report]({REPORT})" if row.get("public_documentation") in REPORT_MODES else ""
     return (
         f"# {row['title']}\n\n{row['authors']} ({row['publication']}).\n\n"
         f"{row['results']}\n\n[Paper]({row['source_url']}) · "
@@ -118,7 +120,7 @@ def validate_report(paper: str, pins: dict, read: Callable[[str], bytes]) -> set
 
 
 def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
-                    selected: str = "scope_only") -> dict:
+                    selected: str = "scope_only", *, trusted=True) -> dict:
     prefix = f"papers/{paper}/"
     root = f"papers/{paper}.lean"
     members = {p for p in paths if p.startswith(prefix) or p == root}
@@ -131,7 +133,7 @@ def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
     from scripts.classification_rules import _object_from_bytes
     raw_scope = read(prefix + "scope.json")
     row = _object_from_bytes(raw_scope, Path(prefix + "scope.json"))
-    fields = FIELDS | ({"report_files"} if selected == "report" else set())
+    fields = FIELDS | ({"report_files"} if selected in REPORT_MODES else set())
     if (not isinstance(row, dict) or set(row) != fields or row["id"] != paper
             or not re.fullmatch(r"[A-Za-z0-9]+", paper)
             or type(row["schema"]) is not int or row["schema"] != 1
@@ -140,12 +142,19 @@ def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
             or row["status"] not in ("formalized", "partially formalized")
             or type(row["publication_year"]) is not int):
         raise ValueError(f"{paper}: invalid scope record")
-    if selected == "report":
+    if selected in REPORT_MODES:
         pins = row["report_files"]
         if not isinstance(pins, dict) or any(prefix + name not in members for name in pins):
             raise ValueError(f"{paper}: missing report files")
-        allowed.update(validate_report(paper, pins, read))
-        review.check_scope(paper, raw_scope)
+        if selected == "result_index":
+            from scripts.public_release_result_index import check_files
+            allowed.update(check_files(row, read, trusted=trusted))
+        elif selected == "checked_report":
+            from scripts import public_release_checked_report
+            allowed.update(public_release_checked_report.check_files(row, paths, read, trusted=trusted))
+        else:
+            allowed.update(validate_report(paper, pins, read))
+            review.check_scope(paper, raw_scope)
     for name in sorted(members - allowed):
         if not name.endswith(".lean"):
             raise ValueError(f"{paper}: unexpected scope-only file {name}")
@@ -190,7 +199,9 @@ def support_sources(paths: set[str], read: Callable[[str], bytes]) -> dict:
     return result
 
 
-def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tree=False) -> dict:
+def validated_scopes(paths: set[str], read: Callable[[str], bytes], *, public_tree=False,
+                     trusted_rows=False) -> dict:
+    """Validate the selected folders, including required checked-report maps."""
     from scripts.classification_rules import _object_from_bytes
     policy = _object_from_bytes(read(POLICY), Path(POLICY)) if POLICY in paths else {}
     if not isinstance(policy, dict):
@@ -208,7 +219,7 @@ def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tr
         if path.name == "scope.json":
             if selected not in SCOPE_MODES:
                 raise ValueError(f"{paper}: inconsistent scope-only documentation policy")
-            scopes[paper] = validate_folder(paper, paths, read, selected)
+            scopes[paper] = validate_folder(paper, paths, read, selected, trusted=public_tree or trusted_rows)
         else:
             payload = json.loads(read(name))
             if not public_tree and payload.get("repository_visibility") != "public":
@@ -217,7 +228,7 @@ def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tr
                 raise ValueError(f"{paper}: missing public visibility")
             if path.name == "status.json" and selected != "full":
                 raise ValueError(f"{paper}: detailed reports require explicit full documentation")
-            if path.name == "external.json" and (selected == "report" or
+            if path.name == "external.json" and (selected in REPORT_MODES or
                     selected != payload.get("public_documentation", "scope_only")):
                 raise ValueError(f"{paper}: inconsistent external documentation policy")
     for name in paths:
@@ -230,22 +241,50 @@ def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tr
                 raise ValueError(f"Unregistered paper document {name}")
     for paper in policy:
         if mode(policy, paper) in SCOPE_MODES and paper not in scopes:
-            if policy[paper] == "report" or f"papers/{paper}/external.json" not in paths:
+            if policy[paper] in REPORT_MODES or f"papers/{paper}/external.json" not in paths:
                 raise ValueError(f"{paper}: missing scope record")
-    if public_tree and review.BINDINGS in paths:
+    if public_tree:
+        if review.BINDINGS not in paths:
+            raise ValueError("The candidate omits the trusted report registry")
         review.check_selection(scopes)
         if read(review.BINDINGS) != Path(review.__file__).with_suffix(".json").read_bytes():
             raise ValueError("The candidate cannot replace the trusted report registry")
     return scopes
 
 
-def check_checkout(repo: Path, paths: set[str], *, public_tree=False) -> dict:
+def check_projection(paths: set[str], read: Callable[[str], bytes], *, public_tree=False,
+                     row_projection=None, trusted_rows=False) -> dict:
+    scopes = validated_scopes(paths, read, public_tree=public_tree, trusted_rows=trusted_rows)
+    from scripts.public_release_report_rows import check_release
+    records, projections = check_release(paths, read, scopes, public_tree=public_tree or trusted_rows)
+    if row_projection is not None:
+        row_projection.update(records=records, projections=projections)
+    return scopes
+
+
+def check_candidate(paths: set[str], read: Callable[[str], bytes]):
+    """Check one candidate using trusted selections and one immutable file reader.
+
+    Memo validation needs the audit dependencies. Keep the separate, lightweight
+    documentation check available to ordinary site and documentation jobs.
+    """
+    from scripts.public_release_memo_coverage import check_all
+    projection = {}
+    scopes = check_projection(paths, read, public_tree=True, row_projection=projection)
+    records = projection["records"]
+    pending = check_all(records, paths, read, scopes)
+    return scopes, records, pending
+
+
+def check_checkout(repo: Path, paths: set[str], *, public_tree=False,
+                   row_projection=None, trusted_rows=False) -> dict:
     def read(name: str) -> bytes:
         path = repo / name
         if path.is_symlink() or path.resolve() != repo.resolve() / name:
             raise ValueError(f"Invalid public file {name}")
         return path.read_bytes()
-    return check_projection(paths, read, public_tree=public_tree)
+    return check_projection(paths, read, public_tree=public_tree,
+                            row_projection=row_projection, trusted_rows=trusted_rows)
 
 
 if __name__ == "__main__":
@@ -256,7 +295,8 @@ if __name__ == "__main__":
     files = set(subprocess.check_output(
         ["git", "ls-files", "-z"], cwd=root, text=True
     ).split("\0")) - {""}
-    if POLICY not in files or review.BINDINGS not in files:
+    from scripts.public_release_report_rows import REGISTRY
+    if POLICY not in files or review.BINDINGS not in files or REGISTRY not in files:
         raise ValueError("Public documentation policy or review registry is missing")
     scopes = check_checkout(root, files, public_tree=True)
     print(f"Checked {len(scopes)} paper scopes.")

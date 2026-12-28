@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52",
+    "FINAL_VALIDATION_REPORT.md": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702",
     "audit/paper_statement_map.json": "b7048140852bffb4bfb2f36f76b472ec80bb4713b9511918f409ca2c75b658fc",
     "PaperInterface.lean": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417",
     "ProofInterface.lean": "c17bf36ba77dfd355a817db53dc08729cca16fadc7f0c46f2ec609e0d3959261"
@@ -60,12 +60,12 @@
     "two_population_model"
   ],
   "transport_state": "historical_only",
-  "reason": "The earlier classification has not been authenticated against the current public proof graph; this source-scoped record is pending and grants no acceptance.",
+  "reason": "The retained comparison covers earlier targets. Several later proofs use different statements, including the norm and geometric constructions.",
   "blocker_codes": [
-    "retained_basis_unavailable"
+    "legacy_protocol_not_migrated"
   ],
   "resolution_needed": [
-    "Review each selected source scope against the exact public proof surface and current graph."
+    "Reconcile the two sets of targets before applying a comparison to either. Keep the planar and general-dimensional results separate."
   ],
   "assessment": null,
   "findings": [
@@ -95,9 +95,9 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
           },
-          "selector": "Section 4 and Section 5 gap disclosure",
+          "selector": "Section 4, Corollary 3",
           "kind": "report"
         },
         {
@@ -142,9 +142,9 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
           },
-          "selector": "Section 4 and Section 5 gap disclosure",
+          "selector": "Section 4, Lemma 10",
           "kind": "report"
         },
         {
@@ -189,9 +189,9 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
           },
-          "selector": "Section 4 and Section 5 gap disclosure",
+          "selector": "Section 4, Lemma 11",
           "kind": "report"
         },
         {
@@ -236,9 +236,9 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
           },
-          "selector": "Section 4 and Section 5 gap disclosure",
+          "selector": "Section 4, Lemma 12",
           "kind": "report"
         },
         {
@@ -283,9 +283,9 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
           },
-          "selector": "Section 4 and Section 5 gap disclosure",
+          "selector": "Section 4, Proposition 10",
           "kind": "report"
         },
         {
@@ -295,12 +295,36 @@
           },
           "selector": "propositionFiniteGenreSpec",
           "kind": "lean"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/ProofInterface.lean",
+            "sha256": "c17bf36ba77dfd355a817db53dc08729cca16fadc7f0c46f2ec609e0d3959261"
+          },
+          "selector": "theoremPhaseTransition",
+          "kind": "lean"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/MainTheorems.lean",
+            "sha256": "d9a9a32ee8b6682685aa3107a9a8a2243d09fdd792efc5eb5b9ca6edea8aacf6"
+          },
+          "selector": "FiniteGenreConditionalNormLawAnyDim",
+          "kind": "lean"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/MainTheorems.lean",
+            "sha256": "d9a9a32ee8b6682685aa3107a9a8a2243d09fdd792efc5eb5b9ca6edea8aacf6"
+          },
+          "selector": "twoPopulation_no_finiteGenreConditionalNormLawAnyDim_of_normRpowCostNash_abovePhase_raw_users",
+          "kind": "lean"
         }
       ],
       "consequence": "possible_formalization_mismatch",
       "uncertainty": {
         "state": "missing_evidence",
-        "reason": "Proposition 10's general-user finite-genre geometry remains unproved. No new source error is asserted."
+        "reason": "The separate Proposition 10 target is planar. The upper part of Theorem 2 excludes finite mixtures in any finite dimension. Check whether the source assumptions justify the explicit mixture and the smoothness at support endpoints. No new source error is asserted."
       },
       "capture_mode": "contemporaneous"
     },
@@ -330,9 +354,9 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b2c4ca1d2341bf7ae9ae61415ef4dcaa616d47c02d5daadfdc4eee8b0365cb52"
+            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
           },
-          "selector": "Section 4 and Section 5 gap disclosure",
+          "selector": "Section 4, Theorem 3",
           "kind": "report"
         },
         {
@@ -342,12 +366,96 @@
           },
           "selector": "theoremInfiniteGenreInformalSpec",
           "kind": "lean"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/GeneralInfiniteGenreBridge.lean",
+            "sha256": "8a976d16c5728032ef37385eff98283749717c14c9df6b10502f7922ff600a1a"
+          },
+          "selector": "source_infiniteTwoGenre_equilibrium_for_raw_users",
+          "kind": "lean"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/InfiniteModelBridge.lean",
+            "sha256": "da283a85bda8c9e7da8233f4cf7e5b5c7b70d40beb5c8f230584bf590f807124"
+          },
+          "selector": "source_infiniteTwoGenre_satisfies_definition",
+          "kind": "lean"
         }
       ],
       "consequence": "possible_formalization_mismatch",
       "uncertainty": {
         "state": "missing_evidence",
-        "reason": "Theorem 3's general-user geometry and orthogonal endpoint remain unproved. No new source error is asserted."
+        "reason": "Theorem 3 has a construction in any finite dimension for strictly acute angles, with the stated angular scores. Relate its directions to the exact planar display and address the right-angle case. No new source error is asserted."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "kind": "unavailable_evidence",
+      "stage": "intake",
+      "affected_scopes": [
+        {
+          "paper": "JGS23SupplySideRecommenderSystems",
+          "source_item_ids": [
+            "corollary_beta",
+            "lemma_cdf",
+            "lemma_conditiongen",
+            "lemma_nonzero",
+            "lemma_supinf",
+            "proposition_atom",
+            "proposition_existence",
+            "proposition_pure",
+            "proposition_supportrestriction",
+            "proposition_utility",
+            "proposition_zeroutilitysinglegenre",
+            "theorem_infinitegenreformal",
+            "theorem_singlegenre"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
+            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/audit/paper_statement_map.json",
+            "sha256": "b7048140852bffb4bfb2f36f76b472ec80bb4713b9511918f409ca2c75b658fc"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/PaperInterface.lean",
+            "sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/JGS23SupplySideRecommenderSystems/ProofInterface.lean",
+            "sha256": "c17bf36ba77dfd355a817db53dc08729cca16fadc7f0c46f2ec609e0d3959261"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The retained comparison covers earlier targets. Several later proofs use different statements, including the norm and geometric constructions."
       },
       "capture_mode": "contemporaneous"
     }
@@ -456,7 +564,7 @@
         "artifact_path": "PaperInterface.lean",
         "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
       },
-      "reason": "Proposition 10's general-user finite-genre geometry remains unproved."
+      "reason": "The separate Proposition 10 target is planar. The upper part of Theorem 2 excludes finite mixtures in any finite dimension. Check whether the source assumptions justify the explicit mixture and the smoothness at support endpoints."
     },
     {
       "id": "JGS23SupplySideRecommenderSystems:theorem_infinitegenre:approved-gap-intake:request",
@@ -477,7 +585,330 @@
         "artifact_path": "PaperInterface.lean",
         "expected_sha256": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417"
       },
-      "reason": "Theorem 3's general-user geometry and orthogonal endpoint remain unproved."
+      "reason": "Theorem 3 has a construction in any finite dimension for strictly acute angles, with the stated angular scores. Relate its directions to the exact planar display and address the right-angle case."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-2",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "lemma_cdf"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.sourceEquilibrium_normCdf_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-3",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "lemma_supinf"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.exists_positive_score_coordinateProductMaximizer_inPoweredUnitImage_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Compare attainment on the positive powered score set in the paper’s application. Keep the unrestricted positive-set claim separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-4",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_atom"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.sourceEquilibrium_noAtoms_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-5",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_pure"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.not_sourcePureNash_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-6",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_existence"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.exists_sourceSymmetricMixedNash_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-7",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_utility"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.finiteDimensionalPropositionUtilityConeDual"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Check the positive-profit condition using each user’s maximum score on the nonnegative unit ball."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-8",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_zeroutilitysinglegenre"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.sourceEquilibrium_expectedPayoff_eq_zero_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-9",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "lemma_nonzero"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.sourceEquilibrium_singletonGenre_scores_positive_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "FiniteDimensionalSourceNorm.lean",
+        "expected_sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-10",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_supportrestriction"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.equalPopulation_independentUsers_noL2SupportBall"
+        ],
+        "artifact_path": "SupportRestrictionSourceBridge.lean",
+        "expected_sha256": "6b393a62470cdd54e587ff128db360aafa1b6932f0f80c75f9c9219c7ac4794b"
+      },
+      "reason": "Compare the equal-population, two-dimensional support result with Proposition 4. Distinguish the subsequent claim about curves."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-11",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "theorem_infinitegenreformal"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.source_infiniteTwoGenre_equilibrium_for_raw_users"
+        ],
+        "artifact_path": "GeneralInfiniteGenreBridge.lean",
+        "expected_sha256": "8a976d16c5728032ef37385eff98283749717c14c9df6b10502f7922ff600a1a"
+      },
+      "reason": "Compare the strictly acute construction for two nonnegative users in any finite dimension with Theorem 4."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-12",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "theorem_singlegenre"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.source_singleGenre_equilibrium_iff_positiveBall_minimax_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "MinimaxSourceBridge.lean",
+        "expected_sha256": "a5acb6f66ce600422766b5561731c4ad7ecaa8e92129324556268401f3f524d5"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-13",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "lemma_conditiongen"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.source_singleGenre_equilibrium_iff_positiveBallRatioInf_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "PositiveRatioAttainment.lean",
+        "expected_sha256": "f99c6a130712ece687c341cd82d87114d9294f76dac66e52facec53a10c87864"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-14",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "corollary_beta"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.source_betaStar_le_dualThreshold_of_finiteDimensionalNorm"
+        ],
+        "artifact_path": "SourceDualNormBridge.lean",
+        "expected_sha256": "44ef1f1a43ffa0aeb9413666382096bf5c1a4939ce7b11bbbf74301b96c65555"
+      },
+      "reason": "Compare the supplementary proofs with the paper, including attainment on the strictly positive score domain, the support result for equally sized populations, the corrected profit test and the two-genre construction under Definition 1. Keep the planar display and the right-angle case separate."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-15",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "proposition_utility"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.sourceSymmetricMixedNash_exists_zeroProfit_of_utilityCondition_l1"
+        ],
+        "artifact_path": "UtilityCounterexample.lean",
+        "expected_sha256": "6eacb9bb6e8c0ec3d6ad8730bd100e8d7b7668812e0efd52438d14041a3f5c5c"
+      },
+      "reason": "Compare the printed normalization with the one-user example in which both producers earn zero profit."
+    },
+    {
+      "id": "JGS23SupplySideRecommenderSystems:reporting-inputs:request-16",
+      "finding_id": "JGS23SupplySideRecommenderSystems:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "JGS23SupplySideRecommenderSystems",
+        "source_item_ids": [
+          "theorem_infinitegenreformal"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "JGS23SupplySideRecommenderSystems.source_infiniteTwoGenre_satisfies_definition"
+        ],
+        "artifact_path": "InfiniteModelBridge.lean",
+        "expected_sha256": "da283a85bda8c9e7da8233f4cf7e5b5c7b70d40beb5c8f230584bf590f807124"
+      },
+      "reason": "Check that the two-genre construction satisfies corrected Definition 1 with weights of one half."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/FiniteDimensionalSourceNorm.lean",
+      "sha256": "b4a0129169c4903b988902b85d7d42108a33b06dff6adc10c0be9d772810cbb8"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/GeneralInfiniteGenreBridge.lean",
+      "sha256": "8a976d16c5728032ef37385eff98283749717c14c9df6b10502f7922ff600a1a"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/InfiniteModelBridge.lean",
+      "sha256": "da283a85bda8c9e7da8233f4cf7e5b5c7b70d40beb5c8f230584bf590f807124"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/MainTheorems.lean",
+      "sha256": "d9a9a32ee8b6682685aa3107a9a8a2243d09fdd792efc5eb5b9ca6edea8aacf6"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/MinimaxSourceBridge.lean",
+      "sha256": "a5acb6f66ce600422766b5561731c4ad7ecaa8e92129324556268401f3f524d5"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/PositiveRatioAttainment.lean",
+      "sha256": "f99c6a130712ece687c341cd82d87114d9294f76dac66e52facec53a10c87864"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/SourceDualNormBridge.lean",
+      "sha256": "44ef1f1a43ffa0aeb9413666382096bf5c1a4939ce7b11bbbf74301b96c65555"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/SupportRestrictionSourceBridge.lean",
+      "sha256": "6b393a62470cdd54e587ff128db360aafa1b6932f0f80c75f9c9219c7ac4794b"
+    },
+    {
+      "path": "papers/JGS23SupplySideRecommenderSystems/UtilityCounterexample.lean",
+      "sha256": "6eacb9bb6e8c0ec3d6ad8730bd100e8d7b7668812e0efd52438d14041a3f5c5c"
     }
   ]
 }

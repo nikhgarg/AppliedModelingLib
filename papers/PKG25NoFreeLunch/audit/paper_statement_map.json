@@ -1,12 +1,41 @@
 {
   "approved_review_context_schema": 1,
+  "closeout_review_policy": {
+    "repeat_final_scope": "all_selected",
+    "required_final_adversary_count": 1,
+    "scheduling": {
+      "final_adversarial_review": [],
+      "initial_semantic_review": []
+    },
+    "schema": 1,
+    "source_scope": "all_named_theory"
+  },
   "generated_at": "2026-07-24T17:07:30Z",
   "items": {
     "source_claim_correctness_strict_dominance": {
-      "claim_bearing": false,
-      "inventory_role": "quarantined_source_defect",
-      "scope_disposition": "documented_source_error_with_checked_lean_disposition",
-      "scope_disposition_note": "The printed strict claim fails at the half tie; Lean records both the counterexample and the corrected off-tie statement.",
+      "claim_bearing": true,
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "audit/cited publication:94",
+        "archival_source_quote_sha256": "bf9c29bcd3bc88911f918e82807f09cb1a2f566f2d49a435787598c9d2814930",
+        "corrected_target_review_sha256": "d771af54cf8ab88c0766593130e2aea1eb96667a90fb3893d5aa33f298d6868d",
+        "corrected_target_sha256": "57ed9b90b159ea5aa07a154d8aa7fe884d04cbfd123b08a8e06322b05c057268",
+        "governing_defect_ids": [
+          "PKG25-CORRECTNESS-TIE-01"
+        ],
+        "schema": 1,
+        "statement": "If one binary prediction is correct and another is incorrect at a conditional label probability different from one half, the correct prediction has strictly greater expected correctness."
+      },
+      "coverage_status": "corrected_source_statement",
+      "lean_declarations": [
+        "PKG25NoFreeLunch.source_correctness_strict_gap_corrected"
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "PKG25NoFreeLunch.source_correctness_strict_gap_corrected",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "PKG25NoFreeLunch.source_correctness_strict_gap_correctedSpec"
+      },
       "source_anchor_evidence": [
         {
           "line_end": 94,
@@ -16,14 +45,26 @@
           "quoted_text_sha256": "bf9c29bcd3bc88911f918e82807f09cb1a2f566f2d49a435787598c9d2814930"
         }
       ],
+      "source_claim_atoms": [
+        {
+          "id": "source.correctness.strict.dominance.corrected.off.half",
+          "identity_schema": 2,
+          "reviewed_lean_route": "PKG25NoFreeLunch.source_correctness_strict_gap_corrected",
+          "semantic_claim": "Corrected strict-correctness observation: if one binary prediction is correct and another is incorrect at a conditional label probability different from one half, the correct prediction has strictly greater expected correctness.",
+          "source_locator": "audit/cited publication:94",
+          "source_quote_sha256": "bf9c29bcd3bc88911f918e82807f09cb1a2f566f2d49a435787598c9d2814930"
+        }
+      ],
       "source_defect_ids": [
         "PKG25-CORRECTNESS-TIE-01"
       ],
       "source_kind": "claim",
       "source_location": "audit/cited publication:94",
-      "source_status": "quarantined_source_defect",
+      "source_note": "Documented local source correction. The half-tie counterexample remains retained separately from the corrected off-tie comparison.",
+      "source_status": "corrected",
       "statement": "The source claims that one positive-mass point where i is correct and j incorrect makes the accuracy comparison strict; this fails at a half tie under the stated rounding convention.",
       "support_lean_declarations": [
+        "PKG25NoFreeLunch.source_correctness_strict_gap_correctedSpec",
         "PKG25NoFreeLunch.source_correctness_strict_gap_half_tie_counterexample"
       ]
     },
@@ -47,9 +88,9 @@
     },
     "source_claim_proposition6_sampling_index_typo": {
       "claim_bearing": false,
-      "inventory_role": "quarantined_source_defect",
-      "scope_disposition": "documented_source_error_with_checked_lean_disposition",
-      "scope_disposition_note": "The prose uses the free index lambda_ell where the construction requires lambda_m; the checked mixture uses the corrected index.",
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_construction_component_of_proposition6",
+      "scope_disposition_note": "The prose uses lambda_ell where the Proposition 6 construction requires lambda_m. This is a proof-construction typo; the proposition statement and its weighted-sum conclusion are unchanged.",
       "source_anchor_evidence": [
         {
           "line_end": 119,
@@ -64,7 +105,7 @@
       ],
       "source_kind": "claim",
       "source_location": "audit/cited publication:109-119",
-      "source_status": "quarantined_source_defect",
+      "source_status": "support_only",
       "statement": "The Proposition 6 prose says to sample m with probability lambda_ell after the displayed component equations use lambda_m.",
       "support_lean_declarations": [
         "PKG25NoFreeLunch.source_formula_mixture_components"
@@ -72,9 +113,9 @@
     },
     "source_claim_proposition9_s1_positive_domain": {
       "claim_bearing": false,
-      "inventory_role": "quarantined_source_defect",
-      "scope_disposition": "documented_source_error_with_checked_lean_disposition",
-      "scope_disposition_note": "The printed construction omits the positive lower bound on epsilon needed for interior prediction profiles; Lean exposes and proves the corrected domain.",
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_construction_component_of_proposition9",
+      "scope_disposition_note": "The S1 construction needs 0 < epsilon < 1/2 to form interior prediction profiles. This repairs a construction premise while preserving Proposition 9's statement and conclusion.",
       "source_anchor_evidence": [
         {
           "line_end": 256,
@@ -89,7 +130,7 @@
       ],
       "source_kind": "claim",
       "source_location": "audit/cited publication:249-256",
-      "source_status": "quarantined_source_defect",
+      "source_status": "support_only",
       "statement": "The S1 construction requires 0 < epsilon < 1/2 because it uses epsilon and 1-epsilon as probabilities and its profiles as elements of (0,1)^n, although the source prints only epsilon < 1/2.",
       "support_lean_declarations": [
         "PKG25NoFreeLunch.source_proposition9_s1_positive_parameter_validity"
@@ -132,8 +173,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         },
@@ -143,8 +185,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -363,8 +406,9 @@
           "formal_meaning": "The source's use of min over i in [n] in reliability and its existential k in [n] in non-collaboration is read as requiring at least one agent: Nonempty (Fin n).",
           "id": "PKG25-NONEMPTY-AGENT-DOMAIN-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
+          "record_sha256": "14fb5edf57226b1aa663165a113e0d4a9597012a9fe9f50aa9dc81d2ef387c51",
           "source_locator": "audit/cited publication:37-54",
           "why_needed": "The paper never defines a zero-agent semantics. The earlier totalized Lean predicate was false at n = 0 merely because no Fin 0 witness exists; that implementation behavior is not a source assertion."
         }
@@ -484,8 +528,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         },
@@ -495,8 +540,9 @@
           "formal_meaning": "The source's use of min over i in [n] in reliability and its existential k in [n] in non-collaboration is read as requiring at least one agent: Nonempty (Fin n).",
           "id": "PKG25-NONEMPTY-AGENT-DOMAIN-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
+          "record_sha256": "14fb5edf57226b1aa663165a113e0d4a9597012a9fe9f50aa9dc81d2ef387c51",
           "source_locator": "audit/cited publication:37-54",
           "why_needed": "The paper never defines a zero-agent semantics. The earlier totalized Lean predicate was false at n = 0 merely because no Fin 0 witness exists; that implementation behavior is not a source assertion."
         },
@@ -506,8 +552,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -585,8 +632,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         }
@@ -636,7 +684,23 @@
     },
     "source_formula_calibration": {
       "claim_bearing": false,
-      "inventory_role": "proof_support",
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "audit/cited publication:7-11",
+        "archival_source_quote_sha256": "d5e1efbbeba7375dafb5d6f67b4b2360980958154c5fbab530926666a7101339",
+        "corrected_target_review_sha256": "37cfca693e6a9e2ce6761153457fc55ab059a900e4267fe7122d50b8fdeaa0be",
+        "corrected_target_sha256": "a93c918dc083bddb14d2c4f4255c1d7f92cb6cf048c5aae87a29a0b9082fd724",
+        "governing_defect_ids": [
+          "PKG25-CALIBRATION-NULL-FIBERS-01"
+        ],
+        "schema": 1,
+        "statement": "For every measurable set of reported prediction values, the mass with label one equals the predicted-probability-weighted mass on that set."
+      },
+      "coverage_status": "corrected_source_statement",
+      "inventory_role": "corrected_source_target",
+      "lean_declarations": [
+        "PKG25NoFreeLunch.source_formula_probability_calibration"
+      ],
       "scope_disposition": "component_of_event_calibration_model",
       "scope_disposition_note": "This display is the formula component of the separately routed event-calibration model, not a second semantic presentation.",
       "source_anchor_evidence": [
@@ -653,9 +717,12 @@
       ],
       "source_kind": "formula",
       "source_location": "audit/cited publication:7-11",
-      "source_note": "User-approved source reading: the checked interface uses explicit event calibration rather than selecting a pointwise conditional value on null fibers.",
-      "source_status": "documented_source_model_convention",
-      "statement": "The paper writes Pr[Y=1 | P(X)=p]=p for each reported prediction value p."
+      "source_note": "Documented source-model correction: event calibration makes the source display meaningful without choosing a pointwise conditional probability on a null fiber.",
+      "source_status": "corrected",
+      "statement": "The paper writes Pr[Y=1 | P(X)=p]=p for each reported prediction value p.",
+      "support_lean_declarations": [
+        "PKG25NoFreeLunch.source_formula_probability_calibrationSpec"
+      ]
     },
     "source_formula_individual_accuracy": {
       "approved_review_context_schema": 1,
@@ -666,8 +733,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -881,7 +949,23 @@
     },
     "source_formula_opening_zero_one_loss": {
       "claim_bearing": false,
-      "inventory_role": "quarantined_source_defect",
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "audit/cited publication:3-6",
+        "archival_source_quote_sha256": "d7951a21ae54aa804e498b1bca30b193c445e763cdd1c3e862e348d1b95c9235",
+        "corrected_target_review_sha256": "27b057b1ca077e0e1b9fc6f2475daee1cb49fb28a2b38551ad957bab5440cccc",
+        "corrected_target_sha256": "f04998c1d8b49e4f78dda56d837aefcb21cf7cc9f7ae53ce7a841accd3989a70",
+        "governing_defect_ids": [
+          "PKG25-ACCURACY-LOSS-01"
+        ],
+        "schema": 1,
+        "statement": "For every binary prediction and conditional label probability, expected correctness equals one minus expected zero-one loss."
+      },
+      "coverage_status": "corrected_source_statement",
+      "inventory_role": "corrected_source_target",
+      "lean_declarations": [
+        "PKG25NoFreeLunch.source_accuracy_loss_correction"
+      ],
       "scope_disposition": "documented_source_error_with_checked_lean_disposition",
       "scope_disposition_note": "The printed display is zero-one loss while the prose calls it accuracy; the checked correction remains explicit defect evidence rather than a normal source claim.",
       "source_anchor_evidence": [
@@ -898,15 +982,32 @@
       ],
       "source_kind": "formula",
       "source_location": "audit/cited publication:3-6",
-      "source_status": "quarantined_source_defect",
+      "source_note": "Documented source-internal complement correction. The archival display remains visible and is not claimed equivalent to the corrected target.",
+      "source_status": "corrected",
       "statement": "The opening display E[|Yhat(X)-Y|] is expected 0-1 loss, not accuracy; expected correctness is one minus this quantity.",
       "support_lean_declarations": [
-        "PKG25NoFreeLunch.source_accuracy_loss_correction"
+        "PKG25NoFreeLunch.source_accuracy_loss_correctionSpec"
       ]
     },
     "source_formula_partition_induced_predictor": {
       "claim_bearing": false,
-      "inventory_role": "proof_support",
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "audit/cited publication:127-132",
+        "archival_source_quote_sha256": "97bb55934b2f1993709c5a38e669173152eafec54c2724d1ac81b9574c077921",
+        "corrected_target_review_sha256": "4ccdd407fc3fb50c2a29872e49b998f91a8b245af2d9913ac06bbf98a8d33cc9",
+        "corrected_target_sha256": "6c2ed2dfadbf12462dd0c11a0dbd283429bc869e9f46aa483bdb07d63fe5a06a",
+        "governing_defect_ids": [
+          "PKG25-PARTITION-MEASURABLE-FINITE-01"
+        ],
+        "schema": 1,
+        "statement": "For a finite measurable partition, each positive-mass cell receives its label-one mass divided by its total mass, each null cell receives zero, and the resulting predictor is event-calibrated."
+      },
+      "coverage_status": "corrected_source_statement",
+      "inventory_role": "corrected_source_target",
+      "lean_declarations": [
+        "PKG25NoFreeLunch.source_partition_finite_measurable_repairSpec_proof"
+      ],
       "scope_disposition": "component_of_partition_model",
       "scope_disposition_note": "The conditional-cell formula is exposed by the separately routed partition predictor and dependent-partition constructor.",
       "source_anchor_evidence": [
@@ -923,9 +1024,12 @@
       ],
       "source_kind": "formula",
       "source_location": "audit/cited publication:127-132",
-      "source_note": "User-approved source reading: use the finite measurable, zero-cell-totalized construction formalized below; this is recorded visibly rather than hidden in a theorem statement.",
-      "source_status": "documented_source_model_convention",
-      "statement": "The source says a partition cell A induces P_i(x)=Pr[Y=1 | X in A] for x in A."
+      "source_note": "Documented finite measurable partition correction. It makes the null-cell value and finite event-calibration construction explicit without claiming the archival quotient was defined on null cells.",
+      "source_status": "corrected",
+      "statement": "The source says a partition cell A induces P_i(x)=Pr[Y=1 | X in A] for x in A.",
+      "support_lean_declarations": [
+        "PKG25NoFreeLunch.source_partition_finite_measurable_repairSpec"
+      ]
     },
     "source_formula_proposition7_average_mixture": {
       "claim_bearing": true,
@@ -1069,9 +1173,9 @@
     },
     "source_formula_proposition9_s2_mass_and_labels": {
       "claim_bearing": false,
-      "inventory_role": "quarantined_source_defect",
-      "scope_disposition": "documented_source_error_with_checked_lean_disposition",
-      "scope_disposition_note": "The printed S2 normalizer leaves an index free; Lean records the repaired common normalizer, normalization proof, and resulting construction.",
+      "inventory_role": "proof_support",
+      "scope_disposition": "corrected_construction_component_of_proposition9",
+      "scope_disposition_note": "The S2 construction's common normalizer must sum both odds families. This is a proof-construction index repair and does not alter Proposition 9's statement or conclusion.",
       "source_anchor_evidence": [
         {
           "line_end": 285,
@@ -1086,7 +1190,7 @@
       ],
       "source_kind": "formula",
       "source_location": "audit/cited publication:267-285",
-      "source_status": "quarantined_source_defect",
+      "source_status": "support_only",
       "statement": "The printed S2 masses contain a free-index q-odds term in their common denominator and therefore do not literally specify one normalized distribution.",
       "support_lean_declarations": [
         "PKG25NoFreeLunch.source_proposition9_s2_repaired_mass_normalized"
@@ -1139,8 +1243,9 @@
           "formal_meaning": "The checked partition construction takes a finite measurable cell map for each agent. A positive-mass cell receives true-label mass divided by total cell mass; a null cell is assigned zero.",
           "id": "PKG25-FINITE-MEASURABLE-PARTITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e63b919ee5031be0695143d2cf4712f5ae8a445c1603693fd3aaa41bbcd84713",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e63b919ee5031be0695143d2cf4712f5ae8a445c1603693fd3aaa41bbcd84713",
+          "record_sha256": "4c99b3c08577396ce089f4fa1558f5aedf25fabe86273fd1a818ba41fdc6fd2a",
           "source_locator": "audit/cited publication:127-132",
           "why_needed": "The source says only 'partition'. Measurability is needed to form the events, and finiteness is needed for the checked zero-cell totalization to remain expectation-irrelevant and for the calibrated event identity to follow by a finite sum."
         },
@@ -1150,8 +1255,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         },
@@ -1161,8 +1267,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -1217,8 +1324,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -1263,8 +1371,9 @@
           "formal_meaning": "The source's use of min over i in [n] in reliability and its existential k in [n] in non-collaboration is read as requiring at least one agent: Nonempty (Fin n).",
           "id": "PKG25-NONEMPTY-AGENT-DOMAIN-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
+          "record_sha256": "14fb5edf57226b1aa663165a113e0d4a9597012a9fe9f50aa9dc81d2ef387c51",
           "source_locator": "audit/cited publication:37-54",
           "why_needed": "The paper never defines a zero-agent semantics. The earlier totalized Lean predicate was false at n = 0 merely because no Fin 0 witness exists; that implementation behavior is not a source assertion."
         }
@@ -1313,8 +1422,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         }
@@ -1349,8 +1459,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         }
@@ -1412,8 +1523,9 @@
           "formal_meaning": "The checked partition construction takes a finite measurable cell map for each agent. A positive-mass cell receives true-label mass divided by total cell mass; a null cell is assigned zero.",
           "id": "PKG25-FINITE-MEASURABLE-PARTITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e63b919ee5031be0695143d2cf4712f5ae8a445c1603693fd3aaa41bbcd84713",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e63b919ee5031be0695143d2cf4712f5ae8a445c1603693fd3aaa41bbcd84713",
+          "record_sha256": "4c99b3c08577396ce089f4fa1558f5aedf25fabe86273fd1a818ba41fdc6fd2a",
           "source_locator": "audit/cited publication:127-132",
           "why_needed": "The source says only 'partition'. Measurability is needed to form the events, and finiteness is needed for the checked zero-cell totalization to remain expectation-irrelevant and for the calibrated event identity to follow by a finite sum."
         }
@@ -1460,8 +1572,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         },
@@ -1471,8 +1584,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -1529,8 +1643,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         },
@@ -1540,8 +1655,9 @@
           "formal_meaning": "The source's use of min over i in [n] in reliability and its existential k in [n] in non-collaboration is read as requiring at least one agent: Nonempty (Fin n).",
           "id": "PKG25-NONEMPTY-AGENT-DOMAIN-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
+          "record_sha256": "14fb5edf57226b1aa663165a113e0d4a9597012a9fe9f50aa9dc81d2ef387c51",
           "source_locator": "audit/cited publication:37-54",
           "why_needed": "The paper never defines a zero-agent semantics. The earlier totalized Lean predicate was false at n = 0 merely because no Fin 0 witness exists; that implementation behavior is not a source assertion."
         },
@@ -1551,8 +1667,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -1607,8 +1724,9 @@
           "formal_meaning": "The checked partition construction takes a finite measurable cell map for each agent. A positive-mass cell receives true-label mass divided by total cell mass; a null cell is assigned zero.",
           "id": "PKG25-FINITE-MEASURABLE-PARTITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e63b919ee5031be0695143d2cf4712f5ae8a445c1603693fd3aaa41bbcd84713",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e63b919ee5031be0695143d2cf4712f5ae8a445c1603693fd3aaa41bbcd84713",
+          "record_sha256": "4c99b3c08577396ce089f4fa1558f5aedf25fabe86273fd1a818ba41fdc6fd2a",
           "source_locator": "audit/cited publication:127-132",
           "why_needed": "The source says only 'partition'. Measurability is needed to form the events, and finiteness is needed for the checked zero-cell totalization to remain expectation-irrelevant and for the calibrated event identity to follow by a finite sum."
         },
@@ -1618,8 +1736,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         },
@@ -1629,8 +1748,9 @@
           "formal_meaning": "The source's use of min over i in [n] in reliability and its existential k in [n] in non-collaboration is read as requiring at least one agent: Nonempty (Fin n).",
           "id": "PKG25-NONEMPTY-AGENT-DOMAIN-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
+          "record_sha256": "14fb5edf57226b1aa663165a113e0d4a9597012a9fe9f50aa9dc81d2ef387c51",
           "source_locator": "audit/cited publication:37-54",
           "why_needed": "The paper never defines a zero-agent semantics. The earlier totalized Lean predicate was false at n = 0 merely because no Fin 0 witness exists; that implementation behavior is not a source assertion."
         },
@@ -1640,8 +1760,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -1728,8 +1849,9 @@
           "formal_meaning": "Predictors are measurable, and a strategy is used in an accuracy comparison only when its induced binary-correctness indicator is integrable under the joint law. On finite witnesses this condition is automatic.",
           "id": "PKG25-MEASURABILITY-AND-EXPECTATION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "020702f793b3594026d02c47317a96663f074b36362c0ef40e60aca4b10511fb",
+          "record_sha256": "f7d53e33773249569d3d31b5564ce375ec7ab3f2c95a527d41cc251968358dc4",
           "source_locator": "audit/cited publication:2-35; audit/cited publication:109-120",
           "why_needed": "The source uses P_i(X), calibration events, and expected strategy accuracy while allowing an arbitrary deterministic C. Those expressions need measurability and integrability on an arbitrary measurable input space."
         },
@@ -1739,8 +1861,9 @@
           "formal_meaning": "The source's use of min over i in [n] in reliability and its existential k in [n] in non-collaboration is read as requiring at least one agent: Nonempty (Fin n).",
           "id": "PKG25-NONEMPTY-AGENT-DOMAIN-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "6ce5bf1ff7b43dcab5b434e9984014570a5cce964fe35101e42c6bacdb75a98f",
+          "record_sha256": "14fb5edf57226b1aa663165a113e0d4a9597012a9fe9f50aa9dc81d2ef387c51",
           "source_locator": "audit/cited publication:37-54",
           "why_needed": "The paper never defines a zero-agent semantics. The earlier totalized Lean predicate was false at n = 0 merely because no Fin 0 witness exists; that implementation behavior is not a source assertion."
         },
@@ -1750,8 +1873,9 @@
           "formal_meaning": "A collaboration setting is represented by one probability law on X x {0,1}, rather than by an input marginal plus a selected pointwise conditional-label function. Predictors are measurable [0,1]-valued functions and calibration means, for every measurable A, E[1_{P_i(X) in A,Y=1}] = E[P_i(X) 1_{P_i(X) in A}].",
           "id": "PKG25-RAW-JOINT-LAW-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "3501f1167bc4c3698c1f9d0ca8e40eea0e9c9519b43cde7767211da6486de678",
+          "record_sha256": "81ea91abd62c83708f69a167c6789c0305be4f852a20914af67d0a262bd24197",
           "source_locator": "audit/cited publication:2-19",
           "why_needed": "The source writes conditioning on P_i(X)=p for every reported p, but a raw joint law does not canonically specify conditional probabilities on zero-probability prediction fibers. The event identity is meaningful for both atomic and atomless prediction laws."
         }
@@ -1799,9 +1923,28 @@
     },
     "source_unnumbered_iff_restatement": {
       "claim_bearing": true,
-      "inventory_role": "quarantined_source_defect",
-      "scope_disposition": "documented_false_restatement_with_checked_refutation",
-      "scope_disposition_note": "Definition 4 leaves boundary profiles unconstrained, so the printed reverse implication is false; the main forward theorem remains proved and Lean supplies a checked boundary refutation.",
+      "corrected_target": {
+        "archival_equivalence_claimed": false,
+        "archival_source_locator": "audit/cited publication:135-148",
+        "archival_source_quote_sha256": "361af09604f7c405fcb3fca8a7b44c43c5425632341b7140c4138c5bf6a47c40",
+        "corrected_target_review_sha256": "0057d0a04955c4c08e605f30a12c34d3b8f6b37f7f3ccfb52356777e62051668",
+        "corrected_target_sha256": "0a51b3db57644d3393afa79d5029d8f1908fe278abb33df1084a3b99ec333e25",
+        "governing_defect_ids": [
+          "PKG25-IFF-BOUNDARY-01"
+        ],
+        "schema": 1,
+        "statement": "Every reliable collaboration strategy is non-collaborative; no converse is asserted for arbitrary boundary behavior."
+      },
+      "coverage_status": "corrected_source_statement",
+      "lean_declarations": [
+        "PKG25NoFreeLunch.source_unnumbered_forward_restatement_provesSpec"
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "PKG25NoFreeLunch.source_unnumbered_forward_restatement_provesSpec",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "PKG25NoFreeLunch.source_unnumbered_forward_restatementSpec"
+      },
       "source_anchor_evidence": [
         {
           "line_end": 148,
@@ -1814,8 +1957,9 @@
       "source_claim_atoms": [
         {
           "id": "source.unnumbered.iff.restatement",
-          "reviewed_lean_route": "PKG25NoFreeLunch.source_unnumbered_iff_restatementSpec_proof",
-          "semantic_claim": "The proof section restates reliability iff non-collaboration, but Definition 4 leaves boundary behavior unconstrained, so only the forward implication is valid.",
+          "identity_schema": 2,
+          "reviewed_lean_route": "PKG25NoFreeLunch.source_unnumbered_forward_restatement_provesSpec",
+          "semantic_claim": "Corrected proof-section restatement: every reliable collaboration strategy is non-collaborative; no converse is asserted for arbitrary boundary behavior.",
           "source_locator": "audit/cited publication:135-148",
           "source_quote_sha256": "361af09604f7c405fcb3fca8a7b44c43c5425632341b7140c4138c5bf6a47c40"
         }
@@ -1825,9 +1969,13 @@
       ],
       "source_kind": "theorem",
       "source_location": "audit/cited publication:135-148",
-      "source_status": "quarantined_source_defect",
+      "source_note": "Documented correction to the proof-section restatement. The printed forward Theorem 1 remains unchanged, while the false converse and its boundary counterexample remain retained.",
+      "source_status": "corrected",
       "statement": "The proof section restates reliability iff non-collaboration, but Definition 4 leaves boundary behavior unconstrained, so only the forward implication is valid.",
       "support_lean_declarations": [
+        "PKG25NoFreeLunch.source_unnumbered_forward_restatementSpec",
+        "PKG25NoFreeLunch.source_unnumbered_iff_restatementSpec",
+        "PKG25NoFreeLunch.source_theorem1_no_free_lunchSpec",
         "PKG25NoFreeLunch.source_unnumbered_iff_restatement_refutesSpec"
       ]
     }
@@ -1856,6 +2004,10 @@
     "PKG25NoFreeLunch.source_definition_correct_on": "source_definition_correct",
     "PKG25NoFreeLunch.source_definition_disagree_on": "source_definition_disagree",
     "PKG25NoFreeLunch.source_definition_incorrect_on": "source_definition_incorrect"
+  },
+  "publication_corrected_target_projection": {
+    "approval_material_included": false,
+    "schema": 1
   },
   "publication_source_display_projection": {
     "manifest": "audit/public_source_display_projection.json",
@@ -1958,6 +2110,256 @@
     ],
     "schema": 1,
     "source_artifact_sha256": "50352a0df5c4722ad67ac01ec17d3fa4c9a79687453b8751587664092fe573cc",
+    "source_region_partition": {
+      "candidate_presentation_regions": {},
+      "canonical_source_path": "audit/cited publication",
+      "complete": true,
+      "method": "Physical placement within the retained canonical archive-member surface, following explicit linear input locations in the same retained archive cited publication. Member names alone do not classify location. Original inventory and mathematical records remain unchanged; full-paper inventory coverage is not inferred.",
+      "promoted_source_items": [],
+      "prose_definition_presentation_regions": {
+        "0525e70556afda640701a40b73abb54470a93e3570690b3a2515bed779fe8240": "main",
+        "2952c5842a038cbd7ce1f9a4ee21438f467de12c59e52c7cde9c46eefaf6b77c": "main",
+        "2b19ae1f30194bafc9c3ec9502cf02d40ed6396c9552a541a5bd498c4c2ded71": "main",
+        "5077df9e71a7096c18490778bf56e3dca9df6fdfd2f6578633e8143980e3c567": "main",
+        "da625268eab34c62b7f5acf5487a8ad67a1d9130f41f4df9f81560a803c5d811": "main"
+      },
+      "regions": [
+        {
+          "id": "main",
+          "kind": "main_text",
+          "source_anchor": {
+            "line_end": 315,
+            "line_start": 1,
+            "publication_locator": "cited publication",
+            "quoted_text_sha256": "07110eea17018476b9e14ab3c30dae9f6013ebdeb3cc50a31e34791d26e99d46"
+          }
+        }
+      ],
+      "schema": 3,
+      "source_artifact_sha256": "50352a0df5c4722ad67ac01ec17d3fa4c9a79687453b8751587664092fe573cc",
+      "source_item_presentation_regions": {
+        "source_claim_correctness_strict_dominance": {
+          "0": "main"
+        },
+        "source_claim_lemma8_mass_and_accuracy_dominance": {
+          "0": "main"
+        },
+        "source_claim_proposition6_sampling_index_typo": {
+          "0": "main"
+        },
+        "source_claim_proposition9_s1_positive_domain": {
+          "0": "main"
+        },
+        "source_definition_agree": {
+          "0": "main"
+        },
+        "source_definition_collaboration_setting": {
+          "0": "main"
+        },
+        "source_definition_collaboration_strategy": {
+          "0": "main"
+        },
+        "source_definition_correct": {
+          "0": "main"
+        },
+        "source_definition_disagree": {
+          "0": "main"
+        },
+        "source_definition_incorrect": {
+          "0": "main"
+        },
+        "source_definition_lemma8_input_and_partitions": {
+          "0": "main"
+        },
+        "source_definition_non_collaboration": {
+          "0": "main"
+        },
+        "source_definition_predictor": {
+          "0": "main"
+        },
+        "source_definition_proposition9_s2_input_space": {
+          "0": "main"
+        },
+        "source_definition_proposition9_s2_witness_profiles": {
+          "0": "main"
+        },
+        "source_definition_reliability": {
+          "0": "main"
+        },
+        "source_definition_rounding_classifier": {
+          "0": "main"
+        },
+        "source_definition_strategy_accuracy": {
+          "0": "main"
+        },
+        "source_formula_calibration": {
+          "0": "main"
+        },
+        "source_formula_individual_accuracy": {
+          "0": "main"
+        },
+        "source_formula_induced_collaboration_classifier": {
+          "0": "main"
+        },
+        "source_formula_lemma8_calibration_cells": {
+          "0": "main"
+        },
+        "source_formula_lemma8_center_profile": {
+          "0": "main"
+        },
+        "source_formula_lemma8_label_probabilities": {
+          "0": "main"
+        },
+        "source_formula_lemma8_masses_output_one": {
+          "0": "main"
+        },
+        "source_formula_lemma8_masses_output_zero": {
+          "0": "main"
+        },
+        "source_formula_mixture_conditional_label": {
+          "0": "main"
+        },
+        "source_formula_mixture_mass": {
+          "0": "main"
+        },
+        "source_formula_mixture_predictors": {
+          "0": "main"
+        },
+        "source_formula_opening_zero_one_loss": {
+          "0": "main"
+        },
+        "source_formula_partition_induced_predictor": {
+          "0": "main"
+        },
+        "source_formula_proposition7_average_mixture": {
+          "0": "main"
+        },
+        "source_formula_proposition9_final_mixture": {
+          "0": "main"
+        },
+        "source_formula_proposition9_s1_accuracies": {
+          "0": "main"
+        },
+        "source_formula_proposition9_s1_mass_and_labels": {
+          "0": "main"
+        },
+        "source_formula_proposition9_s1_predictions_and_calibration": {
+          "0": "main"
+        },
+        "source_formula_proposition9_s2_calibration_cells": {
+          "0": "main"
+        },
+        "source_formula_proposition9_s2_mass_and_labels": {
+          "0": "main"
+        },
+        "source_formula_proposition9_s2_profiles_and_gap": {
+          "0": "main"
+        },
+        "source_formula_proposition9_s2_repaired_mass_and_labels": {
+          "0": "main"
+        },
+        "source_lemma8_bad_tuple": {
+          "0": "main"
+        },
+        "source_model_event_calibration_convention": {
+          "0": "main"
+        },
+        "source_model_nonempty_agent_domain": {
+          "0": "main",
+          "1": "main",
+          "2": "main"
+        },
+        "source_model_predictor_measurability": {
+          "0": "main"
+        },
+        "source_model_strategy_expectation_definedness": {
+          "0": "main",
+          "1": "main"
+        },
+        "source_observation_correctness_weak_dominance": {
+          "0": "main"
+        },
+        "source_partition_finite_measurable_repair": {
+          "0": "main"
+        },
+        "source_proposition6_linear_combination": {
+          "0": "main"
+        },
+        "source_proposition7_fixed_deferral": {
+          "0": "main"
+        },
+        "source_proposition9_constant_tie_label": {
+          "0": "main"
+        },
+        "source_remark_boundary_certain_agent": {
+          "0": "main",
+          "1": "main"
+        },
+        "source_theorem1_no_free_lunch": {
+          "0": "main"
+        },
+        "source_unnumbered_iff_restatement": {
+          "0": "main"
+        }
+      },
+      "source_item_regions": {
+        "source_claim_correctness_strict_dominance": "main",
+        "source_claim_lemma8_mass_and_accuracy_dominance": "main",
+        "source_claim_proposition6_sampling_index_typo": "main",
+        "source_claim_proposition9_s1_positive_domain": "main",
+        "source_definition_agree": "main",
+        "source_definition_collaboration_setting": "main",
+        "source_definition_collaboration_strategy": "main",
+        "source_definition_correct": "main",
+        "source_definition_disagree": "main",
+        "source_definition_incorrect": "main",
+        "source_definition_lemma8_input_and_partitions": "main",
+        "source_definition_non_collaboration": "main",
+        "source_definition_predictor": "main",
+        "source_definition_proposition9_s2_input_space": "main",
+        "source_definition_proposition9_s2_witness_profiles": "main",
+        "source_definition_reliability": "main",
+        "source_definition_rounding_classifier": "main",
+        "source_definition_strategy_accuracy": "main",
+        "source_formula_calibration": "main",
+        "source_formula_individual_accuracy": "main",
+        "source_formula_induced_collaboration_classifier": "main",
+        "source_formula_lemma8_calibration_cells": "main",
+        "source_formula_lemma8_center_profile": "main",
+        "source_formula_lemma8_label_probabilities": "main",
+        "source_formula_lemma8_masses_output_one": "main",
+        "source_formula_lemma8_masses_output_zero": "main",
+        "source_formula_mixture_conditional_label": "main",
+        "source_formula_mixture_mass": "main",
+        "source_formula_mixture_predictors": "main",
+        "source_formula_opening_zero_one_loss": "main",
+        "source_formula_partition_induced_predictor": "main",
+        "source_formula_proposition7_average_mixture": "main",
+        "source_formula_proposition9_final_mixture": "main",
+        "source_formula_proposition9_s1_accuracies": "main",
+        "source_formula_proposition9_s1_mass_and_labels": "main",
+        "source_formula_proposition9_s1_predictions_and_calibration": "main",
+        "source_formula_proposition9_s2_calibration_cells": "main",
+        "source_formula_proposition9_s2_mass_and_labels": "main",
+        "source_formula_proposition9_s2_profiles_and_gap": "main",
+        "source_formula_proposition9_s2_repaired_mass_and_labels": "main",
+        "source_lemma8_bad_tuple": "main",
+        "source_model_event_calibration_convention": "main",
+        "source_model_nonempty_agent_domain": "main",
+        "source_model_predictor_measurability": "main",
+        "source_model_strategy_expectation_definedness": "main",
+        "source_observation_correctness_weak_dominance": "main",
+        "source_partition_finite_measurable_repair": "main",
+        "source_proposition6_linear_combination": "main",
+        "source_proposition7_fixed_deferral": "main",
+        "source_proposition9_constant_tie_label": "main",
+        "source_remark_boundary_certain_agent": "main",
+        "source_theorem1_no_free_lunch": "main",
+        "source_unnumbered_iff_restatement": "main"
+      },
+      "validated_at": "2026-10-06T00:30:12Z",
+      "validator": "structured-audit-b80"
+    },
     "validated_at": "2026-08-31T16:56:49Z",
     "validator": "Codex PKG25 source-only candidate review, 2026-08-31"
   },

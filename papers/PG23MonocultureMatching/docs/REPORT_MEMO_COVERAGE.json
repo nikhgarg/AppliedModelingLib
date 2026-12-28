@@ -1,13 +1,13 @@
 {
-  "all_selected_semantic_review_sha256": "",
+  "all_selected_semantic_review_sha256": "f4001d8bd2852870d9cc4f004d8b1668cb1d0681209bc50c4883d88030419785",
   "items": {
     "defect/PG23-CONTINUOUS-REGULARITY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "cutoff-probabilities-and-support-arguments",
       "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
-      "report_home": 4,
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
+      "report_home": 10,
       "source_reading": "The model assumes connected support, but later exact-cutoff, strict-tail, strict-comparison, and welfare conclusions use atomlessness, score-level nullity, nondegeneracy, or integrability not implied by connected support alone."
     },
     "defect/PG23-ENDPOINT-AND-INTERVAL-01": {
@@ -15,104 +15,104 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "cutoff-probabilities-and-support-arguments",
       "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
-      "report_home": 4,
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
+      "report_home": 10,
       "source_reading": "The appendix derives endpoint CDF identities from connected support and states positive mass for an unqualified interval meeting the support interior."
     },
     "defect/PG23-NASH-EXANTE-SEMANTICS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "welfare-and-the-application-game",
-      "memo_heading": "Welfare and the application game",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
-      "report_home": 4,
-      "source_reading": "The Nash proposition says that no applicant benefits ex ante from deviating from the top-k set, but it does not define the payoff functional, feasible-deviation domain, or success-law coupling needed to state that claim as a finite mathematical theorem."
+      "memo_anchor": "proposition-6",
+      "memo_heading": "Proposition 6",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
+      "report_home": 10,
+      "source_reading": "The paper fixes the number of applications. Independent successes are insufficient to represent the shared-score model."
     },
     "source/review_corollary4_monocultureCutoff_lt_polycultureCutoff/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "cutoff-probabilities-and-support-arguments",
-      "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "corollary-4",
+      "memo_heading": "Corollary 4",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_corollary4_monocultureCutoff_lt_polycultureCutoff"
+      "source_reading": "Constant noise makes the two admission systems coincide. The proof also uses zero score-boundary mass."
     },
     "source/review_lemma2_equalCutoffs/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "cutoff-probabilities-and-support-arguments",
-      "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "lemma-2",
+      "memo_heading": "Lemma 2",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_lemma2_equalCutoffs"
+      "source_reading": "The proof uses interior supply and zero probability at every score level to obtain a unique common cutoff."
     },
     "source/review_lemma_equalCutoffs_differentialAccess/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "cutoff-probabilities-and-support-arguments",
-      "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "lemma-5",
+      "memo_heading": "Lemma 5",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_lemma_equalCutoffs_differentialAccess"
+      "source_reading": "The cutoff proof for unequal access uses zero probability at every score level."
     },
     "source/review_proposition_nash_differentialApplicationAccess/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "welfare-and-the-application-game",
-      "memo_heading": "Welfare and the application game",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "proposition-6",
+      "memo_heading": "Proposition 6",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_proposition_nash_differentialApplicationAccess"
+      "source_reading": "The application limit and timing follow the paper. The proof for independent admissions leaves out the common-score case."
     },
     "source/review_proposition_nonzeroMeasure_openInterval/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "cutoff-probabilities-and-support-arguments",
-      "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "proposition-8",
+      "memo_heading": "Proposition 8",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_proposition_nonzeroMeasure_openInterval"
+      "source_reading": "A singleton can have zero mass. The checked statement uses open intervals meeting the support interior."
     },
     "source/review_proposition_probabilityFormula/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "cutoff-probabilities-and-support-arguments",
-      "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "proposition-3",
+      "memo_heading": "Proposition 3",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_proposition_probabilityFormula"
+      "source_reading": "The strict tail and the weak admission event agree when the noise has no atoms."
     },
     "source/review_theorem1_wisdom/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "welfare-and-the-application-game",
-      "memo_heading": "Welfare and the application game",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "theorem-1",
+      "memo_heading": "Theorem 1",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_theorem1_wisdom"
+      "source_reading": "Value and noise laws are atomless. The welfare calculation uses integrable values and the strict comparison uses nonconstant noise."
     },
     "source/review_theorem2_topChoice/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "cutoff-probabilities-and-support-arguments",
-      "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "theorem-2",
+      "memo_heading": "Theorem 2",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_theorem2_topChoice"
+      "source_reading": "Strict advantage needs two or more colleges. The weak inequality for one college remains outside the formal target."
     },
     "source/review_theorem3_differentialApplicationAccess/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "cutoff-probabilities-and-support-arguments",
-      "memo_heading": "Cutoff probabilities and support arguments",
-      "memo_sha256": "60692bbbd39a479e867cd86c1ea95b0096520e7ec4aee42629ed437a1409c154",
+      "memo_anchor": "theorem-3",
+      "memo_heading": "Theorem 3",
+      "memo_sha256": "e0a89d4ab99bc256ad88158d5bdad993c6e187f508baa13f9545fe9cf633f7fa",
       "report_home": 4,
-      "source_reading": "review_theorem3_differentialApplicationAccess"
+      "source_reading": "The comparison fixes the supply of seats and covers feasible application counts of positive probability. Values have no atoms. Noise can have atoms."
     }
   },
   "paper": "PG23MonocultureMatching",
-  "report_inventory_complete": false,
-  "report_sha256": "b680848edf3e6fcb9ead3796302f11d9759e49e99d7728223e1f9ed1ea43e682",
+  "report_inventory_complete": true,
+  "report_sha256": "0309c7087236dc62e0306c64655d45be8485bad28a39b62df4cdf4b55c7ed1ca",
   "result_table": {
     "complete": true,
     "results": {
@@ -128,14 +128,13 @@
         ]
       },
       "proposition_lattice": {
-        "grouping_reason": "The report uses the source result’s descriptive title instead of its printed counter.",
         "numbering": "numbered",
         "printed_label": "Proposition 9",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Clearing-cutoff lattice",
-            "row_sha256": "0cb6f0bfc98c288ad8669094f4cfd19c96e12953486ebf169d46de0bc98834ce"
+            "report_label": "Proposition 9",
+            "row_sha256": "7b25dd593c59dacfceebce127a2e68649ce0f00c919a8f19cdcd518e02491bde"
           }
         ]
       },
@@ -146,43 +145,40 @@
         "row_mappings": [
           {
             "report_label": "Corollary 4",
-            "row_sha256": "16b608bcf649c5e3a76230ffe7781077044afdc478fde70015a15712ca85c86b"
+            "row_sha256": "669f7c5e8078376f08861b56269f71473897f9daea2b0dbd85457e6f37bd2ee3"
           }
         ]
       },
       "review_lemma1_supplyDemand": {
-        "grouping_reason": "The report uses the source result’s descriptive title instead of its printed counter.",
         "numbering": "numbered",
         "printed_label": "Lemma 1",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Supply and Demand",
-            "row_sha256": "74129b664aae26cfd1eead3c4109a9483eef37d0e61a24f41c3153aef1c6a1d2"
+            "report_label": "Lemma 1",
+            "row_sha256": "df6cda4cde7e4839ac488a9ccf63a36a507b77bc27dc46cb569840e7730cce19"
           }
         ]
       },
       "review_lemma2_equalCutoffs": {
-        "grouping_reason": "The report uses the source result’s descriptive title instead of its printed counter.",
         "numbering": "numbered",
         "printed_label": "Lemma 2",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Equal Cutoffs",
-            "row_sha256": "7008267cda4630d5f84dee18f1e183f9bd514495f94b1e9c6f98c85fcf4efc7a"
+            "report_label": "Lemma 2",
+            "row_sha256": "2aa0122f6c8e52937cfe2b2b1fd4b3f3883de991f34c09c948d7130e675e909b"
           }
         ]
       },
       "review_lemma_equalCutoffs_differentialAccess": {
-        "grouping_reason": "The report uses the source result’s descriptive title instead of its printed counter.",
         "numbering": "numbered",
         "printed_label": "Lemma 5",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Differential-access Equal Cutoffs",
-            "row_sha256": "712d6345833991727581a994e4f50217ca7ed2bb96bf3377ad0237ef95eb0e50"
+            "report_label": "Lemma 5",
+            "row_sha256": "308ffc5004a2919491546f7cbdf8a8999c35fed9f963da33f9f2ce21c6d23141"
           }
         ]
       },
@@ -193,19 +189,18 @@
         "row_mappings": [
           {
             "report_label": "Proposition 7",
-            "row_sha256": "9caad6c2ca1488f3e3472a486c445581d5ce0e6f3efef5ba33600251399f7ca0"
+            "row_sha256": "c32946fb3c8ba8eadec26e55e38657a806ee277c2400e0755b8a7f0bdd9b2bf6"
           }
         ]
       },
       "review_proposition_nash_differentialApplicationAccess": {
-        "grouping_reason": "The report uses the source result’s descriptive title instead of its printed counter.",
         "numbering": "numbered",
         "printed_label": "Proposition 6",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Finite application game",
-            "row_sha256": "1fa155c6e867cb43add7fff86c4f38a8a8c8e3e8e7eb0c9f1db062f8e8b6f650"
+            "report_label": "Proposition 6",
+            "row_sha256": "2bbe93630b9567d1f997f000c02184b8770d3640f9b08b75a2057bfca2d2b4eb"
           }
         ]
       },
@@ -216,19 +211,18 @@
         "row_mappings": [
           {
             "report_label": "Proposition 8",
-            "row_sha256": "d20fee7752773d82543acc5fb9965787310777a63c8682eeec53fb2c7c642029"
+            "row_sha256": "a8776fa5566c4637aeb1b72535372bfd1c3eb9ddbd27ab6d00cece83876fd068"
           }
         ]
       },
       "review_proposition_probabilityFormula": {
-        "grouping_reason": "The report uses the source result’s descriptive title instead of its printed counter.",
         "numbering": "numbered",
         "printed_label": "Proposition 3",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Probability formula",
-            "row_sha256": "678f6a46b115ffab119cddfe8d6f044c67056f87558d075767dc02ee11ea5958"
+            "report_label": "Proposition 3",
+            "row_sha256": "066daf19ad7c784fb70f617d42019bd2ca5974a6c2bb222dc62a7b84103338f6"
           }
         ]
       },
@@ -239,7 +233,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 1",
-            "row_sha256": "4a1a104945e049b3eaa9d40e1bbab1672cc8aafa8ab8c5c72a13553683c18b09"
+            "row_sha256": "2d5620e7d432e224bb23f06f243085df46e7c417d8a81e29851607a6245fdf70"
           }
         ]
       },
@@ -250,7 +244,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 2",
-            "row_sha256": "4aaa1f0fa74c174f232d6d2a12ebf2a4c408f32fb4fd60f20d0e1cc4ca1b10f2"
+            "row_sha256": "acbf06f1991bce9aa8a3115dfdd04934cc0eaca43979bb5f020b52c2b87f92c5"
           }
         ]
       },
@@ -261,94 +255,84 @@
         "row_mappings": [
           {
             "report_label": "Theorem 3",
-            "row_sha256": "870a571fd542d9eba65ed2df136264580be07ca2d1ab766c6322412a37b8f2d8"
+            "row_sha256": "34638fcb2b4d1cff421ed30090c1ffa1c02bd3b54964a38b2ebc854d22e138a7"
           }
         ]
       }
     },
     "rows": {
-      "16b608bcf649c5e3a76230ffe7781077044afdc478fde70015a15712ca85c86b": {
-        "explanation_keys": [
-          "defect/PG23-CONTINUOUS-REGULARITY-01",
-          "source/review_corollary4_monocultureCutoff_lt_polycultureCutoff/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "0cb6f0bfc98c288ad8669094f4cfd19c96e12953486ebf169d46de0bc98834ce": {
+      "df6cda4cde7e4839ac488a9ccf63a36a507b77bc27dc46cb569840e7730cce19": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "4a1a104945e049b3eaa9d40e1bbab1672cc8aafa8ab8c5c72a13553683c18b09": {
+      "2aa0122f6c8e52937cfe2b2b1fd4b3f3883de991f34c09c948d7130e675e909b": {
         "explanation_keys": [
-          "defect/PG23-CONTINUOUS-REGULARITY-01",
-          "source/review_theorem1_wisdom/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "678f6a46b115ffab119cddfe8d6f044c67056f87558d075767dc02ee11ea5958": {
-        "explanation_keys": [
-          "defect/PG23-CONTINUOUS-REGULARITY-01",
-          "source/review_proposition_probabilityFormula/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "7008267cda4630d5f84dee18f1e183f9bd514495f94b1e9c6f98c85fcf4efc7a": {
-        "explanation_keys": [
-          "defect/PG23-CONTINUOUS-REGULARITY-01",
           "source/review_lemma2_equalCutoffs/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "712d6345833991727581a994e4f50217ca7ed2bb96bf3377ad0237ef95eb0e50": {
+      "066daf19ad7c784fb70f617d42019bd2ca5974a6c2bb222dc62a7b84103338f6": {
         "explanation_keys": [
-          "defect/PG23-CONTINUOUS-REGULARITY-01",
+          "source/review_proposition_probabilityFormula/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "669f7c5e8078376f08861b56269f71473897f9daea2b0dbd85457e6f37bd2ee3": {
+        "explanation_keys": [
+          "source/review_corollary4_monocultureCutoff_lt_polycultureCutoff/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "2d5620e7d432e224bb23f06f243085df46e7c417d8a81e29851607a6245fdf70": {
+        "explanation_keys": [
+          "source/review_theorem1_wisdom/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "acbf06f1991bce9aa8a3115dfdd04934cc0eaca43979bb5f020b52c2b87f92c5": {
+        "explanation_keys": [
+          "source/review_theorem2_topChoice/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "308ffc5004a2919491546f7cbdf8a8999c35fed9f963da33f9f2ce21c6d23141": {
+        "explanation_keys": [
           "source/review_lemma_equalCutoffs_differentialAccess/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "74129b664aae26cfd1eead3c4109a9483eef37d0e61a24f41c3153aef1c6a1d2": {
+      "34638fcb2b4d1cff421ed30090c1ffa1c02bd3b54964a38b2ebc854d22e138a7": {
+        "explanation_keys": [
+          "source/review_theorem3_differentialApplicationAccess/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "2bbe93630b9567d1f997f000c02184b8770d3640f9b08b75a2057bfca2d2b4eb": {
+        "explanation_keys": [
+          "source/review_proposition_nash_differentialApplicationAccess/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "5ee7a116a2b29930c8ddf4d09429e1aaf3bc671931f9d85400c87e232ba28f7e": {
+        "explanation_keys": [],
+        "supplemental_reason": "This corrected illustrative source example is explicitly outside the selected named-result inventory."
+      },
+      "c32946fb3c8ba8eadec26e55e38657a806ee277c2400e0755b8a7f0bdd9b2bf6": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "a8776fa5566c4637aeb1b72535372bfd1c3eb9ddbd27ab6d00cece83876fd068": {
+        "explanation_keys": [
+          "source/review_proposition_nonzeroMeasure_openInterval/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "7b25dd593c59dacfceebce127a2e68649ce0f00c919a8f19cdcd518e02491bde": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
       "8dea188631d78b7323ce7cb2511f345320e1fad6947efc5652617a312b327e63": {
         "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "8fca183dc197a3a3b73f33c115d7b3cbe3d25ac4e64e99e1116d649b3c7632a5": {
-        "explanation_keys": [],
-        "supplemental_reason": "This corrected illustrative source example is explicitly outside the selected named-result inventory."
-      },
-      "9caad6c2ca1488f3e3472a486c445581d5ce0e6f3efef5ba33600251399f7ca0": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "d20fee7752773d82543acc5fb9965787310777a63c8682eeec53fb2c7c642029": {
-        "explanation_keys": [
-          "defect/PG23-ENDPOINT-AND-INTERVAL-01",
-          "source/review_proposition_nonzeroMeasure_openInterval/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "870a571fd542d9eba65ed2df136264580be07ca2d1ab766c6322412a37b8f2d8": {
-        "explanation_keys": [
-          "defect/PG23-ENDPOINT-AND-INTERVAL-01",
-          "source/review_theorem3_differentialApplicationAccess/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "1fa155c6e867cb43add7fff86c4f38a8a8c8e3e8e7eb0c9f1db062f8e8b6f650": {
-        "explanation_keys": [
-          "defect/PG23-NASH-EXANTE-SEMANTICS-01",
-          "source/review_proposition_nash_differentialApplicationAccess/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "4aaa1f0fa74c174f232d6d2a12ebf2a4c408f32fb4fd60f20d0e1cc4ca1b10f2": {
-        "explanation_keys": [
-          "defect/PG23-ENDPOINT-AND-INTERVAL-01",
-          "defect/PG23-CONTINUOUS-REGULARITY-01",
-          "source/review_theorem2_topChoice/corrected_target"
-        ],
         "supplemental_reason": ""
       }
     },

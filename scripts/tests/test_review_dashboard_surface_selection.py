@@ -874,6 +874,152 @@ class ReviewDashboardSurfaceSelectionTests(unittest.TestCase):
         self.assertEqual(projected["name"], "claimSpec")
         self.assertNotIn("lean_signature_manifest", projected)
 
+    def test_parser_pairs_noncomputable_sections_before_namespace_reopen(self) -> None:
+        """An anonymous noncomputable scope does not consume its namespace."""
+
+        parsed = review_dashboard.parse_review_source_declarations(
+            Path("Fixture.lean"),
+            source_text=(
+                "namespace Outer.Inner\n"
+                "def beforeSection : Nat := 1\n"
+                "noncomputable section\n"
+                "theorem first : True := by trivial\n"
+                "end\n"
+                "end Outer.Inner\n"
+                "namespace Outer.Inner\n"
+                "theorem reopened : True := by trivial\n"
+                "end Outer.Inner\n"
+            ),
+        )
+
+        self.assertEqual(
+            [row[2] for row in parsed],
+            ["Outer.Inner.beforeSection", "Outer.Inner.first", "Outer.Inner.reopened"],
+        )
+        self.assertEqual(parsed[0][3], "def beforeSection : Nat := 1")
+
+    def test_parser_distinguishes_same_named_section_and_namespace(self) -> None:
+        """Named sections preserve their lexical position without naming declarations."""
+
+        parsed = review_dashboard.parse_review_source_declarations(
+            Path("Fixture.lean"),
+            source_text=(
+                "namespace Outer\n"
+                "noncomputable section Outer\n"
+                "namespace Child\n"
+                "section\n"
+                "theorem nested : True := by trivial\n"
+                "end\n"
+                "end Child\n"
+                "theorem afterChild : True := by trivial\n"
+                "end Outer\n"
+                "theorem afterSection : True := by trivial\n"
+                "end Outer\n"
+                "theorem root : True := by trivial\n"
+            ),
+        )
+
+        self.assertEqual(
+            [row[2] for row in parsed],
+            ["Outer.Child.nested", "Outer.afterChild", "Outer.afterSection", "root"],
+        )
+
+    def test_parser_qualified_end_closes_mixed_named_scopes(self) -> None:
+        """Lean permits a qualified end across named sections and namespaces."""
+
+        parsed = review_dashboard.parse_review_source_declarations(
+            Path("Fixture.lean"),
+            source_text=(
+                "namespace Parent.Child\n"
+                "section Scope.Local\n"
+                "namespace Nested.Leaf\n"
+                "theorem inside : True := by trivial\n"
+                "end Scope.Local.Nested.Leaf\n"
+                "theorem afterScopes : True := by trivial\n"
+                "end Child\n"
+                "theorem afterChild : True := by trivial\n"
+                "end Parent\n"
+                "theorem root : True := by trivial\n"
+            ),
+        )
+
+        self.assertEqual(
+            [row[2] for row in parsed],
+            [
+                "Parent.Child.Nested.Leaf.inside",
+                "Parent.Child.afterScopes",
+                "Parent.afterChild",
+                "root",
+            ],
+        )
+
+    def test_parser_keeps_anonymous_sections_in_lexical_order(self) -> None:
+        """A plain end closes the innermost anonymous scope after a dotted opener."""
+
+        parsed = review_dashboard.parse_review_source_declarations(
+            Path("Fixture.lean"),
+            source_text=(
+                "section\n"
+                "namespace Outer.Inner\n"
+                "noncomputable section\n"
+                "theorem inside : True := by trivial\n"
+                "end\n"
+                "end Inner\n"
+                "theorem afterInner : True := by trivial\n"
+                "end Outer\n"
+                "end\n"
+                "theorem root : True := by trivial\n"
+            ),
+        )
+
+        self.assertEqual(
+            [row[2] for row in parsed],
+            ["Outer.Inner.inside", "Outer.afterInner", "root"],
+        )
+
+    def test_parser_qualified_end_cannot_skip_anonymous_section(self) -> None:
+        """Tolerating an invalid end must not silently close an outer namespace."""
+
+        parsed = review_dashboard.parse_review_source_declarations(
+            Path("Fixture.lean"),
+            source_text=(
+                "namespace Outer.Inner\n"
+                "section\n"
+                "end Outer.Inner\n"
+                "theorem stillInside : True := by trivial\n"
+                "end\n"
+                "end Outer.Inner\n"
+                "theorem root : True := by trivial\n"
+            ),
+        )
+
+        self.assertEqual([row[2] for row in parsed], ["Outer.Inner.stillInside", "root"])
+
+    def test_parser_qualifies_exports_after_mixed_scope_closures(self) -> None:
+        """Exported aliases use the same corrected namespace as ordinary declarations."""
+
+        parsed = review_dashboard.parse_review_source_declarations(
+            Path("Fixture.lean"),
+            source_text=(
+                "namespace Library\n"
+                "theorem first : True := by trivial\n"
+                "theorem second : True := by trivial\n"
+                "end Library\n"
+                "namespace Outer.Inner\n"
+                "noncomputable section\n"
+                "export Library (first)\n"
+                "end\n"
+                "end Inner\n"
+                "export Library (second)\n"
+                "end Outer\n"
+            ),
+        )
+
+        self.assertEqual(
+            [row[2] for row in parsed],
+            ["Library.first", "Library.second", "Outer.Inner.first", "Outer.second"],
+        )
+
     def test_parser_keeps_the_full_theorem_type_after_an_inner_let_assignment(self) -> None:
         """An inner `let :=` must not truncate the declaration reuse binding."""
 

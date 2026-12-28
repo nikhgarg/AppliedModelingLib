@@ -39,6 +39,7 @@ import KR21Monoculture.GumbelPlackettLuceExact
 import KR21Monoculture.PlackettLuceStrategyDominance
 import KR21Monoculture.PositiveScaleGumbelTransport
 import KR21Monoculture.UnitVarianceGumbelSource
+import KR21Monoculture.ScaleOneGumbelVariance
 import KR21Monoculture.SourceUnitVarianceGumbelOuter
 import KR21Monoculture.RUMSourceVarianceNormalization
 import KR21Monoculture.SimulationSourceProcedure
@@ -6921,8 +6922,7 @@ theorem section31_corrected_gumbel_plackett_luce_target
             (fun arrival : ℝ => location + (-s) * Real.log arrival))) ∧
       commonLocationPositiveScaleGumbelRUMRankingPMF location s theta value =
         plackettLuceRankingPMF (theta / s) value ∧
-      (Var[id; scaleOneGumbelMeasure] = Real.pi ^ 2 / 6 →
-        (sourceUnitVarianceGumbelNoiseLaw (n := n) location =
+      ((sourceUnitVarianceGumbelNoiseLaw (n := n) location =
           Measure.pi (fun _ : Candidate n =>
             (expMeasure 1).map
               (fun arrival : ℝ => location +
@@ -6945,10 +6945,9 @@ theorem section31_corrected_gumbel_plackett_luce_target
       commonLocationPositiveScaleGumbelInnovation,
       positiveScaleGumbelInnovation] using
       (commonLocationPositiveScaleGumbelNoise_law (n := n) location s)
-  intro hscaleOneGumbelVariance
   simpa [unitVarianceGumbelScale] using
     (section31_literalUnitVarianceGumbel_source_model
-      location htheta value hscaleOneGumbelVariance)
+      location htheta value scaleOneGumbelMeasure_variance_eq_pi_sq_div_six)
 
 /--
 The Section 3.1 unit-variance convention, made literal.  From an iid scalar
@@ -11232,8 +11231,7 @@ abbrev section31_corrected_gumbel_plackett_luce_targetSpec
           (fun arrival : ℝ => location + (-s) * Real.log arrival))) ∧
     commonLocationPositiveScaleGumbelRUMRankingPMF location s theta value =
       plackettLuceRankingPMF (theta / s) value ∧
-    (Var[id; scaleOneGumbelMeasure] = Real.pi ^ 2 / 6 →
-      (sourceUnitVarianceGumbelNoiseLaw (n := n) location =
+    ((sourceUnitVarianceGumbelNoiseLaw (n := n) location =
         Measure.pi (fun _ : Candidate n =>
           (expMeasure 1).map
             (fun arrival : ℝ => location +
@@ -11781,6 +11779,134 @@ theorem theorem2_gaussian_laplace_source_semantic_complete_spec_proof :
       DistributionalAccuracyFamily.theorem1_algorithmAgainstHuman,
       DistributionalAccuracyFamily.outerExpected] using
       hlaplaceTerminal D thetaH hthetaH hvalue horder
+
+/-- The Gaussian Definition 2 clause of Theorem 2, with its own outer-law
+regularity telescope.  The joint-law witness remains local to this clause. -/
+def theorem2_gaussian_outer_source_definition2_clauseSpec : Prop :=
+  ∀ (D : Measure (ValueProfile 1)) [IsProbabilityMeasure D]
+    (hvalue : ∀ c : Candidate 1,
+      Integrable (fun value : ValueProfile 1 => value c) D)
+    (horder : ∀ᵐ value ∂D,
+      value (1 : Candidate 1) < value (0 : Candidate 1) ∧
+        value (2 : Candidate 1) < value (1 : Candidate 1)),
+    ∀ theta : ℝ, 0 < theta →
+      ∀ regularity : DistributionalAccuracyFamily.OuterIndependentRerankingJointRegularity
+        gaussianThreeCandidateDistributionalFamily D theta,
+        0 < ∫ x : ValueProfile 1 × RankingPair 1,
+          (if disagreementEvent x.2 then (1 : ℝ) else 0) ∂
+            gaussianThreeCandidateDistributionalFamily.outerIndependentPairJointLaw
+              D theta regularity.base.ranking_atom_measurable ∧
+        0 < gaussianThreeCandidateDistributionalFamily.jointLawDisagreementConditionalGain
+          D theta regularity.base.ranking_atom_measurable
+
+/-- The Gaussian Definition 3 clause of Theorem 2.  It retains the outer
+law, moment, and order hypotheses but has no Definition-2 joint-regularity
+antecedent. -/
+def theorem2_gaussian_outer_source_definition3_clauseSpec : Prop :=
+  ∀ (D : Measure (ValueProfile 1)) [IsProbabilityMeasure D]
+    (hvalue : ∀ c : Candidate 1,
+      Integrable (fun value : ValueProfile 1 => value c) D)
+    (horder : ∀ᵐ value ∂D,
+      value (1 : Candidate 1) < value (0 : Candidate 1) ∧
+        value (2 : Candidate 1) < value (1 : Candidate 1)),
+    ∀ thetaA thetaH : ℝ, 0 < thetaH → thetaH < thetaA →
+      (∫ value,
+        expectedSecondMoverIndependent
+          (gaussianThreeCandidateDistributionalFamily.dist thetaH value)
+          (gaussianThreeCandidateDistributionalFamily.dist thetaA value) value ∂D) <
+        ∫ value,
+          expectedSecondMoverIndependent
+            (gaussianThreeCandidateDistributionalFamily.dist thetaH value)
+            (gaussianThreeCandidateDistributionalFamily.dist thetaH value) value ∂D
+
+/-- The source-normalized Laplace Definition 2 clause of Theorem 2, retaining
+the branch-local joint-law regularity witness. -/
+def theorem2_laplace_outer_source_definition2_clauseSpec : Prop :=
+  ∀ (D : Measure (ValueProfile 1)) [IsProbabilityMeasure D]
+    (hvalue : ∀ c : Candidate 1,
+      Integrable (fun value : ValueProfile 1 => value c) D)
+    (horder : ∀ᵐ value ∂D,
+      value (1 : Candidate 1) < value (0 : Candidate 1) ∧
+        value (2 : Candidate 1) < value (1 : Candidate 1)),
+    ∀ theta : ℝ, 0 < theta →
+      ∀ regularity : DistributionalAccuracyFamily.OuterIndependentRerankingJointRegularity
+        sourceUnitVarianceLaplaceThreeCandidateDistributionalFamily D theta,
+        0 < ∫ x : ValueProfile 1 × RankingPair 1,
+          (if disagreementEvent x.2 then (1 : ℝ) else 0) ∂
+            sourceUnitVarianceLaplaceThreeCandidateDistributionalFamily.outerIndependentPairJointLaw
+              D theta regularity.base.ranking_atom_measurable ∧
+        0 < sourceUnitVarianceLaplaceThreeCandidateDistributionalFamily.jointLawDisagreementConditionalGain
+          D theta regularity.base.ranking_atom_measurable
+
+/-- The source-normalized Laplace Definition 3 clause of Theorem 2.  As for
+the Gaussian clause, Definition 2 regularity is not imported here. -/
+def theorem2_laplace_outer_source_definition3_clauseSpec : Prop :=
+  ∀ (D : Measure (ValueProfile 1)) [IsProbabilityMeasure D]
+    (hvalue : ∀ c : Candidate 1,
+      Integrable (fun value : ValueProfile 1 => value c) D)
+    (horder : ∀ᵐ value ∂D,
+      value (1 : Candidate 1) < value (0 : Candidate 1) ∧
+        value (2 : Candidate 1) < value (1 : Candidate 1)),
+    ∀ thetaA thetaH : ℝ, 0 < thetaH → thetaH < thetaA →
+      (∫ value,
+        expectedSecondMoverIndependent
+          (sourceUnitVarianceLaplaceThreeCandidateDistributionalFamily.dist thetaH value)
+          (sourceUnitVarianceLaplaceThreeCandidateDistributionalFamily.dist thetaA value)
+          value ∂D) <
+        ∫ value,
+          expectedSecondMoverIndependent
+            (sourceUnitVarianceLaplaceThreeCandidateDistributionalFamily.dist thetaH value)
+            (sourceUnitVarianceLaplaceThreeCandidateDistributionalFamily.dist thetaH value)
+            value ∂D
+
+/-- The four clause Specs are the two distributional conjuncts of the
+existing complete Theorem-2 surface, merely with their original binders
+exposed for ordinary per-clause review. -/
+def theorem2_gaussian_laplace_outer_source_definitions23_clausesSpec : Prop :=
+  theorem2_gaussian_outer_source_definition2_clauseSpec ∧
+    theorem2_gaussian_outer_source_definition3_clauseSpec ∧
+      theorem2_laplace_outer_source_definition2_clauseSpec ∧
+        theorem2_laplace_outer_source_definition3_clauseSpec
+
+theorem theorem2_gaussian_outer_source_definition2_clause_proof :
+    theorem2_gaussian_outer_source_definition2_clauseSpec := by
+  rcases theorem2_gaussian_laplace_source_semantic_complete_spec_proof with
+    ⟨_, _, _, _, _, _, hgaussianDefinitions, _, _, _⟩
+  intro D _ hvalue horder theta htheta regularity
+  exact (hgaussianDefinitions D hvalue horder).1 theta htheta regularity
+
+theorem theorem2_gaussian_outer_source_definition3_clause_proof :
+    theorem2_gaussian_outer_source_definition3_clauseSpec := by
+  rcases theorem2_gaussian_laplace_source_semantic_complete_spec_proof with
+    ⟨_, _, _, _, _, _, hgaussianDefinitions, _, _, _⟩
+  intro D _ hvalue horder thetaA thetaH hthetaH hthetaHA
+  exact (hgaussianDefinitions D hvalue horder).2 thetaA thetaH hthetaH hthetaHA
+
+theorem theorem2_laplace_outer_source_definition2_clause_proof :
+    theorem2_laplace_outer_source_definition2_clauseSpec := by
+  rcases theorem2_gaussian_laplace_source_semantic_complete_spec_proof with
+    ⟨_, _, _, _, _, _, _, hlaplaceDefinitions, _, _⟩
+  intro D _ hvalue horder theta htheta regularity
+  exact (hlaplaceDefinitions D hvalue horder).1 theta htheta regularity
+
+theorem theorem2_laplace_outer_source_definition3_clause_proof :
+    theorem2_laplace_outer_source_definition3_clauseSpec := by
+  rcases theorem2_gaussian_laplace_source_semantic_complete_spec_proof with
+    ⟨_, _, _, _, _, _, _, hlaplaceDefinitions, _, _⟩
+  intro D _ hvalue horder thetaA thetaH hthetaH hthetaHA
+  exact (hlaplaceDefinitions D hvalue horder).2 thetaA thetaH hthetaH hthetaHA
+
+/-- Reassemble the four independently reviewable clauses without changing
+their scopes.  This equivalence is intentionally only about the two original
+distributional conjuncts, not the full Theorem-2 law, variance, Definition-1,
+or terminal-consequence package. -/
+theorem theorem2_gaussian_laplace_outer_source_definitions23_clauses_iff :
+    theorem2_gaussian_laplace_outer_source_definitions23_clausesSpec ↔
+      theorem2_gaussian_outer_source_definition2_clauseSpec ∧
+        theorem2_gaussian_outer_source_definition3_clauseSpec ∧
+          theorem2_laplace_outer_source_definition2_clauseSpec ∧
+            theorem2_laplace_outer_source_definition3_clauseSpec := by
+  rfl
 
 /-- Audited source-facing proposition for Equation (8)'s Mallows mass. -/
 abbrev equation8_source_concrete_mallows_probabilitySpec

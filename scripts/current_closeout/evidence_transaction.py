@@ -187,9 +187,34 @@ class CurrentV11EvidenceSnapshotRoot:
                     + str(exc)
                 ) from exc
 
+        if graph_snapshot is not None and isinstance(graph_snapshot.payload, Mapping):
+            self._freeze_retained_graph_context(graph_snapshot.payload)
         return self._common_context(
             protocol_core_snapshots=(graph_snapshot,)
         ).issue_v11(graph_snapshot)
+
+    def _freeze_retained_graph_context(self, graph: Mapping[str, object]) -> None:
+        """Bind the optional producer preimage when executing an explicit plan.
+
+        A checkpoint selector can read this file during discovery. A worker
+        starts a new transaction from the pinned graph directly, so discovery
+        cannot be its only opportunity to snapshot the same input. The graph
+        validator still checks the current producer, request and inventory.
+        """
+        import re
+        from scripts.retained_artifact_bytes import read_literal_artifact
+
+        key = graph.get("context_input_sha256")
+        if not isinstance(key, str) or not re.fullmatch(r"[0-9a-f]{64}", key):
+            return
+        path = self.folder / "audit" / "retained-review-inputs" / key
+        if not path.is_file():
+            return
+        raw = read_literal_artifact(self.repository_root, {
+            "path": path.relative_to(self.repository_root).as_posix(), "sha256": key,
+        })
+        if self.transaction.snapshot(path).raw_bytes != raw:
+            raise ValueError("retained producer context changed during graph acquisition")
 
     def build_v11_with_graph_checkpoint(self) -> V11EvidenceRunContext:
         """Bind an exact retained graph without reacquiring transaction inputs."""

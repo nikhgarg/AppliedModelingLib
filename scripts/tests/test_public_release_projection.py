@@ -50,6 +50,39 @@ def _corrected_target(
 
 
 class PublicReleaseProjectionTests(unittest.TestCase):
+    def test_omitted_packet_source_appendix_drops_its_navigation_line(self):
+        note = (r"\par\noindent Original typeset source pages are included in the "
+                r"source-facsimile appendix for mathematical notation and layout.\par")
+        file = "papers/Example/docs/HUMAN_REVIEW_PACKET.tex"
+        cards = "Review cards\n"
+        appendix = ("% Source facsimile SHA256: " + "b" * 64 + "\n"
+                    "\\clearpage\\section*{Source facsimiles}\n"
+                    "\\XeTeXpdfpagecount\n\\endgroup\n")
+        for ending in ("\n", "\r\n"):
+            data = (note + ending + cards + appendix + "\\end{document}\n").encode()
+            original = projection.project_bytes(file, data)
+            self.assertEqual(original, (cards + "\\end{document}\n").encode())
+            self.assertEqual(projection.project_bytes(file, original), original)
+        with self.assertRaises(projection.ProjectionError):
+            projection.project_bytes(file, b"\\XeTeXpdfpagecount\n")
+
+    def test_editor_projects_are_withheld_without_relabeling_source_evidence(self):
+        path = "papers/Fixture/audit/paper_statement_map.json"
+        for url in ("https://git.overleaf.com/example", "https://www.overleaf.com/project/example"):
+            raw = {"paper": "Fixture", "items": {}, "source_url": url,
+                   "source_stage": "active private Overleaf main_paper.tex",
+                   "source_version": "Private Overleaf at draft-revision",
+                   "source_artifact_sha256": "1" * 64}
+            public = projection.project_json_payload(raw, relative_path=path)
+            self.assertNotIn("source_url", public)
+            self.assertNotIn("Overleaf", str(public))
+            self.assertEqual(public["source_artifact_sha256"], "1" * 64)
+            with self.assertRaises(projection.ProjectionError):
+                projection.project_json_payload({"url": url}, relative_path="config/fixture.json")
+        arxiv = "https://arxiv.org/abs/2401.12345"
+        self.assertEqual(projection.project_json_payload({"source_url": arxiv},
+                         relative_path="config/fixture.json"), {"source_url": arxiv})
+
     def test_anchor_drops_private_provisioning_fields(self):
         path = "papers/Fixture/audit/paper_statement_map.json"
         anchor = {"path": "sources/main.tex", "line_start": 1, "line_end": 1,

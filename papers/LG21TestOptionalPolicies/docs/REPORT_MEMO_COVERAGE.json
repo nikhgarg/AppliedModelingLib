@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "LG21TestOptionalPolicies",
-  "report_sha256": "c82f400a07d8189156322a93062bf62b9de037da3f90a533f0a6695d8e9b90af",
-  "source_items_sha256": "b4c5c6135417e35dc9867ec947e28a01e0c90d94335809424375d52d34c23751",
+  "report_sha256": "d711a544868fcf723c0e31a3096ae067fb374388fb601f9ce88cf09c7e393a76",
+  "source_items_sha256": "ff14fc31aeeed5a0700626711806637e2f7165ff7a5e3a202144c508e2a8edf7",
   "all_selected_semantic_review_sha256": "917eea4905139f9fb7dd4a1e0c69937121155fe0c7b596be880eba6e3b3afe40",
   "report_inventory_complete": true,
   "items": {
     "defect/LG21-THEOREM31-NONREPORT-MIXTURE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.1: nonreport mixture and fixed point",
       "memo_anchor": "theorem-31-nonreport-mixture-and-fixed-point",
       "report_home": 7
@@ -17,7 +17,7 @@
     "defect/LG21-THEOREM31-CONTINUITY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.1: nonreport mixture and fixed point",
       "memo_anchor": "theorem-31-nonreport-mixture-and-fixed-point",
       "report_home": 5
@@ -25,7 +25,7 @@
     "defect/LG21-THEOREM31-SOURCE-MODEL-BRIDGE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -33,7 +33,7 @@
     "defect/LG21-DEFINITION1-OPAQUE-ESTIMATION-CONSISTENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -41,21 +41,21 @@
     "defect/LG21-THEOREM32-ARBITRARY-POLICY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.2: policy scope and operational blankness",
       "memo_anchor": "theorem-32-policy-scope-and-operational-blankness"
     },
     "defect/LG21-THEOREM32-DEMOGRAPHIC-TYPO-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.2: policy scope and operational blankness",
       "memo_anchor": "theorem-32-policy-scope-and-operational-blankness"
     },
     "defect/LG21-LEMMA41-AE-POSITIVE-BRANCH-PBO-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -63,7 +63,7 @@
     "defect/LG21-LEMMA41-SEQUENTIAL-SELECTION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -71,7 +71,7 @@
     "defect/LG21-LEMMA41-NULL-BRANCH-EQUILIBRIUM-02": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -79,7 +79,7 @@
     "defect/LG21-LEMMA41-TWO-SIDED-CLOSURE-03": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -87,7 +87,7 @@
     "defect/LG21-LEMMA41-TEST-CUTOFF-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Lemma 4.1 and Proposition 4.3: calculations",
       "memo_anchor": "lemma-41-and-proposition-43-calculations",
       "report_home": 10
@@ -95,7 +95,7 @@
     "defect/LG21-SECTION4-ACTUAL-LAW-BRIDGE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -103,7 +103,7 @@
     "defect/LG21-PROPOSITION43-MARGINAL-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Lemma 4.1 and Proposition 4.3: calculations",
       "memo_anchor": "lemma-41-and-proposition-43-calculations",
       "report_home": 7
@@ -111,7 +111,7 @@
     "convention/LG21-LEMMA41-AE-EQUILIBRIUM-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -119,7 +119,7 @@
     "convention/LG21-THEOREM31-LOCAL-RECALIBRATION-STABILITY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
@@ -127,40 +127,45 @@
     "convention/LG21-SECTION4-PRESET-ACCESS-INDEPENDENCE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Equilibrium timing, population laws, and active branches",
       "memo_anchor": "equilibrium-timing-population-laws-and-active-branches",
       "report_home": 5
     },
     "convention/LG21-GAUSSIAN-PRECISION-NONDEGENERACY-01": {
-      "disposition": "not_material",
-      "reason": "The source Gaussian precision formulas use nondegenerate positive variances; their ordinary definedness is unchanged."
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Theorem 4.4: access groups and variances",
+      "memo_anchor": "theorem-44-access-groups-and-variances",
+      "report_home": 4,
+      "source_reading": "The paper uses positive variances to define Gaussian precisions, and both access groups have positive mass.",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702"
     },
     "source/lg21_theorem32_fairness_impossibility/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.2: policy scope and operational blankness",
       "memo_anchor": "theorem-32-policy-scope-and-operational-blankness"
     },
     "source/lg21_theorem32_observable_summary/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.2: policy scope and operational blankness",
       "memo_anchor": "theorem-32-policy-scope-and-operational-blankness"
     },
     "source/lg21_theorem32_report_required_proof_conclusion/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.2: policy scope and operational blankness",
       "memo_anchor": "theorem-32-policy-scope-and-operational-blankness"
     },
     "source/lg21_theorem32_report_required_source_statement/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "d196d060a4b41c61b195a9c83896f567319ef893d4d62eff9ffe6c3777a5a7c8",
+      "memo_sha256": "b40c8b8940db626417ba6465c97edeeda530ba64d2aa75b7520c894b19943702",
       "memo_heading": "Theorem 3.2: policy scope and operational blankness",
       "memo_anchor": "theorem-32-policy-scope-and-operational-blankness"
     }
@@ -468,11 +473,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Fairness definitions and implications; score-ignoring policy",
-            "row_sha256": "f8647508061019e08d321fc24278f3a6e85ab74a4db1bcaeacad76bb11c8e9cb"
+            "report_label": "Fairness implication chain",
+            "row_sha256": "ad707abd18015485d495b68e79fa2c6e08e2da6ef173a457de4b361ebc14351d"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        ]
       },
       "lg21_ignoring_test_scores_achieves_fairness": {
         "numbering": "unnumbered",
@@ -480,11 +484,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Fairness definitions and implications; score-ignoring policy",
-            "row_sha256": "f8647508061019e08d321fc24278f3a6e85ab74a4db1bcaeacad76bb11c8e9cb"
+            "report_label": "Score-ignoring fairness claim",
+            "row_sha256": "bc76cbf612420ad5bfc4dc801e383b813ed2d724882100ff5ef2a562d43a48ea"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        ]
       },
       "lg21_lemma41_strategy_proofness": {
         "numbering": "numbered",
@@ -492,16 +495,10 @@
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "[Lemma 4.1, voluntary regimes](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches)",
-            "row_sha256": "43295d15c0eacdf5b7c71f38b18cdc691c6f1bbcad94be9c195d85c99537d7ba"
-          },
-          {
-            "report_label": "[Lemma 4.1 cutoff](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations)",
-            "row_sha256": "7a276d73f05d41f0fab9344435951cf860b1849987022717a6f8b88f124aa6e3"
+            "report_label": "Lemma 4.1",
+            "row_sha256": "872f27f0cda2bb2978f47388c9927d3e64af2ce0f08fc8a1e095bfc1ece52f75"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows.",
-        "split_reason": "Distinct source clauses are discussed in separate rows."
+        ]
       },
       "lg21_proposition42_not_latent_skill_fair": {
         "numbering": "numbered",
@@ -510,10 +507,9 @@
         "row_mappings": [
           {
             "report_label": "Proposition 4.2",
-            "row_sha256": "88e4c60ff2f41dfab1b8be21a56f688bdae6313c0a888311e9702aaa2fdd1523"
+            "row_sha256": "d7e3cc86799f4a2b6dbc709b975e80d3e9876051cb447b2a077513a5034e4134"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        ]
       },
       "lg21_proposition43_not_observable_or_demographic_fair": {
         "numbering": "numbered",
@@ -522,7 +518,7 @@
         "row_mappings": [
           {
             "report_label": "[Proposition 4.3](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations)",
-            "row_sha256": "a74f9cca0b6593942390a914d80efdd6215d14ed1a5458920977476562bcd7ab"
+            "row_sha256": "5207b3b658e867524a03fb7d2f3cf5105f9549db5f1ba9e453d21b7ed1460e0c"
           }
         ],
         "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
@@ -533,11 +529,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "[Lemma 4.1, voluntary regimes](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches)",
-            "row_sha256": "43295d15c0eacdf5b7c71f38b18cdc691c6f1bbcad94be9c195d85c99537d7ba"
+            "report_label": "Report-decision skill-independence claim",
+            "row_sha256": "0d406106a69594ab59d5ae6c697e3b486846f55ab5b539ee73d99ce9418bb9c6"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        ]
       },
       "lg21_reporting_conditioned_generalization": {
         "numbering": "unnumbered",
@@ -545,11 +540,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "[Theorem 4.4 and its reporting-conditioned generalization](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches)",
-            "row_sha256": "1e699c82e3fef2c56ff4e2bee69d46663061b48061b9a822f99cad046e62ef79"
+            "report_label": "Reporting-conditioned fairness generalization",
+            "row_sha256": "7da5b5f4229ba2a2a3019976a02f3eac4606f7ffe16d887f8fe0698307e3e84a"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        ]
       },
       "lg21_theorem31_all_fairness_fail": {
         "numbering": "numbered",
@@ -558,7 +552,7 @@
         "row_mappings": [
           {
             "report_label": "[Theorem 3.1](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches)",
-            "row_sha256": "29c803ef3051956ee374dd351a6ebfe35a4dc4c8f26a497906d865454dbf25ee"
+            "row_sha256": "92d517a45c2c16e3dd223bb7fa2444d573e82267a79dcd94ddf420b8e0e16a7b"
           }
         ],
         "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
@@ -570,7 +564,7 @@
         "row_mappings": [
           {
             "report_label": "[Theorem 3.2](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness)",
-            "row_sha256": "a62365b2d2b921553aa0a761075e4f040d4a13003bb05c889579831194f0afad"
+            "row_sha256": "da2d462a41f02f53922e285f2c422cd009de80f34e9b6038af0b006b36384be1"
           }
         ],
         "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
@@ -581,11 +575,11 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "[Theorem 3.2 summary](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness)",
-            "row_sha256": "c0d6af80cbbb30e964f4838c59d5f5f29b1e08e1e549183532acaf6b1ce69cdf"
+            "report_label": "Theorem 3.2",
+            "row_sha256": "da2d462a41f02f53922e285f2c422cd009de80f34e9b6038af0b006b36384be1"
           }
         ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        "grouping_reason": "The appendix restates Theorem 3.2. The report uses the named theorem’s row for both presentations and describes the wording difference in the appendix note."
       },
       "lg21_theorem32_report_required_proof_conclusion": {
         "numbering": "unnumbered",
@@ -594,7 +588,7 @@
         "row_mappings": [
           {
             "report_label": "[Theorem 3.2](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness)",
-            "row_sha256": "a62365b2d2b921553aa0a761075e4f040d4a13003bb05c889579831194f0afad"
+            "row_sha256": "da2d462a41f02f53922e285f2c422cd009de80f34e9b6038af0b006b36384be1"
           }
         ],
         "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
@@ -605,11 +599,10 @@
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "[Theorem 4.4 and its reporting-conditioned generalization](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches)",
-            "row_sha256": "1e699c82e3fef2c56ff4e2bee69d46663061b48061b9a822f99cad046e62ef79"
+            "report_label": "Theorem 4.4",
+            "row_sha256": "e5a72806d7761e73d083f637b1deed4eba7dfcc05f355e67ba34c13b63c45d59"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        ]
       },
       "lg21_thompson_acceptance_interpretation": {
         "numbering": "unnumbered",
@@ -617,57 +610,63 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "[Theorem 4.4 and its reporting-conditioned generalization](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches)",
-            "row_sha256": "1e699c82e3fef2c56ff4e2bee69d46663061b48061b9a822f99cad046e62ef79"
+            "report_label": "Thompson acceptance interpretation",
+            "row_sha256": "b6675c1add2138cdd9a261648b2142523c86b2127d5d1462965246ea25a0ba3f"
           }
-        ],
-        "grouping_reason": "The indicated proof or interpretation belongs to the named result group; distinct voluntary and cutoff clauses retain their separate rows."
+        ]
       }
     },
     "rows": {
-      "f8647508061019e08d321fc24278f3a6e85ab74a4db1bcaeacad76bb11c8e9cb": {
+      "92d517a45c2c16e3dd223bb7fa2444d573e82267a79dcd94ddf420b8e0e16a7b": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "29c803ef3051956ee374dd351a6ebfe35a4dc4c8f26a497906d865454dbf25ee": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "a62365b2d2b921553aa0a761075e4f040d4a13003bb05c889579831194f0afad": {
+      "da2d462a41f02f53922e285f2c422cd009de80f34e9b6038af0b006b36384be1": {
         "explanation_keys": [
           "defect/LG21-THEOREM32-ARBITRARY-POLICY-01",
           "defect/LG21-THEOREM32-DEMOGRAPHIC-TYPO-01",
           "source/lg21_theorem32_fairness_impossibility/corrected_target",
+          "source/lg21_theorem32_observable_summary/corrected_target",
           "source/lg21_theorem32_report_required_proof_conclusion/corrected_target",
           "source/lg21_theorem32_report_required_source_statement/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "c0d6af80cbbb30e964f4838c59d5f5f29b1e08e1e549183532acaf6b1ce69cdf": {
+      "872f27f0cda2bb2978f47388c9927d3e64af2ce0f08fc8a1e095bfc1ece52f75": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "d7e3cc86799f4a2b6dbc709b975e80d3e9876051cb447b2a077513a5034e4134": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "5207b3b658e867524a03fb7d2f3cf5105f9549db5f1ba9e453d21b7ed1460e0c": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "e5a72806d7761e73d083f637b1deed4eba7dfcc05f355e67ba34c13b63c45d59": {
         "explanation_keys": [
-          "defect/LG21-THEOREM32-ARBITRARY-POLICY-01",
-          "defect/LG21-THEOREM32-DEMOGRAPHIC-TYPO-01",
-          "source/lg21_theorem32_observable_summary/corrected_target"
+          "convention/LG21-GAUSSIAN-PRECISION-NONDEGENERACY-01"
         ],
         "supplemental_reason": ""
       },
-      "43295d15c0eacdf5b7c71f38b18cdc691c6f1bbcad94be9c195d85c99537d7ba": {
+      "b6675c1add2138cdd9a261648b2142523c86b2127d5d1462965246ea25a0ba3f": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "88e4c60ff2f41dfab1b8be21a56f688bdae6313c0a888311e9702aaa2fdd1523": {
+      "ad707abd18015485d495b68e79fa2c6e08e2da6ef173a457de4b361ebc14351d": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "a74f9cca0b6593942390a914d80efdd6215d14ed1a5458920977476562bcd7ab": {
+      "bc76cbf612420ad5bfc4dc801e383b813ed2d724882100ff5ef2a562d43a48ea": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "7a276d73f05d41f0fab9344435951cf860b1849987022717a6f8b88f124aa6e3": {
+      "0d406106a69594ab59d5ae6c697e3b486846f55ab5b539ee73d99ce9418bb9c6": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "1e699c82e3fef2c56ff4e2bee69d46663061b48061b9a822f99cad046e62ef79": {
+      "7da5b5f4229ba2a2a3019976a02f3eac4606f7ffe16d887f8fe0698307e3e84a": {
         "explanation_keys": [],
         "supplemental_reason": ""
       }

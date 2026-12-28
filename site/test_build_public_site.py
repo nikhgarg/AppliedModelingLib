@@ -17,6 +17,16 @@ class PublishedReportTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.repo = self.root / "repo"
         self.repo.mkdir()
+        # The miniature site has no approved row records. Its validator must
+        # use a separate trusted inventory, independent of candidate files.
+        from unittest.mock import patch
+        from scripts import public_release_report_rows as rows
+        trusted = self.root / "validator"
+        trusted.mkdir()
+        (trusted / Path(rows.REGISTRY).name).write_text(json.dumps({"schema": 1, "reports": {}}))
+        fixture = patch.object(rows, "__file__", str(trusted / Path(rows.__file__).name))
+        fixture.start()
+        self.addCleanup(fixture.stop)
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
         self.write("site/styles/site.css", "body { color: black; }")
         self.write("site/index.html", '<html><body><a href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/Example/FINAL_VALIDATION_REPORT.md" data-local-artifact-href="/artifacts/papers/Example/FINAL_VALIDATION_REPORT.md">Report</a></body></html>')
@@ -34,7 +44,7 @@ class PublishedReportTests(unittest.TestCase):
 [Lean](PaperInterface.lean#L2)
 [Remote memo](https://github.com/nikhgarg/EconCSLib/blob/main/papers/Example/docs/CLARIFICATIONS.md#6-extra-assumptions)
 
-The result is $x^2 > 0$.
+The result is $x^2 > 0$. The set is \\(E_{k+1}\\).
 <!-- END GENERATED -->
 """)
         self.write("papers/Example/docs/CLARIFICATIONS.md", "# Memo\n\n## 6. Extra Assumptions\n\n[Report](../FINAL_VALIDATION_REPORT.md)\n")
@@ -60,6 +70,7 @@ The result is $x^2 > 0$.
         report = (output / "artifacts/papers/Example/FINAL_VALIDATION_REPORT.html").read_text()
         self.assertIn("<table>", report)
         self.assertIn("<math", report)
+        self.assertIn('encoding="application/x-tex">E_{k+1}</annotation>', report)
         self.assertNotIn("BEGIN GENERATED", report)
         self.assertIn('href="/AppliedModelingLib/styles/site.css"', report)
         self.assertEqual(report.count('href="/AppliedModelingLib/artifacts/papers/Example/docs/CLARIFICATIONS.html#6-extra-assumptions"'), 2)
@@ -95,11 +106,61 @@ The result is $x^2 > 0$.
         self.assertIn("125 total lines", index)
         self.assertIn("2 formalized papers", index)
         self.assertIn('href="https://github.com/example/proofs/blob/main/REPORT.md"', index)
-        self.assertIn('href="/AppliedModelingLib/artifacts/papers/ExampleExternal/README.html"', index)
+        self.assertIn('href="https://github.com/example/proofs/blob/main/Interface.lean"', index)
+        self.assertIn('href="https://github.com/example/proofs/blob/main/THEOREMS.md"', index)
+        self.assertNotIn("Reference folder", index)
+        self.assertNotIn("/artifacts/papers/ExampleExternal/README.html", index)
         page = (output / "artifacts/papers/ExampleExternal/README.html").read_text()
         self.assertIn("External Paper", page)
         self.assertIn("https://github.com/example/proofs", page)
         self.assertFalse((output / "artifacts/papers/Private").exists())
+
+    def test_preview_joins_reviewed_rows_and_does_not_authorize_release(self):
+        from scripts import public_release_report_rows as rows
+        from scripts import public_release_report_links as links
+        memo = "docs/CLARIFICATIONS.md"
+        body = "# Note\n\n## One\n\nFirst condition.\n\n## Two\n\nOther condition.\n"
+        report = """# Paper
+
+## 4. Results
+
+| Result | Comparison |
+| --- | --- |
+| Claim A | **Exact with source clarification.** Holds throughout. |
+| Claim B | **Exact.** |
+"""
+        self.write("papers/Example/" + links.REPORT, report)
+        self.write("papers/Example/" + memo, body)
+        statement = json.dumps({"paper":"Example", "items":{"a":{}, "b":{}}})
+        self.write("papers/Example/" + rows.SOURCE, statement)
+        paragraph = rows.digest(b"First condition.")
+        a, b = links.table_rows(report)
+        item = dict(label="Source clarifications", href=memo+"#one", paragraph_sha256=paragraph)
+        record = dict(schema=2, paper="Example",
+            report_sha256=rows.digest(report.encode()), documents={memo:rows.digest(body.encode())},
+            source_files={rows.SOURCE: rows.digest(statement.encode())},
+            rows=[dict(row_sha256=a.sha256, result=a.result, source_item_ids=["a"], categories={"source_clarification": None}, links=[item]),
+                  dict(row_sha256=b.sha256, result=b.result, source_item_ids=["b"], categories={"exact": None}, links=[])])
+        path = "config/report_links/Example.json"
+        self.write(path, json.dumps(record))
+        subprocess.run(["git", "-C", str(self.repo), "add", path,
+                        "papers/Example/" + rows.SOURCE], check=True)
+        with self.assertRaisesRegex(ValueError, "registry|approved"):
+            build(self.repo, self.root / "public")
+        self.assertFalse((self.root / "public").exists())
+        target = self.root / "draft"
+        build(self.repo, target, preview=True)
+        paper = target / "artifacts/papers/Example"
+        page = (paper / "FINAL_VALIDATION_REPORT.html").read_text()
+        self.assertIn("More information", page)
+        self.assertIn("/artifacts/papers/Example/docs/CLARIFICATIONS.html#memo-" + paragraph, page)
+        self.assertIn('id="memo-' + paragraph + '"', (paper / "docs/CLARIFICATIONS.html").read_text())
+        self.assertEqual((self.repo / "papers/Example" / links.REPORT).read_text(), report)
+        self.assertNotIn("Private report", page)
+        item["href"] = memo + "#two"
+        self.write(path, json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "outside its named section"):
+            build(self.repo, self.root / "wrong", preview=True)
 
     def test_project_root_can_be_previewed_without_a_prefix(self):
         output = self.root / "output"

@@ -1,6 +1,12 @@
 # Proposition 2: medians on a constrained feasible set
 
-## C1 corrected target
+<a id="c1-corrected-target"></a>
+
+**Additional assumption (substantive).** The median conclusion holds when the coordinates can be chosen independently. When constraints couple coordinates, their
+separate medians can form an infeasible point. On a general convex domain, the limit minimizes expected absolute
+distance among feasible points.
+
+## Convergence under C1
 
 - **Limit on a general convex domain:** Proposition 2's coordinatewise medians
   → minimizers of expected coordinatewise absolute distance over the feasible

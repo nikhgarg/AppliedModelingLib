@@ -1,0 +1,201 @@
+{
+  "schema": 2,
+  "paper": "LG21TestOptionalPolicies",
+  "report_sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06",
+  "source_files": {
+    "audit/paper_statement_map.json": "fa02972f5708ddff672b96c9cd78bbf51c1eafab69a5c3d1bb6ef22a233fa0a1",
+    "audit/obligation_evidence/current_accepted_graph.json": "2a23298cadaca83cb8f2fe6cf5478f3b792c375ea6deb3c7a7c16f0b93e14167",
+    "audit/obligation_evidence/accepted_graphs/sha256/6c/6c6e61cdb0d135642e433337bb2eb6e3902aaa0da97eaa4cf5f1f1c2aaea1ee6.json": "26e9ce22eb0b5485d13be6ca8fe6d3932676729316e93939b011a12d2efa0441",
+    "docs/REPORT_MEMO_COVERAGE.json": "dcebfe95f5ad5d859ac5ddca087ea0ec47289a9d063c9f851e0d4d931aa6f0b2"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "6ab1437b4aab301860e6b8c6b9b3079f3494bd33a8b5a54406ccb2953944bf4b"
+  },
+  "rows": [
+    {
+      "result": "Theorem 3.1",
+      "row_sha256": "92d517a45c2c16e3dd223bb7fa2444d573e82267a79dcd94ddf420b8e0e16a7b",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches",
+          "label": "Equilibrium definition"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-nonreport-mixture-and-fixed-point",
+          "label": "Proof corrections"
+        }
+      ],
+      "proof_item_ids": [
+        "lg21_theorem31_all_fairness_fail",
+        "lg21_theorem31_optional_reporting",
+        "lg21_theorem31_report_required"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3.2",
+      "row_sha256": "da2d462a41f02f53922e285f2c422cd009de80f34e9b6038af0b006b36384be1",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness",
+          "label": "Policy scope"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-summary-of-theorem-32",
+          "label": "Fairness condition"
+        }
+      ],
+      "proof_item_ids": [
+        "lg21_theorem32_fairness_impossibility",
+        "lg21_theorem32_report_required_source_statement",
+        "lg21_theorem32_observable_summary"
+      ],
+      "categories": {
+        "formalization_gap": "substantive"
+      }
+    },
+    {
+      "result": "Lemma 4.1",
+      "row_sha256": "872f27f0cda2bb2978f47388c9927d3e64af2ce0f08fc8a1e095bfc1ece52f75",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#voluntary-participation",
+          "label": "Participation rule"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations",
+          "label": "Cutoff calculation",
+          "paragraph_sha256": "6655d3776222f240aa89c85f61e10fcad089ea47b6743f6d96b049d0ffa984ba"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#who-has-access",
+          "label": "Access and skill"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 4.2",
+      "row_sha256": "d7e3cc86799f4a2b6dbc709b975e80d3e9876051cb447b2a077513a5034e4134",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-42",
+          "label": "Estimate distributions"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#voluntary-participation",
+          "label": "Participation rule"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#who-has-access",
+          "label": "Access and skill"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 4.3",
+      "row_sha256": "5207b3b658e867524a03fb7d2f3cf5105f9549db5f1ba9e453d21b7ed1460e0c",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations",
+          "label": "Variance calculation",
+          "paragraph_sha256": "c79971102ec9cd1db8cf6559da5ce07fa2e02633fe552d5fe161b780d494fb57"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#voluntary-participation",
+          "label": "Participation rule"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#who-has-access",
+          "label": "Access and skill"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 4.4",
+      "row_sha256": "e5a72806d7761e73d083f637b1deed4eba7dfcc05f355e67ba34c13b63c45d59",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-44-access-groups-and-variances",
+          "label": "Source clarifications"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#voluntary-participation",
+          "label": "Participation rule"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#who-has-access",
+          "label": "Access and skill"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Thompson acceptance interpretation",
+      "row_sha256": "b6675c1add2138cdd9a261648b2142523c86b2127d5d1462965246ea25a0ba3f",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Fairness implication chain",
+      "row_sha256": "ad707abd18015485d495b68e79fa2c6e08e2da6ef173a457de4b361ebc14351d",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#who-has-access",
+          "label": "Access and skill"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Score-ignoring fairness claim",
+      "row_sha256": "bc76cbf612420ad5bfc4dc801e383b813ed2d724882100ff5ef2a562d43a48ea",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#who-has-access",
+          "label": "Access and skill"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Report-decision skill-independence claim",
+      "row_sha256": "0d406106a69594ab59d5ae6c697e3b486846f55ab5b539ee73d99ce9418bb9c6",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Reporting-conditioned fairness generalization",
+      "row_sha256": "7da5b5f4229ba2a2a3019976a02f3eac4606f7ffe16d887f8fe0698307e3e84a",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#reporting-conditioned-results",
+          "label": "Discussion extension"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "substantive"
+      }
+    }
+  ]
+}

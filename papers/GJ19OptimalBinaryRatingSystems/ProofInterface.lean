@@ -1,6 +1,9 @@
+import GJ19OptimalBinaryRatingSystems.SourceUniformQuantileConvergence
 import GJ19OptimalBinaryRatingSystems.PaperInterface
 
 import GJ19OptimalBinaryRatingSystems.ProofBridge
+import GJ19OptimalBinaryRatingSystems.SourceRightLimitMatching
+import GJ19OptimalBinaryRatingSystems.SourceIntervalQuantile
 
 
 
@@ -73,23 +76,22 @@ theorem paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tends
         (Set.Icc (0 : ℝ) 1)) : paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_meshSpec (betaSeq := betaSeq) (quantileSeq := quantileSeq) (quantileLimit := quantileLimit) (levels := levels) (levelIndex := levelIndex) (hrepr := hrepr) (hoptimal := hoptimal) (hlevelIndex_val := hlevelIndex_val) (hquantile_range := hquantile_range) (hquantile := hquantile) := by
   exact GJ19OptimalBinaryRatingSystems.ProofBridge.paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_mesh (betaSeq := betaSeq) (quantileSeq := quantileSeq) (quantileLimit := quantileLimit) (levels := levels) (levelIndex := levelIndex) (hrepr := hrepr) (hoptimal := hoptimal) (hlevelIndex_val := hlevelIndex_val) (hquantile_range := hquantile_range) (hquantile := hquantile)
 
-theorem definitionC1_kendall_spearman_population_objectives
-    (M : ℕ) (s : ℕ → ℝ) : definitionC1_kendall_spearman_population_objectivesSpec (M := M) (s := s) := by
-  exact GJ19OptimalBinaryRatingSystems.ProofBridge.definitionC1_kendall_spearman_population_objectives (M := M) (s := s)
-
 theorem paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objective
-    (M : ℕ) (s : ℕ → ℝ) (h0 : s 0 = 0) (hM : s M = 1) : paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objectiveSpec (M := M) (s := s) (h0 := h0) (hM := hM) := by
-  exact GJ19OptimalBinaryRatingSystems.ProofBridge.paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objective (M := M) (s := s) (h0 := h0) (hM := hM)
+    (β : sourceQualityDomain → ℝ) (hβ0 : ∀ θ, 0 ≤ β θ) (hβ1 : ∀ θ, β θ ≤ 1)
+    (hβ : Monotone β) (g : ℝ → ℝ) (hg : SourceMatchingFunction g) (k : ℕ) :
+    paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objectiveSpec
+      β hβ0 hβ1 hβ g hg k := by
+  exact lemmaC10_source_monotone_rating_population_score_reduction β hβ0 hβ1 hβ g hg k
 
 theorem paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispaced
-    {M : ℕ} [Nonempty (Fin M)]
-    (s : ℕ → ℝ) (h0 : s 0 = 0) (hM : s M = 1) : paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispacedSpec (M := M) (s := s) (h0 := h0) (hM := hM) := by
-  exact GJ19OptimalBinaryRatingSystems.ProofBridge.paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispaced (M := M) (s := s) (h0 := h0) (hM := hM)
+    {M : ℕ} (hM : 0 < M) (s : ℕ → ℝ) :
+    paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispacedSpec hM s := by
+  exact lemmaC11_cell_integral_isMaximizerOn_iff_equispaced hM s
 
 theorem paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispaced
-    {M : ℕ} [Nonempty (Fin M)]
-    (s : ℕ → ℝ) (hmono : Monotone s) (h0 : s 0 = 0) (hM : s M = 1) : paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispacedSpec (M := M) (s := s) (hmono := hmono) (h0 := h0) (hM := hM) := by
-  exact GJ19OptimalBinaryRatingSystems.ProofBridge.paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispaced (M := M) (s := s) (hmono := hmono) (h0 := h0) (hM := hM)
+    {M : ℕ} (hM : 0 < M) (s : ℕ → ℝ) :
+    paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispacedSpec hM s := by
+  exact lemmaC12_cell_integral_isMaximizerOn_iff_equispaced hM s
 
 theorem source_quality_domain_realizes_spec : source_quality_domainSpec := by
   unfold source_quality_domainSpec
@@ -121,7 +123,7 @@ theorem appendixB1_transition_kernel_realizes_spec : appendixB1_transition_kerne
 
 theorem appendixB1_state_update_realizes_spec : appendixB1_state_updateSpec := by
   unfold appendixB1_state_updateSpec
-  exact by intros; rfl
+  exact GJ19OptimalBinaryRatingSystems.sourceActualSystemState_evolution
 
 theorem section4_question_distribution_realizes_spec {Y : Type*} [Fintype Y] (H : Y → ℝ) : section4_question_distributionSpec (Y := Y) (H := H) := by
   rfl
@@ -135,6 +137,18 @@ theorem section4_l1_design_objective_realizes_spec
     (quality : Representative → ℝ) (β : ℝ → ℝ)
     (ψHat : Representative → Y → ℝ) (H : Y → ℝ) : section4_l1_design_objectiveSpec (Representative := Representative) (Y := Y) (quality := quality) (β := β) (ψHat := ψHat) (H := H) := by
   rfl
+
+theorem section4_general_question_design_realizes_spec
+    {Representative Y : Type*} [Fintype Representative] [MeasurableSpace Y]
+    (quality : Representative → ℝ) (β : ℝ → ℝ)
+    (ψHat : Representative → Y → ℝ)
+    (hψ : ∀ i, Measurable (ψHat i))
+    (hzero : ∀ i y, 0 ≤ ψHat i y) (hone : ∀ i y, ψHat i y ≤ 1)
+    (H : MeasureTheory.ProbabilityMeasure Y) :
+    section4_general_question_designSpec quality β ψHat hψ hzero hone H := by
+  exact ⟨sourceQuestionLawFeasible_of_probability_responses ψHat hψ hzero hone H,
+    sourceGeneralQuestionDesignSolution_iff_forall_probability_law
+      quality β ψHat hψ hzero hone H⟩
 
 theorem section4_question_design_solution_realizes_spec
     {Representative Y : Type*} [Fintype Representative] [Fintype Y]
@@ -175,6 +189,14 @@ theorem theorem31_source_matching_function_lexicographic_formula {m : ℕ} (hm :
     (hweight_norm : ∫ q in sourceOrderedQualityPairs, weight q ∂(volume.prod volume) = 1)
     (g : ℝ → ℝ) (hg : SourceMatchingFunction g) : theorem31_source_matching_function_lexicographic_formulaSpec hm weight hweight_pos hweight_norm g hg := by
   exact GJ19OptimalBinaryRatingSystems.theorem31_source_matching_function_lexicographic_formula hm weight hweight_pos hweight_norm g hg
+
+theorem source_theorem31_crossBin_lexicographicDesign
+    (M : ℕ) (hM : 0 < M) (g : ℝ → ℝ) (hg : SourceMatchingFunction g)
+    (w : ℝ × ℝ → ℝ) (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) :
+    source_theorem31_crossBin_lexicographicDesignSpec M hM g hg w hnorm hpositive :=
+  sourceGeneralLexicographicDesign_exists M hM g hg w hnorm hpositive
 
 theorem lemmaB1_matching_rate_shift
     {m k : ℕ} (hk0 : 0 < k) (hkm : k < m + 1)
@@ -304,19 +326,44 @@ theorem theorem32_weighted_nested_bisection_output_realizes_spec
   rfl
 
 theorem theorem32_weighted_nested_bisection_loss_and_runtime
-    {m : ℕ} (hm : 1 < m)
-    (optimal sampleRate : Fin (m + 2) → ℝ)
-    (eps : ℝ)
-    (hoptimalLevels : BinaryEndpointLevelVector optimal)
-    (heq : BinaryEndpointAwareAdjacentRatesEqualize optimal sampleRate)
-    (hsample_pos : ∀ idx : Fin (m + 2), 0 < sampleRate idx)
-    (hsample_mono :
-      ∀ {a b : Fin (m + 2)}, a.val ≤ b.val → sampleRate a ≤ sampleRate b)
-    (hfirst_sample :
-      sampleRate
-          (adjacentHighIndex (firstAdjacentIndex : Fin (m + 1))) = 1)
-    (heps : 0 < eps) : theorem32_weighted_nested_bisection_loss_and_runtimeSpec (m := m) (hm := hm) (optimal := optimal) (sampleRate := sampleRate) (eps := eps) (hoptimalLevels := hoptimalLevels) (heq := heq) (hsample_pos := hsample_pos) (hsample_mono := hsample_mono) (hfirst_sample := hfirst_sample) (heps := heps) := by
-  exact GJ19OptimalBinaryRatingSystems.theorem32WeightedNestedBisectionOutput_exists_source_depth_of_eps_pos (m := m) (hm := hm) (optimal := optimal) (sampleRate := sampleRate) (eps := eps) (hoptimalLevels := hoptimalLevels) (heq := heq) (hsample_pos := hsample_pos) (hsample_mono := hsample_mono) (hfirst_sample := hfirst_sample) (heps := heps)
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) :
+    theorem32_weighted_nested_bisection_loss_and_runtimeSpec g hg := by
+  obtain ⟨C, hC, hbound⟩ := SourceMatchingFunction_nestedBisection_uniform_log_bound_all_eps hg
+  refine ⟨C, hC, ?_⟩
+  intro m hm cut hcut0 hcutLast hcutMono eps heps
+  let cut' : ℕ → ℝ := fun k =>
+    cut ⟨min k (m + 2), Nat.lt_succ_of_le (Nat.min_le_right _ _)⟩
+  have hmono : Monotone cut' := by
+    intro i j hij
+    apply hcutMono
+    exact min_le_min_right _ hij
+  have hzero : cut' 0 = 0 := by simpa [cut'] using hcut0
+  have htop : cut' (m + 2) = 1 := by simpa [cut', Fin.last] using hcutLast
+  have hmem : ∀ i : ℕ, i ≤ m + 2 → cut' i ∈ sourceQualityDomain := by
+    intro i hi
+    constructor
+    · simpa only [hzero] using hmono (Nat.zero_le i)
+    · simpa only [htop] using hmono hi
+  exact hbound m hm cut' hmono hmem eps heps
+
+theorem source_theorem32_crossBin_level_search
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) :
+    source_theorem32_crossBin_level_searchSpec g hg := by
+  obtain ⟨C, hC, hbound⟩ :=
+    SourceMatchingFunction_essential_nestedBisection_uniform_log_bound_all_eps hg
+  refine ⟨C, hC, ?_⟩
+  intro m hm cut hcut hzero hone eps heps
+  obtain ⟨grid, hgrid, L, hreturned, hloss, hruntime⟩ :=
+    hbound m hm cut hcut hzero hone eps heps
+  refine ⟨grid, hgrid, L, hreturned, hruntime, ?_⟩
+  intro w hnorm hpositive
+  have hw := sourceOrderedPairWeight_integrable_of_normalized w hnorm
+  have hactual := sourceEndpointPopulationGap_has_adjacent_rate
+    hm cut hcut hzero hone _ hreturned g hg w hw hpositive
+  refine ⟨hactual.1, hactual.2, ?_⟩
+  intro levels hlevels
+  exact ⟨(sourceEndpointPopulationGap_has_adjacent_rate
+    hm cut hcut hzero hone levels hlevels g hg w hw hpositive).2, hloss levels hlevels⟩
 
 theorem source_definition_pairwise_accuracy_eq1_realizes_spec : source_definition_pairwise_accuracy_eq1Spec := by
   unfold source_definition_pairwise_accuracy_eq1Spec
@@ -649,11 +696,39 @@ theorem source_theorem31_adjacent_rate_eq3
   exact GJ19OptimalBinaryRatingSystems.ProofBridge.source_theorem31_adjacent_rate_eq3 (m := m) (cutpoints := cutpoints) (g := g) (j := j) (hcut := hcut) (hg := hg) (tHi := tHi) (tLo := tLo)
 
 theorem source_lemma31_equalization_eq4
-    {m : ℕ} (hm : 1 < m)
+    {m : ℕ} (hm : 0 < m)
     (sampleRate : Fin (m + 2) → ℝ)
     (hsample_pos :
       ∀ k : ℕ, k < m + 2 → 0 < binaryEndpointSampleRateNat sampleRate k) : source_lemma31_equalization_eq4Spec (m := m) (hm := hm) (sampleRate := sampleRate) (hsample_pos := hsample_pos) := by
-  exact GJ19OptimalBinaryRatingSystems.ProofBridge.source_lemma31_equalization_eq4 (m := m) (hm := hm) (sampleRate := sampleRate) (hsample_pos := hsample_pos)
+  unfold source_lemma31_equalization_eq4Spec
+  have hhigh : ∀ i : Fin (m + 1), 0 < sampleRate (adjacentHighIndex i) := by
+    intro i
+    have hraw := hsample_pos (adjacentHighIndex i).val (adjacentHighIndex i).isLt
+    rw [binaryEndpointSampleRateNat_of_lt sampleRate (adjacentHighIndex i).isLt] at hraw
+    exact hraw
+  have hlow : ∀ i : Fin (m + 1), 0 < sampleRate (adjacentLowIndex i) := by
+    intro i
+    have hraw := hsample_pos (adjacentLowIndex i).val (adjacentLowIndex i).isLt
+    rw [binaryEndpointSampleRateNat_of_lt sampleRate (adjacentLowIndex i).isLt] at hraw
+    exact hraw
+  have hexists : ∃ levels : Fin (m + 2) → ℝ,
+      BinaryEndpointLevelVector levels ∧
+        BinaryEndpointAwareAdjacentRatesEqualize levels sampleRate := by
+    by_cases hlarge : 1 < m
+    · obtain ⟨levels, hlevels, _⟩ :=
+        ProofBridge.source_lemma31_equalization_eq4 hlarge sampleRate hsample_pos
+      exact ⟨levels, hlevels.1, hlevels.2.1⟩
+    · have hm_one : m = 1 := by omega
+      subst m
+      obtain ⟨levels, hlevels, _⟩ :=
+        binaryEndpointAwareAdjacentRatesEqualize_existsUnique_one sampleRate hhigh hlow
+      exact ⟨levels, hlevels⟩
+  refine ⟨lemma31_endpoint_aware_pairwise_equalized_rates_existsUnique_of_exists
+      hm sampleRate hhigh hlow hexists, ?_⟩
+  obtain ⟨candidate, hcandidate, hequalized⟩ := hexists
+  intro alternative halternative
+  exact lemma31_endpoint_aware_maximizer_iff_pairwise_equalized
+    hm sampleRate candidate alternative hcandidate halternative hhigh hlow hequalized
 
 theorem source_theoremB1_quantile_representation_realizes_spec : source_theoremB1_quantile_representationSpec := by
   unfold source_theoremB1_quantile_representationSpec
@@ -777,35 +852,18 @@ theorem paper_lemmaB3_unknownTypeExperiment_uniform_convergence_of_ranking_track
   exact GJ19OptimalBinaryRatingSystems.lemmaB3_unknownTypeExperiment_ae_iterated_uniform_and_rank_of_random_question_iid (Ω := Ω) (Y := Y) (P := P) (E := E) (quality := quality) (rankRepresentative := rankRepresentative) (psi := psi) (H := H) (hHpos := hHpos) (hasked_integrable := hasked_integrable) (hasked_indep := hasked_indep) (hasked_ident := hasked_ident) (hasked_mean := hasked_mean) (hpositive_integrable := hpositive_integrable) (hpositive_indep := hpositive_indep) (hpositive_ident := hpositive_ident) (hpositive_mean := hpositive_mean) (hscore_integrable := hscore_integrable) (hscore_indep := hscore_indep) (hscore_ident := hscore_ident) (hscore_mean := hscore_mean) (hscore_strict := hscore_strict) (hmesh := hmesh) (K := K) (hK := hK) (hlipschitz := hlipschitz)
 
 theorem source_lemmaC1_pairwise_error_rate_from_derivatives
-    {Seller Pair : Type*}
-    (successProb : Seller → ℝ)
+    (successProb : sourceQualityDomain → ℝ)
     (hprob0 : ∀ θ, 0 ≤ successProb θ)
     (hprob1 : ∀ θ, successProb θ ≤ 1)
-    (hprob_pos : ∀ θ, 0 < successProb θ)
-    (hprob_lt_one : ∀ θ, successProb θ < 1)
-    (sampleRate : Seller → ℝ)
-    (pairHi pairLo : Pair → Seller)
-    (hpositive_hi : ∀ p : Pair, 0 < sampleRate (pairHi p))
-    (hpositive_lo : ∀ p : Pair, 0 < sampleRate (pairLo p))
-    (a z : Pair → ℝ)
-    (hz : ∀ p : Pair, z p ≤ 0)
-    (hderiv_hi :
-      ∀ p : Pair,
-        HasDerivAt
-          (fun t : ℝ =>
-            (binaryRatingModel successProb hprob0 hprob1).logMGF
-              (pairHi p) t)
-          (a p) (z p * (sampleRate (pairHi p))⁻¹))
-    (hderiv_lo :
-      ∀ p : Pair,
-        HasDerivAt
-          (fun t : ℝ =>
-            (binaryRatingModel successProb hprob0 hprob1).logMGF
-              (pairLo p) t)
-          (a p) (-(z p * (sampleRate (pairLo p))⁻¹))) : source_lemmaC1_pairwise_error_rate_from_derivativesSpec (Seller := Seller) (Pair := Pair) (successProb := successProb) (hprob0 := hprob0) (hprob1 := hprob1) (hprob_pos := hprob_pos) (hprob_lt_one := hprob_lt_one) (sampleRate := sampleRate) (pairHi := pairHi) (pairLo := pairLo) (hpositive_hi := hpositive_hi) (hpositive_lo := hpositive_lo) (a := a) (z := z) (hz := hz) (hderiv_hi := hderiv_hi) (hderiv_lo := hderiv_lo) := by
-  exact GJ19OptimalBinaryRatingSystems.ProofBridge.source_lemmaC1_pairwise_error_rate_from_derivatives (Seller := Seller) (Pair := Pair) (successProb := successProb) (hprob0 := hprob0) (hprob1 := hprob1) (hprob_pos := hprob_pos) (hprob_lt_one := hprob_lt_one) (sampleRate := sampleRate) (pairHi := pairHi) (pairLo := pairLo) (hpositive_hi := hpositive_hi) (hpositive_lo := hpositive_lo) (a := a) (z := z) (hz := hz) (hderiv_hi := hderiv_hi) (hderiv_lo := hderiv_lo)
+    (hprob_mono : Monotone successProb)
+    (sampleRate : ℝ → ℝ) (hsample : SourceMatchingFunction sampleRate)
+    (hi lo : sourceQualityDomain) (horder : lo < hi) :
+    source_lemmaC1_pairwise_error_rate_from_derivativesSpec
+      successProb hprob0 hprob1 hprob_mono sampleRate hsample hi lo horder := by
+  exact lemmaC1_source_quality_pair_floor_comparison_extended_rate
+    successProb hprob0 hprob1 sampleRate hsample hi lo (hprob_mono horder.le)
 
-theorem source_lemmaC2_binary_complement_rate
+theorem source_lemmaC2_binary_complement_rate_interior
     {Seller : Type*}
     (successProb : Seller → ℝ)
     (hprob0 : ∀ θ, 0 ≤ successProb θ)
@@ -814,8 +872,27 @@ theorem source_lemmaC2_binary_complement_rate
     (hgHi : 0 < sampleRate hi) (hgLo : 0 < sampleRate lo)
     (hpHi0 : 0 < successProb hi) (hpHi1 : successProb hi < 1)
     (hpLo0 : 0 < successProb lo) (hpLo1 : successProb lo < 1)
-    (hpLo_le_hi : successProb lo ≤ successProb hi) : source_lemmaC2_binary_complement_rateSpec (Seller := Seller) (successProb := successProb) (hprob0 := hprob0) (hprob1 := hprob1) (sampleRate := sampleRate) (hi := hi) (lo := lo) (hgHi := hgHi) (hgLo := hgLo) (hpHi0 := hpHi0) (hpHi1 := hpHi1) (hpLo0 := hpLo0) (hpLo1 := hpLo1) (hpLo_le_hi := hpLo_le_hi) := by
+    (hpLo_le_hi : successProb lo ≤ successProb hi) : source_lemmaC2_binary_complement_rate_interiorSpec (Seller := Seller) (successProb := successProb) (hprob0 := hprob0) (hprob1 := hprob1) (sampleRate := sampleRate) (hi := hi) (lo := lo) (hgHi := hgHi) (hgLo := hgLo) (hpHi0 := hpHi0) (hpHi1 := hpHi1) (hpLo0 := hpLo0) (hpLo1 := hpLo1) (hpLo_le_hi := hpLo_le_hi) := by
   exact GJ19OptimalBinaryRatingSystems.binaryRatingModel_floorPkComplementError_exponentialRateCertificate_of_weighted_common_threshold_pair (Seller := Seller) (successProb := successProb) (hprob0 := hprob0) (hprob1 := hprob1) (sampleRate := sampleRate) (hi := hi) (lo := lo) (hgHi := hgHi) (hgLo := hgLo) (hpHi0 := hpHi0) (hpHi1 := hpHi1) (hpLo0 := hpLo0) (hpLo1 := hpLo1) (hpLo_le_hi := hpLo_le_hi)
+
+/-- Source C.2 on the actual quality domain, with sampling positivity
+derived from source matching and the rate expressed in Bernoulli law primitives. -/
+theorem source_lemmaC2_binary_complement_rate
+    (successProb : sourceQualityDomain → ℝ)
+    (hprob0 : ∀ θ, 0 ≤ successProb θ)
+    (hprob1 : ∀ θ, successProb θ ≤ 1)
+    (hprob_mono : Monotone successProb)
+    (sampleRate : ℝ → ℝ) (hsample : SourceMatchingFunction sampleRate)
+    (hi lo : sourceQualityDomain) (horder : lo < hi) :
+    source_lemmaC2_binary_complement_rateSpec
+      successProb hprob0 hprob1 hprob_mono sampleRate hsample hi lo horder := by
+  change HasExtendedExponentialRate
+    (twoSampleFloorPkComplementErrorProb (binaryRatingModel successProb hprob0 hprob1)
+      (fun θ => sampleRate θ.val) hi lo)
+    (pairwiseSellerThresholdRateTop (binaryRatingModel successProb hprob0 hprob1)
+      (fun θ => sampleRate θ.val) hi lo)
+  exact lemmaC2_source_quality_pair_floor_complement_extended_rate
+    successProb hprob0 hprob1 sampleRate hsample hi lo (hprob_mono horder.le)
 
 theorem source_theoremC1_laplace_principle
     {Ω : Type*} [MeasurableSpace Ω]
@@ -894,6 +971,26 @@ theorem paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uni
             |(-Real.log (kernel k x) / (k : ℝ)) - phi component x| ≤ ε) : paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uniform_logRateSpec (Ω := Ω) (Component := Component) (μ := μ) (P := P) (weight := weight) (kernel := kernel) (phi := phi) (rate := rate) (W := W) (hkernel_int := hkernel_int) (hweight_int := hweight_int) (hWpos := hWpos) (hweight_nonneg := hweight_nonneg) (hweight_bound := hweight_bound) (hess := hess) (hweighted_near := hweighted_near) (hkernel_pos := hkernel_pos) (huniform_log := huniform_log) := by
   exact GJ19OptimalBinaryRatingSystems.ProofBridge.paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uniform_logRate (Ω := Ω) (Component := Component) (μ := μ) (P := P) (weight := weight) (kernel := kernel) (phi := phi) (rate := rate) (W := W) (hkernel_int := hkernel_int) (hweight_int := hweight_int) (hWpos := hWpos) (hweight_nonneg := hweight_nonneg) (hweight_bound := hweight_bound) (hess := hess) (hweighted_near := hweighted_near) (hkernel_pos := hkernel_pos) (huniform_log := huniform_log)
 
+theorem source_lemmaC3_crossBin_adjacent_rate
+    (β g : ℝ → ℝ) (hβmono : MonotoneOn β sourceQualityDomain)
+    (hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1)
+    (hfinite : lemmaC4FiniteRangeOnIoo β 0 1) (hg : SourceMatchingFunction g)
+    (w : ℝ × ℝ → ℝ) (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) :
+    source_lemmaC3_crossBin_adjacent_rateSpec β g hβmono hβ hfinite hg w hnorm hpositive :=
+  sourceFiniteStep_population_gap_adjacent_extended_rate β g hβmono hβ hfinite hg w hnorm hpositive
+
+theorem source_theorem31_crossBin_adjacent_rate
+    (β g : ℝ → ℝ) (hβmono : MonotoneOn β sourceQualityDomain)
+    (hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1)
+    (hfinite : lemmaC4FiniteRangeOnIoo β 0 1) (hg : SourceMatchingFunction g)
+    (w : ℝ × ℝ → ℝ) (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) :
+    source_theorem31_crossBin_adjacent_rateSpec β g hβmono hβ hfinite hg w hnorm hpositive :=
+  source_lemmaC3_crossBin_adjacent_rate β g hβmono hβ hfinite hg w hnorm hpositive
+
 theorem paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rate
     (μ : Measure ℝ) [SFinite μ] [MeasureTheory.IsFiniteMeasure (μ.prod μ)]
     [(μ.prod μ).IsOpenPosMeasure]
@@ -930,6 +1027,19 @@ theorem paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_s
       ¬ lemmaC4FiniteStepOnIoo R.successProb R.lo R.hi) : paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rateSpec (μ := μ) (m := m) (hm := hm) (cut := cut) (hmono := hmono) (hcut_strict := hcut_strict) (levels := levels) (sampleRate := sampleRate) (hlevels := hlevels) (hsample_pos := hsample_pos) (hsample_mono := hsample_mono) (weight := weight) (hweight_int := hweight_int) (hweight_nonneg := hweight_nonneg) (hweight_cont := hweight_cont) (hweight_midpoint_pos := hweight_midpoint_pos) (lo := lo) (hi := hi) (R := R) (hnot_finiteStep := hnot_finiteStep) := by
   exact GJ19OptimalBinaryRatingSystems.ProofBridge.paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rate (μ := μ) (m := m) (hm := hm) (cut := cut) (hmono := hmono) (hcut_strict := hcut_strict) (levels := levels) (sampleRate := sampleRate) (hlevels := hlevels) (hsample_pos := hsample_pos) (hsample_mono := hsample_mono) (weight := weight) (hweight_int := hweight_int) (hweight_nonneg := hweight_nonneg) (hweight_cont := hweight_cont) (hweight_midpoint_pos := hweight_midpoint_pos) (lo := lo) (hi := hi) (R := R) (hnot_finiteStep := hnot_finiteStep)
 
+theorem source_lemmaC4_crossBin_positive_rate_iff_step
+    (β g : ℝ → ℝ) (hβmono : MonotoneOn β sourceQualityDomain)
+    (hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1)
+    (hg : SourceMatchingFunction g) (w : ℝ × ℝ → ℝ)
+    (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) :
+    source_lemmaC4_crossBin_positive_rate_iff_stepSpec β g hβmono hβ hg w hnorm hpositive := by
+  exact (sourcePopulation_gap_positive_extended_rate_iff_finite_range
+    β g hβmono hβ hg w (sourceOrderedPairWeight_integrable_of_normalized w hnorm) hpositive).trans
+    (lemmaC4FiniteStepOnIoo_iff_finiteRange_of_monotoneOn β
+      (hβmono.mono Set.Ioo_subset_Icc_self)).symm
+
 theorem source_remarkC2_weighted_kl_separation_monotonicity
     {gHi gLo pLo pHi : ℝ}
     (hgHi : 0 < gHi) (hgLo : 0 < gLo)
@@ -952,11 +1062,16 @@ theorem source_lemmaC5_uniform_doubled_chain
 
 theorem source_lemmaC5_refinement_equations24_25_realizes_spec : source_lemmaC5_refinement_equations24_25Spec := by
   unfold source_lemmaC5_refinement_equations24_25Spec
-  exact ⟨by
-    intro m k hk0 hkm oldLevels
-    exact GJ19OptimalBinaryRatingSystems.uniformDoubledEndpointLevels_middle_odd hk0 hkm oldLevels, by
-    intro pLo pHi hpLo0 hpHi1 hlt
-    exact GJ19OptimalBinaryRatingSystems.lemmaC5_uniform_interiorEqualSplit_rate_eq hpLo0 hpHi1 hlt⟩
+  refine ⟨?_, ?_, ?_⟩
+  · intro m k hk0 hkm oldLevels
+    exact GJ19OptimalBinaryRatingSystems.uniformDoubledEndpointLevels_middle_odd hk0 hkm oldLevels
+  · intro pLo pHi hpLo0 hpHi1 hlt
+    exact GJ19OptimalBinaryRatingSystems.lemmaC5_uniform_interiorEqualSplit_rate_eq hpLo0 hpHi1 hlt
+  · intro pLo pHi hpLo0 hpHi1 hlt
+    rw [← bernoulliHellingerBase_interiorEqualSplit_eq hpLo0 hpHi1 hlt]
+    exact bernoulliHellingerBase_left_interiorEqualSplit_sq_eq_one_add_base_div_two
+      hpLo0 hpHi1 hlt
+
 
 theorem source_lemmaC9_nested_bisection_runtime_log_squared
     {M : ℕ} (hM : 0 < M) {delta : ℝ} (hdelta : 0 < delta) : source_lemmaC9_nested_bisection_runtime_log_squaredSpec (M := M) (hM := hM) (delta := delta) (hdelta := hdelta) := by
@@ -969,9 +1084,87 @@ theorem source_theoremB1_proof_selector_nesting
 
 theorem source_corollaryC4_kendall_spearman_subsequence
     (C : ℕ) : source_corollaryC4_kendall_spearman_subsequenceSpec (C := C) := by
-  exact GJ19OptimalBinaryRatingSystems.ProofBridge.source_corollaryC4_kendall_spearman_subsequence (C := C)
+  have previous := GJ19OptimalBinaryRatingSystems.ProofBridge.source_corollaryC4_kendall_spearman_subsequence (C := C)
+  exact ⟨previous.1, previous.2.1, sourceUniformSineLimit,
+    canonicalUniformEqualizedClampedFloorBetaSeq_unshifted_dyadic_convergence⟩
+
+theorem source_lemma31_all_levels_equalization_eq4
+    {m : ℕ} (sampleRate : Fin (m + 2) → ℝ)
+    (hsample_pos : ∀ k : ℕ, k < m + 2 →
+      0 < binaryEndpointSampleRateNat sampleRate k) :
+    source_lemma31_all_levels_equalization_eq4Spec sampleRate hsample_pos :=
+  sourceAllLevels_equalization_and_maximality sampleRate hsample_pos
+
+theorem source_theorem32_crossBin_all_levels_search
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) :
+    source_theorem32_crossBin_all_levels_searchSpec g hg := by
+  obtain ⟨C, hC, hbound⟩ :=
+    SourceMatchingFunction_essential_nestedBisection_uniform_log_bound_all_eps hg
+  refine ⟨C, hC, ?_⟩
+  intro m cut hcut hzero hone eps heps
+  by_cases hz : m = 0
+  · subst m
+    let grid : ℝ := 1 / 2
+    let returned := theorem32WeightedNestedBisectionOutput 0 0 0
+      (sourceEssentialCellCoefficients cut g) grid
+    have houtput : returned = sourceTwoLevelEndpointLevels :=
+      theorem32WeightedNestedBisectionOutput_two_levels 0 0 _ grid
+    have hreturned : BinaryEndpointLevelVector returned := by
+      rw [houtput]
+      exact sourceTwoLevelEndpointLevels_feasible
+    refine ⟨grid, by norm_num [grid], 0, 0, hreturned, ?_, ?_, ?_, ?_⟩
+    · intro _
+      exact ⟨rfl, rfl⟩
+    · intro hfalse
+      omega
+    · rw [theorem32_two_levels_operation_count_zero]
+      simpa only [Nat.cast_zero] using
+        mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hC.le)
+          (sq_nonneg (Real.logb 2 (((0 + 2 : ℕ) : ℝ) / min eps 1)))
+    · intro w hnorm hpositive
+      have hw := sourceOrderedPairWeight_integrable_of_normalized w hnorm
+      refine ⟨by simp [sourceEndpointExtendedAdjacentRate],
+        sourceEndpointPopulationGap_has_extended_adjacent_rate
+          cut hcut hzero hone returned hreturned g hg w hw hpositive, ?_⟩
+      intro levels hlevels
+      refine ⟨sourceEndpointPopulationGap_has_extended_adjacent_rate
+        cut hcut hzero hone levels hlevels g hg w hw hpositive, ?_⟩
+      simp [sourceEndpointExtendedAdjacentRate]
+  · have hm : 0 < m := Nat.pos_of_ne_zero hz
+    obtain ⟨grid, hgrid, L, hreturned, hloss, hruntime⟩ :=
+      hbound m hm cut hcut hzero hone eps heps
+    refine ⟨grid, hgrid, L + 1, L, hreturned, ?_, ?_, hruntime, ?_⟩
+    · intro hzero_m
+      exact (hz hzero_m).elim
+    · intro _
+      rfl
+    · intro w hnorm hpositive
+      have hw := sourceOrderedPairWeight_integrable_of_normalized w hnorm
+      have hactual := sourceEndpointPopulationGap_has_adjacent_rate
+        hm cut hcut hzero hone _ hreturned g hg w hw hpositive
+      refine ⟨?_, sourceEndpointPopulationGap_has_extended_adjacent_rate
+        cut hcut hzero hone _ hreturned g hg w hw hpositive, ?_⟩
+      · simpa only [sourceEndpointExtendedAdjacentRate, if_neg hz, WithTop.coe_pos]
+          using hactual.1
+      · intro levels hlevels
+        refine ⟨sourceEndpointPopulationGap_has_extended_adjacent_rate
+          cut hcut hzero hone levels hlevels g hg w hw hpositive, ?_⟩
+        have hle : binaryEndpointAwareAdjacentRateObjective levels
+            (sourceEssentialCellCoefficients cut g) ≤
+            binaryEndpointAwareAdjacentRateObjective
+              (theorem32WeightedNestedBisectionOutput m (L + 1) L
+                (sourceEssentialCellCoefficients cut g) grid)
+              (sourceEssentialCellCoefficients cut g) + eps := by
+          linarith [hloss levels hlevels]
+        simpa only [sourceEndpointExtendedAdjacentRate, if_neg hz,
+          ← WithTop.coe_add, WithTop.coe_le_coe] using hle
 
 end
+
+theorem source_theorem32_crossBin_adaptive_search
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) :
+    source_theorem32_crossBin_adaptive_searchSpec g hg :=
+  sourceAdaptivePopulationAccuracyAndRuntime_proved g hg
 
 end PaperInterface
 end GJ19OptimalBinaryRatingSystems

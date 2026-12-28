@@ -15,7 +15,10 @@ from scripts.accepted_obligation_graph import (
     AcceptedObligationGraphError,
     build_accepted_obligation_graph,
     validate_accepted_obligation_graph,
+    _build_argument_attachment_successor,
 )
+from scripts.obligation_evidence_contracts import TERMINAL_ARGUMENT_ATTACHMENT_TRANSITION_CONTRACT
+from scripts.closeout_content_store import store_closeout_object
 from scripts.obligation_evidence_graph import validate_obligation_graph
 from scripts.obligation_evidence_store import (
     ObligationEvidenceStoreError,
@@ -105,6 +108,77 @@ def current_strict_authority(
 
 
 class AcceptedObligationGraphTests(unittest.TestCase):
+    def argument_fixture(self, root):
+        semantic, index, preflight = self.fixture()
+        prior = self.accepted(semantic, index, preflight)
+        roles = index.route_leaf_sha256s_by_source_item["claim"]
+        row = {"schema": 1, "acceptance_credential": False, "paper": "Fixture",
+            "predecessor_accepted_graph_sha256": prior.graph_sha256, "source_item_id": "claim",
+            "source_atom_leaf_sha256s": sorted(roles["source_atom"]), "spec_leaf_sha256": roles["spec"][0],
+            "proof_endpoint_leaf_sha256": roles["proof_endpoint"][0],
+            "proof_realization_leaf_sha256": roles["proof_realization"][0], "relation": "proves",
+            "native_root": "Fixture.claimProof", "native_material_closure_sha256": sha("8"),
+            "native_material_ref": store_closeout_object(root, {"fixture": "native"}, kind="lean_proof_material_closure", retained=True),
+            "argument_inputs_ref": store_closeout_object(root, {"fixture": "inputs"}, kind="native_argument_inputs", retained=True)}
+        return prior, row, preflight
+
+    def attachment_authority(self, prior, attachments, *, engine=sha("9")):
+        prior_digests = set(prior.closure_leaf.semantic_payload.get("argument_attachments", {}))
+        authority = {"schema": 1, "acceptance_credential": False,
+            "authority_kind": "fresh_native_argument_terminal_transition", "paper": "Fixture",
+            "engine_tree_sha256": engine,
+            "transition_contract_sha256": TERMINAL_ARGUMENT_ATTACHMENT_TRANSITION_CONTRACT.contract_sha256,
+            "predecessor_accepted_graph_sha256": prior.graph_sha256, "graph_request_sha256": sha("a"),
+            "new_attachment_sha256s": sorted(set(attachments) - prior_digests)}
+        authority["authority_sha256"] = portable_evidence_sha256(authority)
+        return authority
+
+    def test_argument_successor_preserves_semantics_and_requires_both_authorities(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            prior, row, preflight = self.argument_fixture(root)
+            attachments = {portable_evidence_sha256(row): row}
+            authority = self.attachment_authority(prior, attachments)
+            successor = _build_argument_attachment_successor(prior, attachments, authority,
+                preflight=preflight, authenticated_authority_sha256s=[sha("4"), sha("9")])
+            self.assertNotEqual(successor.graph_sha256, prior.graph_sha256)
+            self.assertEqual(successor.graph.projection(), prior.graph.projection())
+            self.assertEqual(successor.paper_index.projection(), prior.paper_index.projection())
+            self.assertEqual(successor.closure_leaf.semantic_payload["strict_closeout_authority"],
+                             prior.closure_leaf.semantic_payload["strict_closeout_authority"])
+            for engines, predecessor in (([sha("4")], prior), ([sha("9")], prior), ([sha("4"), sha("9")], None)):
+                with self.subTest(engines=engines, predecessor=predecessor is not None), self.assertRaises(AcceptedObligationGraphError):
+                    validate_accepted_obligation_graph(successor.accepted_graph, successor.paper_index,
+                        preflight=preflight, authenticated_authority_sha256s=engines, predecessor=predecessor)
+
+    def test_resealed_wrong_route_relation_predecessor_or_cache_reference_refuses(self):
+        for change in ("atom", "relation", "predecessor", "cache", "boolean"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
+                prior, row, preflight = self.argument_fixture(Path(temporary))
+                if change == "atom": row["source_atom_leaf_sha256s"] = [sha("f")]
+                if change == "relation": row["relation"] = "refutes"
+                if change == "predecessor": row["predecessor_accepted_graph_sha256"] = sha("f")
+                if change == "cache": row["argument_inputs_ref"]["path"] = row["argument_inputs_ref"]["path"].replace("audit/retained-closeout-objects", ".lake/closeout-objects")
+                if change == "boolean": row["schema"] = True
+                attachments = {portable_evidence_sha256(row): row}
+                authority = self.attachment_authority(prior, attachments)
+                with self.assertRaises(AcceptedObligationGraphError):
+                    _build_argument_attachment_successor(prior, attachments, authority,
+                        preflight=preflight, authenticated_authority_sha256s=[sha("4"), sha("9")])
+
+    def test_successor_cannot_drop_prior_attachment_or_repeat_empty_transition(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            prior, row, preflight = self.argument_fixture(Path(temporary))
+            attachments = {portable_evidence_sha256(row): row}
+            first = _build_argument_attachment_successor(prior, attachments, self.attachment_authority(prior, attachments),
+                preflight=preflight, authenticated_authority_sha256s=[sha("4"), sha("9")])
+            renamed = {**row, "source_item_id": "another_provenance_name",
+                       "predecessor_accepted_graph_sha256": first.graph_sha256}
+            for candidate in (attachments, {portable_evidence_sha256(renamed): renamed}):
+                with self.assertRaises(AcceptedObligationGraphError):
+                    _build_argument_attachment_successor(first, candidate, self.attachment_authority(first, candidate),
+                        preflight=preflight, authenticated_authority_sha256s=[sha("4"), sha("9")])
+
     def test_current_runtime_authority_round_trips_in_accepted_root(self) -> None:
         semantic, index, preflight = self.fixture()
         authority = current_strict_authority()

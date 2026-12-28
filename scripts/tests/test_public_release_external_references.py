@@ -55,6 +55,44 @@ class ExternalReferenceTests(unittest.TestCase):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 external.validate_reference(reference, "ExampleExternal")
 
+    def test_full_report_without_separate_theorem_index(self):
+        reference = fixture_reference()
+        del reference["links"]["theorem_index"]
+        external.validate_reference(reference, reference["id"])
+        output = external.render_rows([reference])
+        readme = external.render_readme(reference)
+        for key, text in (("report", "Report"), ("lean_statements", "Lean statements"),
+                          ("repository", "Repo")):
+            url = reference["links"][key]
+            self.assertIn(f'href="{url}">{text}</a>', output)
+            self.assertIn(f"[{text}]({url})", readme)
+        self.assertNotIn("Theorem index", output + readme)
+        self.assertNotIn("paper-note", output)
+        self.assertNotIn("Reference folder", output)
+
+    def test_incomplete_or_malformed_file_links_are_rejected(self):
+        for missing in ("report", "lean_statements", "repository"):
+            reference = fixture_reference()
+            del reference["links"][missing]
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                external.validate_reference(reference, reference["id"])
+        for key, path in (("report", "main"), ("report", "main/"),
+                          ("report", "main/../README.md"), ("report", "main/%2e%2e/file"),
+                          ("lean_statements", "main/README.md")):
+            reference = fixture_reference()
+            reference["links"][key] = reference["links"]["repository"] + "/blob/" + path
+            with self.subTest(key=key, path=path), self.assertRaises(ValueError):
+                external.validate_reference(reference, reference["id"])
+
+    def test_repo_only_entry_does_not_invent_document_links(self):
+        reference = fixture_reference()
+        reference["links"] = {"repository": reference["links"]["repository"]}
+        external.validate_reference(reference, reference["id"])
+        output = external.render_rows([reference])
+        self.assertIn(">Repo</a>", output)
+        self.assertNotIn("/blob/", output)
+        self.assertNotIn("paper-note", output)
+
     def test_rendered_totals_count_external_code_exactly_once(self):
         original = ('<p class="project-stats">Currently, the project contains 2 formalized papers'
                     ' and 1 partially formalized paper, with 1,000 total lines of Lean code.</p>'
@@ -63,7 +101,9 @@ class ExternalReferenceTests(unittest.TestCase):
         stored = external.render_index(original, refs)
         self.assertIn("1,000 total", stored)
         self.assertIn('<td>25</td>', stored)
-        self.assertIn("Reference folder", stored)
+        self.assertIn(">Theorem index</a>", stored)
+        self.assertNotIn("Reference folder", stored)
+        self.assertNotIn("paper-note", stored)
         rendered = external.render_index(stored, refs, include_totals=True)
         self.assertIn("3 formalized papers and 1 partially formalized paper", rendered)
         self.assertIn("1,025 total", rendered)

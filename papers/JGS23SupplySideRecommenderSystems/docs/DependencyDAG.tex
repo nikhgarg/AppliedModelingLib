@@ -22,75 +22,77 @@
 
 \begin{dagPaperBody}
 
-\node[dag_model] (market) at (0,-4.1) {
+\node[dag_model] (market) at (0,-4.0) {
   \textbf{Finite market model}\\
   content, uniform ties, norm-power cost\\
   symmetric mixed equilibrium
 };
 
-\node[dag_model] (genre) at (6.5,-4.1) {
+\node[dag_model] (genre) at (6.5,-4.0) {
   \textbf{Quality and genre}\\
   nonzero support directions\\
   single- and multi-genre regimes
 };
 
-\node[dag_model] (twomodel) at (13,-4.1) {
+\node[dag_model] (twomodel) at (13,-4.0) {
   \textbf{Two-user and limit models}\\
   score coordinates, producer payoff\\
   Definition 1
 };
 
-\node[dag_result] (foundations) at (0,-7.5) {
+\node[dag_result] (foundations) at (0,-9.4) {
   \textbf{Equilibrium foundations}\\
   Propositions 1--3
 };
 
-\node[dag_conditional] (onepop) at (6.5,-7.5) {
+\node[dag_lemma] (onepop) at (6.5,-9.4) {
   \textbf{One-population law}\\
   Example 1; Corollary 1; Lemma 3\\
-  corrected CDF; uniqueness recovered
+  the quality distribution reaches one at its upper endpoint
 };
 
-\node[dag_conditional] (characterization) at (13,-7.5) {
+\node[dag_conditional] (characterization) at (13,-9.4) {
   \textbf{Best-response characterization}\\
   Lemma 2; Claim 1; Proposition 4\\
-  tie-aware endpoint
+  best responses with no score ties
 };
 
-\node[dag_partial] (single) at (0,-10.9) {
+\node[dag_partial] (single) at (0,-13.7) {
   \textbf{Single-genre results}\\
   Theorem 1; Lemmas 1, 4--8\\
-  Corollaries 2--6; Corollary 3 endpoint gap
+  Corollaries 2--6. The maximum norm remains open
 };
 
-\node[dag_partial] (calculus) at (6.5,-10.9) {
+\node[dag_partial] (calculus) at (6.5,-13.7) {
   \textbf{Two-user score calculus}\\
   Lemmas 9--12\\
-  source-scope bridges for Lemmas 10--12 open
+  general dimensions and the mixed derivative remain open
 };
 
-\node[dag_result] (closedforms) at (13,-10.9) {
+\node[dag_result] (closedforms) at (13,-13.7) {
   \textbf{Two-user closed forms}\\
   Propositions 5--6; Corollary 7\\
   Lemma 13
 };
 
-\node[dag_conditional] (profit) at (0,-14.3) {
+\node[dag_conditional] (profit) at (0,-18.0) {
   \textbf{Producer profit}\\
   Propositions 7--8\\
-  expected-profit conclusions
+  positive profit under the corrected condition, zero with one genre
 };
 
-\node[dag_partial] (phase) at (6.5,-14.3) {
+\node[dag_partial] (phase) at (6.5,-18.0) {
   \textbf{Phase transition}\\
   Theorem 2; Propositions 9--10\\
-  Proposition 10 general-user bridge open
+  Both regimes hold in any dimension\\
+  with smoothness at support endpoints
 };
 
-\node[dag_partial] (infinite) at (13,-14.3) {
+\node[dag_partial] (infinite) at (13,-18.0) {
   \textbf{Infinite-producer construction}\\
   Theorems 3--4\\
-  Theorem 3 general geometry unproved
+  Two genres for acute angles in any dimension\\
+  The right angle remains open
 };
 
 \draw[dag_arrow] (market.south) -- (foundations.north);

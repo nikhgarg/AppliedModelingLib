@@ -5,7 +5,7 @@
 |---|---|
 | Final status | Formalized |
 | Paper reference | [Monoculture in Matching Markets](https://papers.nips.cc/paper_files/paper/2024/hash/95249d42f559a0cfaf282fdf26fe2e69-Abstract-Conference.html) by Kenny Peng, Nikhil Garg; NeurIPS, 2024. |
-| Lines of Code | 27,861 |
+| Lines of Code | 29,263 |
 
 ## Key Links
 

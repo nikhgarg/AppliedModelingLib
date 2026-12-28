@@ -1,0 +1,264 @@
+{
+  "schema": 3,
+  "paper": "HT26EFXChores",
+  "report_sha256": "4159ff31e19709fb74d35445520b4cd06b958384d8387d4d618c5b92e68b3012",
+  "scope_sha256": "fcdbc12971bef4086aeab8acac5405761e3247f746055568c7761a0eaae45e80",
+  "source_files": {
+    "audit/checked_results.json": "3fffc8592ae1a0508a9dbb8ac0219d0ddfb3f9b068d49f5fb4dcac7bb34deca2"
+  },
+  "documents": {},
+  "rows": [
+    {
+      "row_sha256": "e9a9f3f4513672c851dc9149c4ea58027b936b10c2106e094669738156be29be",
+      "result": "Theorem 1",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "tri_valued_nonexistence"
+      ],
+      "component_ids": [
+        "tri_valued_nonexistence"
+      ]
+    },
+    {
+      "row_sha256": "996056617597900df82b7d432d1d3010d32a491d9e8672952f79bdb487f04c35",
+      "result": "Theorem 2",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "efx_pareto_incompatibility"
+      ],
+      "component_ids": [
+        "efx_pareto_incompatibility"
+      ]
+    },
+    {
+      "row_sha256": "355211852a3f5139f2c07cfb7b050b5182be766a91ba65e219abc10c9c91da2c",
+      "result": "Theorem 3",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "four_agent_bi_valued_efx_exists"
+      ],
+      "component_ids": [
+        "four_agent_bi_valued_efx_exists"
+      ]
+    },
+    {
+      "row_sha256": "423c3c37daa9e2ffc58bc1448966ee089c4cc54c148bf7e3a86b6fe5aacf50dc",
+      "result": "Proposition 1",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "tri_four_no_two_large"
+      ],
+      "component_ids": [
+        "tri_four_no_two_large"
+      ]
+    },
+    {
+      "row_sha256": "191540c7a9128db4946aee8725639a876761b6b41bc80c21ebbbc29a79686017",
+      "result": "Proposition 2",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "tri_four_no_a_bundle_expensive"
+      ],
+      "component_ids": [
+        "tri_four_no_a_bundle_expensive"
+      ]
+    },
+    {
+      "row_sha256": "8eae98b017e6a7e6e49a1f669561dd0d9181953062ea5d83edfc8c5f7f7f6573",
+      "result": "Proposition 3",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "efx_po_every_agent_large"
+      ],
+      "component_ids": [
+        "efx_po_every_agent_large"
+      ]
+    },
+    {
+      "row_sha256": "9e04fd9027685c5355c89078d050111dea652846635dd597a8973ebb321d24bb",
+      "result": "Proposition 4",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "efx_po_cost_lower_bounds"
+      ],
+      "component_ids": [
+        "efx_po_cost_lower_bounds"
+      ]
+    },
+    {
+      "row_sha256": "df6cda4cde7e4839ac488a9ccf63a36a507b77bc27dc46cb569840e7730cce19",
+      "result": "Lemma 1",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "m34_insertion"
+      ],
+      "component_ids": [
+        "m34_insertion"
+      ]
+    },
+    {
+      "row_sha256": "d317f59a532b26557280b5ff7b344c3385075ca0a39bc5fe80d03991746a99c3",
+      "result": "Lemma 2",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "composition"
+      ],
+      "component_ids": [
+        "composition"
+      ]
+    },
+    {
+      "row_sha256": "ef5e4d4a98bbbd41e4919b8ba60f81e7a0a0970cdbbc4a246d210310e16e0da0",
+      "result": "Lemma 3",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "canonical_allocation_properties"
+      ],
+      "component_ids": [
+        "canonical_allocation_properties"
+      ]
+    },
+    {
+      "row_sha256": "48a18b11795c8019e91f5cefc4e020f88d36c7b41413b60a9ef275d9a12e100d",
+      "result": "Lemma 4",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "balanced_orientation"
+      ],
+      "component_ids": [
+        "balanced_orientation"
+      ]
+    },
+    {
+      "row_sha256": "6f90fdf442bed1a96a27bedc21366d1376ae960fb529a7f763fa40dab1aaf785",
+      "result": "Lemma 5",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "m2_efx_allocation"
+      ],
+      "component_ids": [
+        "m2_efx_allocation"
+      ]
+    },
+    {
+      "row_sha256": "1bb7619f78ddaab9bc0b7b23d0ad6b45c97161f011642a8fe6849c53276dcc7b",
+      "result": "Lemma 6",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "m2_efx_allocation_properties"
+      ],
+      "component_ids": [
+        "m2_efx_allocation_properties"
+      ]
+    },
+    {
+      "row_sha256": "208406306de3ff40b92ff670be9fe3da3023c2f7e1605a9b38f3060a661830cd",
+      "result": "Lemma 7",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "exceptional_residue_combination"
+      ],
+      "component_ids": [
+        "exceptional_residue_combination"
+      ]
+    },
+    {
+      "row_sha256": "d8b3a0ea998dad5a6335046f87516fbaf2958d4735ba6050401b8d5a8b03c1c4",
+      "result": "Remark 3",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "m34_insertion_general_agents"
+      ],
+      "component_ids": [
+        "m34_insertion_general_agents"
+      ]
+    },
+    {
+      "row_sha256": "b3230eb2594c4e65f1793b7bc6f450f3d3f0bde36493de6b8bc0b24c44c6fa5c",
+      "result": "EFX construction",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "efx_pareto_construction_has_efx"
+      ],
+      "component_ids": [
+        "efx_pareto_construction_has_efx"
+      ]
+    },
+    {
+      "row_sha256": "1462f3336f08ef73f3e282932001d74eb904e8526ffa8ad72296925e5d086cae",
+      "result": "Proposition 5",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "appendix_no_two_a_items"
+      ],
+      "component_ids": [
+        "appendix_no_two_a_items"
+      ]
+    },
+    {
+      "row_sha256": "39379ab72ada287bf4b6650b2450c41ea9011b6413d242d60726b75598939655",
+      "result": "Proposition 6",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "appendix_p1_p2_lower_bounds"
+      ],
+      "component_ids": [
+        "appendix_p1_p2_lower_bounds"
+      ]
+    }
+  ]
+}

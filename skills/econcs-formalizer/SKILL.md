@@ -130,6 +130,8 @@ long-form handbook.
 Read [classification and reporting](references/classification-and-reporting.md)
 before comparing a claim or writing a report. Use the [record examples](../../docs/CLASSIFICATION_RECORDS.md)
 and [feedback workflow](references/judge-feedback-learning.md) for calibration.
+Follow the [report and memo checklist](references/human-facing-artifacts.md).
+Start each assessed row with the statement verdict and any applicable grade.
 Keep proof findings separate from statement changes. Preserve unassessed items.
 Check `config/public_documentation.json` before preparing public material.
 For results-only papers, publish numbered results and Lean statements. Keep

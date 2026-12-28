@@ -1,6 +1,6 @@
 # Source Clarifications: Fair Allocation through Selective Information Acquisition
 
-Source anchors refer to `audit/cited publication`.
+**Source clarification.** The allocation rule uses all applicants’ estimates. Two steps in the appendix proofs also need corrections. The results are unchanged.
 
 ## Full-vector posterior reading for allocation policies
 
@@ -21,7 +21,7 @@ realized-to-posterior comparison applicable to every permitted allocation.
 
 ## Appendix Lemma 5 interpolation display
 
-The proof display at lines 725--730 defines an unused quantity with an
+**Proof correction (very minor).** The proof display at lines 725--730 defines an unused quantity with an
 undefined $t_i$ and then gives an interpolation probability that does not
 follow from the displayed target. Let $A$ be expected utility strictly above
 the threshold and $B$ be expected utility at the threshold. For a target

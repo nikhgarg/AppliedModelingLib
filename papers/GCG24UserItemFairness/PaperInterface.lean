@@ -137,16 +137,18 @@ def appendix_d_lemma8_selected_pivot_stitchingSpec
   (OpposingTypes.twoTypeReducedModel alpha v).optimalItemFairness ≤
     (OpposingTypes.twoTypeReducedModel alpha' v).optimalItemFairness
 
-/-- Source-facing semantic target for `appendix_d_lemma9_pair_share_algebra`. -/
+/-- Appendix D, Lemma 9: each item's alpha comparison is independent of the
+ordered pair used for the item-index comparison. -/
 def appendix_d_lemma9_pair_share_algebraSpec
-    {n : ℕ} {alpha alpha' : ℝ} {v : Item n → ℝ} {i j : Item n}
+    {n : ℕ} {alpha : ℝ} {v : Item n → ℝ}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (halpha0' : 0 < alpha') (halpha1' : alpha' < 1)
-    (halpha_lt : alpha < alpha') (hpos : ∀ j : Item n, 0 < v j)
-    (hdec : OpposingTypes.StrictlyDecreasingByIndex v)
-    (hij : i.val < j.val) : Prop :=
-  OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha' v j ∧
-    OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha v i
+    (hpos : ∀ j : Item n, 0 < v j)
+    (hdec : OpposingTypes.StrictlyDecreasingByIndex v) : Prop :=
+  (∀ (j : Item n) (alpha' : ℝ),
+    0 < alpha' → alpha' < 1 → alpha < alpha' →
+      OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha' v j) ∧
+    (∀ i j : Item n, i.val < j.val →
+      OpposingTypes.pairShare alpha v j < OpposingTypes.pairShare alpha v i)
 
 /-- Source-facing semantic target for `appendix_d_lemma10_active_optimizer_pivot_at_or_before_midpoint`. -/
 def appendix_d_lemma10_active_optimizer_pivot_at_or_before_midpointSpec
@@ -364,10 +366,7 @@ def proposition2_symmetric_optimum_existsSpec
     (hTypes : Function.Surjective S.types.toType)
     (hPos : assumption_positive_recommendation_utilities S.model)
     (hRowsDetermineTypes :
-      assumption_proposition2_utility_rows_determine_types S)
-    (ρsrc : Policy m n) (ell : ℝ)
-    (hsource : RecommendationModel.UserSymmetricEqualityLP.ActiveBasis
-      (RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S) ρsrc ell) : Prop :=
+      assumption_proposition2_utility_rows_determine_types S) : Prop :=
   (∀ ρ : Policy m n,
     RecommendationModel.UtilityRowSymmetric S.model ρ ↔
       ∀ c : UserTypeAssignment.TypeSymmetryLinearConstraintIndex m n,
@@ -377,11 +376,13 @@ def proposition2_symmetric_optimum_existsSpec
     (∃ ρsym : Policy m n,
       RecommendationModel.UtilityRowSymmetric S.model ρsym ∧
         RecommendationModel.IsOptimalAtLevel S.model 1 ρsym) ∧
-    TypePolicy.ActivePairsBound
-      (UserTypeAssignment.descendTypePolicy S.types
-        (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc) ∧
-    (
-      ell = TypeWeightedRecommendationModel.optimalItemFairness
+    ∀ (ρsrc : Policy m n) (ell : ℝ),
+      RecommendationModel.UserSymmetricEqualityLP.ActiveBasis
+        (RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S) ρsrc ell →
+      TypePolicy.ActivePairsBound
+        (UserTypeAssignment.descendTypePolicy S.types
+          (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc) ∧
+      (ell = TypeWeightedRecommendationModel.optimalItemFairness
           (S.canonicalReductionOfSurjective hTypes).reduced →
         TypePolicy.SharedItemsBound
           (UserTypeAssignment.descendTypePolicy S.types
@@ -437,12 +438,12 @@ def theorem4_misestimation_without_fairness_universalSpec
     (Sest : RecommendationModel.SymmetricData m n 3)
     (hTypesTrue : Function.Surjective Strue.types.toType)
     (hTypesEst : Function.Surjective Sest.types.toType)
-    {beta : ℝ} {v : Item n → ℝ}
+    {alpha beta : ℝ} {v : Item n → ℝ}
     (htrue : assumption_theorem4_true_model_reduction E Strue)
     (hestimated : assumption_theorem4_estimated_model_reduction E Sest)
     (hredTrue :
       (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-        OpposingTypes.twoTypeReducedModel (1 / 2 : ℝ) v)
+        OpposingTypes.twoTypeReducedModel alpha v)
     (hredEst :
       (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
         OpposingTypes.theorem4EstimatedReducedModel beta v)
@@ -473,12 +474,13 @@ def theorem4_misestimation_tradeoffSpec
       ∀ (E : EstimatedRecommendationModel m n)
         (Strue : RecommendationModel.SymmetricData m n 2)
         (Sest : RecommendationModel.SymmetricData m n 3)
+        (alpha : ℝ)
         (hTypesTrue : Function.Surjective Strue.types.toType)
         (hTypesEst : Function.Surjective Sest.types.toType),
         assumption_theorem4_true_model_reduction E Strue →
           assumption_theorem4_estimated_model_reduction E Sest →
           (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-              OpposingTypes.twoTypeReducedModel (1 / 2 : ℝ) v →
+              OpposingTypes.twoTypeReducedModel alpha v →
           (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
               OpposingTypes.theorem4EstimatedReducedModel beta v →
           (∀ u : User m, Sest.types.toType u = 0 →

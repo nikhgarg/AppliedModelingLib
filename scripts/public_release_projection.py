@@ -302,7 +302,8 @@ def _publication_locator_for_transcript(match: re.Match[str]) -> str:
 _REMEDIATION_CLOSED_RE = re.compile(r"\bremediation_closed\b", re.IGNORECASE)
 _PUBLIC_HTTP_URL_RE = re.compile(r"https?://[^\s<>()\[\]{}]+", re.IGNORECASE)
 _PRIVATE_URL_FRAGMENT_RE = re.compile(
-    r"(?:econcslib-private|private-artifacts|\.audit_source|\.review_traces)",
+    r"(?:econcslib-private|private-artifacts|\.audit_source|\.review_traces|"
+    r"://(?:git\.overleaf\.com(?:[/:]|$)|(?:www\.)?overleaf\.com/project/))",
     re.IGNORECASE,
 )
 
@@ -751,6 +752,12 @@ def _project_mapping(value: Mapping[str, Any], *, pointer: Sequence[str | int]) 
             raise ProjectionError(f"object at {_json_pointer(pointer)} has a non-string key")
         if key in _DROP_FIELDS:
             continue
+        if key == "source_url" and isinstance(child, str) and re.match(
+                r"https?://(?:git\.overleaf\.com/|(?:www\.)?overleaf\.com/project/)",
+                _decode_for_policy(child.strip()), re.IGNORECASE):
+            # Never substitute a public PDF for the authenticated transcript.
+            # The report carries the corresponding public citation.
+            continue
         if _WORKFLOW_KEY_RE.search(key) and key not in _KEY_RENAMES:
             raise ProjectionError(
                 f"unrecognized private-workflow key at {_json_pointer((*pointer, key))}"
@@ -889,6 +896,8 @@ def _project_value(
             for index, item in enumerate(value)
         ]
     if isinstance(value, str):
+        if field in {"source_version", "source_stage"} and "private overleaf" in value.casefold():
+            return "cited publication record"
         if _is_excerpt_field(field):
             # Scalar source excerpts are permitted only through the enclosing
             # mapping branch above, where their hash and locator shape are
@@ -1384,6 +1393,13 @@ def omit_packet_source_facsimiles(value: str, *, relative_path: str) -> str:
         r"(?=\\end\{document\})",
         "",
         value,
+    )
+    # The packet generator also places a navigation sentence before the cards.
+    # Its target disappears with the full-page appendix.
+    result = re.sub(
+        r"(?m)^\\par\\noindent Original typeset source pages are included in the "
+        r"source-facsimile appendix for mathematical notation and layout\.\\par\r?\n",
+        "", result,
     )
     if removed > 1 or any(marker in result for marker in (
         "\\XeTeXpdfpagecount", "\\section*{Source facsimiles}", "% Source facsimile SHA256:"

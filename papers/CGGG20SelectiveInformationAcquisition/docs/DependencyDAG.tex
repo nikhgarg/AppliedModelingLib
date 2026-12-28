@@ -26,8 +26,9 @@
 \daglegend{(legRes)(legLem)(legDef)}{Legend}
 
 \begin{dagPaperBody}
+\begin{scope}[xshift=16.1cm,yshift=-1.35cm]
 
-\node[dag_model] (SourceModel) at (0,0) {
+\node[dag_model] (SourceModel) at (0,0.50) {
   \textbf{Screening and}\\
   \textbf{Allocation Model}\\
   full-vector\\
@@ -77,9 +78,9 @@
 \draw[dag_arrow] (LemmaOne.south east) to[out=330,in=150] (AppendixTheorem.west);
 \draw[dag_arrow] (LemmaTwo.south west) to[out=210,in=30] (AppendixTheorem.east);
 \draw[dag_arrow] (AppendixTheorem.south) -- (LemmaThree.north);
-\draw[dag_arrow] (AppendixTheorem.east) to[out=15,in=195] (TheoremOne.west);
+\draw[dag_arrow] (AppendixTheorem.south east) to[out=-10,in=-90] (TheoremOne.south);
 
-\node[dag_template_note, text width=15cm] at (0,-16.3) {
+\node[dag_template_note, text width=15cm] at (-4.9,-16.3) {
   \textbf{Scope.} The central main-text result is Theorem 2. The appendix
   results form a single cluster. The model node records the full-vector
   posterior reading used by the allocation rule. The Theorem 6 route uses an
@@ -87,6 +88,7 @@
   validation report's threshold-domain proof note.
 };
 
+\end{scope}
 \end{dagPaperBody}
 \end{tikzpicture}
 \end{document}

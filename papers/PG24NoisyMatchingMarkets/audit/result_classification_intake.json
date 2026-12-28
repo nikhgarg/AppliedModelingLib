@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a",
+    "FINAL_VALIDATION_REPORT.md": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef",
     "audit/paper_statement_map.json": "ed80fd9bfede3c1ec7dd2a04a6a26fb8f191c55d9d184d8e9c504b626a26c255",
     "PaperInterface.lean": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b",
     "ProofInterface.lean": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
@@ -40,12 +40,12 @@
     "theorem4_amplification_in_coalitions"
   ],
   "transport_state": "historical_only",
-  "reason": "The reported assessments still need review against the published proof graph.",
+  "reason": "The result comparisons refer to the selected endpoints. The later cutoff, ordering and approximation proofs need separate comparisons to the corresponding source clauses.",
   "blocker_codes": [
-    "retained_basis_unavailable"
+    "legacy_protocol_not_migrated"
   ],
   "resolution_needed": [
-    "Review the source comparison, proof route and public graph; no acceptance is issued."
+    "Check the stable-market inputs and the repeated appendix presentations against their respective statements. Keep the Theorem 1 proof repair separate."
   ],
   "assessment": null,
   "findings": [
@@ -75,9 +75,9 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
           },
-          "selector": "Section 4 result row",
+          "selector": "Section 4, Appendix Proposition 4",
           "kind": "report"
         },
         {
@@ -122,9 +122,9 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
           },
-          "selector": "Section 4 result row",
+          "selector": "Section 4, Appendix Proposition 14",
           "kind": "report"
         },
         {
@@ -139,7 +139,7 @@
       "consequence": "possible_formalization_mismatch",
       "uncertainty": {
         "state": "missing_evidence",
-        "reason": "The selected Proposition 14 probability bound uses supplied cutoffs; the bridge from all source stable matchings remains unproved. No source error is asserted."
+        "reason": "The proof starts from stable market data with cutoffs already sorted. Derive the sorted block and its finite index convention from an arbitrary matching in the paper."
       },
       "capture_mode": "contemporaneous"
     },
@@ -169,9 +169,9 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
           },
-          "selector": "Section 4 result row and explanation paragraph",
+          "selector": "Section 4, Appendix Proposition 9",
           "kind": "report"
         },
         {
@@ -231,9 +231,9 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
           },
-          "selector": "Section 4 unassessed comparison row",
+          "selector": "Section 4, Appendix Proposition 10",
           "kind": "report"
         },
         {
@@ -286,9 +286,9 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "bb4bb3ebcebf46e074485c0dbf736e48c9b87dbb99bb1dd357a6eb54bd043f8a"
+            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
           },
-          "selector": "Section 4 unassessed comparison row",
+          "selector": "Section 4, Appendix Proposition 15",
           "kind": "report"
         },
         {
@@ -312,6 +312,66 @@
       "uncertainty": {
         "state": "unknown",
         "reason": "The selected target uses proof-local estimates; related source-model derivations exist, but their exact connection to the printed proposition has not been established."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "kind": "unavailable_evidence",
+      "stage": "intake",
+      "affected_scopes": [
+        {
+          "paper": "PG24NoisyMatchingMarkets",
+          "source_item_ids": [
+            "source_lt_approx_f2",
+            "source_lt_large_firms",
+            "theorem2_amplification",
+            "source_lt_small_firms",
+            "source_thm1_equivalent_bound"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
+            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/audit/paper_statement_map.json",
+            "sha256": "ed80fd9bfede3c1ec7dd2a04a6a26fb8f191c55d9d184d8e9c504b626a26c255"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/PaperInterface.lean",
+            "sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/PG24NoisyMatchingMarkets/ProofInterface.lean",
+            "sha256": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The result comparisons refer to the selected endpoints. The later cutoff, ordering and approximation proofs need separate comparisons to the corresponding source clauses."
       },
       "capture_mode": "contemporaneous"
     }
@@ -357,7 +417,7 @@
         "artifact_path": "PaperInterface.lean",
         "expected_sha256": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b"
       },
-      "reason": "The selected Proposition 14 probability bound uses supplied cutoffs; the bridge from all source stable matchings remains unproved."
+      "reason": "The proof starts from stable market data with cutoffs already sorted. Derive the sorted block and its finite index convention from an arbitrary matching in the paper."
     },
     {
       "id": "PG24NoisyMatchingMarkets:source_lt_large_firms:comparison-unassessed:request",
@@ -400,6 +460,230 @@
         "expected_sha256": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
       },
       "reason": "Compare the existing literal-source derivations with the exact proposition block, parameters, strictness and quantifiers."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-2",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "theorem2_amplification"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.PG24PaperStableMatching.theorem2_amplification_allPaperStableMatchings_byCollegeCount"
+        ],
+        "artifact_path": "Theorem2CanonicalSourceUniverse.lean",
+        "expected_sha256": "f5a15e667bee7ce3578dd19d38276ca0ad201bacc7ab20fcae045b32b915ca13"
+      },
+      "reason": "Compare the later market-level proofs of Theorem 2 and Appendix Propositions 10 and 14 with the same sources. Retain the sorted-cutoff and endpoint restrictions."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-3",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "theorem2_amplification"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.PG24SourceStableMatching.theorem2_amplification_allSourceStableMatchings_byCollegeCount"
+        ],
+        "artifact_path": "Theorem2CanonicalSourceUniverse.lean",
+        "expected_sha256": "f5a15e667bee7ce3578dd19d38276ca0ad201bacc7ab20fcae045b32b915ca13"
+      },
+      "reason": "Compare the later market-level proofs of Theorem 2 and Appendix Propositions 10 and 14 with the same sources. Retain the sorted-cutoff and endpoint restrictions."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-4",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_approx_f2"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.theorem2_literalSource_approxF2_uniform_eventually_of_longTailed"
+        ],
+        "artifact_path": "Theorem2EndpointEstimates.lean",
+        "expected_sha256": "691a70417ecd128d93aa91f85cd4226d361f9f5d56682181d1bb6ba982ba6170"
+      },
+      "reason": "Compare the later market-level proofs of Theorem 2 and Appendix Propositions 10 and 14 with the same sources. Retain the sorted-cutoff and endpoint restrictions."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-5",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_large_firms"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.theorem2_literalSource_largeFirms_uniform_eventually_of_endpoints"
+        ],
+        "artifact_path": "Theorem2EndpointEstimates.lean",
+        "expected_sha256": "691a70417ecd128d93aa91f85cd4226d361f9f5d56682181d1bb6ba982ba6170"
+      },
+      "reason": "Compare the later market-level proofs of Theorem 2 and Appendix Propositions 10 and 14 with the same sources. Retain the sorted-cutoff and endpoint restrictions."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-6",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_approx_f2"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.theorem2_trueValueSource_approxF2_uniform_eventually_of_longTailed"
+        ],
+        "artifact_path": "Theorem2TrueValueSourceTransport.lean",
+        "expected_sha256": "9949d2f9d1db64d4ed0e72c3152a0f3f55585acf0885940b483e83b179fbed19"
+      },
+      "reason": "Compare the later market-level proofs of Theorem 2 and Appendix Propositions 10 and 14 with the same sources. Retain the sorted-cutoff and endpoint restrictions."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-7",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_approx_f2"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.epsilonFloorSplitIndex_pred_eq_cardinality_floor"
+        ],
+        "artifact_path": "Theorem2SourceIndexBridge.lean",
+        "expected_sha256": "9efec074361ac294023c436a13075d4e0940b9468bacb630016497173c03f622"
+      },
+      "reason": "Compare the later market-level proofs of Theorem 2 and Appendix Propositions 10 and 14 with the same sources. Retain the sorted-cutoff and endpoint restrictions."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-1",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_large_firms"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.theorem2_literalBasic_sortedLarge_largeFirm_interval_eventually_uniform"
+        ],
+        "artifact_path": "Theorem2LiteralSortedLargeFirmAdapter.lean",
+        "expected_sha256": "8ade9250c8fd001b2e2a815ae6244ece94b0f771d78cf122f9c500c1025c77f1"
+      },
+      "reason": "Compare the rate proof and the probability bounds with the same appendix results. Check the single-draw moment, the finite split after sorting, the mass requirements and whether the constants in both bounds can be chosen together."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-8",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_small_firms"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.theorem2_literalBasic_exists_sigma_prefixSmallFirmSourceBound_of_sortedStable"
+        ],
+        "artifact_path": "Theorem2LiteralSortedSmallFirmAdapter.lean",
+        "expected_sha256": "ba3977c1c55994307b15d261f1a3ed277d48a2a47e62df8a295194dda3d83a1e"
+      },
+      "reason": "Compare the rate proof and the probability bounds with the same appendix results. Check the single-draw moment, the finite split after sorting, the mass requirements and whether the constants in both bounds can be chosen together."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-9",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_lt_approx_f2"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.theorem2_literalSource_exists_sigma_endpoint_suffixFailureRatio_of_longTailed"
+        ],
+        "artifact_path": "Theorem2LiteralSortedFailureRatioBridge.lean",
+        "expected_sha256": "3819792225540f0c3a773091d4e63327a0723a1f27594fb6d4e7c6b1233a8852"
+      },
+      "reason": "Compare the rate proof and the probability bounds with the same appendix results. Check the single-draw moment, the finite split after sorting, the mass requirements and whether the constants in both bounds can be chosen together."
+    },
+    {
+      "id": "PG24NoisyMatchingMarkets:reporting-inputs:request-10",
+      "finding_id": "PG24NoisyMatchingMarkets:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "PG24NoisyMatchingMarkets",
+        "source_item_ids": [
+          "source_thm1_equivalent_bound"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "PG24NoisyMatchingMarkets.theorem1_literal_uniform_low_matched_mass_eventually_le_source_rate_of_fixed_holder"
+        ],
+        "artifact_path": "Theorem1FixedHolder.lean",
+        "expected_sha256": "40ed2942c88f106bea2beb81c3b7180d23c0a0a5f2978d5621c9cab6bfe2ebf5"
+      },
+      "reason": "Compare the rate proof and the probability bounds with the same appendix results. Check the single-draw moment, the finite split after sorting, the mass requirements and whether the constants in both bounds can be chosen together."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem2CanonicalSourceUniverse.lean",
+      "sha256": "f5a15e667bee7ce3578dd19d38276ca0ad201bacc7ab20fcae045b32b915ca13"
+    },
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem2EndpointEstimates.lean",
+      "sha256": "691a70417ecd128d93aa91f85cd4226d361f9f5d56682181d1bb6ba982ba6170"
+    },
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem2SourceIndexBridge.lean",
+      "sha256": "9efec074361ac294023c436a13075d4e0940b9468bacb630016497173c03f622"
+    },
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem2TrueValueSourceTransport.lean",
+      "sha256": "9949d2f9d1db64d4ed0e72c3152a0f3f55585acf0885940b483e83b179fbed19"
+    },
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem2LiteralSortedLargeFirmAdapter.lean",
+      "sha256": "8ade9250c8fd001b2e2a815ae6244ece94b0f771d78cf122f9c500c1025c77f1"
+    },
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem2LiteralSortedSmallFirmAdapter.lean",
+      "sha256": "ba3977c1c55994307b15d261f1a3ed277d48a2a47e62df8a295194dda3d83a1e"
+    },
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem2LiteralSortedFailureRatioBridge.lean",
+      "sha256": "3819792225540f0c3a773091d4e63327a0723a1f27594fb6d4e7c6b1233a8852"
+    },
+    {
+      "path": "papers/PG24NoisyMatchingMarkets/Theorem1FixedHolder.lean",
+      "sha256": "40ed2942c88f106bea2beb81c3b7180d23c0a0a5f2978d5621c9cab6bfe2ebf5"
     }
   ]
 }

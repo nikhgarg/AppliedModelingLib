@@ -57,6 +57,7 @@ def check_scope(paper: str, raw: bytes) -> None:
 
 
 def check_selection(scopes: dict) -> None:
-    selected = {name for name, scope in scopes.items() if scope["public_documentation"] == "report"}
+    from scripts.public_release_documentation import REPORT_MODES
+    selected = {name for name, scope in scopes.items() if scope["public_documentation"] in REPORT_MODES}
     if selected != set(reviewed_reports()):
         raise ValueError("Report selection differs from the independently reviewed inventory")

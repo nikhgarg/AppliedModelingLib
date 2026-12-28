@@ -5,6 +5,8 @@ AISTATS 2022. Write $p$ for effort cost, $g$ for production, $f$ for the skill
 quantile, $0<\rho<1$ for capacity, and $0<c\le1-\rho$ for a two-level cutoff.
 The high admission reward is $q(c)=\rho/(1-c)$.
 
+**What changes.** Propositions 3.1 and B.2 need extra conditions for the optimization claims described below. Propositions 4.2 and 4.3 qualify when the welfare gap grows strictly. Proposition B.1 preserves reward bands. The examples in Section 3 also need local proof repairs.
+
 ## Stated model: known priorities and continuum best response
 
 - **Ties and equilibrium:** applicants know their fixed tie priority before
@@ -64,7 +66,7 @@ satisfy the cost condition. These are sufficient conditions, not a necessity cla
   support the threshold is one and access is zero. Finite differences prove
   monotonicity without differentiating at support joins.
 
-## Propositions 4.2 and 4.3: exact under clarified weak/strict interpretation
+## Propositions 4.2 and 4.3: welfare gaps and feasible derivatives
 
 - **Welfare-gap strictness:** $\Delta=W^A-W^B\ge0$ almost everywhere, with
   zero gap under pure randomization. Among types admitted in both groups,

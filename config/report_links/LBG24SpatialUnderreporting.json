@@ -1,0 +1,122 @@
+{
+  "schema": 2,
+  "paper": "LBG24SpatialUnderreporting",
+  "report_sha256": "0a5161a95e1976cf358d64a008d28ab403a41d85026dbf2f64cd9c324489f707",
+  "source_files": {
+    "audit/paper_statement_map.json": "fb3720b0bbf1036915a7b4639792d80c82354ae5c8cf30deed023e4cefcfb4aa",
+    "audit/obligation_evidence/current_accepted_graph.json": "2ca179daba4a3ca64f9a6d9b9b93d2f28995ee3c1a9e1ed51df95423a7e6cd5a",
+    "audit/obligation_evidence/accepted_graphs/sha256/80/80be721f98a072d6eb17a1dce51210f873efb3211114f0f86d35c74ed63006be.json": "90b89c25dc243019516ee309c1d46eaf4a2ff256baf08f1c23106f43903aaeff",
+    "docs/REPORT_MEMO_COVERAGE.json": "d48f6661a9be000940e853fa0dd839f8255fceafed9c732763021b18b53282f5"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "4b6f615fe9480483fad75f0b1a70d883b59b0f420648d6dcf9ffb0fd6047631d"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1; Appendix Theorem 2",
+      "row_sha256": "ea3fd47f777b03042129d7ecb407439d55f6ba04b4df119089cdd35346584953",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-b2-likelihood-factorization-algebra",
+          "label": "Likelihood calculation"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Reporting delay",
+      "row_sha256": "b3a45622f3392862db663f8275824a3bbf086d3a1759e323f3173225b2db29b0",
+      "links": [],
+      "source_item_ids": [
+        "homogeneous_reporting_delay_mean_formula"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 1",
+      "row_sha256": "327e75ee4c8f3d236fddc12f4b32a9cbde336492c11d9b32e18e21ac4331f4cc",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports",
+          "label": "Calendar time"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 1",
+      "row_sha256": "7ba52323d8075a3bc6bbef529c1c010891c32e83d4b881728c9c4f120ff27d9e",
+      "links": [
+        {
+          "label": "Rate and duration",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-1-checked-scope"
+        },
+        {
+          "label": "Calendar time",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equation (3)",
+      "row_sha256": "528a6ef876e1e2c66f8d538c1570a275b9a916a008603a7dbb0e9b42024c5df9",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#equation-3-rate-estimation-convention",
+          "label": "Rate domain"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equations (2), (4)–(7)",
+      "row_sha256": "983fd3c0943ae385c890854d5c6403c8e51d4525b377c85123b824ceb1cc0294",
+      "links": [],
+      "source_item_ids": [
+        "equation2_poisson_count_pmf_formula",
+        "equation4_equation5_poisson_regression_rate_formula",
+        "equation6_poisson_regression_likelihood_formula",
+        "equation7_zero_inflated_extension_and_likelihood"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 2; Appendix D.8.2",
+      "row_sha256": "a1cab0e51965acd2e054d7e81a7d540fb022940bcc236303a14174d573978859",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-2-conditioning-on-an-observed-first-report",
+          "label": "Conditioning event"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix equations (33)–(34)",
+      "row_sha256": "c69c40ad5eb9a3b53fad164726eb389e0862fa67e2eaaf278aee26c6b7be7b6f",
+      "links": [],
+      "source_item_ids": [
+        "equation33_nyc_observation_end",
+        "equation34_chicago_observation_end"
+      ],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

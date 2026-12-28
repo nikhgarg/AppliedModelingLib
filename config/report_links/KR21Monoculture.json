@@ -1,0 +1,566 @@
+{
+  "schema": 3,
+  "paper": "KR21Monoculture",
+  "report_sha256": "07e4ffbc6d5cf777356a70e1413d7778344fbf74bcf7efccfacafd03959b8313",
+  "scope_sha256": "d27b827f89e1dbb0fb60993f5d49edcffccb87837e6c8d82f14122972ad8b90f",
+  "source_files": {
+    "audit/checked_results.json": "09fe0c9d9d28240087c0106d882c7962861508af75d7401706f6de24c5622153"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "55134686aae69e48c45ce99f3cf3831120b225f9709cf28df2b33ec661cc41fc"
+  },
+  "rows": [
+    {
+      "row_sha256": "8755513b2ff8cfa954a07242eafddc3b4dde8dbf0cb0d0d8cc15d978361cd57d",
+      "result": "Theorem 1",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Ranking probabilities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#ranking-probabilities"
+        },
+        {
+          "label": "First choices",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#first-choices"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_theorem1_monoculture_paradox"
+      ],
+      "component_ids": [
+        "kr21_theorem1_monoculture_paradox"
+      ]
+    },
+    {
+      "row_sha256": "0a7e49ecea25c0d399833a30766f0d0488395e1d8d6240df7d86688b6c0c083a",
+      "result": "Theorem 2",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Three candidates",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#three-candidates"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_theorem2_gaussian_laplace_rum_complete"
+      ],
+      "component_ids": [
+        "kr21_theorem2_gaussian_laplace_rum_complete"
+      ]
+    },
+    {
+      "row_sha256": "e5a9db2153517574a99ed4f6ca2e46d68db8c9063d6235f0af140f17b082f4e6",
+      "result": "Theorem 3",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Mallows gains",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#mallows-gains"
+        },
+        {
+          "label": "Expected payoffs",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#expected-payoffs"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_theorem3_mallows_conditions"
+      ],
+      "component_ids": [
+        "kr21_theorem3_mallows_conditions"
+      ]
+    },
+    {
+      "row_sha256": "7d76d2648cb9c450deba312e51d0ef72c754734260c72fddd91cb8e4d5475b2d",
+      "result": "Theorem 4",
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Sequential hiring",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#sequential-hiring"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_theorem4_mallows_all_human_optimal"
+      ],
+      "component_ids": [
+        "kr21_theorem4_mallows_all_human_optimal"
+      ]
+    },
+    {
+      "row_sha256": "ab0cce57882e961106db3fe00701d0f70cb64b70c387337c3125d81107a865ca",
+      "result": "Gumbel–Plackett–Luce identification",
+      "categories": {
+        "typos": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Noise scale",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#noise-scale"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_gumbel_to_plackett_luce_identification"
+      ],
+      "component_ids": [
+        "kr21_gumbel_to_plackett_luce_identification"
+      ]
+    },
+    {
+      "row_sha256": "f859e19bbf82fdb7761d56bdfa4406bb88645d6ed6768c021956c9e081906bb5",
+      "result": "Plackett–Luce strategy comparison",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Expected payoffs",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#expected-payoffs"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_plackett_luce_strategy_conclusion"
+      ],
+      "component_ids": [
+        "kr21_plackett_luce_strategy_conclusion"
+      ]
+    },
+    {
+      "row_sha256": "2132d2cd08c69e4edc4b5bd25ff8e1b1dce845e26330a9333a9afdbfcbfefd72",
+      "result": "Plackett–Luce zero monoculture effect",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Expected payoffs",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#expected-payoffs"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_plackett_luce_zero_monoculture_effect"
+      ],
+      "component_ids": [
+        "kr21_plackett_luce_zero_monoculture_effect"
+      ]
+    },
+    {
+      "row_sha256": "ae88d15df567ab39fc33079ddbc4ddca2314f60b7f2a0606d9f979679bfc2469",
+      "result": "Equations (1), (4)–(5) and (7)–(8)",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_eq1_removal_monotonicity",
+        "kr21_eq4_dominance_against_algorithm",
+        "kr21_eq5_dominance_against_human",
+        "kr21_eq7_plackett_luce_first_choice",
+        "kr21_eq8_mallows_law"
+      ],
+      "component_ids": [
+        "kr21_eq1_removal_monotonicity",
+        "kr21_eq4_dominance_against_algorithm",
+        "kr21_eq5_dominance_against_human",
+        "kr21_eq7_plackett_luce_first_choice",
+        "kr21_eq8_mallows_law"
+      ]
+    },
+    {
+      "row_sha256": "3eb3867e73c8ad83d5cedae62664f7e6223b8f2a1024160a500038e4b71722e3",
+      "result": "Equation (2)",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "First choices",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#first-choices"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_eq2_independence_payoff_equivalence"
+      ],
+      "component_ids": [
+        "kr21_eq2_independence_payoff_equivalence"
+      ]
+    },
+    {
+      "row_sha256": "c332eabd0d840510c9922f9dfd80bc5033be827b714ed2d6e9520ca323bccf1f",
+      "result": "Equation (3)",
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "First choices",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#first-choices"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_eq3_independence_payoff_identity"
+      ],
+      "component_ids": [
+        "kr21_eq3_independence_payoff_identity"
+      ]
+    },
+    {
+      "row_sha256": "07250f3062be1ce579a2a1c21f401de01a515be1f385ac0accb3f0508329694f",
+      "result": "Equation (6)",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Ranking probabilities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#ranking-probabilities"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_eq6_indifference_threshold"
+      ],
+      "component_ids": [
+        "kr21_eq6_indifference_threshold"
+      ]
+    },
+    {
+      "row_sha256": "3c4067a0a86501384bef0c391b9d9faa29b16dfd303a9923896b4f550aa2331a",
+      "result": "Theorem 5",
+      "categories": {
+        "additional_assumptions": "minor",
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Density conditions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#density-conditions"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_theorem5_scaled_noise_definition1"
+      ],
+      "component_ids": [
+        "kr21_theorem5_scaled_noise_definition1"
+      ]
+    },
+    {
+      "row_sha256": "05fa7b5db23e385812dcb89dfbc343d8383c102ad62db80ee78cb2190f86523e",
+      "result": "Theorem 6",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_theorem6_well_ordered_rum_definition3"
+      ],
+      "component_ids": [
+        "kr21_theorem6_well_ordered_rum_definition3"
+      ]
+    },
+    {
+      "row_sha256": "ef98b8786596d3e555df382821ba6d7f4e13e282f35594f31da9a78212143bb8",
+      "result": "Theorem 7",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_theorem7_laplace_conditional_derivative"
+      ],
+      "component_ids": [
+        "kr21_theorem7_laplace_conditional_derivative"
+      ]
+    },
+    {
+      "row_sha256": "ed16f621cedbe403e482a22e0a9c151644c8a032bc493eecc65e4fdb1390c893",
+      "result": "Theorem 8",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_theorem8_gaussian_conditional_derivative"
+      ],
+      "component_ids": [
+        "kr21_theorem8_gaussian_conditional_derivative"
+      ]
+    },
+    {
+      "row_sha256": "53e4d9ab990ecba88f4a04aedbb9c3dffdd326aeb2b81249c8e842672c7c7a72",
+      "result": "Theorem 9",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_theorem9_mallows_definition1"
+      ],
+      "component_ids": [
+        "kr21_theorem9_mallows_definition1"
+      ]
+    },
+    {
+      "row_sha256": "1a76511d9f8cff0f85c1b37f5ca29cfbe081b3838b9bece71d28f00a803baa7a",
+      "result": "Lemma 1",
+      "categories": {
+        "corrected_result": "minor"
+      },
+      "links": [
+        {
+          "label": "Laplace inequality",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#laplace-inequality"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_lemma1_gaussian_laplace_well_ordering"
+      ],
+      "component_ids": [
+        "kr21_lemma1_gaussian_laplace_well_ordering"
+      ]
+    },
+    {
+      "row_sha256": "d317f59a532b26557280b5ff7b344c3385075ca0a39bc5fe80d03991746a99c3",
+      "result": "Lemma 2",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_lemma2_bottom_probability"
+      ],
+      "component_ids": [
+        "kr21_lemma2_bottom_probability"
+      ]
+    },
+    {
+      "row_sha256": "ef5e4d4a98bbbd41e4919b8ba60f81e7a0a0970cdbbc4a246d210310e16e0da0",
+      "result": "Lemma 3",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_lemma3_middle_gain_bound"
+      ],
+      "component_ids": [
+        "kr21_lemma3_middle_gain_bound"
+      ]
+    },
+    {
+      "row_sha256": "c13b0d777e21f00352ac81509d415ac8d44cfae1e9d7bcbb7208248ac7234e16",
+      "result": "Lemma 4",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Weighted averages",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#weighted-averages"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_lemma4_weighted_average"
+      ],
+      "component_ids": [
+        "kr21_lemma4_weighted_average"
+      ]
+    },
+    {
+      "row_sha256": "6f90fdf442bed1a96a27bedc21366d1376ae960fb529a7f763fa40dab1aaf785",
+      "result": "Lemma 5",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_lemma5_mallows_top_two_ratio"
+      ],
+      "component_ids": [
+        "kr21_lemma5_mallows_top_two_ratio"
+      ]
+    },
+    {
+      "row_sha256": "1bb7619f78ddaab9bc0b7b23d0ad6b45c97161f011642a8fe6849c53276dcc7b",
+      "result": "Lemma 6",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_lemma6_mallows_first_choice"
+      ],
+      "component_ids": [
+        "kr21_lemma6_mallows_first_choice"
+      ]
+    },
+    {
+      "row_sha256": "208406306de3ff40b92ff670be9fe3da3023c2f7e1605a9b38f3060a661830cd",
+      "result": "Lemma 7",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_lemma7_first_mover_advantage"
+      ],
+      "component_ids": [
+        "kr21_lemma7_first_mover_advantage"
+      ]
+    },
+    {
+      "row_sha256": "0fa9f03b84f8275dd5f31c5b524be82235c6af42c86c43bb92b0e735f66efb8f",
+      "result": "Lemma 8",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_lemma8_mallows_pairwise_accuracy"
+      ],
+      "component_ids": [
+        "kr21_lemma8_mallows_pairwise_accuracy"
+      ]
+    },
+    {
+      "row_sha256": "8a62a27c7ce59045773a887d830b30127af83bbc596be04f587651ff05a72223",
+      "result": "Appendix B counterexamples and smoothing",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_appendix_b_definition2_counterexample",
+        "kr21_appendix_b_definition3_counterexample",
+        "kr21_appendix_b_smoothing_approximation"
+      ],
+      "component_ids": [
+        "kr21_appendix_b_definition2_counterexample",
+        "kr21_appendix_b_definition3_counterexample",
+        "kr21_appendix_b_smoothing_approximation"
+      ]
+    },
+    {
+      "row_sha256": "6fcfe891a296be8087f8df5048601f947c2d1da1d5a63f65ddbe9e3231196724",
+      "result": "Equations (A.1), (B.1)–(B.2) and (C.1)–(C.10)",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "kr21_eq_a1_rum_monotonicity",
+        "kr21_eq_b1_counterexample_probability",
+        "kr21_eq_b2_counterexample_probability",
+        "kr21_eq_c1_definition3_payoff",
+        "kr21_eq_c2_conditional_pairwise_monotonicity",
+        "kr21_eq_c3_laplace_derivative_ratio",
+        "kr21_eq_c4_laplace_positive_expression",
+        "kr21_eq_c5_gaussian_conditional_integral",
+        "kr21_eq_c6_gaussian_reduced_expression",
+        "kr21_eq_c7_gaussian_left_tail_limit",
+        "kr21_eq_c8_gaussian_derivative",
+        "kr21_eq_c9_gaussian_bracket",
+        "kr21_eq_c10_mills_derivative_bound"
+      ],
+      "component_ids": [
+        "kr21_eq_a1_rum_monotonicity",
+        "kr21_eq_b1_counterexample_probability",
+        "kr21_eq_b2_counterexample_probability",
+        "kr21_eq_c1_definition3_payoff",
+        "kr21_eq_c2_conditional_pairwise_monotonicity",
+        "kr21_eq_c3_laplace_derivative_ratio",
+        "kr21_eq_c4_laplace_positive_expression",
+        "kr21_eq_c5_gaussian_conditional_integral",
+        "kr21_eq_c6_gaussian_reduced_expression",
+        "kr21_eq_c7_gaussian_left_tail_limit",
+        "kr21_eq_c8_gaussian_derivative",
+        "kr21_eq_c9_gaussian_bracket",
+        "kr21_eq_c10_mills_derivative_bound"
+      ]
+    },
+    {
+      "row_sha256": "a83d2f4a5a4a08a86e1aa509d9c090014a7255e01fc45d11927db1bfc431b4d9",
+      "result": "Appendix D.1",
+      "categories": {
+        "formalization_gap": "substantive"
+      },
+      "links": [
+        {
+          "label": "Likelihood ratios",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#likelihood-ratios"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_eq_d1_mallows_likelihood_ratio"
+      ],
+      "component_ids": [
+        "kr21_eq_d1_mallows_likelihood_ratio"
+      ]
+    },
+    {
+      "row_sha256": "d99309e0caf07575e1e702dcf901b293ba69cb37506a1f59f005ee5a035fcf8a",
+      "result": "Equation (E.1)",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Mallows gains",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#mallows-gains"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_eq_e1_mallows_definition2_target"
+      ],
+      "component_ids": [
+        "kr21_eq_e1_mallows_definition2_target"
+      ]
+    },
+    {
+      "row_sha256": "d36cd9736273fe24feddc62c5ef524848052df137aec765cbec2ad12b0e9dbf6",
+      "result": "Equation (E.2)",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Mallows gains",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#mallows-gains"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_eq_e2_mallows_top_two_comparison"
+      ],
+      "component_ids": [
+        "kr21_eq_e2_mallows_top_two_comparison"
+      ]
+    },
+    {
+      "row_sha256": "7486ff6f2fa56c46672a337c48f6e992f5e933c3f67bb3befcb36166e1b34d45",
+      "result": "Equation (E.3)",
+      "categories": {
+        "additional_assumptions": "very_minor"
+      },
+      "links": [
+        {
+          "label": "Mallows gains",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#mallows-gains"
+        }
+      ],
+      "source_item_ids": [
+        "kr21_eq_e3_mallows_unconditional_product"
+      ],
+      "component_ids": [
+        "kr21_eq_e3_mallows_unconditional_product"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,10 @@
 # Final Validation Report: Test-optional Policies: Overcoming Strategic Behavior and Informational Gaps
 
-Updated: 2026-09-08
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-The fairness and policy results are proved on the stated policy domains.
-
-**Formalization gap:** Theorem 3.1 assumes stability against profitable group entry; voluntary Lemma 4.1 assumes maximal participation. Deriving these refinements from the paper’s equilibrium definition remains unproved.
-[Details](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches).
+When the school cannot see who has access to testing, every equilibrium that meets the local entry condition violates all three fairness criteria. This holds under either reporting rule. When the school can see access, resampling achieves observable and demographic fairness. Theorem 3.2 is proved for a narrower class of estimates.
 
 ## 2. Closeout Status
 
@@ -18,36 +15,38 @@ The fairness and policy results are proved on the stated policy domains.
 ## 3. Source and Scope
 
 - Paper: *Test-optional Policies: Overcoming Strategic Behavior and Informational Gaps* (Liu and Garg, EAAMO 2021).
-- Source version: [arXiv:2107.08922](https://arxiv.org/pdf/2107.08922), byte-pinned in `cited publication` with SHA-256 `11fb7a52959948847ce19d85adf97256a30c3f1575941ff6efec0e33bf908e1c`.
+- Source version: [arXiv:2107.08922v1](https://arxiv.org/abs/2107.08922v1), July 19, 2021.
 - Normal scope: named theoretical results and independently stated claim-level conditions they use. Simulations, examples, figures, proof narration, and standalone explanatory prose remain outside that scope.
 
 ## 4. Researcher Summary of Checked Results
 
 | Result | Comparison with the paper |
 | --- | --- |
-| Fairness definitions and implications; score-ignoring policy | **Exact.** |
-| [Theorem 3.1](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches) | **Formalization gap:** assume stability against profitable group entry with recalibrated school estimates; deriving this from source equilibrium remains unproved. Necessity is unknown. |
-| [Theorem 3.2](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness) | **Restricted scope:** deterministic reported output; the memo’s randomized counterexample refutes the unrestricted conclusion. Determinism is sufficient, not shown necessary. |
-| [Theorem 3.2 summary](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness) | **Exact after correcting the terminology typo:** “demographic” becomes “observable,” matching the argument. |
-| [Lemma 4.1, voluntary regimes](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches) | **Formalization gap:** select self-enforcing participation that no admissible candidate can strictly enlarge. The source equilibrium definition has not been shown to imply this selection; necessity is unknown. |
-| Proposition 4.2 | **Exact.** |
-| [Proposition 4.3](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations) | **Exact conclusion:** an unfair equilibrium in each regime refutes fairness, which the paper requires in every equilibrium. The variance comparison uses a direct calculation; voluntary equilibria use the Lemma 4.1 convention. |
-| [Lemma 4.1 cutoff](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations) | **Exact after correcting the cutoff typo:** `c=(qtilde-intercept)/slope` on the positive-slope domain. |
-| [Theorem 4.4 and its reporting-conditioned generalization](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches) | **Exact for mandatory participation; restricted voluntary equilibria:** the latter use the same maximal-participation selection as Lemma 4.1. Necessity is unknown. |
+| [Theorem 3.1](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches) | **Exact with source clarification.** The equilibrium rules out profitable local entry by a group of positive probability after the school updates its estimates. **Proof corrections.** Count students who withhold scores (very minor) and use the Gaussian tails to establish continuity and the endpoint signs (minor). [Proof corrections](docs/SOURCE_CLARIFICATIONS.md#theorem-31-nonreport-mixture-and-fixed-point). |
+| [Theorem 3.2](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness) | **Formalization gap (substantive).** Lean checks deterministic estimates for reported scores and compares them only on inputs that occur in equilibrium. Randomized estimates and the appendix claim that the no-testing equilibrium is unique remain open. [Fairness condition](docs/SOURCE_CLARIFICATIONS.md#appendix-summary-of-theorem-32). |
+| [Lemma 4.1](docs/SOURCE_CLARIFICATIONS.md#voluntary-participation) | **Exact with source clarification.** Among groups that can sustain participation once the school updates its estimates, the model takes a maximal group. Almost every student with access then tests and reports. **Proof correction (very minor).** To find the score cutoff, subtract the intercept and divide by the positive slope. [Cutoff calculation](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations); [Access and skill](docs/SOURCE_CLARIFICATIONS.md#who-has-access). |
+| [Proposition 4.2](docs/SOURCE_CLARIFICATIONS.md#proposition-42) | **Exact with source clarification.** With the same underlying skill and background distributions in both groups, the score changes the estimate for students with access. Latent-skill fairness fails. [Participation rule](docs/SOURCE_CLARIFICATIONS.md#voluntary-participation); [Access and skill](docs/SOURCE_CLARIFICATIONS.md#who-has-access). |
+| [Proposition 4.3](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations) | **Exact with source clarification.** The groups have the same underlying populations. Observable and demographic fairness fail. **Proof correction (minor).** Different conditional distributions may average to the same distribution. The proof compares population variances. [Participation rule](docs/SOURCE_CLARIFICATIONS.md#voluntary-participation); [Access and skill](docs/SOURCE_CLARIFICATIONS.md#who-has-access). |
+| [Theorem 4.4](docs/SOURCE_CLARIFICATIONS.md#theorem-44-access-groups-and-variances) | **Exact with source clarification.** Resampling achieves observable and demographic fairness for students with and without access to testing. Both groups have positive probability, and the Gaussian model uses positive variances for skill and noise. [Participation rule](docs/SOURCE_CLARIFICATIONS.md#voluntary-participation); [Access and skill](docs/SOURCE_CLARIFICATIONS.md#who-has-access). |
+| Thompson acceptance interpretation | **Exact.** |
+| [Fairness implication chain](docs/SOURCE_CLARIFICATIONS.md#who-has-access) | **Exact with source clarification.** Access is independent of underlying skill and background. The fairness comparisons therefore average over the same distributions in both groups. |
+| [Score-ignoring fairness claim](docs/SOURCE_CLARIFICATIONS.md#who-has-access) | **Exact with source clarification.** The school can use background alone because students with and without test access come from the same population. |
+| Report-decision skill-independence claim | **Exact.** |
+| [Reporting-conditioned fairness generalization](docs/SOURCE_CLARIFICATIONS.md#reporting-conditioned-results) | **Formalization gap (substantive).** A student with access may withhold a score. The proof for groups defined by access does not yet establish fairness for groups defined by whether a score is reported. |
 
 ## 5. Remaining Boundaries and Gaps
 
-Theorem 3.1’s stability against recalibrated group entry and the voluntary Lemma 4.1 [maximal-participation restriction](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches) are not derived from the paper’s equilibrium definition. The corresponding conclusions for arbitrary source equilibria remain unproved. Selected equilibria do exist; the gap is extending the conclusions to the source equilibrium class.
+The [equilibrium interpretation](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches) and [corrected mixture](docs/SOURCE_CLARIFICATIONS.md#theorem-31-nonreport-mixture-and-fixed-point) explain the proof of Theorem 3.1. With reporting required, the constructed equilibrium satisfies the local entry condition. In the optional example, everyone with access tests and each student responds optimally to the score. Stability remains open for this example because students who already test could start reporting scores they had withheld.
 
-The fixed-point argument also retains the analytic premises described in the [memo](docs/SOURCE_CLARIFICATIONS.md#theorem-31-nonreport-mixture-and-fixed-point); their source-model derivation remains open.
+[Theorem 3.2](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness) covers deterministic estimates for reported scores and compares them only on inputs that occur in equilibrium. Estimates for students who do not report may be random. Randomized estimates for reported scores and the appendix uniqueness claim remain open. The [discussion extension](docs/SOURCE_CLARIFICATIONS.md#reporting-conditioned-results) still needs a separate argument for grouping students by whether they report.
 
 ## 6. Additional Assumptions Beyond Paper
 
-[Theorem 3.2](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness) restricts reported output to be deterministic; its randomized example shows that some restriction is needed, but not that determinism is necessary. The access law uses independence from the skill/noise block, beyond uncorrelated-access wording; necessity under the complete source model is unresolved. The equilibrium proof gaps have their main discussion in [Section 5](#5-remaining-boundaries-and-gaps).
+The expected values used in the [proof](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness) must exist.
 
 ## 7. Proof-Strategy Deviations
 
-The [Theorem 3.1 nonreport-mixture correction](docs/SOURCE_CLARIFICATIONS.md#theorem-31-nonreport-mixture-and-fixed-point) and [Proposition 4.3 unconditional-variance calculation](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations) are detailed in the memo.
+For Theorem 3.1 the [nonreporting calculation](docs/SOURCE_CLARIFICATIONS.md#theorem-31-nonreport-mixture-and-fixed-point) counts students who withhold scores. The Gaussian tail calculation supplies continuity and the endpoint signs for the cutoff argument. The [other proof repairs](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations) solve for the raw score in Lemma 4.1 and compare population variances in Proposition 4.3.
 
 ## 8. Proof Tricks Worth Reusing
 
@@ -57,65 +56,43 @@ The [Theorem 3.1 nonreport-mixture correction](docs/SOURCE_CLARIFICATIONS.md#the
 
 ## 9. Generalizations, Conjectures, and Extensions
 
-The positive-mass active-branch framework may be useful beyond Gaussian signals. No broader posterior calculation or unproved generalization is claimed here.
+The [reporting extension](docs/SOURCE_CLARIFICATIONS.md#reporting-conditioned-results) in the discussion is a separate claim from Theorem 4.4.
 
 ## 10. Source Clarifications and Exact Readings
 
-The [memo](docs/SOURCE_CLARIFICATIONS.md) gives the nonreport-mixture and
-[cutoff correction](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations), the randomized-policy example and checked operational
-blankness conclusion, and the unconditional Gaussian variance calculation.
+[Access](docs/SOURCE_CLARIFICATIONS.md#who-has-access) is independent of skill and background throughout. The [voluntary participation rule](docs/SOURCE_CLARIFICATIONS.md#voluntary-participation) applies in Section 4. The [calculation note](docs/SOURCE_CLARIFICATIONS.md#lemma-41-and-proposition-43-calculations) gives the cutoff in score units.
 
 ## 11. Paper Issues or Caveats
 
-The equilibrium coverage gaps are in Section 5. Section 6 distinguishes the supported randomized-output obstruction from conditions whose necessity is unknown.
+The [appendix summary](docs/SOURCE_CLARIFICATIONS.md#appendix-summary-of-theorem-32) uses a different fairness condition from the argument. The named Theorem 3.2 already uses the condition needed there.
 
 ## 12. Detailed Formalization Evidence
 
-[PaperInterface.lean](PaperInterface.lean) supplies the 15 selected transparent
-source-facing result specifications, and [ProofInterface.lean](ProofInterface.lean)
-supplies the corresponding checked endpoints. The selected surface covers the
-fairness implication, hidden- and observed-access protocols, optional and
-required reporting schedules, Theorems 3.1--3.2 and 4.4, and the
-reporting-conditioned supporting claims.
+The [statements](PaperInterface.lean) and [proofs](ProofInterface.lean) cover 15 selected claims. The supplement derives the [optional reporting cutoff](SourceSupplement.lean#L98) and the [cutoff for taking a test when reporting is required](SourceSupplement.lean#L114) under the respective local entry conditions.
+
+The [combined statement](HiddenAccessTheorem31OptionalEquilibriumExistence.lean#L669) and [proof](HiddenAccessTheorem31OptionalEquilibriumExistence.lean#L724) separate the general fairness result from two examples. The [required-reporting example](HiddenAccessTheorem31ReportRequiredEquilibriumExistence.lean#L619) includes local entry stability. The [optional-reporting example](HiddenAccessTheorem31OptionalEquilibriumExistence.lean#L611) establishes individual best responses and failure of all three fairness criteria.
 
 ## 13. Paper Assumption Provenance
 
-The fifteen [paper prerequisites](FINAL_CLOSURE_RECEIPT.md)
-and one [library prerequisite](FINAL_CLOSURE_RECEIPT.md) match
-their selected source connections. Result-specific assumptions and the
-equilibrium restrictions remain visible in the transparent specifications
-and Sections 4–6.
+The equilibrium and participation conventions are in the [model note](docs/SOURCE_CLARIFICATIONS.md#equilibrium-timing-population-laws-and-active-branches). Theorem 3.2 separately restricts estimates on reported scores.
 
 ## 14. Displayed Formula Provenance
 
-The [statement map](audit/paper_statement_map.json) routes the paper's access,
-signal, reporting, fairness, cutoff, and equilibrium formulas, including 19
-formula presentations and two equation presentations. The four clarified
-Theorem 3.2 targets are identified in the
-[source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md) and explained
-in the [source clarification memo](docs/SOURCE_CLARIFICATIONS.md).
+The [statement map](audit/paper_statement_map.json) identifies the formulas for access, reporting, scores, fairness and cutoffs. The [policy note](docs/SOURCE_CLARIFICATIONS.md#theorem-32-policy-scope-and-operational-blankness) gives the scope of Theorem 3.2.
 
 ## 15. Library Lift Pass
 
-The reusable Gaussian signal-family primitive is source-screened in the
-[library ledger](FINAL_CLOSURE_RECEIPT.md). Paper-specific
-equilibrium, policy, access, reporting, and fairness statements remain in the
-paper layer.
+The Gaussian signal model is reusable. The paper defines its own rules for access, reporting, equilibrium and fairness.
 
 ## 16. DAG Audit
 
-[DependencyDAG.pdf](docs/DependencyDAG.pdf), generated from
-[DependencyDAG.tex](docs/DependencyDAG.tex), distinguishes the source model,
-hidden-access and observed-access result families, the reporting-conditioned
-generalization, and open directions. The rendered PDF was visually inspected
-for readability and arrow/box overlap.
+The [diagram](docs/DependencyDAG.pdf) distinguishes Theorem 4.4 from the proposed extension to reporting groups. It marks the restricted scope of Theorem 3.2.
+
+The rendered PDF was visually inspected on December 27, 2026.
 
 ## 17. Validation Checks
 
-The [focused-build receipt](FINAL_CLOSURE_RECEIPT.md) records the
-paper build, and the [import-closure receipt](FINAL_CLOSURE_RECEIPT.md)
-records its Lean dependencies. The [closeout record](FINAL_CLOSURE_RECEIPT.md)
-records acceptance evidence for its pinned inputs.
+The [historical closure receipt](FINAL_CLOSURE_RECEIPT.md) covers the original statements. The additional equilibrium proofs in Section 12 also passed Lean checks.
 
 ## 18. Paper Definitions Checked
 
@@ -141,22 +118,15 @@ routes are in the [statement map](audit/paper_statement_map.json).
 | Theorem 3.2: optional schedule | `theorem3_2_optional_reporting_clarified_modelSpec` | `theorem3_2_optional_reporting_clarified_model_proof` |
 | Theorem 3.2: report-required schedule | `theorem3_2_report_required_clarified_modelSpec` | `theorem3_2_report_required_clarified_model_proof` |
 | Theorem 4.4 | `theorem4_4_all_observed_access_requirement_protocolsSpec` | `theorem4_4_all_observed_access_requirement_protocols` |
-| Threshold acceptance interpretation | `thompson_acceptance_interpretationSpec` | `thompson_acceptance_interpretation_proof` |
+| Thompson acceptance interpretation | `thompson_acceptance_interpretationSpec` | `thompson_acceptance_interpretation_proof` |
 | Report-rule skill independence | `report_decision_skill_independenceSpec` | `report_decision_skill_independence_proof` |
 | Ignoring-test-scores witness | `ignoring_test_scores_achieves_fairnessSpec` | `ignoring_test_scores_achieves_fairness_proof` |
 | Theorem 3.2 observable summary | `theorem3_2_observable_summary_clarifiedSpec` | `theorem3_2_observable_summary_clarified_proof` |
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md) contains
-15 current judgments: 12 matches and three corrected-target matches
-for the clarified Theorem 3.2 rows. The
-[human review packet](docs/HUMAN_REVIEW_PACKET.pdf) presents the same selected
-claim surface.
+The [review packet](docs/HUMAN_REVIEW_PACKET.pdf) covers the earlier set of 15 claims. Section 12 links the later equilibrium proofs.
 
 ## 21. Source-Coverage Audit Ledger
 
-The [statement map](audit/paper_statement_map.json) retains 81 source items,
-including supporting model and formula presentations. Fifteen result claims,
-fifteen paper prerequisites, and one library prerequisite form the current
-selected semantic comparison; the same source scope appears in the packet.
+The [source map](audit/paper_statement_map.json) lists the selected claims and supporting definitions. The discussion extension remains open.

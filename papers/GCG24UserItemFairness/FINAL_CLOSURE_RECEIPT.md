@@ -3,11 +3,11 @@ schema = 6
 paper = "GCG24UserItemFairness"
 closure_status = "current"
 acceptance_credential = false
-closed_at = "2026-09-06"
+closed_at = "2026-10-26"
 
 [accepted_graph]
 pointer = "papers/GCG24UserItemFairness/audit/obligation_evidence/current_accepted_graph.json"
-graph_sha256 = "e9df2a6817bef27523e8f49b054f0a47994c0bccb01740d2302dd4c1b6b8b02c"
+graph_sha256 = "1dd12a72b9241c9c9967725e2ea1b01cdf3a7c370bc15334468ae71ad8d4b053"
 
 +++
 
@@ -15,5 +15,3 @@ graph_sha256 = "e9df2a6817bef27523e8f49b054f0a47994c0bccb01740d2302dd4c1b6b8b02c
 
 This file points to the selected accepted obligation graph. The graph's
 terminal closure root is the sole machine acceptance credential.
-
-[Accepted review and proof record](audit/obligation_evidence/current_accepted_graph.json).

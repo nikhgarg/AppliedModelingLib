@@ -54,6 +54,48 @@ ledgers are maintenance records rather than human-facing release artifacts.
   overstates. Keep unchanged Exact results terse; this check must not create a
   memo entry for every helper or repeat the theorem text. Mechanical row/link
   checks supplement this comparison and cannot certify semantic completeness.
+- Start every assessed result in Section 4 with the approved statement
+  label from the comparison policy. Use **Exact.** for an unchanged claim
+  and **Exact with source clarification.** for a material convention that
+  resolves ambiguity. A topic, an example or a proof label cannot substitute
+  for the statement label. Give an assessed impact in parentheses beside
+  the affected category, as in **Corrected result (very minor).** Leave
+  Exact, source clarifications and unassessed impacts ungraded.
+- Put main-text results before appendix support. Split results when their
+  labels, grades or qualifications differ. Keep numerical illustrations
+  outside the theorem table unless selected for review. Preserve the source
+  record and the reason for any exclusion. A checked claim and an illustration
+  that share a page can have different scope.
+- For a qualification, name the condition or the part of the conclusion
+  that changes. Give both the printed range and the boundary case when they
+  differ. Explain what a source convention means for the result. For an
+  unchanged statement with a repaired argument, put the proof note and any
+  proof grade after the statement verdict. Identify a stronger result as an
+  extension and say which part of it the paper actually needs.
+- Store each statement category and its impact in the row's `categories`
+  map. Use `null` when the row has no grade for that category. Validate the
+  final rendered headings against those data, then inspect the meaning,
+  ordering, grouping and memo destinations with the source open. A passing
+  format check gives no mathematical or publication approval.
+- Keep the printed result label readable. Put the effect on the claim or
+  proof in the middle cell and collect the relevant memo links for that row
+  in **More information**. Use the report link JSON and the [row export
+  workflow](../../../docs/CLASSIFICATION_RECORDS.md#join-report-rows-proofs-and-memo-links).
+  Write a specific, short label. A shared memo needs the section that
+  explains this result. When a section covers several results, link to the
+  relevant paragraph. Leave the link list empty for a self-contained row.
+- Open each memo with the kind of change and a sentence about its effect.
+  A repaired proof can leave the theorem unchanged. A clarification should
+  name the source convention. Keep statement corrections, added assumptions
+  and limits of the formalization separate. Keep the example or derivation
+  that lets readers see the difference. Omit recording instructions and any
+  account of how the table was assembled.
+- After updating a report, compare its source items and proof identifiers
+  against the retained review. Validate the links and click through the
+  generated table. A paper move alone need not change any identity. If the
+  proof graph changed, establish which claims and endpoints still match.
+  Preserve pending work as pending, including when old prose is recovered.
+  Request approval before adding or changing website explanations.
 - Preserve useful explanatory memos and their stable public URLs during a
   concision pass. Do not replace a substantive mathematical explanation,
   example, counterexample, or proof argument with a redirect or a short table
@@ -88,9 +130,7 @@ ledgers are maintenance records rather than human-facing release artifacts.
   records, agent chronology, commands, and historical repair narratives.
   Every final report must include numbered Sections 1--21 from the report
   template. Keep the Human Verdict brief and Completion status followed by a
-  one-sentence recap. Use source-comparison labels such as **Exact** in the
-  result table; an exact cell needs no repeated theorem statement. Put main
-  results before appendix support and explain cross-section groupings.
+  one-sentence recap. Explain any grouping across sections.
   Reorganize equivalent combined material without duplicating it;
   give each technical section concise paper-specific content or an explicit,
   truthful empty/unreviewed disposition. Check the complete structure at the

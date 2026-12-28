@@ -1,0 +1,308 @@
+{
+  "schema": 2,
+  "paper": "PG24NoisyMatchingMarkets",
+  "report_sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef",
+  "source_files": {
+    "audit/paper_statement_map.json": "ed80fd9bfede3c1ec7dd2a04a6a26fb8f191c55d9d184d8e9c504b626a26c255",
+    "audit/obligation_evidence/current_accepted_graph.json": "83f0ad4a56cf2b12d72d946bfbd03f202155c83c452f4f71b8977a2c66bd65b4",
+    "audit/obligation_evidence/accepted_graphs/sha256/f4/f49d758c57eadd1a21be7f22d3e68bbb65b1e6a244bb5183d13d9e4bd9c103d1.json": "d2305943852f74f6945e94996fcba3b1d0bbf3efe6fa99b9685c965e080ea56e",
+    "docs/REPORT_MEMO_COVERAGE.json": "6b194a37b06e45cb6f86bb833cd6bd8b0be876d897525cc97ec124e13e55dcac"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "f570cfa0bff80a7439604664dda96c94dd5657d3f54f8b1239afd8c10f7599c0"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1",
+      "row_sha256": "c7580fe14fb64440ea82cd8349728ed83b530f9c0a13514eb4c113557bc7073a",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Proof corrections"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "6329a72d7165b8fd506c4bbb5b68bc51977e4626d610e8639502eb22fc670a31",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Proof corrections",
+          "paragraph_sha256": "c54caa5229491b96c4a9a3e5656f891555225ab3bb97508337c52e401cc697b0"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "aad8a5510d15d80ba9477231c6f9471243ec1b2fa61341da76a895be54b0f80e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws",
+          "label": "Coalition assumptions"
+        }
+      ],
+      "proof_item_ids": [
+        "theorem3_attenuation_in_coalitions"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 4",
+      "row_sha256": "87f07651add196229cda33595b4f53ddf938f774bbeb27bbab232f5bf040ce2a",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws",
+          "label": "Coalition assumptions"
+        }
+      ],
+      "proof_item_ids": [
+        "theorem4_amplification_in_coalitions"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Coalition conditional laws",
+      "row_sha256": "f4ed812e95b06b9fa7cf562c8f4a1c88ade5ccae392d812c8d7977d72b25853e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws",
+          "label": "Conditional laws"
+        }
+      ],
+      "source_item_ids": [
+        "extended_coalition_model"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Proposition 1",
+      "row_sha256": "40cd52325ee1c996ad28d02b6d543b35613b20fb237eff5ee90dc75547158bf6",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-1-lower-tail-orientation-and-polynomial-rate",
+          "label": "Tail correction"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
+          "label": "Moment condition"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "minor",
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Appendix Proposition 2",
+      "row_sha256": "f33afd2f2966d2068c9e583d26adb11d63abc91ff408ac028fcd391346a2db7f",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Proof corrections",
+          "paragraph_sha256": "ccc99708ea39fb57912039d1bef13bbc55875728b8240029a9944c413afe98ab"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix Proposition 3",
+      "row_sha256": "4fd6e68b3863bbbbf3648041ecd2c9c1b70e62ae45e8641abe61089453a28a9b",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot",
+          "label": "Pivot convention"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Proof correction",
+          "paragraph_sha256": "0ef4b2006256ec587b14168af86fe83ce1c4057b8d5a30f4fed1ce26a09b3fd3"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Proposition 4",
+      "row_sha256": "6c9afa64ee65982ed57169d3e7f6d444097e06b11ece18a344997ba04aefc774",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot",
+          "label": "Separation condition",
+          "paragraph_sha256": "82624da30f5a5310bc847b130479dfff4103430218a17b750eedb07887480ada"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Proof correction",
+          "paragraph_sha256": "0ef4b2006256ec587b14168af86fe83ce1c4057b8d5a30f4fed1ce26a09b3fd3"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot",
+          "label": "Pivot convention"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "substantive",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Proposition 5",
+      "row_sha256": "f7747f20fdd28e1e3a949ccb93441c05f4d0866b356d12b51669164043b8f491",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Proof corrections",
+          "paragraph_sha256": "ccc99708ea39fb57912039d1bef13bbc55875728b8240029a9944c413afe98ab"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix Lemma 6",
+      "row_sha256": "14be400e889019ead3c2e06f1be72984eb8edeca637cb111f3d12a1507132377",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Proof corrections",
+          "paragraph_sha256": "ccc99708ea39fb57912039d1bef13bbc55875728b8240029a9944c413afe98ab"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix Proposition 7(i)",
+      "row_sha256": "fed2fdde7d6d585e85d43e430e3bd277aa20f53271d05af1f7f2a389cc22194c",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix Proposition 7(ii)",
+      "row_sha256": "dde65fc355fcb87dfc4f5aa003a43dc05f10a4ac84b11bf21fb7c0bb6d829ebe",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
+          "label": "Moment condition",
+          "paragraph_sha256": "ffc6da4dce679cb6435ff7f3a11535e134eb21a44cc34fe81359500a78a36c71"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Appendix Proposition 8",
+      "row_sha256": "ccf3cc92fdb15e9cf2343ed7ac40e6caa5e2a4a61bfbf460b0aa2fd13d5e8c6e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition",
+          "label": "Moment condition",
+          "paragraph_sha256": "bee8dfb28b5811de01dd30cf46f72a2c7c2ec9d91e55553692535ae93d6d78c9"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Appendix Proposition 9",
+      "row_sha256": "be675309524f8dc8a8e0c7ee118cccf8b56ff76e14adf83902f28f508c3fd7f3",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-9-epsilon-order-and-upper-endpoint",
+          "label": "Endpoint corrections"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Tail argument",
+          "paragraph_sha256": "c54caa5229491b96c4a9a3e5656f891555225ab3bb97508337c52e401cc697b0"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Appendix Proposition 10",
+      "row_sha256": "636d7a43bf23715505e6030ccdf2e8ea10259cdf482d2e0dde481dbaed76c270",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
+          "label": "Proposition 10 inputs",
+          "paragraph_sha256": "0caa947f4b0aa69f3fa9128104be0bb82628a72cb47d0125f16bb9a92f24502d"
+        }
+      ],
+      "categories": {
+        "formalization_gap": null
+      }
+    },
+    {
+      "result": "Appendix Lemmas 11--13",
+      "row_sha256": "ded429426b49dcfcaf1c3e22947c9cbe3421f6874b9274002eb1faf575846fc9",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections",
+          "label": "Cutoff bounds",
+          "paragraph_sha256": "65cf7ddae400a15cebd70e3112aa95cdf16a23221053414268ecec4fe8892b32"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix Proposition 14",
+      "row_sha256": "d30e29ca287a0ab49a386453ff7c4f29256fe5186dcb46fc18c123e0e2ee707b",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
+          "label": "Sorted cutoffs",
+          "paragraph_sha256": "aea3d85d8cede62bc949e6873942e4981a8f0ba230658ca4d9bccf6ab3278883"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
+          "label": "Equality at the cutoff",
+          "paragraph_sha256": "91443f269213788e31ee7277b419720893208225ceca480a708dfd776cb8b1f9"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "minor"
+      }
+    },
+    {
+      "result": "Appendix Proposition 15",
+      "row_sha256": "283d61def36fcdef5faea21aa714bf53d1f52171a087d51aedb75c8d056695b3",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs",
+          "label": "Proposition 15 inputs",
+          "paragraph_sha256": "c877720f0605edd6cdc6ab89158d1cf2e916eb390382b01df71166c13f6bd71c"
+        }
+      ],
+      "categories": {
+        "formalization_gap": null
+      }
+    }
+  ]
+}

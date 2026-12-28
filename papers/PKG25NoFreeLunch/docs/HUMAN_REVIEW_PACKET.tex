@@ -15,6 +15,18 @@
 % review blocks.  Its proportional metrics are preferable to silently missing
 % exact semantic text from a narrower monospace font.
 \setmonofont{DejaVu Sans}
+% DejaVu lacks the indexed infimum/supremum glyphs used in expanded Lean.
+% Switch just those characters, including inside verbatim, without changing
+% the exact review text or the surrounding font.
+\newfontfamily{\reviewmathfont}{Noto Sans Math}
+\newXeTeXintercharclass\reviewmathclass
+\XeTeXcharclass"2A05=\reviewmathclass
+\XeTeXcharclass"2A06=\reviewmathclass
+\XeTeXinterchartoks 0 \reviewmathclass={\begingroup\reviewmathfont}
+\XeTeXinterchartoks \reviewmathclass 0={\endgroup}
+\XeTeXinterchartoks 4095 \reviewmathclass={\begingroup\reviewmathfont}
+\XeTeXinterchartoks \reviewmathclass 4095={\endgroup}
+\XeTeXinterchartokenstate=1
 \usepackage{hyperref}
 \usepackage{amssymb}
 \usepackage{fvextra}
@@ -45,8 +57,8 @@ specifications, and hash-bound raw-source-to-Spec screening records.
 \textbf{Paper id:} \texttt{PKG25NoFreeLunch}\\
 \textbf{Source version:} \parbox[t]{0.76\linewidth}{\raggedright AAAI 2025, cross-checked against arXiv 2411.15230 source archive SHA256 da7868015db272f3c61cdc88c4e8492b8888f8363332215aa59c509471831c56}\\
 \textbf{Source record:} \texttt{audit/paper\_statement\_map.json}\\
-\textbf{Rows:} 5\\
-\textbf{Generated:} 2026-09-06\\
+\textbf{Rows:} 7\\
+\textbf{Generated:} 2026-10-23\\
 \textbf{Source URL:} \href{https://ojs.aaai.org/index.php/AAAI/article/view/33574/35729}{official source}
 
 
@@ -75,40 +87,245 @@ reviewer-owned review record.
 
 \section*{Contents}
 \begin{itemize}[leftmargin=1.2em]
+\item \hyperlink{governing-declaration-section-5ef5ef0364b6939c}{Governing Lean declarations (11; supporting context)}
 \item \hyperlink{paper-prerequisite-section-5ef5ef0364b6939c}{Paper-specific semantic prerequisites (21; not paper claims)}
 \begin{itemize}[leftmargin=1.2em]
 \item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
 \item \hyperlink{paper-prerequisite-84af0bb2809cc6f7}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Accuracy\_\allowbreak{}eq\_\allowbreak{}prediction\allowbreak{}Certainty}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
 \item \hyperlink{paper-prerequisite-220441c661ffee1b}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Classifier}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
 \item \hyperlink{paper-prerequisite-b9f3281f3c9b6cca}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Prediction\allowbreak{}Profile}
-\item \hyperlink{paper-prerequisite-9bb2bbf635f9cd10}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy}
-\item \hyperlink{paper-prerequisite-f486e787b4ce5bbb}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier}
 \item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-f486e787b4ce5bbb}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier}
+\item \hyperlink{paper-prerequisite-9bb2bbf635f9cd10}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy}
 \item \hyperlink{paper-prerequisite-c23dd9d92cc157c4}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Constant\allowbreak{}On\allowbreak{}Half\allowbreak{}Slice}
 \item \hyperlink{paper-prerequisite-88409412b52edd25}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Defers\allowbreak{}Away\allowbreak{}From\allowbreak{}Half}
 \item \hyperlink{paper-prerequisite-88a840f53df1cf52}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Non\allowbreak{}Collaborative}
-\item \hyperlink{paper-prerequisite-bc76ca245dd2495f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Reliable\allowbreak{}Joint\allowbreak{}Law}
 \item \hyperlink{paper-prerequisite-cde5ac5fa1bdee72}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed}
-\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\item \hyperlink{paper-prerequisite-bc76ca245dd2495f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Reliable\allowbreak{}Joint\allowbreak{}Law}
 \item \hyperlink{paper-prerequisite-b970619f8c41551c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}extend\allowbreak{}Source\allowbreak{}Strategy}
-\item \hyperlink{paper-prerequisite-e2c3eaace70952e5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Dependent\allowbreak{}Partition\allowbreak{}Setting}
 \item \hyperlink{paper-prerequisite-a7403850f72d70e1}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Predictor}
-\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\item \hyperlink{paper-prerequisite-e2c3eaace70952e5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Dependent\allowbreak{}Partition\allowbreak{}Setting}
 \item \hyperlink{paper-prerequisite-4d6691bbd0af6579}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}source\_\allowbreak{}definition\_\allowbreak{}agree\_\allowbreak{}on}
 \item \hyperlink{paper-prerequisite-25b6f16dda3c73b9}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}source\_\allowbreak{}definition\_\allowbreak{}correct\_\allowbreak{}on}
 \item \hyperlink{paper-prerequisite-d753cda07d41e8d9}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}source\_\allowbreak{}definition\_\allowbreak{}disagree\_\allowbreak{}on}
 \item \hyperlink{paper-prerequisite-fe4554471890a87d}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}source\_\allowbreak{}definition\_\allowbreak{}incorrect\_\allowbreak{}on}
 \end{itemize}
-\item \hyperlink{source-section-f10b5f68e4acf3dc}{Source claims (5)}
+\item \hyperlink{source-section-f10b5f68e4acf3dc}{Source claims (7)}
 \begin{itemize}[leftmargin=1.2em]
 \item \hyperlink{source-claim-bf0315dd1a18c70e}{source\_\allowbreak{}theorem1\_\allowbreak{}no\_\allowbreak{}free\_\allowbreak{}lunch\allowbreak{}Spec}
+\item \hyperlink{source-claim-8441ac9d067457f2}{source\_\allowbreak{}correctness\_\allowbreak{}strict\_\allowbreak{}gap\_\allowbreak{}corrected\allowbreak{}Spec}
 \item \hyperlink{source-claim-bee3bb1dc601f6f9}{source\_\allowbreak{}proposition6\_\allowbreak{}linear\_\allowbreak{}combination\allowbreak{}Spec}
+\item \hyperlink{source-claim-6ee0ad8a897b7c77}{source\_\allowbreak{}unnumbered\_\allowbreak{}forward\_\allowbreak{}restatement\allowbreak{}Spec}
 \item \hyperlink{source-claim-11915345567afada}{source\_\allowbreak{}proposition7\_\allowbreak{}fixed\_\allowbreak{}deferral\allowbreak{}Spec}
 \item \hyperlink{source-claim-a888d560950f7c06}{source\_\allowbreak{}lemma8\_\allowbreak{}bad\_\allowbreak{}tuple\allowbreak{}Spec}
 \item \hyperlink{source-claim-1bdd0523bf302431}{source\_\allowbreak{}proposition9\_\allowbreak{}constant\_\allowbreak{}tie\_\allowbreak{}label\allowbreak{}Spec}
 \end{itemize}
 \end{itemize}
 
+\clearpage
+\hypertarget{governing-declaration-section-5ef5ef0364b6939c}{}
+\section*{Governing Lean declarations}
+These exact graph-bound declaration bodies are retained by the displayed specifications or reviewed prerequisites. They are supporting context and do not add source-result rows or semantic judgments.
+\hypertarget{governing-declaration-5da6192f5d8778b0}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{n : ℕ} → (Fin n → ℝ) → Prop
+
+value:
+fun {n : ℕ} (p : Fin n → ℝ) => ∀ (i : Fin n), 0 < p i ∧ p i < 1
+\end{ReviewVerbatim}
+
+
+\hypertarget{governing-declaration-f35f3413f79d0f9f}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+Type
+
+value:
+Bool
+\end{ReviewVerbatim}
+
+
+\hypertarget{governing-declaration-e4ccf744d23436fe}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}classifier\allowbreak{}Accuracy}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{n : ℕ} → (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) → (S.X → PKG25NoFreeLunch.Label) → ℝ
+
+value:
+fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) (f : S.X → PKG25NoFreeLunch.Label) =>
+  ∫ (z : S.X × PKG25NoFreeLunch.Label), if f z.1 = z.2 then 1 else 0 ∂S.joint
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
+\hypertarget{governing-declaration-1be4961be048dde1}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior.\allowbreak{}to\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{n : ℕ} → (p : Fin n → ℝ) → PKG25NoFreeLunch.Interior p → PKG25NoFreeLunch.UnitCubeProfile n
+
+value:
+fun {n : ℕ} (p : Fin n → ℝ) (hp : PKG25NoFreeLunch.Interior p) =>
+  ⟨p, PKG25NoFreeLunch.Interior.toUnitCubeProfile._proof_1 p hp⟩
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-5da6192f5d8778b0}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\end{itemize}
+\hypertarget{governing-declaration-63df73be9dbf8e02}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Input\allowbreak{}Event}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{X : Type u_1} → {Cell : Type u_2} → (X → Cell) → Cell → X × PKG25NoFreeLunch.Label → Prop
+
+value:
+fun {X : Type u_1} {Cell : Type u_2} (cell : X → Cell) (c : Cell) (a : X × PKG25NoFreeLunch.Label) =>
+  {z : X × PKG25NoFreeLunch.Label | cell z.1 = c} a
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
+\hypertarget{governing-declaration-da61b996f2ce3166}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Cell\allowbreak{}Mass}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{X : Type u_1} →
+  {Cell : Type u_2} →
+    [inst : MeasurableSpace X] → MeasureTheory.Measure (X × PKG25NoFreeLunch.Label) → (X → Cell) → Cell → ℝ
+
+value:
+fun {X : Type u_1} {Cell : Type u_2} [MeasurableSpace X] (joint : MeasureTheory.Measure (X × PKG25NoFreeLunch.Label))
+    (cell : X → Cell) (c : Cell) =>
+  joint.real (PKG25NoFreeLunch.jointLawPartitionInputEvent cell c)
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{governing-declaration-63df73be9dbf8e02}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Input\allowbreak{}Event}
+\end{itemize}
+\hypertarget{governing-declaration-5deb082748f085ac}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}True\allowbreak{}Event}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{X : Type u_1} → {Cell : Type u_2} → (X → Cell) → Cell → X × PKG25NoFreeLunch.Label → Prop
+
+value:
+fun {X : Type u_1} {Cell : Type u_2} (cell : X → Cell) (c : Cell) (a : X × PKG25NoFreeLunch.Label) =>
+  {z : X × PKG25NoFreeLunch.Label | cell z.1 = c ∧ z.2 = true} a
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
+\hypertarget{governing-declaration-d785f8bee7e9670e}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Cell\allowbreak{}True\allowbreak{}Mass}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{X : Type u_1} →
+  {Cell : Type u_2} →
+    [inst : MeasurableSpace X] → MeasureTheory.Measure (X × PKG25NoFreeLunch.Label) → (X → Cell) → Cell → ℝ
+
+value:
+fun {X : Type u_1} {Cell : Type u_2} [MeasurableSpace X] (joint : MeasureTheory.Measure (X × PKG25NoFreeLunch.Label))
+    (cell : X → Cell) (c : Cell) =>
+  joint.real (PKG25NoFreeLunch.jointLawPartitionTrueEvent cell c)
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{governing-declaration-5deb082748f085ac}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}True\allowbreak{}Event}
+\end{itemize}
+\hypertarget{governing-declaration-0ca5ed5b3b46a654}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Cell\allowbreak{}Prediction}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{X : Type u_1} →
+  {Cell : Type u_2} →
+    [inst : MeasurableSpace X] → MeasureTheory.Measure (X × PKG25NoFreeLunch.Label) → (X → Cell) → Cell → ℝ
+
+value:
+fun {X : Type u_1} {Cell : Type u_2} [MeasurableSpace X] (joint : MeasureTheory.Measure (X × PKG25NoFreeLunch.Label))
+    (cell : X → Cell) (c : Cell) =>
+  if PKG25NoFreeLunch.jointLawPartitionCellMass joint cell c = 0 then 0
+  else
+    PKG25NoFreeLunch.jointLawPartitionCellTrueMass joint cell c /
+      PKG25NoFreeLunch.jointLawPartitionCellMass joint cell c
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{governing-declaration-da61b996f2ce3166}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Cell\allowbreak{}Mass}
+\item \hyperlink{governing-declaration-d785f8bee7e9670e}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Cell\allowbreak{}True\allowbreak{}Mass}
+\end{itemize}
+\hypertarget{governing-declaration-f1d4bf409f3cb99c}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}point\allowbreak{}Accuracy}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+PKG25NoFreeLunch.Label → ℝ → ℝ
+
+value:
+fun (ŷ : PKG25NoFreeLunch.Label) (η : ℝ) => if ŷ = true then η else 1 - η
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
+\hypertarget{governing-declaration-d0434eb384619c9c}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Accuracy}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+{n : ℕ} → PKG25NoFreeLunch.JointLawCollaborationSetting n → Fin n → ℝ
+
+value:
+fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) (i : Fin n) =>
+  S.classifierAccuracy (S.agentClassifier i)
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{paper-prerequisite-220441c661ffee1b}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Classifier}
+\item \hyperlink{governing-declaration-e4ccf744d23436fe}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}classifier\allowbreak{}Accuracy}
+\end{itemize}
 \clearpage
 \hypertarget{paper-prerequisite-section-5ef5ef0364b6939c}{}
 \section*{Paper-specific semantic prerequisites}
@@ -140,28 +357,6 @@ for all $p\in [0,1]$ (more precisely, for all $p\in \text{Image}(P)$).
 
 \paragraph{Lean-elaborated paper signature}
 \begin{ReviewVerbatim}
-type:
-ℕ → Type 1
-
-constructor PKG25NoFreeLunch.JointLawCollaborationSetting.mk:
-{n : ℕ} →
-  (X : Type) →
-    [measurableSpaceX : MeasurableSpace X] →
-      (joint : MeasureTheory.Measure (X × PKG25NoFreeLunch.Label)) →
-        MeasureTheory.IsProbabilityMeasure joint →
-          (pred : Fin n → X → ℝ) →
-            (∀ (i : Fin n) (x : X), 0 ≤ pred i x ∧ pred i x ≤ 1) →
-              (∀ (i : Fin n), Measurable (pred i)) →
-                (∀ (i : Fin n) (A : Set ℝ),
-                    MeasurableSet A →
-                      ∫ (z : X × PKG25NoFreeLunch.Label),
-                          {z : X × PKG25NoFreeLunch.Label | pred i z.1 ∈ A ∧ z.2 = true}.indicator
-                            (fun (x : X × PKG25NoFreeLunch.Label) => 1) z ∂joint =
-                        ∫ (z : X × PKG25NoFreeLunch.Label),
-                          {z : X × PKG25NoFreeLunch.Label | pred i z.1 ∈ A}.indicator
-                            (fun (z : X × PKG25NoFreeLunch.Label) => pred i z.1) z ∂joint) →
-                  PKG25NoFreeLunch.JointLawCollaborationSetting n
-
 field X:
 {n : ℕ} → PKG25NoFreeLunch.JointLawCollaborationSetting n → Type
 
@@ -196,7 +391,10 @@ field calibrated_events:
           (fun (z : self.X × PKG25NoFreeLunch.Label) => self.pred i z.1) z ∂self.joint
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
@@ -228,12 +426,55 @@ The predictor $P_i$ induces the classifier $\Yhat_i: x\mapsto \round{P_i(x)},$ w
   S.agentAccuracy i = ∫ (z : S.X × PKG25NoFreeLunch.Label), max (S.pred i z.1) (1 - S.pred i z.1) ∂S.joint
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-d0434eb384619c9c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Accuracy}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} The theorem equates the 0-\allowbreak{}1 accuracy of the rounded predictor with the source's displayed expectation of max(P\_\allowbreak{}i(X), 1-\allowbreak{}P\_\allowbreak{}i(X)).\allowbreak{} It derives the identity from the separately reviewed calibration semantics and uses the source's tie-\allowbreak{}up rounding convention.\allowbreak{}
+\par}
+\reviewmatch{Matches source input}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{paper-prerequisite-728603a5bcbb8140}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\noindent\textbf{Paper-local declaration:}\par
+{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob\par}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 21-\allowbreak{}24\par}
+\paragraph{Verbatim paper-source connection}
+\begin{ReviewVerbatim}
+The predictor $P_i$ induces the classifier $\Yhat_i: x\mapsto \round{P_i(x)},$ where $\round{\cdot}$ is the rounding operator (without loss of generality, set $\round{0.5}=1$). $\Yhat_i$ achieves 0-1 accuracy
+\begin{equation}
+    \acc_i(S) := \EE_{(X,Y)\sim \DD}[\max\{P_i(X), 1 - P_i(X)\}].
+\end{equation}
+\end{ReviewVerbatim}
+
+
+
+\paragraph{Lean-expanded paper semantic target}
+\begin{ReviewVerbatim}
+type:
+ℝ → PKG25NoFreeLunch.Label
+
+value:
+fun (p : ℝ) => decide (1 / 2 ≤ p)
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
+\paragraph{Recorded source-to-declaration screening}
+\textbf{Verdict:} \texttt{matches}
+\\
+{\raggedright
+\textbf{Reason:} The declaration returns true exactly when p is at least one half, so it is the source's binary rounding operator with round(0.\allowbreak{}5)=1.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -254,7 +495,7 @@ The predictor $P_i$ induces the classifier $\Yhat_i: x\mapsto \round{P_i(x)},$ w
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} → (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) → Fin n → S.X → PKG25NoFreeLunch.Label
@@ -264,12 +505,57 @@ fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) (i : Fin n) 
   PKG25NoFreeLunch.roundProb (S.pred i x)
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} The declaration maps an input x to round(P\_\allowbreak{}i(x)), exactly the source-\allowbreak{}induced individual classifier.\allowbreak{} The referenced roundProb declaration separately fixes the source convention round(0.\allowbreak{}5)=1.\allowbreak{}
+\par}
+\reviewmatch{Matches source input}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{paper-prerequisite-bdded92620cfbb62}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\noindent\textbf{Paper-local declaration:}\par
+{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile\par}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 27-\allowbreak{}35\par}
+\paragraph{Verbatim paper-source connection}
+\begin{ReviewVerbatim}
+A collaboration strategy is a way to combine the predicted probabilities of each agent to make a classification.
+\begin{definition}
+A \textbf{collaboration strategy} is a deterministic function $\CC: [0,1]^n \rightarrow \{0,1\}.$
+\end{definition}
+Here, $\CC$ should be interpreted as a function that takes in $n$ predicted probabilities and returns a 0-1 classification. Given a collaboration setting $S=(\DD, P_1, \cdots, P_n)$, a collaboration strategy $\CC$ induces the classifier
+\begin{equation}
+    \Yhat_\CC: \XX \rightarrow \{0,1\},\quad x \mapsto \CC(P_1(x),\cdots,P_n(x)).
+\end{equation}
+Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
+\end{ReviewVerbatim}
+
+
+
+\paragraph{Lean-expanded paper semantic target}
+\begin{ReviewVerbatim}
+type:
+ℕ → Type
+
+value:
+fun (n : ℕ) => { p : Fin n → ℝ // ∀ (i : Fin n), 0 ≤ p i ∧ p i ≤ 1 }
+\end{ReviewVerbatim}
+
+
+\paragraph{Recorded source-to-declaration screening}
+\textbf{Verdict:} \texttt{matches}
+\\
+{\raggedright
+\textbf{Reason:} The subtype imposes exactly 0 <= p\_\allowbreak{}i <= 1 for every coordinate, matching the source domain [0,1]\textasciicircum{}n used by every displayed source-\allowbreak{}facing strategy application.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -291,7 +577,7 @@ Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other word
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} → (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) → S.X → PKG25NoFreeLunch.UnitCubeProfile n
@@ -301,86 +587,16 @@ fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) (x : S.X) =>
   ⟨fun (i : Fin n) => S.pred i x, fun (i : Fin n) => S.pred_range i x⟩
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} The target packages exactly the n displayed predictor values with their coordinatewise [0,1] bounds, which is the prediction profile supplied to the induced classifier.\allowbreak{}
-\par}
-\reviewmatch{Matches source input}
-\noindent\textbf{Reviewer annotation}\par
-\reviewerbox
-\clearpage
-\hypertarget{paper-prerequisite-9bb2bbf635f9cd10}{}
-\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy}
-\noindent\textbf{Paper-local declaration:}\par
-{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy\par}
-\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 35\par}
-\paragraph{Verbatim paper-source connection}
-\begin{ReviewVerbatim}
-Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
-\end{ReviewVerbatim}
-
-
-
-\paragraph{Lean-elaborated paper signature}
-\begin{ReviewVerbatim}
-type:
-{n : ℕ} → PKG25NoFreeLunch.JointLawCollaborationSetting n → PKG25NoFreeLunch.SourceCollaborationStrategy n → ℝ
-
-value:
-fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n)
-    (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) =>
-  S.classifierAccuracy (S.sourceStrategyClassifier C)
-\end{ReviewVerbatim}
-
-
-\paragraph{Recorded source-to-declaration screening}
-\textbf{Verdict:} \texttt{matches}
-\\
-{\raggedright
-\textbf{Reason:} The target is the 0-\allowbreak{}1 classifier accuracy of the displayed induced source-\allowbreak{}domain strategy classifier.\allowbreak{} Its expectation-\allowbreak{}definedness use is governed by the displayed approved integrability convention.\allowbreak{}
-\par}
-\reviewmatch{Matches source input}
-\noindent\textbf{Reviewer annotation}\par
-\reviewerbox
-\clearpage
-\hypertarget{paper-prerequisite-f486e787b4ce5bbb}{}
-\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier}
-\noindent\textbf{Paper-local declaration:}\par
-{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier\par}
-\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 31-\allowbreak{}35\par}
-\paragraph{Verbatim paper-source connection}
-\begin{ReviewVerbatim}
-Here, $\CC$ should be interpreted as a function that takes in $n$ predicted probabilities and returns a 0-1 classification. Given a collaboration setting $S=(\DD, P_1, \cdots, P_n)$, a collaboration strategy $\CC$ induces the classifier
-\begin{equation}
-    \Yhat_\CC: \XX \rightarrow \{0,1\},\quad x \mapsto \CC(P_1(x),\cdots,P_n(x)).
-\end{equation}
-Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
-\end{ReviewVerbatim}
-
-
-
-\paragraph{Lean-elaborated paper signature}
-\begin{ReviewVerbatim}
-type:
-{n : ℕ} →
-  (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) →
-    PKG25NoFreeLunch.SourceCollaborationStrategy n → S.X → PKG25NoFreeLunch.Label
-
-value:
-fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) (C : PKG25NoFreeLunch.SourceCollaborationStrategy n)
-    (x : S.X) =>
-  C (S.sourcePredictionProfile x)
-\end{ReviewVerbatim}
-
-
-\paragraph{Recorded source-to-declaration screening}
-\textbf{Verdict:} \texttt{matches}
-\\
-{\raggedright
-\textbf{Reason:} For every input x, the target applies C to the exact source-\allowbreak{}domain profile of P\_\allowbreak{}1(x), .\allowbreak{}.\allowbreak{}.\allowbreak{}, P\_\allowbreak{}n(x), yielding the displayed induced binary classifier.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -406,7 +622,7 @@ Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other word
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 ℕ → Type
@@ -415,12 +631,102 @@ value:
 fun (n : ℕ) => PKG25NoFreeLunch.UnitCubeProfile n → PKG25NoFreeLunch.Label
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} UnitCubeProfile is the displayed coordinatewise closed unit cube and Label is Bool, so the target is exactly a deterministic function [0,1]\textasciicircum{}n to \{0,1\}.\allowbreak{}
+\par}
+\reviewmatch{Matches source input}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{paper-prerequisite-f486e787b4ce5bbb}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier}
+\noindent\textbf{Paper-local declaration:}\par
+{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier\par}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 31-\allowbreak{}35\par}
+\paragraph{Verbatim paper-source connection}
+\begin{ReviewVerbatim}
+Here, $\CC$ should be interpreted as a function that takes in $n$ predicted probabilities and returns a 0-1 classification. Given a collaboration setting $S=(\DD, P_1, \cdots, P_n)$, a collaboration strategy $\CC$ induces the classifier
+\begin{equation}
+    \Yhat_\CC: \XX \rightarrow \{0,1\},\quad x \mapsto \CC(P_1(x),\cdots,P_n(x)).
+\end{equation}
+Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
+\end{ReviewVerbatim}
+
+
+
+\paragraph{Lean-expanded paper semantic target}
+\begin{ReviewVerbatim}
+type:
+{n : ℕ} →
+  (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) →
+    PKG25NoFreeLunch.SourceCollaborationStrategy n → S.X → PKG25NoFreeLunch.Label
+
+value:
+fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n) (C : PKG25NoFreeLunch.SourceCollaborationStrategy n)
+    (x : S.X) =>
+  C (S.sourcePredictionProfile x)
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{paper-prerequisite-b9f3281f3c9b6cca}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Prediction\allowbreak{}Profile}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\end{itemize}
+\paragraph{Recorded source-to-declaration screening}
+\textbf{Verdict:} \texttt{matches}
+\\
+{\raggedright
+\textbf{Reason:} For every input x, the target applies C to the exact source-\allowbreak{}domain profile of P\_\allowbreak{}1(x), .\allowbreak{}.\allowbreak{}.\allowbreak{}, P\_\allowbreak{}n(x), yielding the displayed induced binary classifier.\allowbreak{}
+\par}
+\reviewmatch{Matches source input}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{paper-prerequisite-9bb2bbf635f9cd10}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy}
+\noindent\textbf{Paper-local declaration:}\par
+{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy\par}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 35\par}
+\paragraph{Verbatim paper-source connection}
+\begin{ReviewVerbatim}
+Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
+\end{ReviewVerbatim}
+
+
+
+\paragraph{Lean-expanded paper semantic target}
+\begin{ReviewVerbatim}
+type:
+{n : ℕ} → PKG25NoFreeLunch.JointLawCollaborationSetting n → PKG25NoFreeLunch.SourceCollaborationStrategy n → ℝ
+
+value:
+fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n)
+    (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) =>
+  S.classifierAccuracy (S.sourceStrategyClassifier C)
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-e4ccf744d23436fe}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}classifier\allowbreak{}Accuracy}
+\item \hyperlink{paper-prerequisite-f486e787b4ce5bbb}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\end{itemize}
+\paragraph{Recorded source-to-declaration screening}
+\textbf{Verdict:} \texttt{matches}
+\\
+{\raggedright
+\textbf{Reason:} The target is the 0-\allowbreak{}1 classifier accuracy of the displayed induced source-\allowbreak{}domain strategy classifier.\allowbreak{} Its expectation-\allowbreak{}definedness use is governed by the displayed approved integrability convention.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -450,7 +756,7 @@ A collaboration strategy is non-collaborative if it essentially always defers to
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} → PKG25NoFreeLunch.SourceCollaborationStrategy n → Fin n → PKG25NoFreeLunch.Label → Prop
@@ -460,7 +766,13 @@ fun {n : ℕ} (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) (k : Fin n) (
   ∀ (p : PKG25NoFreeLunch.UnitCubeProfile n), PKG25NoFreeLunch.Interior ↑p → ↑p k = 1 / 2 → C p = alpha
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-5da6192f5d8778b0}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
@@ -495,7 +807,7 @@ A collaboration strategy is non-collaborative if it essentially always defers to
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} → PKG25NoFreeLunch.SourceCollaborationStrategy n → Fin n → Prop
@@ -506,7 +818,14 @@ fun {n : ℕ} (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) (k : Fin n) =
     PKG25NoFreeLunch.Interior ↑p → ↑p k ≠ 1 / 2 → C p = PKG25NoFreeLunch.roundProb (↑p k)
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-5da6192f5d8778b0}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
@@ -541,7 +860,7 @@ A collaboration strategy is non-collaborative if it essentially always defers to
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} → PKG25NoFreeLunch.SourceCollaborationStrategy n → Prop
@@ -552,12 +871,59 @@ fun {n : ℕ} (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) =>
     PKG25NoFreeLunch.SourceDefersAwayFromHalf C k ∧ PKG25NoFreeLunch.SourceConstantOnHalfSlice C k alpha
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-c23dd9d92cc157c4}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Constant\allowbreak{}On\allowbreak{}Half\allowbreak{}Slice}
+\item \hyperlink{paper-prerequisite-88409412b52edd25}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Defers\allowbreak{}Away\allowbreak{}From\allowbreak{}Half}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} It existentially combines one agent k and one label alpha with the displayed exact off-\allowbreak{}half and half-\allowbreak{}slice clauses.\allowbreak{} The approved nonempty-\allowbreak{}agent convention governs the source-\allowbreak{}facing uses of this definition.\allowbreak{}
+\par}
+\reviewmatch{Matches source input}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{paper-prerequisite-cde5ac5fa1bdee72}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed}
+\noindent\textbf{Paper-local declaration:}\par
+{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed\par}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 35\par}
+\paragraph{Verbatim paper-source connection}
+\begin{ReviewVerbatim}
+Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
+\end{ReviewVerbatim}
+
+
+
+\paragraph{Lean-expanded paper semantic target}
+\begin{ReviewVerbatim}
+type:
+{n : ℕ} → PKG25NoFreeLunch.JointLawCollaborationSetting n → PKG25NoFreeLunch.SourceCollaborationStrategy n → Prop
+
+value:
+fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n)
+    (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) =>
+  MeasureTheory.Integrable
+    (fun (z : S.X × PKG25NoFreeLunch.Label) => if S.sourceStrategyClassifier C z.1 = z.2 then 1 else 0) S.joint
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{paper-prerequisite-f486e787b4ce5bbb}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Classifier}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\end{itemize}
+\paragraph{Recorded source-to-declaration screening}
+\textbf{Verdict:} \texttt{matches}
+\\
+{\raggedright
+\textbf{Reason:} The target is integrability of exactly the induced classifier's 0-\allowbreak{}1 correctness indicator under the joint law, which is the displayed approved expectation-\allowbreak{}definedness convention.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -578,7 +944,7 @@ In words, a collaboration strategy is reliable if and only if it always performs
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} → [Nonempty (Fin n)] → PKG25NoFreeLunch.SourceCollaborationStrategy n → Prop
@@ -589,87 +955,19 @@ fun {n : ℕ} [Nonempty (Fin n)] (C : PKG25NoFreeLunch.SourceCollaborationStrate
     PKG25NoFreeLunch.SourceStrategyWellFormed S C → ∃ (i : Fin n), S.agentAccuracy i ≤ S.sourceStrategyAccuracy C
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-d0434eb384619c9c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Accuracy}
+\item \hyperlink{paper-prerequisite-9bb2bbf635f9cd10}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-cde5ac5fa1bdee72}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} For every well-\allowbreak{}formed setting, existence of an agent accuracy no greater than strategy accuracy is equivalent to exceeding the minimum over the approved nonempty agent domain;\allowbreak{} the displayed joint-\allowbreak{}law and integrability conventions apply.\allowbreak{}
-\par}
-\reviewmatch{Matches source input}
-\noindent\textbf{Reviewer annotation}\par
-\reviewerbox
-\clearpage
-\hypertarget{paper-prerequisite-cde5ac5fa1bdee72}{}
-\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed}
-\noindent\textbf{Paper-local declaration:}\par
-{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed\par}
-\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 35\par}
-\paragraph{Verbatim paper-source connection}
-\begin{ReviewVerbatim}
-Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
-\end{ReviewVerbatim}
-
-
-
-\paragraph{Lean-elaborated paper signature}
-\begin{ReviewVerbatim}
-type:
-{n : ℕ} → PKG25NoFreeLunch.JointLawCollaborationSetting n → PKG25NoFreeLunch.SourceCollaborationStrategy n → Prop
-
-value:
-fun {n : ℕ} (S : PKG25NoFreeLunch.JointLawCollaborationSetting n)
-    (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) =>
-  MeasureTheory.Integrable
-    (fun (z : S.X × PKG25NoFreeLunch.Label) => if S.sourceStrategyClassifier C z.1 = z.2 then 1 else 0) S.joint
-\end{ReviewVerbatim}
-
-
-\paragraph{Recorded source-to-declaration screening}
-\textbf{Verdict:} \texttt{matches}
-\\
-{\raggedright
-\textbf{Reason:} The target is integrability of exactly the induced classifier's 0-\allowbreak{}1 correctness indicator under the joint law, which is the displayed approved expectation-\allowbreak{}definedness convention.\allowbreak{}
-\par}
-\reviewmatch{Matches source input}
-\noindent\textbf{Reviewer annotation}\par
-\reviewerbox
-\clearpage
-\hypertarget{paper-prerequisite-bdded92620cfbb62}{}
-\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
-\noindent\textbf{Paper-local declaration:}\par
-{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile\par}
-\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 27-\allowbreak{}35\par}
-\paragraph{Verbatim paper-source connection}
-\begin{ReviewVerbatim}
-A collaboration strategy is a way to combine the predicted probabilities of each agent to make a classification.
-\begin{definition}
-A \textbf{collaboration strategy} is a deterministic function $\CC: [0,1]^n \rightarrow \{0,1\}.$
-\end{definition}
-Here, $\CC$ should be interpreted as a function that takes in $n$ predicted probabilities and returns a 0-1 classification. Given a collaboration setting $S=(\DD, P_1, \cdots, P_n)$, a collaboration strategy $\CC$ induces the classifier
-\begin{equation}
-    \Yhat_\CC: \XX \rightarrow \{0,1\},\quad x \mapsto \CC(P_1(x),\cdots,P_n(x)).
-\end{equation}
-Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other words, for each $x\in \XX$, each agent $i$ produces a predicted probability $P_i(x).$ The collaboration strategy aggregates these predictions into a binary classification.
-\end{ReviewVerbatim}
-
-
-
-\paragraph{Lean-elaborated paper signature}
-\begin{ReviewVerbatim}
-type:
-ℕ → Type
-
-value:
-fun (n : ℕ) => { p : Fin n → ℝ // ∀ (i : Fin n), 0 ≤ p i ∧ p i ≤ 1 }
-\end{ReviewVerbatim}
-
-
-\paragraph{Recorded source-to-declaration screening}
-\textbf{Verdict:} \texttt{matches}
-\\
-{\raggedright
-\textbf{Reason:} The subtype imposes exactly 0 <= p\_\allowbreak{}i <= 1 for every coordinate, matching the source domain [0,1]\textasciicircum{}n used by every displayed source-\allowbreak{}facing strategy application.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -695,7 +993,7 @@ Let $\acc_\CC(S)$ denote the 0-1 accuracy of $\Yhat_\CC$ on $\DD$. In other word
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} → PKG25NoFreeLunch.SourceCollaborationStrategy n → (Fin n → ℝ) → PKG25NoFreeLunch.Label
@@ -705,12 +1003,65 @@ fun {n : ℕ} (C : PKG25NoFreeLunch.SourceCollaborationStrategy n) (a : Fin n �
   if hp : ∀ (i : Fin n), 0 ≤ a i ∧ a i ≤ 1 then C ⟨a, hp⟩ else false
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} On every source-\allowbreak{}domain cube profile the target is exactly C;\allowbreak{} its false branch applies only outside [0,1]\textasciicircum{}n, where the selected source definition assigns no strategy behavior.\allowbreak{}
+\par}
+\reviewmatch{Matches source input}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{paper-prerequisite-a7403850f72d70e1}{}
+\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Predictor}
+\noindent\textbf{Paper-local declaration:}\par
+{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Predictor\par}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 127-\allowbreak{}132\par}
+\paragraph{Verbatim paper-source connection}
+\begin{ReviewVerbatim}
+\paragraph{Building Calibrated Predictors from Partitions.}
+Finally, given a distribution $\DD$ over $\XX\times \{0,1\}$, we show how partitions of the input space $\XX$ induce calibrated predictors. Indeed, let $\AA_i$ be a partition of $\XX$. Then $\AA_i$ induces a calibrated predictor $P_i$, where for $x\in A \in \AA_i$,
+\begin{equation}
+    P_i(x) := \Pr_{(X,Y)\sim \DD}[Y=1\,|\,X\in A].
+\end{equation}
+Here $P_i$ is the Bayes-optimal predictor given a ``coarsening'' of the input space into the partitions $\XX.$ In this way, a collaboration setting may also be identified by an ordered tuple $(\DD, \AA_1, \cdots, \AA_n).$ This approach is central to the subsequent proofs.
+\end{ReviewVerbatim}
+
+% report-context-presentation-sha256: 5431204504d1f33434455d09b239baf50ceae397b2935834c26951392a3a6a30
+\paragraph{Settled source reading}
+\begin{sloppypar}
+The result-\allowbreak{}specific conditions and corrections are stated in the [clarification memo](docs/\allowbreak{}SOURCE\_\allowbreak{}CLARIFICATIONS.\allowbreak{}md).\allowbreak{}
+\end{sloppypar}
+
+\paragraph{Lean-expanded paper semantic target}
+\begin{ReviewVerbatim}
+type:
+{X : Type u_1} →
+  {Cell : Type u_2} →
+    [inst : MeasurableSpace X] → MeasureTheory.Measure (X × PKG25NoFreeLunch.Label) → (X → Cell) → X → ℝ
+
+value:
+fun {X : Type u_1} {Cell : Type u_2} [MeasurableSpace X] (joint : MeasureTheory.Measure (X × PKG25NoFreeLunch.Label))
+    (cell : X → Cell) (x : X) =>
+  PKG25NoFreeLunch.jointLawPartitionCellPrediction joint cell (cell x)
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{governing-declaration-0ca5ed5b3b46a654}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Cell\allowbreak{}Prediction}
+\end{itemize}
+\paragraph{Recorded source-to-declaration screening}
+\textbf{Verdict:} \texttt{matches}
+\\
+{\raggedright
+\textbf{Reason:} The value is the conditional true-\allowbreak{}label mass divided by the mass of the partition cell containing x, exactly the source's partition-\allowbreak{}induced predictor formula.\allowbreak{} Lean assigns zero on a zero-\allowbreak{}mass cell, an observationally irrelevant convention where the printed conditional probability is undefined.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -733,9 +1084,11 @@ Here $P_i$ is the Bayes-optimal predictor given a ``coarsening'' of the input sp
 
 % report-context-presentation-sha256: 5431204504d1f33434455d09b239baf50ceae397b2935834c26951392a3a6a30
 \paragraph{Settled source reading}
+\begin{sloppypar}
 The result-\allowbreak{}specific conditions and corrections are stated in the [clarification memo](docs/\allowbreak{}SOURCE\_\allowbreak{}CLARIFICATIONS.\allowbreak{}md).\allowbreak{}
+\end{sloppypar}
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 {n : ℕ} →
@@ -763,90 +1116,17 @@ fun {n : ℕ} {Cell : Fin n → Type u_1} [(i : Fin n) → Fintype (Cell i)] [(i
     calibrated_events := PKG25NoFreeLunch.jointLawDependentPartitionSetting._proof_4 joint cell hcell }
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-a7403850f72d70e1}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Predictor}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
 \textbf{Reason:} Given a probability law and one measurable finite partition map per agent, the declaration constructs the source collaboration setting whose predictor is each cell's conditional true-\allowbreak{}label probability and proves its range, measurability, and calibration.\allowbreak{} These are the explicit finite/\allowbreak{}measurable conditions needed to make the source partition construction well-\allowbreak{}defined.\allowbreak{}
-\par}
-\reviewmatch{Matches source input}
-\noindent\textbf{Reviewer annotation}\par
-\reviewerbox
-\clearpage
-\hypertarget{paper-prerequisite-a7403850f72d70e1}{}
-\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Predictor}
-\noindent\textbf{Paper-local declaration:}\par
-{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}joint\allowbreak{}Law\allowbreak{}Partition\allowbreak{}Predictor\par}
-\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 127-\allowbreak{}132\par}
-\paragraph{Verbatim paper-source connection}
-\begin{ReviewVerbatim}
-\paragraph{Building Calibrated Predictors from Partitions.}
-Finally, given a distribution $\DD$ over $\XX\times \{0,1\}$, we show how partitions of the input space $\XX$ induce calibrated predictors. Indeed, let $\AA_i$ be a partition of $\XX$. Then $\AA_i$ induces a calibrated predictor $P_i$, where for $x\in A \in \AA_i$,
-\begin{equation}
-    P_i(x) := \Pr_{(X,Y)\sim \DD}[Y=1\,|\,X\in A].
-\end{equation}
-Here $P_i$ is the Bayes-optimal predictor given a ``coarsening'' of the input space into the partitions $\XX.$ In this way, a collaboration setting may also be identified by an ordered tuple $(\DD, \AA_1, \cdots, \AA_n).$ This approach is central to the subsequent proofs.
-\end{ReviewVerbatim}
-
-% report-context-presentation-sha256: 5431204504d1f33434455d09b239baf50ceae397b2935834c26951392a3a6a30
-\paragraph{Settled source reading}
-The result-\allowbreak{}specific conditions and corrections are stated in the [clarification memo](docs/\allowbreak{}SOURCE\_\allowbreak{}CLARIFICATIONS.\allowbreak{}md).\allowbreak{}
-
-\paragraph{Lean-elaborated paper signature}
-\begin{ReviewVerbatim}
-type:
-{X : Type u_1} →
-  {Cell : Type u_2} →
-    [inst : MeasurableSpace X] → MeasureTheory.Measure (X × PKG25NoFreeLunch.Label) → (X → Cell) → X → ℝ
-
-value:
-fun {X : Type u_1} {Cell : Type u_2} [MeasurableSpace X] (joint : MeasureTheory.Measure (X × PKG25NoFreeLunch.Label))
-    (cell : X → Cell) (x : X) =>
-  PKG25NoFreeLunch.jointLawPartitionCellPrediction joint cell (cell x)
-\end{ReviewVerbatim}
-
-
-\paragraph{Recorded source-to-declaration screening}
-\textbf{Verdict:} \texttt{matches}
-\\
-{\raggedright
-\textbf{Reason:} The value is the conditional true-\allowbreak{}label mass divided by the mass of the partition cell containing x, exactly the source's partition-\allowbreak{}induced predictor formula.\allowbreak{} Lean assigns zero on a zero-\allowbreak{}mass cell, an observationally irrelevant convention where the printed conditional probability is undefined.\allowbreak{}
-\par}
-\reviewmatch{Matches source input}
-\noindent\textbf{Reviewer annotation}\par
-\reviewerbox
-\clearpage
-\hypertarget{paper-prerequisite-728603a5bcbb8140}{}
-\subsection*{\small\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
-\noindent\textbf{Paper-local declaration:}\par
-{\footnotesize\ttfamily\raggedright PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob\par}
-\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 21-\allowbreak{}24\par}
-\paragraph{Verbatim paper-source connection}
-\begin{ReviewVerbatim}
-The predictor $P_i$ induces the classifier $\Yhat_i: x\mapsto \round{P_i(x)},$ where $\round{\cdot}$ is the rounding operator (without loss of generality, set $\round{0.5}=1$). $\Yhat_i$ achieves 0-1 accuracy
-\begin{equation}
-    \acc_i(S) := \EE_{(X,Y)\sim \DD}[\max\{P_i(X), 1 - P_i(X)\}].
-\end{equation}
-\end{ReviewVerbatim}
-
-
-
-\paragraph{Lean-elaborated paper signature}
-\begin{ReviewVerbatim}
-type:
-ℝ → PKG25NoFreeLunch.Label
-
-value:
-fun (p : ℝ) => decide (1 / 2 ≤ p)
-\end{ReviewVerbatim}
-
-
-\paragraph{Recorded source-to-declaration screening}
-\textbf{Verdict:} \texttt{matches}
-\\
-{\raggedright
-\textbf{Reason:} The declaration returns true exactly when p is at least one half, so it is the source's binary rounding operator with round(0.\allowbreak{}5)=1.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -873,7 +1153,7 @@ For each of these statements, we can replace $i$ or $j$ with a collaboration str
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 PKG25NoFreeLunch.Label → PKG25NoFreeLunch.Label → Prop
@@ -882,7 +1162,10 @@ value:
 fun (prediction1 prediction2 : PKG25NoFreeLunch.Label) => prediction1 = prediction2
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
@@ -914,7 +1197,7 @@ For each of these statements, we can replace $i$ or $j$ with a collaboration str
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 PKG25NoFreeLunch.Label → ℝ → Prop
@@ -923,7 +1206,11 @@ value:
 fun (prediction : PKG25NoFreeLunch.Label) (eta : ℝ) => prediction = PKG25NoFreeLunch.roundProb eta
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
@@ -955,7 +1242,7 @@ For each of these statements, we can replace $i$ or $j$ with a collaboration str
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 PKG25NoFreeLunch.Label → PKG25NoFreeLunch.Label → Prop
@@ -964,7 +1251,10 @@ value:
 fun (prediction1 prediction2 : PKG25NoFreeLunch.Label) => prediction1 ≠ prediction2
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
@@ -996,7 +1286,7 @@ For each of these statements, we can replace $i$ or $j$ with a collaboration str
 
 
 
-\paragraph{Lean-elaborated paper signature}
+\paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
 type:
 PKG25NoFreeLunch.Label → ℝ → Prop
@@ -1005,7 +1295,11 @@ value:
 fun (prediction : PKG25NoFreeLunch.Label) (eta : ℝ) => prediction ≠ PKG25NoFreeLunch.roundProb eta
 \end{ReviewVerbatim}
 
-
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
 \paragraph{Recorded source-to-declaration screening}
 \textbf{Verdict:} \texttt{matches}
 \\
@@ -1046,7 +1340,25 @@ fun (prediction : PKG25NoFreeLunch.Label) (eta : ℝ) => prediction ≠ PKG25NoF
         ∀ (p : PKG25NoFreeLunch.UnitCubeProfile n), PKG25NoFreeLunch.Interior ↑p → ↑p k = 1 / 2 → C p = alpha
 \end{ReviewVerbatim}
 
-
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-5da6192f5d8778b0}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-bc76ca245dd2495f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Reliable\allowbreak{}Joint\allowbreak{}Law}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: ℕ
+2. assumption: Nonempty (Fin n)
+3. parameter: PKG25NoFreeLunch.SourceCollaborationStrategy n
+4. assumption: PKG25NoFreeLunch.SourceReliableJointLaw C
+5. conclusion: ∃ (k : Fin n) (alpha : PKG25NoFreeLunch.Label),
+  (∀ (p : PKG25NoFreeLunch.UnitCubeProfile n),
+      PKG25NoFreeLunch.Interior ↑p → ↑p k ≠ 1 / 2 → C p = PKG25NoFreeLunch.roundProb (↑p k)) ∧
+    ∀ (p : PKG25NoFreeLunch.UnitCubeProfile n), PKG25NoFreeLunch.Interior ↑p → ↑p k = 1 / 2 → C p = alpha
+\end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
 PKG25NoFreeLunch.source_theorem1_no_free_lunch_provesSpec
@@ -1062,8 +1374,63 @@ PKG25NoFreeLunch.source_theorem1_no_free_lunch_provesSpec
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
-\hypertarget{source-claim-bee3bb1dc601f6f9}{}
+\hypertarget{source-claim-8441ac9d067457f2}{}
 \section*{Review row 2}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 94\par}
+\paragraph{Verbatim source input}
+\begin{ReviewVerbatim}
+For example, if $\Pr_{(X,Y)\sim \DD}[Y=1\,|\,X=x] = 0.75,$ then $i$ is correct on $x$ if and only if $\Yhat_i(x) = 1.$ (This is the correct classification to maximize 0-1 accuracy.) Using the language established in \Cref{def:correct}, we can make some simple observations about accuracies. For example, if $i$ is correct on $x$ whenever $j$ is correct on $x$, this implies that $\acc_i(S)\ge \acc_j(S).$ If there furthermore is some $x$ for which $i$ is correct but $j$ is incorrect, and where $\Pr_{(X,Y)\sim \DD}[X=x]\neq 0$, this implies that $\acc_i(S)>\acc_j(S).$
+\end{ReviewVerbatim}
+
+
+\paragraph{Formalized review target}
+The archival source above is not asserted equivalent to this formalized target.
+\begin{ReviewVerbatim}
+If one binary prediction is correct and another is incorrect at a conditional label probability different from one half, the correct prediction has strictly greater expected correctness.
+\end{ReviewVerbatim}
+
+\textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 94\par}
+\paragraph{Expanded PaperInterface specification}
+\begin{ReviewVerbatim}
+∀ {good bad : PKG25NoFreeLunch.Label} {eta : ℝ},
+  PKG25NoFreeLunch.source_definition_correct_on good eta →
+    PKG25NoFreeLunch.source_definition_incorrect_on bad eta →
+      eta ≠ 1 / 2 → PKG25NoFreeLunch.pointAccuracy bad eta < PKG25NoFreeLunch.pointAccuracy good eta
+\end{ReviewVerbatim}
+
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{governing-declaration-f1d4bf409f3cb99c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}point\allowbreak{}Accuracy}
+\item \hyperlink{paper-prerequisite-25b6f16dda3c73b9}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}source\_\allowbreak{}definition\_\allowbreak{}correct\_\allowbreak{}on}
+\item \hyperlink{paper-prerequisite-fe4554471890a87d}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}source\_\allowbreak{}definition\_\allowbreak{}incorrect\_\allowbreak{}on}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: PKG25NoFreeLunch.Label
+2. parameter: PKG25NoFreeLunch.Label
+3. parameter: ℝ
+4. assumption: PKG25NoFreeLunch.source_definition_correct_on good eta
+5. assumption: PKG25NoFreeLunch.source_definition_incorrect_on bad eta
+6. assumption: eta ≠ 1 / 2
+7. conclusion: Real.lt✝ (PKG25NoFreeLunch.pointAccuracy bad eta) (PKG25NoFreeLunch.pointAccuracy good eta)
+\end{ReviewVerbatim}
+
+\paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
+PKG25NoFreeLunch.source_correctness_strict_gap_corrected
+\end{ReviewVerbatim}
+
+\paragraph{Recorded source-to-Spec screening}
+\textbf{Verdict:} \texttt{matches\_approved\_corrected\_target}
+\\
+{\raggedright
+\textbf{Reason:} The approved correction adds eta != 1/\allowbreak{}2.\allowbreak{} The expanded target has exactly correct and incorrect binary labels, that off-\allowbreak{}half premise, and concludes that the incorrect label has strictly lower point accuracy.\allowbreak{} The retained half-\allowbreak{}tie counterexample explains why the archival unrestricted sentence cannot be used.\allowbreak{}
+\par}
+\reviewmatch{Matches formalized target}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{source-claim-bee3bb1dc601f6f9}{}
+\section*{Review row 3}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 100-\allowbreak{}107\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -1092,7 +1459,28 @@ PKG25NoFreeLunch.source_theorem1_no_free_lunch_provesSpec
                 Smix.sourceStrategyAccuracy C = ∑ r : Fin ell, w r * (S r).sourceStrategyAccuracy C
 \end{ReviewVerbatim}
 
-
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-d0434eb384619c9c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Accuracy}
+\item \hyperlink{paper-prerequisite-9bb2bbf635f9cd10}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-cde5ac5fa1bdee72}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: ℕ
+2. parameter: ℕ
+3. parameter: Fin ell → PKG25NoFreeLunch.JointLawCollaborationSetting n
+4. parameter: Fin ell → ℝ
+5. assumption: ∀ (r : Fin ell), 0 ≤ w r
+6. assumption: ∑ r : Fin ell, w r = 1
+7. conclusion: ∃ (Smix : PKG25NoFreeLunch.JointLawCollaborationSetting n),
+  (∀ (i : Fin n), Smix.agentAccuracy i = ∑ r : Fin ell, w r * (S r).agentAccuracy i) ∧
+    ∀ (C : PKG25NoFreeLunch.SourceCollaborationStrategy n),
+      (∀ (r : Fin ell), PKG25NoFreeLunch.SourceStrategyWellFormed (S r) C) →
+        PKG25NoFreeLunch.SourceStrategyWellFormed Smix C ∧
+          Smix.sourceStrategyAccuracy C = ∑ r : Fin ell, w r * (S r).sourceStrategyAccuracy C
+\end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
 PKG25NoFreeLunch.source_proposition6_linear_combination_provesSpec
@@ -1108,8 +1496,71 @@ PKG25NoFreeLunch.source_proposition6_linear_combination_provesSpec
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
+\hypertarget{source-claim-6ee0ad8a897b7c77}{}
+\section*{Review row 4}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 135-\allowbreak{}148\par}
+\paragraph{Verbatim source input}
+\begin{ReviewVerbatim}
+\subsection{Main Proof}
+In the remainder of this section, we prove \Cref{thm:main} in full. We first rewrite \Cref{thm:main} in an equivalent formulation.
+
+\setcounter{theorem}{0}
+\begin{theorem}
+For a collaboration strategy $\CC$, $\acc_\CC(S) \ge \min_{i\in [n]}\acc_i(S)$ for all collaboration settings $S$ if and only if there exists $k\in [n]$ and $\alpha \in \{0,1\}$ such that for all $(p_1,p_2,\cdots,p_n)\in (0,1)^n$:
+
+\begin{enumerate}
+    \item[(i)] If $p_k\neq \frac{1}{2},$ then
+    $\CC(p_1,p_2,\cdots,p_n)=\round{p_k}.$
+    \item[(ii)] If $p_k=\frac{1}{2}$, then
+        $\CC(p_1,p_2,\cdots,p_n) = \alpha.$
+\end{enumerate}
+\end{theorem}
+\end{ReviewVerbatim}
+
+
+\paragraph{Formalized review target}
+The archival source above is not asserted equivalent to this formalized target.
+\begin{ReviewVerbatim}
+Every reliable collaboration strategy is non-collaborative; no converse is asserted for arbitrary boundary behavior.
+\end{ReviewVerbatim}
+
+\textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 135-\allowbreak{}148\par}
+\paragraph{Expanded PaperInterface specification}
+\begin{ReviewVerbatim}
+∀ {n : ℕ} [inst : Nonempty (Fin n)] (C : PKG25NoFreeLunch.SourceCollaborationStrategy n),
+  PKG25NoFreeLunch.SourceReliableJointLaw C → PKG25NoFreeLunch.SourceNonCollaborative C
+\end{ReviewVerbatim}
+
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-88a840f53df1cf52}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Non\allowbreak{}Collaborative}
+\item \hyperlink{paper-prerequisite-bc76ca245dd2495f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Reliable\allowbreak{}Joint\allowbreak{}Law}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: ℕ
+2. assumption: Nonempty (Fin n)
+3. parameter: PKG25NoFreeLunch.SourceCollaborationStrategy n
+4. assumption: PKG25NoFreeLunch.SourceReliableJointLaw C
+5. conclusion: PKG25NoFreeLunch.SourceNonCollaborative C
+\end{ReviewVerbatim}
+
+\paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
+PKG25NoFreeLunch.source_unnumbered_forward_restatement_provesSpec
+\end{ReviewVerbatim}
+
+\paragraph{Recorded source-to-Spec screening}
+\textbf{Verdict:} \texttt{matches\_approved\_corrected\_target}
+\\
+{\raggedright
+\textbf{Reason:} Compared the queue-\allowbreak{}bound documented forward correction, not the archival biconditional, with the complete displayed target and all 17 displayed prerequisites.\allowbreak{} For every natural n with nonempty Fin n and every deterministic C on the full cube [0,1]\textasciicircum{}n, SourceReliableJointLaw quantifies over event-\allowbreak{}calibrated joint probability laws and states that some agent in each setting has accuracy at most C.\allowbreak{} On a finite nonempty agent set this is equivalent to the displayed minimum inequality.\allowbreak{} The source-\allowbreak{}strategy classifier evaluates C on the actual cube-\allowbreak{}valued predictor vector;\allowbreak{} its accuracy is the correct-\allowbreak{}classification indicator integral, with expectation-\allowbreak{}definedness explicit.\allowbreak{} The inspected calibration-\allowbreak{}to-\allowbreak{}accuracy bridge recovers the source agent formula E[max(P\_\allowbreak{}i,1-\allowbreak{}P\_\allowbreak{}i)].\allowbreak{} SourceNonCollaborative chooses one k and one binary alpha before universally quantifying over all interior profiles, gives rounded k away from 1/\allowbreak{}2 and the same alpha on the whole half-\allowbreak{}slice, and imposes no boundary restriction.\allowbreak{} Thus the declaration states the selected forward implication, with no converse.\allowbreak{} The inspected cube/\allowbreak{}extension bridges preserve predictions, accuracy, well-\allowbreak{}formedness and the interior conclusion;\allowbreak{} no off-\allowbreak{}cube requirement is imposed on C.\allowbreak{} This is an independent statement-\allowbreak{}correspondence judgment only:\allowbreak{} it neither adjudicates original-\allowbreak{}source falsity nor establishes native proof coverage, issuance or acceptance.\allowbreak{}
+\par}
+\reviewmatch{Matches formalized target}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
 \hypertarget{source-claim-11915345567afada}{}
-\section*{Review row 3}
+\section*{Review row 5}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 152-\allowbreak{}154\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -1129,7 +1580,24 @@ PKG25NoFreeLunch.source_proposition6_linear_combination_provesSpec
         PKG25NoFreeLunch.Interior ↑p → ↑p k ≠ 1 / 2 → C p = PKG25NoFreeLunch.roundProb (↑p k)
 \end{ReviewVerbatim}
 
-
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-5da6192f5d8778b0}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-bc76ca245dd2495f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Reliable\allowbreak{}Joint\allowbreak{}Law}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: ℕ
+2. assumption: Nonempty (Fin n)
+3. parameter: PKG25NoFreeLunch.SourceCollaborationStrategy n
+4. assumption: PKG25NoFreeLunch.SourceReliableJointLaw C
+5. conclusion: ∃ (k : Fin n),
+  ∀ (p : PKG25NoFreeLunch.UnitCubeProfile n),
+    PKG25NoFreeLunch.Interior ↑p → ↑p k ≠ 1 / 2 → C p = PKG25NoFreeLunch.roundProb (↑p k)
+\end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
 PKG25NoFreeLunch.source_proposition7_fixed_deferral_provesSpec
@@ -1146,7 +1614,7 @@ PKG25NoFreeLunch.source_proposition7_fixed_deferral_provesSpec
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-a888d560950f7c06}{}
-\section*{Review row 4}
+\section*{Review row 6}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 162-\allowbreak{}169\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -1162,7 +1630,9 @@ PKG25NoFreeLunch.source_proposition7_fixed_deferral_provesSpec
 
 % report-context-presentation-sha256: eee7e3a4b75ec93463accbd9395d5065be744f8f60175f97333e938762935d52
 \paragraph{Settled source reading}
+\begin{sloppypar}
 The result-\allowbreak{}specific conditions and corrections are stated in the [clarification memo](docs/\allowbreak{}SOURCE\_\allowbreak{}CLARIFICATIONS.\allowbreak{}md).\allowbreak{}
+\end{sloppypar}
 
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
@@ -1175,7 +1645,30 @@ The result-\allowbreak{}specific conditions and corrections are stated in the [c
           S.sourceStrategyAccuracy C < S.agentAccuracy k ∧ ∀ (i : Fin n), S.sourceStrategyAccuracy C ≤ S.agentAccuracy i
 \end{ReviewVerbatim}
 
-
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-5da6192f5d8778b0}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\item \hyperlink{governing-declaration-1be4961be048dde1}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior.\allowbreak{}to\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\item \hyperlink{paper-prerequisite-2df878eb3e0dbb6c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting}
+\item \hyperlink{governing-declaration-d0434eb384619c9c}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}agent\allowbreak{}Accuracy}
+\item \hyperlink{paper-prerequisite-9bb2bbf635f9cd10}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Joint\allowbreak{}Law\allowbreak{}Collaboration\allowbreak{}Setting.\allowbreak{}source\allowbreak{}Strategy\allowbreak{}Accuracy}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-cde5ac5fa1bdee72}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Strategy\allowbreak{}Well\allowbreak{}Formed}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: ℕ
+2. parameter: PKG25NoFreeLunch.SourceCollaborationStrategy n
+3. parameter: Fin n → ℝ
+4. assumption: PKG25NoFreeLunch.Interior p
+5. parameter: Fin n
+6. assumption: p k ≠ 1 / 2
+7. assumption: C (PKG25NoFreeLunch.Interior.toUnitCubeProfile p hp) ≠ PKG25NoFreeLunch.roundProb (p k)
+8. conclusion: ∃ (S : PKG25NoFreeLunch.JointLawCollaborationSetting n),
+  PKG25NoFreeLunch.SourceStrategyWellFormed S C ∧
+    S.sourceStrategyAccuracy C < S.agentAccuracy k ∧ ∀ (i : Fin n), S.sourceStrategyAccuracy C ≤ S.agentAccuracy i
+\end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
 PKG25NoFreeLunch.source_lemma8_bad_tuple_provesSpec
@@ -1192,7 +1685,7 @@ PKG25NoFreeLunch.source_lemma8_bad_tuple_provesSpec
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-1bdd0523bf302431}{}
-\section*{Review row 5}
+\section*{Review row 7}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 241-\allowbreak{}246\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -1206,7 +1699,9 @@ PKG25NoFreeLunch.source_lemma8_bad_tuple_provesSpec
 
 % report-context-presentation-sha256: 7e35f36f55392da668f86d17880ee04be5a308bcdcb2d4dd3d1d2a2bf1db132b
 \paragraph{Settled source reading}
+\begin{sloppypar}
 The result-\allowbreak{}specific conditions and corrections are stated in the [clarification memo](docs/\allowbreak{}SOURCE\_\allowbreak{}CLARIFICATIONS.\allowbreak{}md).\allowbreak{}
+\end{sloppypar}
 
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
@@ -1218,7 +1713,26 @@ The result-\allowbreak{}specific conditions and corrections are stated in the [c
         ∀ (p : PKG25NoFreeLunch.UnitCubeProfile n), PKG25NoFreeLunch.Interior ↑p → ↑p k = 1 / 2 → C p = alpha
 \end{ReviewVerbatim}
 
-
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-5da6192f5d8778b0}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Interior}
+\item \hyperlink{governing-declaration-f35f3413f79d0f9f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Label}
+\item \hyperlink{paper-prerequisite-1c5a18642b851dc5}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Collaboration\allowbreak{}Strategy}
+\item \hyperlink{paper-prerequisite-bc76ca245dd2495f}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Source\allowbreak{}Reliable\allowbreak{}Joint\allowbreak{}Law}
+\item \hyperlink{paper-prerequisite-bdded92620cfbb62}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}Unit\allowbreak{}Cube\allowbreak{}Profile}
+\item \hyperlink{paper-prerequisite-728603a5bcbb8140}{PKG25\allowbreak{}No\allowbreak{}Free\allowbreak{}Lunch.\allowbreak{}round\allowbreak{}Prob}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: ℕ
+2. assumption: Nonempty (Fin n)
+3. parameter: PKG25NoFreeLunch.SourceCollaborationStrategy n
+4. parameter: Fin n
+5. assumption: PKG25NoFreeLunch.SourceReliableJointLaw C
+6. assumption: ∀ (p : PKG25NoFreeLunch.UnitCubeProfile n),
+  PKG25NoFreeLunch.Interior ↑p → ↑p k ≠ 1 / 2 → C p = PKG25NoFreeLunch.roundProb (↑p k)
+7. conclusion: ∃ (alpha : PKG25NoFreeLunch.Label),
+  ∀ (p : PKG25NoFreeLunch.UnitCubeProfile n), PKG25NoFreeLunch.Interior ↑p → ↑p k = 1 / 2 → C p = alpha
+\end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
 PKG25NoFreeLunch.source_proposition9_constant_tie_label_provesSpec

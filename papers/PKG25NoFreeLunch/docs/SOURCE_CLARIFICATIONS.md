@@ -1,5 +1,7 @@
 # Source Clarifications: A No Free Lunch Theorem for Human-AI Collaboration
 
+**Two additional assumptions (very minor).** The first concerns ties in the observation after Definition 5. The second concerns a converse added when the theorem is restated in the proof section. The forward implication in Theorem 1 is unchanged.
+
 ## Strict correctness and half-ties
 
 - **Strict accuracy dominance from a positive-mass correct/incorrect point →
@@ -14,8 +16,7 @@
 
 ## Proof-section restatement and boundary predictions
 
-- **Reliability iff interior non-collaboration → reliability implies
-  non-collaboration.** The later proof-section restatement's interior condition
+- **Endpoint condition for the converse.** The rule must also follow the same agent at predictions of 0 and 1. The later proof-section restatement's interior condition
   does not constrain the strategy at probabilities 0 and 1. The main numbered
   theorem states the forward implication.
 - With one agent, a strategy that rounds the prediction in $(0,1)$ but returns
@@ -27,6 +28,7 @@
 
 - **Opening “accuracy” $\mathbb E[|\widehat Y(X)-Y|]$ → zero-one loss.**
   Expected correctness is its complement $1-\mathbb E[|\widehat Y(X)-Y|]$.
+- **Calibration.** The event form avoids conditioning on a prediction value of probability zero.
 
 ## Mixtures and finite partitions
 

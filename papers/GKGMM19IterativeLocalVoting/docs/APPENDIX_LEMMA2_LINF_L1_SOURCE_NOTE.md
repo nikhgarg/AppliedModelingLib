@@ -1,9 +1,12 @@
 # Appendix Lemma 2, `(p = ∞, q = 1)`: corrected exceptional event
 
+**Proof correction.** A step can overshoot the voter's ideal even without
+a near tie. Counting these steps preserves the probability bound and Theorem 1.
+
 ## Scope
 
-This note concerns the final case of Appendix C.4, Lemma 2, on printed
-page 351 of Garg, Kamble, Goel, Marn, and Munagala (2019).  The second
+Lemma 2 is stated in Appendix C.3. This note concerns the final case
+of its proof in Appendix C.7, on printed page 351 of Garg, Kamble, Goel, Marn, and Munagala (2019).  The second
 heading on that page is printed as `(p = 1, q = ∞)`, but its displayed
 active-coordinate construction and its `L1` query constraint clearly show
 that it is the `(p = ∞, q = 1)` case.

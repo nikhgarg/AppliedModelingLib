@@ -1,0 +1,2105 @@
+{
+  "annotations": {
+    "coordinatewise_separation_argument": {
+      "memo": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+      "parent_components": [
+        "lemma31_closed_adjacent_rate",
+        "lemma31_equalization_eq4"
+      ],
+      "report_home": 7,
+      "summary": "The equalization argument uses strict coordinatewise separation, continuity and positivity off the diagonal. It does not use Remark C.2's joint strict-convexity claim, which is incompatible with the diagonal family of minima."
+    },
+    "separated_domain_rate_argument": {
+      "memo": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+      "parent_components": [
+        "theorem31_adjacent_rate_eq3",
+        "lemmaC3_piecewise_constant_rate",
+        "lemmaC4_positive_rate_iff_step"
+      ],
+      "report_home": 7,
+      "summary": "The rate argument uses separated cross-bin cells or a weighted essential infimum. This replaces the full-square uniformity step, which fails near the diagonal; it does not change the selected result statements."
+    },
+    "uniform_witness_multiplicative_rescaling": {
+      "memo": "docs/SOURCE_CLARIFICATIONS.md#uniform-matching-proof-witness",
+      "parent_components": [
+        "theorem32_approximation_runtime"
+      ],
+      "report_home": 8,
+      "summary": "For the proof's uniform-matching bisection witness, substitute the additive tolerance ρ r⋆ to obtain a returned rate at least (1 − ρ) r⋆ with the same operation-count bound. This internal proof technique is not an independently compared source extension."
+    }
+  },
+  "components": {
+    "appendixB1_state_update": {
+      "comparison_sha256": "2b112cb43388f53c486568dd4bb596130980751a447ca794aa1b04e0f17c9977",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The state update uses the supplied distributional reading of the source display.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "appendixB1.state.update"
+      ],
+      "source_item_id": "appendixB1_state_update",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The supplied source convention fixes the conditional scaled-Binomial, active-set, and two-atom transition reading used by the target.",
+          "finding_kind": "formula",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "appendixB1.state.update"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "corollaryC1_rate_tends_to_zero": {
+      "comparison_sha256": "9c8170e30f8531763cd429461aba5424f926b33f4ba96146eb7488c377e551b8",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "corollaryC1.rate.tends.to.zero"
+      ],
+      "source_item_id": "corollaryC1_rate_tends_to_zero"
+    },
+    "corollaryC2_mesh_tends_to_zero": {
+      "comparison_sha256": "7802c0771989ad1df63aa778da3a6256f79fe275bc130f8b0ea74564676313c2",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "corollaryC2.uniform.mesh.tends.to.zero"
+      ],
+      "source_item_id": "corollaryC2_mesh_tends_to_zero"
+    },
+    "corollaryC3_monotone_first_level_bound": {
+      "comparison_sha256": "7c7b9f815ca28adb4e70b00c63de88a6df08f2c2ecb184debc2983bb499317f4",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "corollaryC3.monotone.first.level.bound"
+      ],
+      "source_item_id": "corollaryC3_monotone_first_level_bound"
+    },
+    "corollaryC4_kendall_spearman_subsequence": {
+      "comparison_sha256": "e5e59aba66030173a95f546c947a5321d76cae0edd8621cee68a5b53622cef0a",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "corollaryC4.kendall.spearman.subsequence"
+      ],
+      "source_item_id": "corollaryC4_kendall_spearman_subsequence"
+    },
+    "lemma31_closed_adjacent_rate": {
+      "comparison_sha256": "d4ad765a9797be3201eeb22af280a9dfe1260fb44fa160202dbe72a4019e623f",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemma31.closed.adjacent.rate"
+      ],
+      "source_item_id": "lemma31_closed_adjacent_rate"
+    },
+    "lemma31_equalization_eq4": {
+      "comparison_sha256": "e0dadd27dc1ece2d63d43aeb077ad1e1c720dce7127581f651d4b377a46fb402",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemma31.equalization.eq4"
+      ],
+      "source_item_id": "lemma31_equalization_eq4"
+    },
+    "lemmaB1_matching_rate_shift": {
+      "comparison_sha256": "d22d111dc0f7aace6c4f78ff0a0f400d4506401c0210f649023b6d130b236681",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaB1.matching.rate.shift"
+      ],
+      "source_item_id": "lemmaB1_matching_rate_shift"
+    },
+    "lemmaB2_fixed_finite_slln_step": {
+      "comparison_sha256": "7c659944bac78320234c407458dbac4bcf36d9f86eb9674a2af5c0574949bded",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaB2.fixed.finite.slln.step"
+      ],
+      "source_item_id": "lemmaB2_fixed_finite_slln_step"
+    },
+    "lemmaB2_known_type_learning": {
+      "comparison_sha256": "a6fdba0740e8f4428e0f1588dfc5209642dd039dbc19447a8179c4269b1c1a3e",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaB2.known.type.learning"
+      ],
+      "source_item_id": "lemmaB2_known_type_learning"
+    },
+    "lemmaB3_unknown_type_learning": {
+      "comparison_sha256": "03af482df9123ed2bc62366c215fb6aecd851fbe6de29965c36d2e264112be90",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaB3.unknown.type.learning"
+      ],
+      "source_item_id": "lemmaB3_unknown_type_learning"
+    },
+    "lemmaC10_spearman_reduction": {
+      "comparison_sha256": "89f62fc05bd16ee416ac999b106cc39a6704a724b28bf8d748d06e033e48c400",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC10.spearman.reduction"
+      ],
+      "source_item_id": "lemmaC10_spearman_reduction"
+    },
+    "lemmaC11_kendall_equispaced": {
+      "comparison_sha256": "692918fc522e8d20755bbfa0b0fa69f4f717d029e06f9edc9483428bcaaef837",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC11.kendall.equispaced"
+      ],
+      "source_item_id": "lemmaC11_kendall_equispaced"
+    },
+    "lemmaC12_spearman_equispaced": {
+      "comparison_sha256": "0782374c34d086be320730bb100a3f74cb0edf0db143f517a2ada0d4af057b7c",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC12.spearman.equispaced"
+      ],
+      "source_item_id": "lemmaC12_spearman_equispaced"
+    },
+    "lemmaC1_pairwise_error_rate": {
+      "comparison_sha256": "beb2c77b26472fea337bc7a6dcfe25b94acdc8270485bd9bad3ee1a905a13b7a",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC1.pairwise.error.rate"
+      ],
+      "source_item_id": "lemmaC1_pairwise_error_rate"
+    },
+    "lemmaC2_binary_complement_rate": {
+      "comparison_sha256": "fc8f26fc703a7002f1d1b0695e7394de789abd43c7053abc329b9511919aa314",
+      "label": "typos",
+      "labels": [
+        "typos"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The displayed Bernoulli KL formula reverses both likelihood ratios; the formal rate uses the standard nonnegative Bernoulli divergence.",
+      "qualification_certainty": {
+        "typos": "confirmed"
+      },
+      "relationship": "local_typo",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC2.binary.complement.rate"
+      ],
+      "source_item_id": "lemmaC2_binary_complement_rate",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "direct_source_evidence",
+          "explanation": "The source's named KL divergence, its stated minimum/convexity properties, and the displayed reversed-ratio formula are jointly inconsistent; the discrepancy is local to the formula convention.",
+          "finding_kind": "formula",
+          "finding_label": "typos",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaC2.binary.complement.rate"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "lemmaC3_piecewise_constant_rate": {
+      "comparison_sha256": "4bc92e085c5c4ff1c1624ce75fc61e757763b649ad8cddee1aaa731020bcef0e",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The population-rate statement uses the source-supported cross-bin objective and essential cell coefficients, retaining the original floor-sampled matching function.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC3.piecewise.constant.rate"
+      ],
+      "source_item_id": "lemmaC3_piecewise_constant_rate",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The retained scoped coauthor confirmation covers this coefficient in the selected result and inherited runtime input. For monotone g the open-cell infimum represents this value. The confirmation grants no continuity assumption, changed sampling function, optimizer bridge or unrelated endpoint choice.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaC3.piecewise.constant.rate"
+            ],
+            "target_claim_atom_refs": [
+              "result/left",
+              "result/right"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The separately retained scoped intent confirmation selects different-rating pairs for this source claim. This interpretation does not itself prove a rate, sampling, optimizer or endpoint bridge.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaC3.piecewise.constant.rate"
+            ],
+            "target_claim_atom_refs": [
+              "result/right"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "lemmaC4_positive_rate_iff_step": {
+      "comparison_sha256": "ffeb1e17db12e921ba22dd29383be838be79899b7feed5a11ac6f7cb0d866fc4",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The positive-rate comparison uses the supplied cross-bin objective clarification.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC4.positive.rate.iff.step"
+      ],
+      "source_item_id": "lemmaC4_positive_rate_iff_step",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The supplied context specifies the different-rating-probability bin domain for this C.4 rate comparison.",
+          "finding_kind": "domain",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaC4.positive.rate.iff.step"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "lemmaC5_uniform_doubled_chain": {
+      "comparison_sha256": "d82fa5d1d2254fdf8f4ede17fabda39091614951e45bd721c52f60a8994e3bd0",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC5.uniform.doubled.chain"
+      ],
+      "source_item_id": "lemmaC5_uniform_doubled_chain"
+    },
+    "lemmaC6_monotone_penultimate_bound": {
+      "comparison_sha256": "40d8bcaa69183282162c07397c1dbe42915cdea19a6dd0d16fbbd3175c1be973",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC6.monotone.penultimate.bound"
+      ],
+      "source_item_id": "lemmaC6_monotone_penultimate_bound"
+    },
+    "lemmaC7_uniform_refinement_rate": {
+      "comparison_sha256": "55a6ab594a665f936f6db3c77042941a71607daaac295e05da7a4c315912fe43",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "Lemma C.7 uses the finite-rate domain with at least three endpoint levels (N>=2 in its dyadic display); the deterministic two-level endpoint design is treated separately. The one-fifth refinement bound holds throughout this domain, including all integer level counts.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC7.uniform.refinement.rate"
+      ],
+      "source_item_id": "lemmaC7_uniform_refinement_rate",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The retained confirmation concerns this exact C.7 atom and the at-least-three-level domain, rather than merely permitting a formalizer-selected target. It resolves that domain ambiguity without proving a refutation or prescribing a relationship verdict.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "lemmaC7.uniform.refinement.rate"
+            ],
+            "target_claim_atom_refs": [
+              "b/1"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "lemmaC8_uniform_first_level_bound": {
+      "comparison_sha256": "841e42c050b43aea2b2a11c40bdcaefcd91cd056551efac18d3aeba55e14e400",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC8.uniform.first.level.bound"
+      ],
+      "source_item_id": "lemmaC8_uniform_first_level_bound"
+    },
+    "lemmaC9_nested_bisection_runtime": {
+      "comparison_sha256": "6e101698a6d34e72c0f715f568c2565aae818287f85fd070ea76a761bd2eb570",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "lemmaC9.nested.bisection.runtime"
+      ],
+      "source_item_id": "lemmaC9_nested_bisection_runtime"
+    },
+    "section4_induced_binary_response": {
+      "comparison_sha256": "642265e1c5dccffd77f335167eac56d672cf95d3dae88be7ef805657427345e9",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "section4.induced.binary.response"
+      ],
+      "source_item_id": "section4_induced_binary_response"
+    },
+    "section4_l1_design_eq5": {
+      "comparison_sha256": "71305a3a7aab23df34b74be64810347868acd2aea2220b5343d36ef44efb592b",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "section4.l1.design.eq5"
+      ],
+      "source_item_id": "section4_l1_design_eq5"
+    },
+    "theorem31_adjacent_rate_eq3": {
+      "comparison_sha256": "c3a4eb11adcfeed382210e95dc35fad900ff18f8e4358deecc907647c2218e03",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The population-rate statement uses the source-supported cross-bin objective and essential cell coefficients, retaining the original floor-sampled matching function.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem31.adjacent.rate.eq3"
+      ],
+      "source_item_id": "theorem31_adjacent_rate_eq3",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The retained scoped coauthor confirmation covers this coefficient in the selected result and inherited runtime input. For monotone g the open-cell infimum represents this value. The confirmation grants no continuity assumption, changed sampling function, optimizer bridge or unrelated endpoint choice.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem31.adjacent.rate.eq3"
+            ],
+            "target_claim_atom_refs": [
+              "result/left",
+              "result/right"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The separately retained scoped intent confirmation selects different-rating pairs for this source claim. This interpretation does not itself prove a rate, sampling, optimizer or endpoint bridge.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem31.adjacent.rate.eq3"
+            ],
+            "target_claim_atom_refs": [
+              "result/right"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "theorem31_cell_matching_rate_definition": {
+      "comparison_sha256": "fcb62858c66b5e407ae492f649410b81e6b97ac2175cc603f7125a1fe1a05c21",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The bin coefficient uses the supplied essential-infimum source clarification, represented by the monotone right-limit identity.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem31.cell.matching.rate.definition"
+      ],
+      "source_item_id": "theorem31_cell_matching_rate_definition",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The supplied coauthor-confirmed source clarification states that each bin coefficient is the Lebesgue essential infimum and that no continuity or right-continuity assumption is added.",
+          "finding_kind": "formula",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem31.cell.matching.rate.definition"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "theorem31_discretization_value": {
+      "comparison_sha256": "cc242cc140f49a655a7e574b65fa4a7c90539e71a07723ad83e97e6b6750114a",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The optimal-design comparison uses the supplied cross-bin objective and essential-cell coefficient clarifications.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem31.discretization.value"
+      ],
+      "source_item_id": "theorem31_discretization_value",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The supplied confirmed context states that the convergence objective is over strictly ordered pairs assigned different rating probabilities, excluding same-bin pairs.",
+          "finding_kind": "domain",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem31.discretization.value"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The supplied coauthor-confirmed clarification reads the bin sampling coefficient as its Lebesgue essential infimum and adds no continuity or sampling-law premise.",
+          "finding_kind": "formula",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem31.discretization.value"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "material_difference"
+        }
+      ]
+    },
+    "theorem32_approximation_runtime": {
+      "comparison_sha256": "caa2dfb88e0d210d9cf84c6d6230cf84ab4f2cc03cb8435938a40f286efd39e7",
+      "label": "source_clarification",
+      "labels": [
+        "source_clarification"
+      ],
+      "memo_ref": "",
+      "public_explanation": "The population-rate statement uses the source-supported cross-bin objective and essential cell coefficients, retaining the original floor-sampled matching function. The approximation and comparison-count guarantee is for the supplied adaptive bisection routine with its disclosed local pseudocode repairs; archival code equivalence and a corrected named-theorem statement are not asserted.",
+      "qualification_certainty": {
+        "source_clarification": "confirmed"
+      },
+      "relationship": "clarified_interpretation",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theorem32.approximation.runtime"
+      ],
+      "source_item_id": "theorem32_approximation_runtime",
+      "statement_qualification_evidence": [
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The retained scoped coauthor confirmation covers this coefficient in the selected result and inherited runtime input. For monotone g the open-cell infimum represents this value. The confirmation grants no continuity assumption, changed sampling function, optimizer bridge or unrelated endpoint choice.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem32.approximation.runtime"
+            ],
+            "target_claim_atom_refs": [
+              "b/0",
+              "result"
+            ]
+          },
+          "finding_type": "premise_finding"
+        },
+        {
+          "certainty": "confirmed",
+          "evidence_level": "source_context_interpretation",
+          "explanation": "The separately retained scoped intent confirmation selects different-rating pairs for this source claim. This interpretation does not itself prove a rate, sampling, optimizer or endpoint bridge.",
+          "finding_kind": "supported_interpretation",
+          "finding_label": "source_clarification",
+          "finding_locator": {
+            "source_claim_atom_ids": [
+              "theorem32.approximation.runtime"
+            ],
+            "target_claim_atom_refs": [
+              "result"
+            ]
+          },
+          "finding_type": "premise_finding"
+        }
+      ]
+    },
+    "theoremB1_uniform_subsequence": {
+      "comparison_sha256": "56e977a2c21551e2a5730d28c2e09ba44aa045812e9cb9dffd3306636d5c9ff3",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "strengthening",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theoremB1.uniform.subsequence"
+      ],
+      "source_item_id": "theoremB1_uniform_subsequence"
+    },
+    "theoremC1_laplace_principle": {
+      "comparison_sha256": "d5908a1b28a7e9bacb022ba564693a1a83f6354b11da45c1b646164560fcee3f",
+      "label": "exact",
+      "labels": [
+        "exact"
+      ],
+      "memo_ref": "",
+      "public_explanation": "",
+      "relationship": "equivalent",
+      "scope": {
+        "kind": "whole",
+        "target_selector": "whole"
+      },
+      "source_claim_atom_ids": [
+        "theoremC1.laplace.principle"
+      ],
+      "source_item_id": "theoremC1_laplace_principle"
+    }
+  },
+  "display_rows": [
+    {
+      "comparison": "**Exact with source clarification.** The set \\(E_{k+1}\\) identifies who gets a new rating. For each such seller, the update assigns probability mass to the two possible new scores. Both terms count only the queried qualities. See Section 10.",
+      "component_ids": [
+        "appendixB1_state_update"
+      ],
+      "label": "source_clarification",
+      "result": "Appendix B.1: state update"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "corollaryC1_rate_tends_to_zero"
+      ],
+      "label": "exact",
+      "result": "Corollary C.1"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "corollaryC2_mesh_tends_to_zero"
+      ],
+      "label": "exact",
+      "result": "Corollary C.2"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "corollaryC3_monotone_first_level_bound"
+      ],
+      "label": "exact",
+      "result": "Corollary C.3"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "corollaryC4_kendall_spearman_subsequence"
+      ],
+      "label": "exact",
+      "result": "Corollary C.4"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemma31_closed_adjacent_rate"
+      ],
+      "label": "exact",
+      "result": "Adjacent-rate formula"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemma31_equalization_eq4"
+      ],
+      "label": "exact",
+      "result": "Lemma 3.1 (equalization)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaB1_matching_rate_shift"
+      ],
+      "label": "exact",
+      "result": "Lemma B.1 (matching-rate shift)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaB2_fixed_finite_slln_step"
+      ],
+      "label": "exact",
+      "result": "Lemma B.2 proof: fixed-mesh learning"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaB2_known_type_learning"
+      ],
+      "label": "exact",
+      "result": "Lemma B.2 (learning)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaB3_unknown_type_learning"
+      ],
+      "label": "exact",
+      "result": "Lemma B.3 (learning)"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC10_spearman_reduction"
+      ],
+      "label": "exact",
+      "result": "Lemma C.10"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC11_kendall_equispaced"
+      ],
+      "label": "exact",
+      "result": "Lemma C.11"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC12_spearman_equispaced"
+      ],
+      "label": "exact",
+      "result": "Lemma C.12"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC1_pairwise_error_rate"
+      ],
+      "label": "exact",
+      "result": "Lemma C.1"
+    },
+    {
+      "comparison": "**Exact with typos.** The displayed Bernoulli KL formula reverses both likelihood ratios; the formal rate uses the standard nonnegative Bernoulli divergence.",
+      "component_ids": [
+        "lemmaC2_binary_complement_rate"
+      ],
+      "label": "typos",
+      "result": "Lemma C.2"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The population-rate statement uses the source-supported cross-bin objective and essential cell coefficients, retaining the original floor-sampled matching function.",
+      "component_ids": [
+        "lemmaC3_piecewise_constant_rate"
+      ],
+      "label": "source_clarification",
+      "result": "Lemma C.3"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The positive-rate comparison uses the supplied cross-bin objective clarification.",
+      "component_ids": [
+        "lemmaC4_positive_rate_iff_step"
+      ],
+      "label": "source_clarification",
+      "result": "Lemma C.4"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC5_uniform_doubled_chain"
+      ],
+      "label": "exact",
+      "result": "Lemma C.5"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC6_monotone_penultimate_bound"
+      ],
+      "label": "exact",
+      "result": "Lemma C.6"
+    },
+    {
+      "comparison": "**Exact with source clarification.** Lemma C.7 uses the finite-rate domain with at least three endpoint levels (N>=2 in its dyadic display); the deterministic two-level endpoint design is treated separately. The one-fifth refinement bound holds throughout this domain, including all integer level counts.",
+      "component_ids": [
+        "lemmaC7_uniform_refinement_rate"
+      ],
+      "label": "source_clarification",
+      "result": "Lemma C.7"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC8_uniform_first_level_bound"
+      ],
+      "label": "exact",
+      "result": "Lemma C.8"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "lemmaC9_nested_bisection_runtime"
+      ],
+      "label": "exact",
+      "result": "Lemma C.9"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "section4_induced_binary_response"
+      ],
+      "label": "exact",
+      "result": "Binary-response model"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "section4_l1_design_eq5"
+      ],
+      "label": "exact",
+      "result": "Equation (5): L1 design"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The population-rate statement uses the source-supported cross-bin objective and essential cell coefficients, retaining the original floor-sampled matching function.",
+      "component_ids": [
+        "theorem31_adjacent_rate_eq3"
+      ],
+      "label": "source_clarification",
+      "result": "Theorem 3.1: equation (3)"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The bin coefficient uses the supplied essential-infimum source clarification, represented by the monotone right-limit identity.",
+      "component_ids": [
+        "theorem31_cell_matching_rate_definition"
+      ],
+      "label": "source_clarification",
+      "result": "Theorem 3.1: cell coefficients"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The optimal-design comparison uses the supplied cross-bin objective and essential-cell coefficient clarifications.",
+      "component_ids": [
+        "theorem31_discretization_value"
+      ],
+      "label": "source_clarification",
+      "result": "Theorem 3.1: optimal discretization"
+    },
+    {
+      "comparison": "**Exact with source clarification.** The population-rate statement uses the source-supported cross-bin objective and essential cell coefficients, retaining the original floor-sampled matching function. The approximation and comparison-count guarantee is for the supplied adaptive bisection routine with its disclosed local pseudocode repairs; archival code equivalence and a corrected named-theorem statement are not asserted.",
+      "component_ids": [
+        "theorem32_approximation_runtime"
+      ],
+      "label": "source_clarification",
+      "result": "Theorem 3.2"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theoremB1_uniform_subsequence"
+      ],
+      "label": "exact",
+      "result": "Theorem B.1"
+    },
+    {
+      "comparison": "**Exact.**",
+      "component_ids": [
+        "theoremC1_laplace_principle"
+      ],
+      "label": "exact",
+      "result": "Theorem C.1"
+    }
+  ],
+  "evidence_items": {
+    "appendixB1_state_update": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "d13b6952c9c616064d038cf6069f89d552cb685a2e3e61235f1306900fcc0c5e",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.appendixB1_state_update_realizes_spec",
+      "proof_endpoint_sha256": "06d62b814a833cda9328568f01908d20f9bb38610a591969d2333e129e89ba5e",
+      "proof_realization_sha256": "285bee25967fb2bae72776e7fbe6ccaed7c9284542da6abad857ac644a5f9be2",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "approved_corrected_target_match",
+      "source_bundle_sha256": "f69fa962e7cc10b63f28e7801958f4bba8828ef17758183a331247afca5d694c",
+      "source_component_sha256s": {
+        "appendixB1.state.update": "fc2e9833609c7273d9e821c8f22415b625cecb8dbfbc0903e78e6fe4bdfcfd93"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.appendixB1_state_updateSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "d13b6952c9c616064d038cf6069f89d552cb685a2e3e61235f1306900fcc0c5e",
+          "kind": "whole"
+        }
+      }
+    },
+    "corollaryC1_rate_tends_to_zero": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "9dab6d8d933855eed0938a5f2d2e77c834ffaeb516e4133cbbbed631fefddb67",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_corollaryC2_uniform_equalized_last_rate_tendsto_zero",
+      "proof_endpoint_sha256": "5c744c71f303cd124de73ed05dc0683041b0ab8668e2c0fc0f2964807fcef12f",
+      "proof_realization_sha256": "694885e646ffc45cd5b3b48d3e68b47d8bcee0752db33b01dbca4fbc3ccd2dc4",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "2d3a1f0d8ff709eb97a8abe51e3fc4ea1d367d68c283a7a0236007de518222c1",
+      "source_component_sha256s": {
+        "corollaryC1.rate.tends.to.zero": "20577f85a99f3c5d4cb902369194fcf4820250977adcb157b10ede9d0e42bc4a"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_corollaryC2_uniform_equalized_last_rate_tendsto_zeroSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "9dab6d8d933855eed0938a5f2d2e77c834ffaeb516e4133cbbbed631fefddb67",
+          "kind": "whole"
+        }
+      }
+    },
+    "corollaryC2_mesh_tends_to_zero": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "14eb20bed5b5c1123816176ecef21594da817ada14b6ecda2963fba3de0950ea",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_corollaryC2_uniform_equalized_adjacent_mesh_tendsto_zero",
+      "proof_endpoint_sha256": "ce1f786f4a30170d1b49a45429e5782db99ea8910c2ba7a4543b7731bd717616",
+      "proof_realization_sha256": "8502496517cc447b95396cf253e2eef84970c9470da91a7b27b0b495c3daafbe",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "8bcf98b7e612690f94cc4888aaa10ea74ef30e1075ced46cce6b3b9911485d13",
+      "source_component_sha256s": {
+        "corollaryC2.uniform.mesh.tends.to.zero": "faa4aa7e4aab08791b798ffdedf325e43533f4ff293417df0d3f0d5dd62ab8e5"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_corollaryC2_uniform_equalized_adjacent_mesh_tendsto_zeroSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "14eb20bed5b5c1123816176ecef21594da817ada14b6ecda2963fba3de0950ea",
+          "kind": "whole"
+        }
+      }
+    },
+    "corollaryC3_monotone_first_level_bound": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "07dc3f80ba104eb67a55295a12953a65b535705171423df00bee5d72a7d0b414",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.corollaryC3_monotone_scaled_first_level_ge_half_inv_adjacent_count_sq",
+      "proof_endpoint_sha256": "abbd4df254eb92a89d1dccc87bf52d6dc9ec140c9e09b9d78863f5c53929ae0e",
+      "proof_realization_sha256": "76357dc4a013106e069d193c752093b2c10419207a618699886fe7025241755c",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "f567d2939118c1caa45e2b25f3b620a42c19e3bb614ada1a570f37a77dcc4c5c",
+      "source_component_sha256s": {
+        "corollaryC3.monotone.first.level.bound": "6ffd3c6b13106c3acfeaa89dfc38c36a3f6adb585ed2d92a9903028dbb4d772a"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.corollaryC3_monotone_scaled_first_level_ge_half_inv_adjacent_count_sqSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "07dc3f80ba104eb67a55295a12953a65b535705171423df00bee5d72a7d0b414",
+          "kind": "whole"
+        }
+      }
+    },
+    "corollaryC4_kendall_spearman_subsequence": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "e46890e7c185b56c803ba0dda57c9f9b9ab7e24a9bc7c0d402f7bb5f929f7796",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_corollaryC4_kendall_spearman_subsequence",
+      "proof_endpoint_sha256": "34b26a082dd4a61c995c3939f2c5d96f2f898de19647f1acae6dd42318c64d5e",
+      "proof_realization_sha256": "6b5249b29daada2467271ad4c7dea6addd433a0406ccea0d5f2ea1273c1d9d28",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "2291d1068f1f0be37ba6c49bf95fee731fca3773e8e0f3aaa8af7c3d65f32782",
+      "source_component_sha256s": {
+        "corollaryC4.kendall.spearman.subsequence": "f494362c0b7c3bd769e7cd85050f2d3d465273966c7631163141a82b66f77175"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_corollaryC4_kendall_spearman_subsequenceSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "e46890e7c185b56c803ba0dda57c9f9b9ab7e24a9bc7c0d402f7bb5f929f7796",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemma31_closed_adjacent_rate": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "e0dbfb6e07cf1b2a52067e412d7c911e26074a43bf2e3d6ad651d7129920dfca",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemma31_closed_adjacent_rate_formula",
+      "proof_endpoint_sha256": "4e8830d3fda97819c32b598dad290c377bf21ecef9051418a8465f0db62c0b36",
+      "proof_realization_sha256": "5d678431952d8c6c4204c8bb9142ae7e1e58993f2a4158c814b9642afc21e8e0",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "b83d1acd5aefe15c59ca645e7c2ccf30dd5b6b613d620e7f54c3f6cd363b1dc5",
+      "source_component_sha256s": {
+        "lemma31.closed.adjacent.rate": "373dab504dc2527f55435d92f354534b0d3d0f12508d8240360573c08e94c42f"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemma31_closed_adjacent_rate_formulaSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "e0dbfb6e07cf1b2a52067e412d7c911e26074a43bf2e3d6ad651d7129920dfca",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemma31_equalization_eq4": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "a3f2ab7c8494cb8a8695f847ea76a5b6bf94ab5bf4823096ae020429aea7a2b1",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemma31_all_levels_equalization_eq4",
+      "proof_endpoint_sha256": "25adc2db9ea9ea2717c615af47757d5b9dbe4c97620db29c17c128531152ed56",
+      "proof_realization_sha256": "0501578bcc017cf0527ee189d46ab221d711e0140b5c986d0b893da9a63ba6e3",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "54ab02c9374522f75ac0f936f7a74816a44afd576fb4434303061f85cf06ba65",
+      "source_component_sha256s": {
+        "lemma31.equalization.eq4": "dfe9f3051e779ec1e2471408a5719a3105026291d574657ef8a805b749c7eb52"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemma31_all_levels_equalization_eq4Spec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "a3f2ab7c8494cb8a8695f847ea76a5b6bf94ab5bf4823096ae020429aea7a2b1",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaB1_matching_rate_shift": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "b633b4e12e28af5ddee49c2d95b6d74107c9e59be85767652554469afa31f81e",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaB1_matching_rate_shift",
+      "proof_endpoint_sha256": "0a4430052ae0c13736f44c068580bcb2f45b2404f9d300793ee48bc627d08fbd",
+      "proof_realization_sha256": "1d58d4bbb28c3e68a58b306e4e0a2e822735936c6e01bb094a840225c7da2737",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "346f4ed4a4e37fe526e38d9c8ec550c65b6c308f44c9a5a40d5b7178e4a78660",
+      "source_component_sha256s": {
+        "lemmaB1.matching.rate.shift": "9d7ded35c83af37aa7a14fafd3bf50c530c6cf94fdb89ea0757616250b54ab87"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaB1_matching_rate_shiftSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "b633b4e12e28af5ddee49c2d95b6d74107c9e59be85767652554469afa31f81e",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaB2_fixed_finite_slln_step": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "31d6d454575cababb347ae4114810d1096fa39bce8dfaa81ad52857a195545b3",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaB2_knownTypeExperiment_random_question_slln",
+      "proof_endpoint_sha256": "d3536a58ecf428c4f13ff5d3506f19ca0263acc5a25e0dddc69810d0b63324c5",
+      "proof_realization_sha256": "09866cb201e692f25f407597faedeea3ebc35189accde0006a581fc70fa928d1",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "58033ae5b3a0a98ebd47ead946207f4f6270377a5c7d2961f85b2714377d286a",
+      "source_component_sha256s": {
+        "lemmaB2.fixed.finite.slln.step": "0bfb27d223dd6b017c0f9e034fafdb628d1a30bc4ecbd1aec232142e91296b81"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaB2_knownTypeExperiment_random_question_sllnSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "31d6d454575cababb347ae4114810d1096fa39bce8dfaa81ad52857a195545b3",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaB2_known_type_learning": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "2c0b695f3e7126f874376838b7acf6c30d3d5faaed61b974e32674d818b37546",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaB2_knownTypeExperiment_uniform_convergence_of_lipschitz_tracking",
+      "proof_endpoint_sha256": "2ce81908b53aec2d72aafb2d63f320bb68660ef7f503224e4e59bf43cb963ec1",
+      "proof_realization_sha256": "19b8a65b773a2fdded93d63573353fb8821e9baef1acf195d367a9dbb161a0a0",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "af4f345ff7298903554c9567a273235e86d270729850bb36b9d37024ad226084",
+      "source_component_sha256s": {
+        "lemmaB2.known.type.learning": "559002b3fe125b851439d54038b6f406f8ff65d04d8d0c77be697a5514e17d62"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaB2_knownTypeExperiment_uniform_convergence_of_lipschitz_trackingSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "2c0b695f3e7126f874376838b7acf6c30d3d5faaed61b974e32674d818b37546",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaB3_unknown_type_learning": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "51b0181c629bba78102c4c45aee225bcfa645ac621092c42e6bd7bd81342b03e",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaB3_unknownTypeExperiment_uniform_convergence_of_ranking_tracking",
+      "proof_endpoint_sha256": "c5f52f3b3d0aa417bc84b9f4d3f0cea205bd5e373a0bf473703b55b0cc4652e0",
+      "proof_realization_sha256": "f8606b732d5ad09f1ac5c7df4773a1692a194f5eb67c913b4b947259be80986a",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "046b9b2ae5de1f56f4d2b997d0df37f100bb021f0f9b2dc77bb90792d456bbe7",
+      "source_component_sha256s": {
+        "lemmaB3.unknown.type.learning": "84082cbd4a74a37677a99c0eb3082fe1f275bf5d94da9331a082f4c79bfd2266"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaB3_unknownTypeExperiment_uniform_convergence_of_ranking_trackingSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "51b0181c629bba78102c4c45aee225bcfa645ac621092c42e6bd7bd81342b03e",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC10_spearman_reduction": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ad33b3baa54a3477ec7513869f6bf02ebba5d8c576951928f0db42fb3dbe2922",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objective",
+      "proof_endpoint_sha256": "0ac69f3e33e6f6e8dbe7cc9298ffc272e484a061503aa19350cd6fa62d3bbf04",
+      "proof_realization_sha256": "a393590617ea86b7a14174252d8c1420e267df858adb53b46b8125dddf2489b7",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "8402b70fc0b8622e8776ae1f57592127460f73f4576216faeafa8881e1f99469",
+      "source_component_sha256s": {
+        "lemmaC10.spearman.reduction": "dc5329d3570b0a430ea839f06f306ce35fe599529753f3962620454df6ffbb7f"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objectiveSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ad33b3baa54a3477ec7513869f6bf02ebba5d8c576951928f0db42fb3dbe2922",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC11_kendall_equispaced": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "4efd9d980ffdcd0591d286b750c35d4259dcd2ca3bd45eb67052b05b6b4f4508",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispaced",
+      "proof_endpoint_sha256": "32110ebcc4ee2a248630c920eedaaabc067e0c757f41b91ab1b1fd40a535f06a",
+      "proof_realization_sha256": "b5c12b419d2813ab87cd0fc347b7f809e2535e3bac7141593f83eb00d349c691",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "1c2f4ad048cc18bc28aec155f0058d838a4abe8818e4920559e1b43b04c2abfe",
+      "source_component_sha256s": {
+        "lemmaC11.kendall.equispaced": "00f30a8c0abb1b6fd5dd4a7df428b75287fff1a2e670a3eb1648a4a622295165"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispacedSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "4efd9d980ffdcd0591d286b750c35d4259dcd2ca3bd45eb67052b05b6b4f4508",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC12_spearman_equispaced": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "2f0f5d3f2e05afac95fa1c6cb916559771135dc0683019a293a6ba582fdf2d9a",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispaced",
+      "proof_endpoint_sha256": "a1529f6e599407c778c6d5d35e9c04687fca0ee6f1fbcac7aa7a83c1b1fa71fd",
+      "proof_realization_sha256": "5e5c7276f8f460d4a40bf980ca5434046cbfd8804390b38ed11edc8ea71883f5",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "d103d221807202043d9b9dd65ce1840fe6d84012a89ad1507e67a76c5fda5835",
+      "source_component_sha256s": {
+        "lemmaC12.spearman.equispaced": "ecfa162fa9b6b7bff8d1f883d59fb1074422409d4a474b80d823510bc65827a2"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispacedSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "2f0f5d3f2e05afac95fa1c6cb916559771135dc0683019a293a6ba582fdf2d9a",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC1_pairwise_error_rate": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "5a4174f46eb82fe94be50e0b7c8b214b8aac2443b2cb515bc3bedc12d5c273b3",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC1_pairwise_error_rate_from_derivatives",
+      "proof_endpoint_sha256": "11235f2f3b9898de2b25291aed99ea460d876be6085b3e2b847596a5cdb6428f",
+      "proof_realization_sha256": "766a1e3ba0c2f60f6583cd3d436608303532cce9c837d226aab6addf1608d677",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "60f96595aa37bd19ae140def9688cfbfe804d64ddb7f289291a93234f9333182",
+      "source_component_sha256s": {
+        "lemmaC1.pairwise.error.rate": "9ec45f22abb36b2f468958029ed360cabe278fbe8c160d01f5249be26cda7453"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC1_pairwise_error_rate_from_derivativesSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "5a4174f46eb82fe94be50e0b7c8b214b8aac2443b2cb515bc3bedc12d5c273b3",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC2_binary_complement_rate": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f3eb3b626d8d87219987613d73801424668a3846dfb843fbd7041a1c5a4d6c48",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC2_binary_complement_rate",
+      "proof_endpoint_sha256": "edfe1b10298a7b1cb1cfa94fae532fa48569068e58fc0e3c1728ce3b15bc1767",
+      "proof_realization_sha256": "105da3d2387dced16d3e7713bcebd17d5fafce2f7cc6c46d4b067535abc8cba4",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "96bdf45fe6ed81750d744b34570fbd09b9182a15a0cced8015b8bffa6e1730f2",
+      "source_component_sha256s": {
+        "lemmaC2.binary.complement.rate": "4fecabd8cd76fe22d2f4af06b735171c981f2122f7c7910395685d35cc33609b"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC2_binary_complement_rateSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f3eb3b626d8d87219987613d73801424668a3846dfb843fbd7041a1c5a4d6c48",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC3_piecewise_constant_rate": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "7212bdf2adb5f18c91cee41b6e90410a3eb7c1ac1dba07c15732d3e85a9ced31",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC3_crossBin_adjacent_rate",
+      "proof_endpoint_sha256": "f26c93fd77427df6024685cdd388df1cbec4de348bb255e185f773bcefb70b6e",
+      "proof_realization_sha256": "f4f7ef4fe0340e6bec169df783c4796304d748082f79664e18c9be0053e50f5f",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "45db4ca8bf52fa5e48f8159969499cca62b3b555efd4cae406ee3345bf024499",
+      "source_component_sha256s": {
+        "lemmaC3.piecewise.constant.rate": "b1f46ebdaa2692744ff41dc01f91235adc15bc92a1474a9b50ae30e28eb66c0a"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC3_crossBin_adjacent_rateSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "7212bdf2adb5f18c91cee41b6e90410a3eb7c1ac1dba07c15732d3e85a9ced31",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC4_positive_rate_iff_step": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "d17368165403f2a64c689ed93fc8705af79e9b2f795869cbe43544e0b251d720",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC4_crossBin_positive_rate_iff_step",
+      "proof_endpoint_sha256": "5f7dc1e802ea9beb9b7bfa0e055f0b67ad5e4ab228b981b45188056c2657ec75",
+      "proof_realization_sha256": "09fdb973807c97ddcab8161dd204959bf1f617b4c8fea7811ca4eeccf7d6df1e",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "e4dbbbaf3bfe702cf7331c6e4cf22828fd12726bad05027589989d1ad8730cbb",
+      "source_component_sha256s": {
+        "lemmaC4.positive.rate.iff.step": "0bebc3e2534567a3440fa458bcc8d3da04e635d4b245a1bac498addf305d3fee"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC4_crossBin_positive_rate_iff_stepSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "d17368165403f2a64c689ed93fc8705af79e9b2f795869cbe43544e0b251d720",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC5_uniform_doubled_chain": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "292b46cca55b021c2cc3d9f2cbacc407df2cead51c97f4e09faf9308c8e25caf",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC5_uniform_doubled_chain",
+      "proof_endpoint_sha256": "18d735abeaf2eae8461b12a9207d903be8f3a3d828fb3d3832428e61a043c6e4",
+      "proof_realization_sha256": "10470bd704333cbc071449124a7bc619b2fe63a2dcbda88d716f93a4e3365472",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "e8efb75c6877ea3fd6686193f092352ab24b94ff20a3d773d0a175915d0332e6",
+      "source_component_sha256s": {
+        "lemmaC5.uniform.doubled.chain": "1af2272b0364c2d49ec6127bc52c1b604fae61e4b35fdcd60c52b25bfd2ac535"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC5_uniform_doubled_chainSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "292b46cca55b021c2cc3d9f2cbacc407df2cead51c97f4e09faf9308c8e25caf",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC6_monotone_penultimate_bound": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "1c31994c36d29ea2cce3b04ccf30e54ec458c11cfa6c59390e3aaae8af6ab7d0",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaC6_monotone_matching_penultimate_level_bound",
+      "proof_endpoint_sha256": "f3e91162930e831c162f8976ad654f018985dd3a0ae9333cf89460fac6d60ddf",
+      "proof_realization_sha256": "bb33ef9a267366a5696c7eb5250e3cc2b7a168af106b0b6f88bdb439079e2d35",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "fddd72e47635587ea5b4af93ac71815b6943a4da814388e0a98608c106789f32",
+      "source_component_sha256s": {
+        "lemmaC6.monotone.penultimate.bound": "853cec80fcea6264d509a9c4fbd38cae7bda772431691bf594d271f35a882ef0"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaC6_monotone_matching_penultimate_level_boundSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "1c31994c36d29ea2cce3b04ccf30e54ec458c11cfa6c59390e3aaae8af6ab7d0",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC7_uniform_refinement_rate": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "c23d7f5ef1797b5ab63c37df8af55d9244c5c1f2f5d033294ae5ddf26d226aba",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaC7_uniform_doubled_objective_rate_ge_one_fifth_old_objective",
+      "proof_endpoint_sha256": "dfe56dfff9bc5f0315ee2b57a4e26465cbe7d5c629a6004b2c67e801ca528f98",
+      "proof_realization_sha256": "198f1e288c9d2525fbdb293acd2eec2a2122f42e4e9cc510cf066f66d04bb729",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "b8df83cd6b1934b6ecb80cb15a1ef0cdaba5f61e65c19c4d1d0523e175156c4b",
+      "source_component_sha256s": {
+        "lemmaC7.uniform.refinement.rate": "e959df14185f46852af07f1902c9f383fa33f8335bc788d1349ca5d191346017"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.lemmaC7_uniform_doubled_objective_rate_ge_one_fifth_old_objectiveSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "c23d7f5ef1797b5ab63c37df8af55d9244c5c1f2f5d033294ae5ddf26d226aba",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC8_uniform_first_level_bound": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "f500f4d8df72e469031ffd31a118e1a15b032314d4bd0d119ea1a1383783334e",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC8_uniform_first_level_polynomial_lower_bound",
+      "proof_endpoint_sha256": "0a179f68a3fbd65db66838aa35b07e5e036579dde2b6aa6e7d251e6ec2e9a948",
+      "proof_realization_sha256": "660ba0a842c1b1f238d98e783ca895ab5c3659eae9bdc81205a4fb9fa2f25257",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "8d0ff72a807090e3719442fc4c6f0e4170c79cec238b98037c4a4d04a8ca7133",
+      "source_component_sha256s": {
+        "lemmaC8.uniform.first.level.bound": "69129c2c086da6ab583be6a79b81468f7b8d4869e2d2796b37317fd137a2d6ab"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC8_uniform_first_level_polynomial_lower_boundSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "f500f4d8df72e469031ffd31a118e1a15b032314d4bd0d119ea1a1383783334e",
+          "kind": "whole"
+        }
+      }
+    },
+    "lemmaC9_nested_bisection_runtime": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "8b5f72bcc713274790d28adcef4092d6b528a27e93a20b6aced4c2d1930a5421",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC9_nested_bisection_runtime_log_squared",
+      "proof_endpoint_sha256": "28a31021244da4b271e35df10961c9a8e6d4993404b3d670f2d9dfbe50e7fc6b",
+      "proof_realization_sha256": "1d892ee4cf13cc1ffc3abdeb7f4808f06eb08acb1a291ca51318cc7a82e91188",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "60762d1b8584aee56385335aceb4b3cced1eb277aa87ec3dcb3a754e9cfb3a8f",
+      "source_component_sha256s": {
+        "lemmaC9.nested.bisection.runtime": "1e3b6b1dd273cb827acb9404b373a71f4bb907615721aecae27e05f094eac03b"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_lemmaC9_nested_bisection_runtime_log_squaredSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "8b5f72bcc713274790d28adcef4092d6b528a27e93a20b6aced4c2d1930a5421",
+          "kind": "whole"
+        }
+      }
+    },
+    "section4_induced_binary_response": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "18e972f39315c0ddc0beb5bc0e075e2b8077685f617242618ce20700998eed23",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.section4_induced_binary_response_realizes_spec",
+      "proof_endpoint_sha256": "689d968cb8a03143d2d8f6ec2854227a45cb4a5bbb6b5ba2ccd3c82c8dfc25db",
+      "proof_realization_sha256": "58b0ea2d2c14044c35253290baeb2ea0b891825b8b475d456a1199caefe064d4",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "ef4b1bcf6f1dabe1ac45f69956129932fbe590295a232070facd5dd5db8907ab",
+      "source_component_sha256s": {
+        "section4.induced.binary.response": "87810f1afd4fb225a8dcea92db2537dc550398d95f7aad95092c7aaf240073f9"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.section4_induced_binary_responseSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "18e972f39315c0ddc0beb5bc0e075e2b8077685f617242618ce20700998eed23",
+          "kind": "whole"
+        }
+      }
+    },
+    "section4_l1_design_eq5": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "e773cb3fda8137e79473e8a5a68f36d20e27761ddc75360ce7a177b3fcab3542",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.section4_general_question_design_realizes_spec",
+      "proof_endpoint_sha256": "b34d201c907974b9fd66c69b088ee71f984dd4d44e98b72728d7e36ac10afedf",
+      "proof_realization_sha256": "90c82e40d8c39e19846e8cda5e26c82523928fcab4676d740a6e1e8a932eb28e",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "7d0628f6b6a023bf492261e28f2557075fa696bc0016b7f679f638a42b5fba23",
+      "source_component_sha256s": {
+        "section4.l1.design.eq5": "64604d024bbf75cad50d6396d98588b564ffdb2630707f9266aa24e9f3e3631a"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.section4_general_question_designSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "e773cb3fda8137e79473e8a5a68f36d20e27761ddc75360ce7a177b3fcab3542",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem31_adjacent_rate_eq3": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "d9cc6042767820fde6dae8951d6f3746f7c73c71aa5736a9c701b27565b8cde5",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theorem31_crossBin_adjacent_rate",
+      "proof_endpoint_sha256": "b210ea20643711d8ebba16b8ef89a13f995f4a041da1e8ce8797acb439b3be57",
+      "proof_realization_sha256": "b478dd77db3adcbaeb76acc60c7ad071f33e69905c502ddf6864a2d7ed175fcc",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "3a40c732f4ccc564434574f7dfd370ab146572d5cab2d5d452a73e21f4ce1c18",
+      "source_component_sha256s": {
+        "theorem31.adjacent.rate.eq3": "c3f6b46ff0b62dd71f3a3b7da6ed98fad14bd3f28d246fa21000eab063d8f16f"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theorem31_crossBin_adjacent_rateSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "d9cc6042767820fde6dae8951d6f3746f7c73c71aa5736a9c701b27565b8cde5",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem31_cell_matching_rate_definition": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "63a08cfef089b2aca1806ab762e4a064e70635e60a47f99c224ed65b722e103a",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.theorem31_source_cell_essential_rate_at_cutpoint",
+      "proof_endpoint_sha256": "214f63d6193d490e2b6c35291989b4b9197ffc02dceafac39a8c1225ab2ba45e",
+      "proof_realization_sha256": "b51823bbb21dc22d571d77bd72d28e87c47fa952ee21169b2e5e50d36e72e28d",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "0775a251b11109807ac4b5f50a5824d6bfc9d19e928c6009f00a2c3a93a9d285",
+      "source_component_sha256s": {
+        "theorem31.cell.matching.rate.definition": "b6f62e72cdc58e4a9f809df7fb1e87e79922d9da956a9fe2d7b83792d8bff3eb"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.theorem31_source_cell_essential_rate_at_cutpointSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "63a08cfef089b2aca1806ab762e4a064e70635e60a47f99c224ed65b722e103a",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem31_discretization_value": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "3d52517e0b797f9f6d2ba57aa5182ca1e1e2d9e5a84a0516e145b3cbe36a74d4",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theorem31_crossBin_lexicographicDesign",
+      "proof_endpoint_sha256": "dce9dba574dce545de31174344d2bb3349ad193aa09d3bbd9f780de7999930cd",
+      "proof_realization_sha256": "9c43eb7450ece1baf15330dbd1b583c713591c3e81f4ae580b8334a7c6f47052",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "acc293579f8b99b617013fcb87a9c7fca424d04d7656fc71a31c72341d871ead",
+      "source_component_sha256s": {
+        "theorem31.discretization.value": "22ec4a000cdf02b080562feb329434fec932e12030b162491dd81f06f37c130a"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theorem31_crossBin_lexicographicDesignSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "3d52517e0b797f9f6d2ba57aa5182ca1e1e2d9e5a84a0516e145b3cbe36a74d4",
+          "kind": "whole"
+        }
+      }
+    },
+    "theorem32_approximation_runtime": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "b5c5986eda40e42c6c1d7c9f5a06066f3317592cfd50924996b38059281efaac",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theorem32_crossBin_adaptive_search",
+      "proof_endpoint_sha256": "4e9b15fc55924cac49a933a10b8d8765139da3825c77602a81e72119a61580d1",
+      "proof_realization_sha256": "8c167d1fe4d78ab26d821077430e2d6cbc3dc0f3f66f8285b853dd044fc9d030",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "a5be2af2eafa6290ecbe33fdfb1a7f6a25944f50b9542e5f57ee165d62e79e9b",
+      "source_component_sha256s": {
+        "theorem32.approximation.runtime": "ca67f80ff55c8cd8ce1a2b1440ac3e86006503c1ec6a6d9f601a3e4ed90aa90b"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theorem32_crossBin_adaptive_searchSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "b5c5986eda40e42c6c1d7c9f5a06066f3317592cfd50924996b38059281efaac",
+          "kind": "whole"
+        }
+      }
+    },
+    "theoremB1_uniform_subsequence": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ba53688ae0e444de00af41e57df85753f0b8efc8db023c2de38128cc4809f1a8",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_mesh",
+      "proof_endpoint_sha256": "d420a806974d5b0a776ee2c856a0d6f4ba67f5f4f579663dd029783dbdb37c77",
+      "proof_realization_sha256": "56d36482cf0213bfb3a6a7137398cf2c84995752fe846f07fb36fefede8e464e",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "bc1adc95accff39dd4fb9b73e4a898530236826921b84ba16f7e846bf1a9dcc1",
+      "source_component_sha256s": {
+        "theoremB1.uniform.subsequence": "c58815d88c199709e3ae1685060f4281c93e3ec1f6da29e9a4b39baf83c7ff96"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_meshSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ba53688ae0e444de00af41e57df85753f0b8efc8db023c2de38128cc4809f1a8",
+          "kind": "whole"
+        }
+      }
+    },
+    "theoremC1_laplace_principle": {
+      "axiom_closure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expanded_target_sha256": "ef17b0a3cb831a9ff8c7b0a2d76af6820c247ca0e0c85ae493903631a5a97a1b",
+      "lean_declaration": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theoremC1_laplace_principle",
+      "proof_endpoint_sha256": "8fa2dbbad7226f22a20a7a8b7508c5aa30bce1a66360ea507c41f1a10ad69657",
+      "proof_realization_sha256": "be5fb9eaea24b3e275e98f698569ba1cbd3aed26d2f8d0821df6ef5acceeafe0",
+      "proof_relation": "proves",
+      "proof_status": "proved",
+      "semantic_basis": "source_match",
+      "source_bundle_sha256": "6fe7695521e337d85a41d5417cc701741bf62a5e542fa377f3bc880b39382c15",
+      "source_component_sha256s": {
+        "theoremC1.laplace.principle": "8ff4961ffbbbbf109b8c42f810a1d56fd5d6c4c21440adf8a96d119aae171fc1"
+      },
+      "target_id": "GJ19OptimalBinaryRatingSystems.PaperInterface.source_theoremC1_laplace_principleSpec",
+      "target_projections": {
+        "whole": {
+          "expanded_target_sha256": "ef17b0a3cb831a9ff8c7b0a2d76af6820c247ca0e0c85ae493903631a5a97a1b",
+          "kind": "whole"
+        }
+      }
+    }
+  },
+  "paper": "GJ19OptimalBinaryRatingSystems",
+  "policy_sha256": "8809422ace7f97807144e2209c4de26967780ee4f63a73c978774131e5ada8cf",
+  "policy_version": "result-comparison-2026-09-28",
+  "projection": "public_result_classification_v2",
+  "public_content_sha256": "1063657a20427fa7f3fe3ca776c4d396f90de7b537f967e3633e92254696a345",
+  "report_rows": [
+    {
+      "component_ids": [
+        "appendixB1_state_update"
+      ],
+      "explanations": {
+        "appendixB1_state_update": "The set \\(E_{k+1}\\) identifies who gets a new rating. For each such seller, the update assigns probability mass to the two possible new scores. Both terms count only the queried qualities. See Section 10."
+      },
+      "result": "Appendix B.1: state update"
+    },
+    {
+      "component_ids": [
+        "corollaryC1_rate_tends_to_zero"
+      ],
+      "result": "Corollary C.1"
+    },
+    {
+      "component_ids": [
+        "corollaryC2_mesh_tends_to_zero"
+      ],
+      "result": "Corollary C.2"
+    },
+    {
+      "component_ids": [
+        "corollaryC3_monotone_first_level_bound"
+      ],
+      "result": "Corollary C.3"
+    },
+    {
+      "component_ids": [
+        "corollaryC4_kendall_spearman_subsequence"
+      ],
+      "result": "Corollary C.4"
+    },
+    {
+      "component_ids": [
+        "lemma31_closed_adjacent_rate"
+      ],
+      "result": "Adjacent-rate formula"
+    },
+    {
+      "component_ids": [
+        "lemma31_equalization_eq4"
+      ],
+      "result": "Lemma 3.1 (equalization)"
+    },
+    {
+      "component_ids": [
+        "lemmaB1_matching_rate_shift"
+      ],
+      "result": "Lemma B.1 (matching-rate shift)"
+    },
+    {
+      "component_ids": [
+        "lemmaB2_fixed_finite_slln_step"
+      ],
+      "result": "Lemma B.2 proof: fixed-mesh learning"
+    },
+    {
+      "component_ids": [
+        "lemmaB2_known_type_learning"
+      ],
+      "result": "Lemma B.2 (learning)"
+    },
+    {
+      "component_ids": [
+        "lemmaB3_unknown_type_learning"
+      ],
+      "result": "Lemma B.3 (learning)"
+    },
+    {
+      "component_ids": [
+        "lemmaC10_spearman_reduction"
+      ],
+      "result": "Lemma C.10"
+    },
+    {
+      "component_ids": [
+        "lemmaC11_kendall_equispaced"
+      ],
+      "result": "Lemma C.11"
+    },
+    {
+      "component_ids": [
+        "lemmaC12_spearman_equispaced"
+      ],
+      "result": "Lemma C.12"
+    },
+    {
+      "component_ids": [
+        "lemmaC1_pairwise_error_rate"
+      ],
+      "result": "Lemma C.1"
+    },
+    {
+      "component_ids": [
+        "lemmaC2_binary_complement_rate"
+      ],
+      "result": "Lemma C.2"
+    },
+    {
+      "component_ids": [
+        "lemmaC3_piecewise_constant_rate"
+      ],
+      "result": "Lemma C.3"
+    },
+    {
+      "component_ids": [
+        "lemmaC4_positive_rate_iff_step"
+      ],
+      "result": "Lemma C.4"
+    },
+    {
+      "component_ids": [
+        "lemmaC5_uniform_doubled_chain"
+      ],
+      "result": "Lemma C.5"
+    },
+    {
+      "component_ids": [
+        "lemmaC6_monotone_penultimate_bound"
+      ],
+      "result": "Lemma C.6"
+    },
+    {
+      "component_ids": [
+        "lemmaC7_uniform_refinement_rate"
+      ],
+      "result": "Lemma C.7"
+    },
+    {
+      "component_ids": [
+        "lemmaC8_uniform_first_level_bound"
+      ],
+      "result": "Lemma C.8"
+    },
+    {
+      "component_ids": [
+        "lemmaC9_nested_bisection_runtime"
+      ],
+      "result": "Lemma C.9"
+    },
+    {
+      "component_ids": [
+        "section4_induced_binary_response"
+      ],
+      "result": "Binary-response model"
+    },
+    {
+      "component_ids": [
+        "section4_l1_design_eq5"
+      ],
+      "result": "Equation (5): L1 design"
+    },
+    {
+      "component_ids": [
+        "theorem31_adjacent_rate_eq3"
+      ],
+      "result": "Theorem 3.1: equation (3)"
+    },
+    {
+      "component_ids": [
+        "theorem31_cell_matching_rate_definition"
+      ],
+      "result": "Theorem 3.1: cell coefficients"
+    },
+    {
+      "component_ids": [
+        "theorem31_discretization_value"
+      ],
+      "result": "Theorem 3.1: optimal discretization"
+    },
+    {
+      "component_ids": [
+        "theorem32_approximation_runtime"
+      ],
+      "result": "Theorem 3.2"
+    },
+    {
+      "component_ids": [
+        "theoremB1_uniform_subsequence"
+      ],
+      "result": "Theorem B.1"
+    },
+    {
+      "component_ids": [
+        "theoremC1_laplace_principle"
+      ],
+      "result": "Theorem C.1"
+    }
+  ],
+  "schema": 2,
+  "state": "accepted",
+  "supplements": {
+    "conditional_whole_integer_level_sequence": {
+      "kind": "alternative_conclusion",
+      "memo": "docs/UNIFORM_QUANTILE_LIMIT.md",
+      "parent_components": [
+        "corollaryC4_kendall_spearman_subsequence",
+        "theoremB1_uniform_subsequence"
+      ],
+      "proof_status": "proved",
+      "report_home": 9,
+      "summary": "Under the positive, normalized weight hypotheses for the actual uniform matching primary cut family, uniform convergence of its own interval quantiles to q implies uniform convergence of its rating functions to sin²(π q(θ)/2) along all integer level counts on the quality interval. The quantile convergence premise is retained; no limit is transferred between different optimizer selections, and the general nonuniform matching conjecture is not proved."
+    },
+    "known_type_positive_atom_questionwise_learning": {
+      "kind": "broader_domain",
+      "memo": "PositiveAtomQualityMesh.lean",
+      "parent_components": [
+        "lemmaB2_known_type_learning"
+      ],
+      "proof_status": "proved",
+      "report_home": 9,
+      "summary": "For an arbitrary question space, at its at most countably many positive-mass questions, the recorded integrable independent identically distributed indicator and prescribed-mean hypotheses imply almost-sure empirical response convergence for each finite representative mesh. A vanishing quality mesh and the stated quality-Lipschitz bound give eventually in mesh size and then sample count uniform quality error for each positive-mass question. Thresholds may depend on the question; no uniform threshold over all questions or recovery on an atomless continuum is asserted."
+    },
+    "unknown_type_positive_atom_questionwise_learning": {
+      "kind": "broader_domain",
+      "memo": "PositiveAtomQualityMesh.lean",
+      "parent_components": [
+        "lemmaB3_unknown_type_learning"
+      ],
+      "proof_status": "proved",
+      "report_home": 9,
+      "summary": "Under the exact repeated-sampling indicator law, quality-mesh tracking, quality-Lipschitz and strict aggregate-score identification hypotheses, positive-mass questions have almost-sure questionwise response learning and eventually strict empirical aggregate-score order at each fixed representative mesh. The same observations support both conclusions. Thresholds may depend on the question and mesh; this is not uniform all-question recovery or a proof of an unrelated ranking implementation."
+    }
+  }
+}

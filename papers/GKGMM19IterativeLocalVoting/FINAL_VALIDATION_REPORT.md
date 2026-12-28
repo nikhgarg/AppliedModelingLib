@@ -1,11 +1,12 @@
 # Final Validation Report: Iterative Local Voting for Collective Decision-making in Continuous Spaces
-Updated: 2026-09-09
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
 The formalization establishes convergence of iterative local voting in the
-paper's utility models. The table below distinguishes Proposition 2's limit
-on coupled domains and the feasibility condition used for Theorem 3.
+paper’s utility models. Proposition 2 describes the limit when coordinates
+can be chosen independently. Theorem 3 distinguishes what happens with and
+without a boundary.
 
 ## 2. Closeout Status
 
@@ -18,44 +19,39 @@ The source is Garg, Kamble, Goel, Marn, and Munagala, *Iterative Local Voting
 for Collective Decision-making in Continuous Spaces*, JAIR 2019. The public
 source is [the JAIR article](https://www.jair.org/index.php/jair/article/view/11358).
 The checked probabilistic results concern finite-coordinate iid realizations
-of the paper's models. The full-space Theorem 3 endpoint permits a general
-voter population but fixes its limit before the almost-sure convergence
-premise; the projected alternative uses a finite population.
+of the paper's models. For Theorem 3 the full-space proof allows a general voter
+population and a limit that depends on the voter draws. The projected
+alternative uses a finite population.
 
 ## 4. Researcher Summary of Checked Results
 
 | Result | Comparison with the paper |
 | --- | --- |
-| [Theorem 1](docs/SOURCE_CLARIFICATIONS.md#appendix-c4-lemma-2-the-infinity-one-case) | **Exact.** |
+| [Theorem 1](docs/SOURCE_CLARIFICATIONS.md#appendix-c4-lemma-2-the-infinity-one-case) | **Exact.** Lemma 2’s proof must count steps that overshoot a voter’s ideal. Theorem 1 also needs convergence when several points minimize cost. [Lemma 2 proof](docs/APPENDIX_LEMMA2_LINF_L1_SOURCE_NOTE.md); [Theorem 5 extension](docs/APPENDIX_THEOREM5_MINIMIZER_SET_SOURCE_NOTE.md). |
 | Theorem 2 | **Exact.** |
-| [Proposition 1](docs/SOURCE_CLARIFICATIONS.md#proposition-1-and-appendix-c6-lemma-4) | **Exact.** |
-| [Proposition 2, Model B](docs/SOURCE_CLARIFICATIONS.md#proposition-2s-coordinatewise-model-b) | **Exact with source clarification.** Model B uses the proof's coordinatewise response; the next row states the convergence target for both models. |
-| [Proposition 2, both models](docs/PROPOSITION2_C1_CORRECTION.md#c1-corrected-target) | **Exact on product domains; corrected on general convex domains.** The limit minimizes expected coordinatewise absolute distance over the feasible set, since the coordinatewise medians can be infeasible when constraints couple coordinates. |
-| [Theorem 3](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#the-two-formal-results) | **Formalization gap.** The general bounded projected-domain zero-field conclusion and its source-to-model bridge remain unproved. A full-space result and a weaker finite-voter projected alternative are proved. |
-| [Appendix Theorem 5](docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-5-random-bias) | **Exact with source clarification.** Bias may depend on past observations, with the measurability and adaptedness needed for the stated conditional expectations made explicit. |
-| Appendix Lemmas 1–4; Theorem 4 | **Exact.** |
-
-Proposition 2 is split into its response convention and convergence conclusion.
-The final row groups the appendix support results; repeated appendix statements
-of main results are covered by their main-text rows.
+| [Proposition 1](docs/PROPOSITION1_WEIGHTED_EUCLIDEAN_SOURCE_NOTE.md#effect-on-proposition-1) | **Exact.** The proof of Lemma 4 needs a correction. Two points can be close in one block and far apart in another. Bounding each block separately gives the same probability bound. [Lemma 4 summary](docs/SOURCE_CLARIFICATIONS.md#proposition-1-and-appendix-c6-lemma-4); [Lemma 4 proof](docs/PROPOSITION1_WEIGHTED_EUCLIDEAN_SOURCE_NOTE.md#appendix-c6-lemma-4). |
+| [Proposition 2, Model B response rule](docs/SOURCE_CLARIFICATIONS.md#proposition-2s-coordinatewise-model-b) | **Exact with source clarification.** The proof moves each coordinate by the full step toward the voter’s ideal before projecting back onto the feasible set. [Model B memo](docs/PROPOSITION2_MODEL_B_SOURCE_NOTE.md). |
+| [Proposition 2, both models](docs/PROPOSITION2_C1_CORRECTION.md#convergence-under-c1) | **Exact under additional assumptions (substantive).** The median in each coordinate gives a feasible outcome if the coordinates can be chosen independently. When constraints couple them, the medians can be infeasible. The general result minimizes expected absolute distance over feasible outcomes. [Theorem 5 extension](docs/APPENDIX_THEOREM5_MINIMIZER_SET_SOURCE_NOTE.md). |
+| [Theorem 3](docs/SOURCE_CLARIFICATIONS.md#theorem-3s-full-space-and-projected-readings) | **Corrected result (substantive).** The paper says that if voting converges, the voters’ average direction at the limit is zero. Lean proves this in full space. On a bounded domain with finitely many voters, either the average is zero or the boundary blocks a step in that direction as voting approaches the limit. [Original and revised statements](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#original-and-revised-statements). |
+| [Appendix Theorem 5](docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-5-random-bias) | **Exact with source clarification.** The bias can depend on observations already made. The proof makes explicit which quantities are known at each step so that the conditional expectations are defined. [Theorem 5 extension](docs/APPENDIX_THEOREM5_MINIMIZER_SET_SOURCE_NOTE.md). |
+| [Appendix Lemmas 1–4; Theorem 4](docs/APPENDIX_LEMMA2_LINF_L1_SOURCE_NOTE.md) | **Exact.** The proof corrections in Lemmas 2 and 4 preserve both probability bounds. [Lemma 4 proof](docs/PROPOSITION1_WEIGHTED_EUCLIDEAN_SOURCE_NOTE.md#appendix-c6-lemma-4). |
 
 ## 5. Remaining Boundaries and Gaps
 
-Theorem 3's general bounded projected-domain zero-field conclusion and its
-source-to-model bridge remain unproved. The finite-voter projected alternative
-concludes zero field or failure of the tail-feasibility condition; it does not
-establish the source conclusion. See the [feasibility condition in Section 6](#6-additional-assumptions-beyond-paper).
-The public full-space target fixes the limit before the almost-sure
-convergence premise; it does not establish the general sample-dependent-limit
-statement.
+The [bounded-domain alternative for Theorem 3](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#constrained-space-alternative)
+covers a finite voter population. Extending it to the paper’s voter distribution
+remains open. We also do not know whether the paper’s assumptions rule out
+the boundary case.
+The original full-space target fixes the limit in advance. The
+[supplementary proof in Section 12](#12-detailed-formalization-evidence)
+allows the limit to depend on the voter draws.
 
 ## 6. Additional Assumptions Beyond Paper
 
-For Theorem 3's zero-field conclusion, the proof assumes that a positive step
-in the limiting aggregate direction is feasible along the relevant tail of
-the trajectory. Whether the paper's assumptions imply this condition, or a
-different proof avoids it, is unresolved.
-[Precise scope](docs/SOURCE_CLARIFICATIONS.md#theorem-3s-full-space-and-projected-readings).
+The [coordinatewise median conclusion in Proposition 2](docs/PROPOSITION2_C1_CORRECTION.md#convergence-under-c1)
+holds on product domains, where each coordinate can be chosen independently.
+For coupled constraints the general result minimizes expected absolute
+distance over feasible points.
 
 ## 7. Proof-Strategy Deviations
 
@@ -76,7 +72,7 @@ None.
 
 ## 9. Generalizations, Conjectures, and Extensions
 
-For Theorem 3, the [finite-voter constrained-domain alternative](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#the-two-formal-results)
+For Theorem 3, the [finite-voter constrained-domain alternative](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#checked-cases)
 states that the limiting aggregate field is zero or the tail feasibility
 condition fails. This complements the zero-field result under that condition;
 it does not assert a full boundary-equilibrium characterization.
@@ -91,20 +87,22 @@ nonunique median sets permitted by the paper's models.
 Proposition 2 uses the
 [coordinatewise Model B response from its proof](docs/SOURCE_CLARIFICATIONS.md#proposition-2s-coordinatewise-model-b).
 The [response-rule explanation](docs/PROPOSITION2_MODEL_B_SOURCE_NOTE.md) compares it with the normalized-gradient rule.
-Its [convex-domain correction](docs/PROPOSITION2_C1_CORRECTION.md#c1-corrected-target)
+Its [constrained-domain result](docs/PROPOSITION2_C1_CORRECTION.md#convergence-under-c1)
 explains the constrained expected-distance target and when it equals the
 coordinatewise median set.
 
 The source memo also records the
 [zero-gradient convention](docs/SOURCE_CLARIFICATIONS.md#algorithm-1s-query-and-projection)
 and [stochastic-process conventions for Appendix Theorem 5](docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-5-random-bias).
-Theorem 3's additional condition is discussed in Section 6; the appendix
-proof deviations are in Section 7.
+Section 5 describes the remaining question for Theorem 3. Section 7 describes the appendix proof changes.
 
 ## 11. Paper Issues or Caveats
 
-The substantive statement differences are Proposition 2's constrained-domain
-target (Section 10) and Theorem 3's feasibility condition (Section 6).
+Proposition 2 uses a product domain for the median conclusion (Section 6).
+For Theorem 3 the [boundary can affect the conclusion](docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#relation-to-the-paper).
+The appendix adds the voters’ proposed steps. When a step leaves the feasible
+set, the algorithm projects it back, so the actual step can be shorter or
+point in a different direction.
 
 ## 12. Detailed Formalization Evidence
 
@@ -115,10 +113,19 @@ tracked source condition. Each claim is displayed from its expanded semantic
 in dependency order. The interactive dashboard is an optional alternative to
 reviewing the PDF.
 
-The exact source anchors, semantic routes, Proposition 2 model convention, and
-proof endpoints are recorded in the
-[paper statement map](audit/paper_statement_map.json) and
-[source-proof fidelity ledger](FINAL_CLOSURE_RECEIPT.md).
+The [paper statement map](audit/paper_statement_map.json) identifies the
+source claims and Lean statements. [Proposition 2’s response rule](docs/PROPOSITION2_MODEL_B_SOURCE_NOTE.md)
+explains the convention used in Model B.
+
+For Theorem 3, the [original full-space target](PaperInterface.lean#L3935)
+fixes the limit in advance. The [supplementary proof](SupplementaryResults.lean#L605)
+allows it to depend on the voter draws. For almost every sequence of independent
+draws from the voter population, if the full-space Model B trajectory converges,
+its limit is a directional equilibrium. The [finite-voter alternative](PaperInterface.lean#L3841) handles projection onto a bounded domain.
+
+Additional proofs cover [Proposition 1 on the original voter population](SupplementaryResults.lean#L251),
+[expected subgradients in Appendix Theorem 4](SupplementaryResults.lean#L317)
+and [adapted bias in Appendix Theorem 5](SupplementaryResults.lean#L530).
 
 ## 13. Paper Assumption Provenance
 
@@ -153,7 +160,7 @@ for the 11 selected source claims.
 - Source: [DependencyDAG.tex](docs/DependencyDAG.tex)
 - Rendered artifact: [DependencyDAG.pdf](docs/DependencyDAG.pdf)
 - Visual inspection: the rendered one-page DAG was inspected;
-  the formalized status, Proposition 1 closure, corrected Proposition 2 C1
+  the formalized status, Proposition 1 closure, constrained Proposition 2 C1
   branch, Appendix Theorem 5 endpoint, and two Theorem 3 endpoints are legible, and node
   labels and arrows do not overlap.
 
@@ -191,13 +198,9 @@ and rendered links separately from the unchanged mathematical evidence.
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The historical source-to-Lean judgments are recorded in
-[statement_match_llm.json](FINAL_CLOSURE_RECEIPT.md), and the source
-inventory coverage judgments are recorded in
-[paper_coverage_llm.json](FINAL_CLOSURE_RECEIPT.md). Those records do not
-resolve the source-domain gap or the sample-dependent-limit boundary.
-Human annotations are
-kept separate and are not auto-closed by machine validation.
+The [historical closure receipt](FINAL_CLOSURE_RECEIPT.md) identifies the
+original statements and proofs. The additional proofs in Section 12 leave
+the bounded-domain question in Theorem 3 open.
 
 ## 21. Source-Coverage Audit Ledger
 

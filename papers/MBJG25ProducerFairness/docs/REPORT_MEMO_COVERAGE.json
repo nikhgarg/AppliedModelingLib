@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "MBJG25ProducerFairness",
-  "report_sha256": "b815c7695d2ccc1074792fe22b4398aea04e7a42bc2d5b131cffd141b4c92917",
-  "source_items_sha256": "33745b48fbe1ed3c8c9fdef32132755fc4b2bbf34b152f14a033a442ab96c8c8",
+  "report_sha256": "91047377e95438a7dc33af5b00da8bd13bdee7aac00c535647e9755fc1eafdca",
+  "source_items_sha256": "8d9207d59d61f1e68a71f8435c95a16f545ea72e1329f9cf7109e1dd4834dce5",
   "all_selected_semantic_review_sha256": "ab614e4e10296d4e1441d51c08990a103157ea4b40b7b5d4e7453f8083022a0e",
   "report_inventory_complete": true,
   "items": {
     "defect/MBJG25-THEOREM3-1-STRICT-ENDPOINT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "07542d8438ab71d05653a9e82b694eb756dcf647ad7b8538440a28db9d4ab00a",
+      "memo_sha256": "ed198141b9f29f9d4a08cb69ed934103fc8752e1694166dc6f18713d2ae3052b",
       "source_reading": "Theorem 3.1 says posterior-rating variance is strictly decreasing in prior strength for every source-model quality 0 <= q_v <= 1, but the displayed variance is identically zero at q_v=0 and q_v=1.",
       "memo_heading": "Theorem 3.1: variance at Bernoulli endpoints",
       "memo_anchor": "theorem-31-variance-at-bernoulli-endpoints",
@@ -18,7 +18,7 @@
     "defect/MBJG25-EQ20-BETA-SHAPE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "07542d8438ab71d05653a9e82b694eb756dcf647ad7b8538440a28db9d4ab00a",
+      "memo_sha256": "ed198141b9f29f9d4a08cb69ed934103fc8752e1694166dc6f18713d2ae3052b",
       "source_reading": "The source says Equation 20 is a prior-weighted binary posterior with baseline prior distribution Beta(C,1), but Beta(C,1) has mean C/(C+1) and does not produce the displayed denominator n+m.",
       "memo_heading": "Appendix D, Equation (20): Beta prior shape",
       "memo_anchor": "appendix-d-equation-20-beta-prior-shape",
@@ -27,7 +27,7 @@
     "defect/MBJG25-EQ21-PRIOR-OMISSION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "07542d8438ab71d05653a9e82b694eb756dcf647ad7b8538440a28db9d4ab00a",
+      "memo_sha256": "ed198141b9f29f9d4a08cb69ed934103fc8752e1694166dc6f18713d2ae3052b",
       "source_reading": "The source introduces Dirichlet prior pseudo-counts alphaHat and prior strength eta, but printed Equation 21 sums only observed counts, making the displayed estimate independent of every prior parameter.",
       "memo_heading": "Appendix E, Equation (21): Dirichlet posterior average",
       "memo_anchor": "appendix-e-equation-21-dirichlet-posterior-average",
@@ -40,7 +40,7 @@
     "source/mbjg25_appendix_d_beta_shape/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "07542d8438ab71d05653a9e82b694eb756dcf647ad7b8538440a28db9d4ab00a",
+      "memo_sha256": "ed198141b9f29f9d4a08cb69ed934103fc8752e1694166dc6f18713d2ae3052b",
       "source_reading": "mbjg25_appendix_d_beta_shape",
       "memo_heading": "Appendix D, Equation (20): Beta prior shape",
       "memo_anchor": "appendix-d-equation-20-beta-prior-shape",
@@ -49,7 +49,7 @@
     "source/mbjg25_appendix_e_ordinal_prior/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "07542d8438ab71d05653a9e82b694eb756dcf647ad7b8538440a28db9d4ab00a",
+      "memo_sha256": "ed198141b9f29f9d4a08cb69ed934103fc8752e1694166dc6f18713d2ae3052b",
       "source_reading": "mbjg25_appendix_e_ordinal_prior",
       "memo_heading": "Appendix E, Equation (21): Dirichlet posterior average",
       "memo_anchor": "appendix-e-equation-21-dirichlet-posterior-average",
@@ -58,7 +58,7 @@
     "source/mbjg25_theorem3_1/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "07542d8438ab71d05653a9e82b694eb756dcf647ad7b8538440a28db9d4ab00a",
+      "memo_sha256": "ed198141b9f29f9d4a08cb69ed934103fc8752e1694166dc6f18713d2ae3052b",
       "source_reading": "mbjg25_theorem3_1",
       "memo_heading": "Theorem 3.1: variance at Bernoulli endpoints",
       "memo_anchor": "theorem-31-variance-at-bernoulli-endpoints",
@@ -139,7 +139,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 3.1",
-            "row_sha256": "1a8e69331e7013afd8b40e2e2f03e6ab9b4cfd63b2873c54b239e307c721920b"
+            "row_sha256": "feae3e41882f1c3045a0b57bedbae3232954bad27eb59464d5166114db36e3b5"
           }
         ]
       },
@@ -150,31 +150,31 @@
         "row_mappings": [
           {
             "report_label": "Theorem 3.2",
-            "row_sha256": "0adbb3311d607cd36429d770ab1ab31b309acca2b2f4a604f1fa0ad745d7d2d6"
+            "row_sha256": "b13a659726f87ca1d753786cce26b5fdda2842eeb6077572598af5e76f25fcbb"
           }
         ]
       }
     },
     "rows": {
-      "0adbb3311d607cd36429d770ab1ab31b309acca2b2f4a604f1fa0ad745d7d2d6": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "1a8e69331e7013afd8b40e2e2f03e6ab9b4cfd63b2873c54b239e307c721920b": {
+      "feae3e41882f1c3045a0b57bedbae3232954bad27eb59464d5166114db36e3b5": {
         "explanation_keys": [
           "defect/MBJG25-THEOREM3-1-STRICT-ENDPOINT-01",
           "source/mbjg25_theorem3_1/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "fc59661a8c32a0d9ae405cb61b22976b11ae9e7f4504056faaf2e00fcf60212d": {
+      "b13a659726f87ca1d753786cce26b5fdda2842eeb6077572598af5e76f25fcbb": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "c147cc10f439b2fb78c77b4e0467b28ea0dd11ddae254ad5e338cde7ed2326cb": {
         "explanation_keys": [
           "defect/MBJG25-EQ20-BETA-SHAPE-01",
           "source/mbjg25_appendix_d_beta_shape/corrected_target"
         ],
         "supplemental_reason": "Equation (20) is selected source formula content, but not a separately selected named theorem-like result."
       },
-      "43897ea9a364676f84049599521e57f4b2a783c6597d908ea67475f51e7dd901": {
+      "87c9465d2a91d98d4b9ab743448092893900fdf4eb1f917aa35be7157a627adb": {
         "explanation_keys": [
           "defect/MBJG25-EQ21-PRIOR-OMISSION-01",
           "source/mbjg25_appendix_e_ordinal_prior/corrected_target"

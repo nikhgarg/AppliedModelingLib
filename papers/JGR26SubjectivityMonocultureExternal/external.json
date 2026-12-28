@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "external_reference",
+  "id": "JGR26SubjectivityMonocultureExternal",
+  "repository_visibility": "public",
+  "title": "The Subjectivity of Monoculture",
+  "authors": "Nathanael Jo, Nikhil Garg, and Manish Raghavan",
+  "publication": "Working paper, 2026",
+  "status": "formalized",
+  "code": {
+    "revision": "5b579dcb8d158cab4c8ddf3d9ae98ac09447cc5a",
+    "lean_files": 30,
+    "lean_lines": 11996,
+    "counting_method": "tracked_lean_physical_lines"
+  },
+  "links": {
+    "repository": "https://github.com/nikhgarg/SubjectivityOfMonocultureLean",
+    "report": "https://github.com/nikhgarg/SubjectivityOfMonocultureLean/blob/main/FINAL_VALIDATION_REPORT.md",
+    "lean_statements": "https://github.com/nikhgarg/SubjectivityOfMonocultureLean/blob/main/JGR26SubjectivityMonoculture/PaperInterface.lean"
+  },
+  "public_documentation": "full"
+}

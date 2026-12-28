@@ -1,0 +1,143 @@
+{
+  "schema": 2,
+  "paper": "DSWG24DiscretizationBias",
+  "report_sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582",
+  "source_files": {
+    "audit/paper_statement_map.json": "c4b16584e9dddb354e8a0fe89ed69ed2f04b927fa07009118e0d512aefc9a9f3",
+    "audit/obligation_evidence/current_accepted_graph.json": "e6be3737d71446fe1ec95e8f035b3eebc3c458e472b71c70af68f1f819b305c8",
+    "audit/obligation_evidence/accepted_graphs/sha256/9d/9d337f2a83168b98fd47e3e173928e41c779da06cf1ef5415aef58fec4cffb6f.json": "3ef7ea25cd8e956cb25de921b5224d5de075a830aa400ef9b11c87b3641bd82d",
+    "docs/REPORT_MEMO_COVERAGE.json": "c4dc10909b0957921c2ca26a64a06f90eb028076c3f538bf86489080b028ea7d"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "6ede94ee7b595d74d33d295a6f661cee7f109cc8cc2818d9d8f624c0021b6631"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1(i)",
+      "row_sha256": "aea5d1b2445a900fa1eb558f036a7ca65502ec680081b465a6f1bccfab22856f",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 1(ii)",
+      "row_sha256": "d5e3449efaf24f97321a41501852da9b872aed55b99933d39fada372f54004eb",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 1(iii) general bound",
+      "row_sha256": "6ce084558f9200306763cfca00777aed666e4a48d940016cc337c2bb705c18ec",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading",
+          "label": "Error measures and calibration"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 1(iii), tightness",
+      "row_sha256": "06bc8d2f777426c29c66c97aa55472989863035e23584878a207b2a436e08bab",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-the-tightness-example",
+          "label": "Tightness example"
+        }
+      ],
+      "proof_item_ids": [
+        "theorem1iii_tight_binary_example"
+      ],
+      "categories": {
+        "formalization_gap": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 2(i)",
+      "row_sha256": "675477e5c8ffa7dd4df6a7d371fdedcfb9a7b285b3bbe0635d7110ba5b69f978",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge",
+          "label": "Optimal joint decisions",
+          "paragraph_sha256": "c8af1c92ff975ea28a5d78c41d10bc89876e326b808e2b6b11d856b96e5cef18"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge",
+          "label": "Original population law",
+          "paragraph_sha256": "30bc3a3aec429463e8db2fd42563e286b47619c436555d5e74aba698febb3eeb"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge",
+          "label": "Which classifier is used",
+          "paragraph_sha256": "80f53cc992678054f9b966256d9cd87149fa7028384090eae9a2f2644f2c1988"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 2(ii)",
+      "row_sha256": "b040f5c5fabb4b13970afbc078b43a73df542d6db60925b14cebfe596cea2e74",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2ii-expected-accuracy",
+          "label": "Expected accuracy",
+          "paragraph_sha256": "995f03f9111cccfe4970a1027fec790010619369daa28841715cae1c67cddbba"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2ii-expected-accuracy",
+          "label": "Information available to competitors",
+          "paragraph_sha256": "9139a5ec8e838e18f0b2b729947326bb72fdff202cba507ad8df983bee1d1b25"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2(iii), independent rules",
+      "row_sha256": "494392922459177bd7574f2aab40257e10fc56f6eb6dc7db71d8c0840a4e1bcb",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording",
+          "label": "Weight correction",
+          "paragraph_sha256": "f528f2d71165dc1db2b95a7e8757c0497e95f3697d69a7549e0b8e2350cd2a2f"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording",
+          "label": "Three-observation example",
+          "paragraph_sha256": "649682c70eae541cc5f6b173ad01b0ef628543b16cac905c6f2d46a224c4003c"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording",
+          "label": "Criterion for optimality",
+          "paragraph_sha256": "9cc6d62dd60be9c183c336d6a1c92633218f2777eb8217f22b93556eaef6516e"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-ties-at-full-accuracy-weight",
+          "label": "Ties at full weight"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#pareto-optimal-terminology",
+          "label": "Pareto terminology"
+        }
+      ],
+      "proof_item_ids": [
+        "theorem2iii_weighted_objective_maximizer_agrees_argmax",
+        "sourcePNq",
+        "theorem2iii_non_argmax_not_pareto"
+      ],
+      "categories": {
+        "formalization_gap": "very_minor",
+        "corrected_result": "minor"
+      }
+    }
+  ]
+}

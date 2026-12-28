@@ -4,7 +4,7 @@
 \begin{document}
 \begin{tikzpicture}[every node/.style={font=\sffamily\small}]
 
-\dagPaperMetadata{Monoculture in Matching Markets}{Kenny Peng and Nikhil Garg}{NeurIPS}{2024}{https://papers.nips.cc/paper_files/paper/2024/hash/95249d42f559a0cfaf282fdf26fe2e69-Abstract-Conference.html}
+\dagPaperMetadata{Monoculture in Matching Markets}{Kenny Peng and Nikhil Garg}{NeurIPS}{2024}{https://arxiv.org/abs/2312.09841}
 \dagPaperLegendRightOfMetadata{
   \node[dag_model, dag_template_legend] (legModel) at (0,0) {formalized\\definition/model};
   \node[dag_lemma, dag_template_legend] (legDirect) at (3.6,0) {direct source\\result};
@@ -77,9 +77,9 @@
   polyculture threshold efficiency and welfare convergence; monoculture invariance and strict welfare loss
 };
 
-\node[dag_conditional, text width=4.7cm] (TheoremTwo) at (13.0,-10.0) {
+\node[dag_partial, text width=4.7cm] (TheoremTwo) at (13.0,-10.0) {
   \textbf{Theorem 2}\\
-  top-choice dominance, top-ranked monoculture matches, and eventual polyculture match advantage
+  top-choice advantage for two or more colleges. Equality for one college remains open
 };
 
 \node[dag_conditional, text width=4.7cm] (TheoremThree) at (19.5,-10.0) {

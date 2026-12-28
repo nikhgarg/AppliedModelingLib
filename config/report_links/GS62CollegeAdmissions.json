@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "paper": "GS62CollegeAdmissions",
+  "report_sha256": "b76e4bdc64dc13b3e67d4122725e2e04cc57d82b53929386707a2a7c6a8c8a74",
+  "source_files": {
+    "audit/result_classification.json": "52c57a742cef00b110d9e45e5ab40b4351133f3bdf17780c097c6aa514fc7e88"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "16ebe839762f41d43236d5911ce4b95c56734fed7775af2793f6167df80972e5"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1",
+      "row_sha256": "e9a9f3f4513672c851dc9149c4ea58027b936b10c2106e094669738156be29be",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "2d6996994850a214c51e8d6c2fc89a3bd30ac07fc812499dcb8d1b37d0f6d71c",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#reading-used-for-theorem-2",
+          "label": "Stability definition"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Section 4",
+      "row_sha256": "ccd9258fa22ac46c3734eeaea03be5ed60cf3d662a1857d2daa630726d64c3b7",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Printed definitions",
+      "row_sha256": "ee7df067bcb9e2c6d79705a19c8cb0112b3d78da801936dd5ad5ba1aff5dc2de",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

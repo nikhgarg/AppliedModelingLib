@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "GGSG19TopThree",
-  "report_sha256": "121a91f3d8c84f5aa87b2d04b673aae465f83fe58765ce1607b4fb9b753a71fb",
+  "report_sha256": "e588d36394a3825e91027778ed2fc7983220b7091f3b7ec2af83abd06d5f5bba",
   "source_items_sha256": "c7dab662bff5c05088cb1a4908eb55a6ef09b20297782da74ca5a1ced57b915a",
   "all_selected_semantic_review_sha256": "47f6389353e56856c2a11dc3ec37260efdde5196dbfbfe743dbebbc85349ef5f",
   "report_inventory_complete": true,
@@ -9,7 +9,7 @@
     "report/proposition2-one-sided-rate": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "73082e390feb731bf41f5f5d2c0ebe190a65a90972c0c4601598eb9e77d1f146",
+      "memo_sha256": "9e82de15156c327f49468882b669f800ed00ec8a3b74846f7ad1f18691280db1",
       "memo_heading": "Proposition 2: pairwise rate and finite-sample bound",
       "memo_anchor": "proposition-2-pairwise-rate-and-finite-sample-bound",
       "report_home": 4
@@ -17,10 +17,34 @@
     "report/proposition4-one-sided-rate": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "73082e390feb731bf41f5f5d2c0ebe190a65a90972c0c4601598eb9e77d1f146",
+      "memo_sha256": "9e82de15156c327f49468882b669f800ed00ec8a3b74846f7ad1f18691280db1",
       "memo_heading": "Proposition 4: outcome rate and $M^2$ bound",
       "memo_anchor": "proposition-4-outcome-rate-and-m2-bound",
       "report_home": 4
+    },
+    "report/current-additional-conditions": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Theorem 1: scoring rules",
+      "memo_anchor": "theorem-1-scoring-rules",
+      "report_home": 4,
+      "memo_sha256": "9e82de15156c327f49468882b669f800ed00ec8a3b74846f7ad1f18691280db1"
+    },
+    "report/current-zero-error-rates": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Proposition 3: approval scores",
+      "memo_anchor": "proposition-3-approval-scores",
+      "report_home": 4,
+      "memo_sha256": "9e82de15156c327f49468882b669f800ed00ec8a3b74846f7ad1f18691280db1"
+    },
+    "report/current-rate-and-noise-coverage": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Mallows corollary",
+      "memo_anchor": "mallows-corollary",
+      "report_home": 4,
+      "memo_sha256": "9e82de15156c327f49468882b669f800ed00ec8a3b74846f7ad1f18691280db1"
     }
   },
   "result_table": {
@@ -207,13 +231,10 @@
         "numbering": "unnumbered",
         "printed_label": "Unnumbered Durham Ward 1 numerical example",
         "printed_label_basis": "reviewed_rendered_source",
-        "row_mappings": [
-          {
-            "report_label": "W-selection, Durham, and high-noise examples",
-            "row_sha256": "13457a25bbbbb4f518ff3310c1b7165e9a51c6b60ae83f5f221bc930f37c5222"
-          }
-        ],
-        "grouping_reason": "The report groups related source results and examples in one comparison row."
+        "row_mappings": [],
+        "reader_exclusion": {
+          "reason": "The unnumbered empirical calculation falls outside the scope of the theorem comparison."
+        }
       },
       "source_corollary_mallows_randomization_no_improvement_positive_noise": {
         "numbering": "numbered",
@@ -221,11 +242,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems 1–2; Mallows corollary",
-            "row_sha256": "ac3e345ad958c3909d65836d4ba9c75edef6f406b0916bc1679ab6dcccd85bd7"
+            "report_label": "Corollary 1",
+            "row_sha256": "b37b8f2fbb33c0712cab401d58b4d7729e54692db3b94f2510b19469813c66fa"
           }
-        ],
-        "grouping_reason": "The report groups related adjacent source results in one comparison row."
+        ]
       },
       "source_proposition1_design_invariance_iff_strict_prefix_separation": {
         "numbering": "numbered",
@@ -245,7 +265,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 2",
-            "row_sha256": "bcb3017b8333db982a0ee82b5eef6de7d52a1d3a64e39945afad8a135568797b"
+            "row_sha256": "d89ed34f1adea48394223fb6f578ef90307bf45ab6cbdffca459a4320131c933"
           }
         ]
       },
@@ -256,7 +276,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 3",
-            "row_sha256": "8eae98b017e6a7e6e49a1f669561dd0d9181953062ea5d83edfc8c5f7f7f6573"
+            "row_sha256": "51d299a30ef1584c6767aaffbddaf5f51237a764370fe9eb80377619d0ba6363"
           }
         ]
       },
@@ -267,7 +287,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 4",
-            "row_sha256": "f80f6471a6b34f34e8192b90557d679c7b2c32863dd8a986aca72f46a470fe76"
+            "row_sha256": "33c66dee5287368d6fa4262332dc5be1b70f8d16598ad4d4c06b08cb26904c9b"
           }
         ]
       },
@@ -277,11 +297,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems 1–2; Mallows corollary",
-            "row_sha256": "ac3e345ad958c3909d65836d4ba9c75edef6f406b0916bc1679ab6dcccd85bd7"
+            "report_label": "Theorem 1",
+            "row_sha256": "ec14c3f4233468fb71d5ef55543e32a7cf0185f9fc4dc23d9798e28bb5902109"
           }
-        ],
-        "grouping_reason": "The report groups related adjacent source results in one comparison row."
+        ]
       },
       "source_theorem2_randomized_k_approval_fixed_pair_no_improvement": {
         "numbering": "numbered",
@@ -289,11 +308,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorems 1–2; Mallows corollary",
-            "row_sha256": "ac3e345ad958c3909d65836d4ba9c75edef6f406b0916bc1679ab6dcccd85bd7"
+            "report_label": "Theorem 2",
+            "row_sha256": "c62663b9990901edc929637b7f85cdbb3325e760312327dc8a7071156b2b851c"
           }
-        ],
-        "grouping_reason": "The report groups related adjacent source results in one comparison row."
+        ]
       },
       "source_theorem_mallows_W_approval_not_rate_optimal": {
         "numbering": "numbered",
@@ -301,11 +319,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "W-selection, Durham, and high-noise examples",
-            "row_sha256": "13457a25bbbbb4f518ff3310c1b7165e9a51c6b60ae83f5f221bc930f37c5222"
+            "report_label": "Theorem 4",
+            "row_sha256": "96b160225f1183cc6063844772519dd525485f538639759edeeb6569d8011aeb"
           }
-        ],
-        "grouping_reason": "The report groups related source results and examples in one comparison row."
+        ]
       },
       "source_theorem_randomized_approval_can_help_W_selection": {
         "numbering": "numbered",
@@ -313,49 +330,66 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "W-selection, Durham, and high-noise examples",
-            "row_sha256": "13457a25bbbbb4f518ff3310c1b7165e9a51c6b60ae83f5f221bc930f37c5222"
+            "report_label": "Theorem 3",
+            "row_sha256": "cbf2536ac1202c0bf06ac80014c60f591885d1f5924bc2c16750b9c93c624636"
           }
-        ],
-        "grouping_reason": "The report groups related source results and examples in one comparison row."
+        ]
       }
     },
     "rows": {
-      "b2d94c0279a50af27fd6ef18cf55047e47956058f4457d3a731852c29262561d": {
-        "explanation_keys": [],
-        "supplemental_reason": "The definitions are source model content, not selected theorem-like results."
-      },
       "423c3c37daa9e2ffc58bc1448966ee089c4cc54c148bf7e3a86b6fe5aacf50dc": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "8eae98b017e6a7e6e49a1f669561dd0d9181953062ea5d83edfc8c5f7f7f6573": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "ac3e345ad958c3909d65836d4ba9c75edef6f406b0916bc1679ab6dcccd85bd7": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "13457a25bbbbb4f518ff3310c1b7165e9a51c6b60ae83f5f221bc930f37c5222": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "c5907a3a98ff63908262ad02f4715f6c03fd2099401f96a55020b1f90c2ba60c": {
-        "explanation_keys": [],
-        "supplemental_reason": "The dynamic-program recurrence is supplemental source formula content, not a selected named theorem-like result."
-      },
-      "bcb3017b8333db982a0ee82b5eef6de7d52a1d3a64e39945afad8a135568797b": {
+      "d89ed34f1adea48394223fb6f578ef90307bf45ab6cbdffca459a4320131c933": {
         "explanation_keys": [
           "report/proposition2-one-sided-rate"
         ],
         "supplemental_reason": ""
       },
-      "f80f6471a6b34f34e8192b90557d679c7b2c32863dd8a986aca72f46a470fe76": {
+      "51d299a30ef1584c6767aaffbddaf5f51237a764370fe9eb80377619d0ba6363": {
+        "explanation_keys": [
+          "report/current-zero-error-rates"
+        ],
+        "supplemental_reason": ""
+      },
+      "33c66dee5287368d6fa4262332dc5be1b70f8d16598ad4d4c06b08cb26904c9b": {
         "explanation_keys": [
           "report/proposition4-one-sided-rate"
         ],
         "supplemental_reason": ""
+      },
+      "ec14c3f4233468fb71d5ef55543e32a7cf0185f9fc4dc23d9798e28bb5902109": {
+        "explanation_keys": [
+          "report/current-additional-conditions"
+        ],
+        "supplemental_reason": ""
+      },
+      "c62663b9990901edc929637b7f85cdbb3325e760312327dc8a7071156b2b851c": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "b37b8f2fbb33c0712cab401d58b4d7729e54692db3b94f2510b19469813c66fa": {
+        "explanation_keys": [
+          "report/current-rate-and-noise-coverage"
+        ],
+        "supplemental_reason": ""
+      },
+      "cbf2536ac1202c0bf06ac80014c60f591885d1f5924bc2c16750b9c93c624636": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "96b160225f1183cc6063844772519dd525485f538639759edeeb6569d8011aeb": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "b2d94c0279a50af27fd6ef18cf55047e47956058f4457d3a731852c29262561d": {
+        "explanation_keys": [],
+        "supplemental_reason": "The definitions are source model content, not selected theorem-like results."
+      },
+      "c5907a3a98ff63908262ad02f4715f6c03fd2099401f96a55020b1f90c2ba60c": {
+        "explanation_keys": [],
+        "supplemental_reason": "The dynamic-program recurrence is supplemental source formula content, not a selected named theorem-like result."
       }
     }
   }

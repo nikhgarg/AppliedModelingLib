@@ -49,7 +49,7 @@
     "total_rows": 10,
     "uncertain_rows": 0
   },
-  "human_summary": "The active Overleaf draft's five named analytic propositions and two selected GPS/SLA displays have direct source-facing Lean proofs. The stationary selected-Palm Poisson/GPS/FCFS tail uses the source-stated post-thinning admitted-Poisson/iid-service normal form, an explicitly exposed full-system well-definedness regularity implicit in the source's GPS/steady-operation language, and the source's separate target-local margin; it does not claim a raw-arrival empirical-frequency coupling.",
+  "human_summary": "Lean proves the five named propositions and two selected queueing formulas in arXiv:2410.14825v2. The stationary selected-Palm Poisson/GPS/FCFS tail uses the source-stated post-thinning admitted-Poisson/iid-service normal form, an explicitly exposed full-system well-definedness regularity implicit in the source's GPS/steady-operation language, and the source's separate target-local margin; it does not claim a raw-arrival empirical-frequency coupling.",
   "human_summary_review": {
     "note": "The summary is an agent-authored current-source checkpoint. It has no independent human dashboard approval.",
     "status": "agent_draft"

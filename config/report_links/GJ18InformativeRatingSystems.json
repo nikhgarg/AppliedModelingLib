@@ -1,0 +1,112 @@
+{
+  "schema": 2,
+  "paper": "GJ18InformativeRatingSystems",
+  "report_sha256": "7a96e4ef4c66f26c6b6c6d15c364a9ecd48c35c581c77f2b2f09bc17b4628700",
+  "source_files": {
+    "audit/paper_statement_map.json": "0de6effb039be3d8fd405912bb623e648ae2214863cbc420f85b4709d5cffc16",
+    "audit/obligation_evidence/current_accepted_graph.json": "28b013b2ad0f95b523eb66cd99c4efd69ffdda360187bac108942457541ac471",
+    "audit/obligation_evidence/accepted_graphs/sha256/6a/6ac6b1793a255c77dd7ed3e192bef6dc3d0489c5a6d7469c7a6e50e3dfaabb24.json": "8ba41bfcd9c5c0998348d44ef62d30b92cf335606ac48709900e547147070021",
+    "docs/REPORT_MEMO_COVERAGE.json": "af06570912bcaf6fe76d562bba16950100d2883ef98269b94d5a8b1628a2644a"
+  },
+  "documents": {
+    "docs/GOVERNING_MODEL_CLARIFICATION.md": "a9b5ef655406674e7a1758bc15263642388382e94ba9dd282c02aa69a5bea8f8"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1",
+      "row_sha256": "0e2c0038c5394c8bb3f84b519b122cbb67283565246a6c161f1b9a872d2e7c0e",
+      "links": [
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading",
+          "label": "Theorem 1 indices"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#average-scores-and-the-probability-calculation",
+          "label": "Averages and probabilities"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population",
+          "label": "Population model"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#model-readings",
+          "label": "Rating histories"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "typos": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Lemma 1",
+      "row_sha256": "781aced90ba379ad6a105e1779aae6923ca6fe33edf36104a73082b20145ad04",
+      "links": [
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#average-scores-and-the-probability-calculation",
+          "label": "Averages and probabilities"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading",
+          "label": "Theorem 1 indices"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population",
+          "label": "Population model"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#model-readings",
+          "label": "Rating histories"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Lemma 2",
+      "row_sha256": "df64638fe18033ad531893e49ccc69e3e3114ac26955cdae36e2df9d36d26d0f",
+      "links": [
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#average-scores-and-the-probability-calculation",
+          "label": "Averages and probabilities"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading",
+          "label": "Theorem 1 indices"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population",
+          "label": "Population model"
+        },
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#model-readings",
+          "label": "Rating histories"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Pairwise and uniform-ranking objectives",
+      "row_sha256": "306b325aad6bd1a08b7e4fa700a23cd858cf4d85a7834c23c78d5c30bdd4fdd0",
+      "links": [
+        {
+          "href": "docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population",
+          "label": "Population model"
+        }
+      ],
+      "source_item_ids": [
+        "source_definition_pairwise_objective_formula",
+        "source_definition_uniform_ranking_objective_formula"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    }
+  ]
+}

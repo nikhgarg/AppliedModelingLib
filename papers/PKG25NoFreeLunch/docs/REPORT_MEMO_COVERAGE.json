@@ -1,5 +1,5 @@
 {
-  "all_selected_semantic_review_sha256": "578dbfb1dfd39884bf034a055250c062ae09f7f0d67dbd7181a69b00ed265ff2",
+  "all_selected_semantic_review_sha256": "9a62153ede44f5916c9fe9240c56ee623d14e1f068043b352968a99fb93b23d8",
   "items": {
     "convention/PKG25-FINITE-MEASURABLE-PARTITION-01": {
       "disposition": "not_material",
@@ -22,34 +22,34 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "loss-correctness-and-calibration",
       "memo_heading": "Loss, correctness, and calibration",
-      "memo_sha256": "c0e5223ca197ac0271f5ceebeee00c3ec7e63360f02226893c424da7684e5a50",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
       "report_home": 10,
       "source_reading": "The source labels E[|Yhat(X)-Y|] as 0-1 accuracy, although this expectation is 0-1 loss; the later agent formula and proof use expected correctness."
     },
     "defect/PKG25-CALIBRATION-NULL-FIBERS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_anchor": "mixtures-and-finite-partitions",
-      "memo_heading": "Mixtures and finite partitions",
-      "memo_sha256": "c0e5223ca197ac0271f5ceebeee00c3ec7e63360f02226893c424da7684e5a50",
+      "memo_anchor": "loss-correctness-and-calibration",
+      "memo_heading": "Loss, correctness, and calibration",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
       "report_home": 10,
       "source_reading": "Calibration is written as a point-conditioned equality for every p in Image(P), without defining a conditional probability on a zero-probability prediction fiber."
     },
     "defect/PKG25-CORRECTNESS-TIE-01": {
       "disposition": "not_material",
-      "reason": "The printed Lemma 8 already assumes an interior prediction profile and excludes the selected agent's half tie; the selected Spec has those same premises and conclusion. The generic proof-helper strictness observation is not a change to this named result."
+      "reason": "Lemma 8 already excludes the selected half tie and remains Exact. The separately selected strict-correctness observation has its correction and counterexample at source/source_claim_correctness_strict_dominance/corrected_target; no duplicate Lemma 8 qualification is needed."
     },
     "defect/PKG25-IFF-BOUNDARY-01": {
       "disposition": "not_material",
-      "reason": "The selected Theorem 1 is exactly the source's forward implication. The separate proof-restatement converse observation changes neither that named result nor its checked proof and is omitted from reader prose at the maintainer's request; its technical evidence remains retained."
+      "reason": "The numbered forward Theorem 1 remains Exact. The separately selected unnumbered iff restatement has its correction and counterexample at source/source_unnumbered_iff_restatement/corrected_target; it is not omitted from the current report."
     },
     "defect/PKG25-P6-MIXTURE-INDEX-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "mixtures-and-finite-partitions",
       "memo_heading": "Mixtures and finite partitions",
-      "memo_sha256": "c0e5223ca197ac0271f5ceebeee00c3ec7e63360f02226893c424da7684e5a50",
-      "report_home": 10,
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
+      "report_home": 7,
       "source_reading": "After defining the component law with lambda_m in the displayed equation, the prose says to sample component m with probability lambda_ell."
     },
     "defect/PKG25-P9-S1-EPSILON-DOMAIN-01": {
@@ -57,7 +57,7 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "proposition-9s-two-settings",
       "memo_heading": "Proposition 9's two settings",
-      "memo_sha256": "c0e5223ca197ac0271f5ceebeee00c3ec7e63360f02226893c424da7684e5a50",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
       "report_home": 7,
       "source_reading": "The first Proposition 9 setting says only epsilon < 1/2 while using epsilon and 1-epsilon as conditional probabilities and asserting that both induced profiles lie in (0,1)^n."
     },
@@ -66,7 +66,7 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "proposition-9s-two-settings",
       "memo_heading": "Proposition 9's two settings",
-      "memo_sha256": "c0e5223ca197ac0271f5ceebeee00c3ec7e63360f02226893c424da7684e5a50",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
       "report_home": 7,
       "source_reading": "The displayed S2 mass denominator writes a sum over j of p_j/(1-p_j) followed by a free-index term (1-q_j)/q_j, so as printed it does not define one normalized distribution."
     },
@@ -75,7 +75,7 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "mixtures-and-finite-partitions",
       "memo_heading": "Mixtures and finite partitions",
-      "memo_sha256": "c0e5223ca197ac0271f5ceebeee00c3ec7e63360f02226893c424da7684e5a50",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
       "report_home": 10,
       "source_reading": "The source says that an arbitrary partition induces a calibrated predictor by assigning every cell its conditional label-one probability, without measurability, null-cell, or finiteness conditions."
     },
@@ -86,14 +86,69 @@
     "report/theorem1-forward-implication": {
       "disposition": "not_material",
       "reason": "The selected result exactly matches the advertised forward theorem; no source difference needs a reader note."
+    },
+    "source/source_claim_correctness_strict_dominance/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "strict-correctness-and-half-ties",
+      "memo_heading": "Strict correctness and half-ties",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
+      "report_home": 4,
+      "source_reading": "source_claim_correctness_strict_dominance"
+    },
+    "source/source_formula_calibration/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "loss-correctness-and-calibration",
+      "memo_heading": "Loss, correctness, and calibration",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
+      "report_home": 10,
+      "source_reading": "source_formula_calibration"
+    },
+    "source/source_formula_opening_zero_one_loss/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "loss-correctness-and-calibration",
+      "memo_heading": "Loss, correctness, and calibration",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
+      "report_home": 10,
+      "source_reading": "source_formula_opening_zero_one_loss"
+    },
+    "source/source_formula_partition_induced_predictor/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "mixtures-and-finite-partitions",
+      "memo_heading": "Mixtures and finite partitions",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
+      "report_home": 10,
+      "source_reading": "source_formula_partition_induced_predictor"
+    },
+    "source/source_unnumbered_iff_restatement/corrected_target": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_anchor": "proof-section-restatement-and-boundary-predictions",
+      "memo_heading": "Proof-section restatement and boundary predictions",
+      "memo_sha256": "17f1407290bd76bc951e566e603b3e255002d513a7ab796c444f88b30fc80795",
+      "report_home": 4,
+      "source_reading": "source_unnumbered_iff_restatement"
     }
   },
   "paper": "PKG25NoFreeLunch",
   "report_inventory_complete": true,
-  "report_sha256": "94475e4c9d85edab7936edfb041006f39cf2a36e06c76150409d94ed33731bc8",
+  "report_sha256": "ceb1368ac2c5eed9a50a3643ad6f2604f231e8c8461dd29340db881776ecfdd0",
   "result_table": {
     "complete": true,
     "results": {
+      "source_claim_correctness_strict_dominance": {
+        "grouping_reason": "The selected source passage is unlabeled prose after Definition 5. The descriptive report caption identifies that passage; no printed Claim heading or number is assigned.",
+        "numbering": "unnumbered",
+        "row_mappings": [
+          {
+            "report_label": "Strict-correctness observation after Definition 5",
+            "row_sha256": "9ef2156b4802f5f66dc36798cf8cf4f5cf19037746e044c29c5155204abec6ae"
+          }
+        ]
+      },
       "source_lemma8_bad_tuple": {
         "numbering": "numbered",
         "printed_label": "Lemma 8",
@@ -101,7 +156,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 8",
-            "row_sha256": "0fa9f03b84f8275dd5f31c5b524be82235c6af42c86c43bb92b0e735f66efb8f"
+            "row_sha256": "31533d4e1617d562ec90eb9ed1a9ea46a4c0176df2fc23372f8484c77cf7e696"
           }
         ]
       },
@@ -112,7 +167,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 6",
-            "row_sha256": "de9aa36662f952f4a9e9d03beaa37ae3cba2fc6cf50de63f69695b64fcd81b9f"
+            "row_sha256": "5cac5f47e72a95c0264dd60d80a51d3570d85304562964c80d630c53ad93e4ec"
           }
         ]
       },
@@ -134,7 +189,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 9",
-            "row_sha256": "f203f3a8ac664d88c8da5aaf6bd1f719ebb75c28a00f05dcb1d1211da1594331"
+            "row_sha256": "70c6e8d0998bf6ce7328ce4f6b6108cf1d2eafe0eb153cb9ccdddca3773d1d21"
           }
         ]
       },
@@ -145,17 +200,27 @@
         "row_mappings": [
           {
             "report_label": "Theorem 1",
-            "row_sha256": "e9a9f3f4513672c851dc9149c4ea58027b936b10c2106e094669738156be29be"
+            "row_sha256": "6a55ad12c9f112cdd1f29ffed9ebcd039f686ab4121bb7596c52e6ebdbc9caaa"
+          }
+        ]
+      },
+      "source_unnumbered_iff_restatement": {
+        "grouping_reason": "The proof-section theorem environment is a separate source presentation. The report caption distinguishes it from the earlier forward theorem; no optional historical printed label is supplied.",
+        "numbering": "numbered",
+        "row_mappings": [
+          {
+            "report_label": "Later proof-section restatement",
+            "row_sha256": "9d788069f160f126b9d91265f5fc4b4fa983d741cfbc4acac5acb49959052a44"
           }
         ]
       }
     },
     "rows": {
-      "0fa9f03b84f8275dd5f31c5b524be82235c6af42c86c43bb92b0e735f66efb8f": {
+      "6a55ad12c9f112cdd1f29ffed9ebcd039f686ab4121bb7596c52e6ebdbc9caaa": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "de9aa36662f952f4a9e9d03beaa37ae3cba2fc6cf50de63f69695b64fcd81b9f": {
+      "5cac5f47e72a95c0264dd60d80a51d3570d85304562964c80d630c53ad93e4ec": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
@@ -163,12 +228,24 @@
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "e9a9f3f4513672c851dc9149c4ea58027b936b10c2106e094669738156be29be": {
+      "31533d4e1617d562ec90eb9ed1a9ea46a4c0176df2fc23372f8484c77cf7e696": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "f203f3a8ac664d88c8da5aaf6bd1f719ebb75c28a00f05dcb1d1211da1594331": {
+      "70c6e8d0998bf6ce7328ce4f6b6108cf1d2eafe0eb153cb9ccdddca3773d1d21": {
         "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "9ef2156b4802f5f66dc36798cf8cf4f5cf19037746e044c29c5155204abec6ae": {
+        "explanation_keys": [
+          "source/source_claim_correctness_strict_dominance/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "9d788069f160f126b9d91265f5fc4b4fa983d741cfbc4acac5acb49959052a44": {
+        "explanation_keys": [
+          "source/source_unnumbered_iff_restatement/corrected_target"
+        ],
         "supplemental_reason": ""
       }
     },
@@ -176,6 +253,13 @@
     "source_inventory": {
       "discovered_named_result_sha256": "01bd8c908b65957a8f2d0f1c042d3585c44b3e1798d2ce549d525c4876405bf3",
       "results": {
+        "source_claim_correctness_strict_dominance": {
+          "kind": "claim",
+          "presentations": [],
+          "source_item_ids": [
+            "source_claim_correctness_strict_dominance"
+          ]
+        },
         "source_lemma8_bad_tuple": {
           "kind": "lemma",
           "presentations": [
@@ -260,14 +344,31 @@
           "source_item_ids": [
             "source_theorem1_no_free_lunch"
           ]
+        },
+        "source_unnumbered_iff_restatement": {
+          "kind": "theorem",
+          "presentations": [
+            {
+              "kind": "theorem",
+              "line_end": 148,
+              "line_start": 139,
+              "presentation": "tex_environment",
+              "presentation_sha256": "8e6bc8faa33e4668443739c45a634384f852650e916e17f5e7fc12edd9f93d70",
+              "source_item_id": "source_unnumbered_iff_restatement",
+              "source_label": "theorem@139"
+            }
+          ],
+          "source_item_ids": [
+            "source_unnumbered_iff_restatement"
+          ]
         }
       },
       "schema": 1,
       "source_artifact_sha256": "50352a0df5c4722ad67ac01ec17d3fa4c9a79687453b8751587664092fe573cc",
       "source_format": "tex"
     },
-    "source_inventory_sha256": "a2be85bf96d488ed294c7316e86512e1656d728cd5627220893d9e02e6fe4ed8"
+    "source_inventory_sha256": "2d4270c34349d4151097322de07b3d5948ead09a3c475bb213aa33cc274081e6"
   },
   "schema": 2,
-  "source_items_sha256": "0838841164f646019460d8f29ed7a956d779771cbdd85f1f17ecaa826e16b578"
+  "source_items_sha256": "e36677f087e55a66561c0b04cff1cc08afcc9821d5622bc85299452ea6489d31"
 }

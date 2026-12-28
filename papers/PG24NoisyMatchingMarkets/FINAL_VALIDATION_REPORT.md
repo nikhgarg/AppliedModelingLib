@@ -1,18 +1,15 @@
 # Final Validation Report: Wisdom and Foolishness of Noisy Matching Markets
 
-Updated: 2026-09-09
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-The paper’s noise-attenuation and noise-amplification results are formalized.
-The appendix’s one-draw tail estimates use a finite second moment; further
-appendix scope qualifications and an open bridge are detailed below.
+The four main theorem statements are proved. In the basic model, matching becomes almost deterministic under one noise condition. Under the other, a student’s probability of matching tends to the share of available seats. The main theorems do not depend on the finer rates in the appendix. In Propositions 10, 14 and 15, the link between the ordered cutoffs and the groups in the paper remains open.
 
 ## 2. Closeout Status
 
-- Completion status: formalized
-- One-sentence recap: The four main theorems and their selected appendix
-  targets are proved under the stated conditions; an appendix bridge remains open.
+- Completion status: formalized.
+- Scope: the four main theorems and the appendix results listed in Section 4.
 
 ## 3. Source and Scope
 
@@ -22,39 +19,39 @@ The source is [*Wisdom and Foolishness of Noisy Matching Markets*](https://arxiv
 
 | Result | Comparison with the paper |
 | --- | --- |
-| Theorems 1--4 [with the appendix proof corrections](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact.** |
-| [Appendix Proposition 1](docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-1-lower-tail-orientation-and-polynomial-rate), with its [one-draw rate condition](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition) | **Exact after correcting the tail typo, under an additional regularity condition.** The polynomial lower-tail rate uses a finite second moment for one noise draw. |
-| [Appendix Propositions 2 and 5; Appendix Lemma 6](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact after correcting typos.** The intermediate algebra and probability calculations are corrected. |
-| [Appendix Proposition 3](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot) | **Exact after correcting the block-endpoint typo.** The high-cutoff block includes the pivot. |
-| [Appendix Proposition 4](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot) | **Exact after correcting the block-endpoint typo, under an additional assumption.** The high-cutoff block includes the pivot; the checked rate assumes eventual strict separation between the dense-group bound and the pivot minus $v_S$. |
+| [Theorem 1](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact.** **Proof correction (minor).** The proof keeps the split between clustered cutoffs and a large gap. It repairs the probability bounds in the two cases. |
+| [Theorem 2](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact.** **Proof correction (minor).** A tail bound extends the argument from a central interval to any fixed student value. |
+| [Theorem 3](docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws) | **Exact with source clarification.** The conditional noise law applies to almost every profile of student values. Changing it on profiles of probability zero leaves matching probabilities unchanged. |
+| [Theorem 4](docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws) | **Exact with source clarification.** The conditional noise law applies to almost every profile of student values. Changing it on profiles of probability zero leaves matching probabilities unchanged. |
+| [Coalition conditional laws](docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws) | **Exact with source clarification.** Conditioning on student values in Theorems 3 and 4 leaves the noise law unspecified only on sets of probability zero. |
+| [Appendix Proposition 1](docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-1-lower-tail-orientation-and-polynomial-rate) | **Exact under additional assumptions (minor); typos (very minor).** The integral should count matches below the cutoff, as the next sentence says. The printed integral counts matches above it. The rate uses a finite second moment for one noise draw. [Moment condition](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition). |
+| [Appendix Proposition 2](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact.** **Proof correction.** The capacity calculation uses the corrected sign. |
+| [Appendix Proposition 3](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot) | **Exact with source clarification.** The higher-cutoff group starts at the pivot and includes ties. **Proof correction.** The probability bound counts equality on the appropriate side of the cutoff. [Proof correction](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections). |
+| [Appendix Proposition 4](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot) | **Formalization gap (substantive); source clarification.** The group includes ties at the pivot. Lean proves the rate only when the upper bound on noise in the dense group eventually falls below the pivot minus the efficient cutoff. Whether this condition is needed remains open. The main theorems do not use this rate. [Proof correction](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections); [Pivot convention](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot). |
+| [Appendix Proposition 5](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact.** **Proof correction.** The maximum-growth argument uses the triangle inequality and independent samples. |
+| [Appendix Lemma 6](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact.** **Proof correction.** The maximum-growth argument uses the triangle inequality and independent samples. |
 | Appendix Proposition 7(i) | **Exact.** |
-| [Appendix Proposition 7(ii)](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition) | **Exact under an additional regularity condition.** The near-one rate uses a finite second moment for one noise draw. |
-| [Appendix Proposition 8](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition) | **Exact under an additional regularity condition.** The lower-tail integral rate uses the same finite-second-moment condition. |
-| [Appendix Proposition 9](docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-9-epsilon-order-and-upper-endpoint) | **Exact after very minor typos:** choose the market-size threshold after ε and restore the upper-endpoint superscript. [Proof route](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections). |
+| [Appendix Proposition 7(ii)](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition) | **Exact under additional assumptions (minor).** Applying the probability bound to one noise draw requires its second moment to be finite. |
+| [Appendix Proposition 8](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition) | **Exact under additional assumptions (minor).** Integrating the bound from Proposition 7(ii) uses the same second moment. |
+| [Appendix Proposition 9](docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-9-epsilon-order-and-upper-endpoint) | **Exact with typos (very minor).** Choose the desired accuracy first. The required market size can depend on it. The upper-tail formula uses the upper endpoint. [Tail argument](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections). |
+| [Appendix Proposition 10](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs) | **Formalization gap.** The proof orders colleges by cutoff and bounds the share of students outside a given range. Identifying the same group and constants in the paper remains open. |
 | [Appendix Lemmas 11--13](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) | **Exact.** |
-| [Appendix Propositions 10 and 15](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs) | **Exact with source clarification for the checked local targets.** Their connection to the printed propositions remains under review; the targets state proof-local endpoint, probability-gap and capacity estimates. |
-| [Appendix Proposition 14](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs) | **Formalization gap.** The strict probability bound is proved for supplied cutoff data; a bridge from every source stable matching, including cutoff sorting, remains unproved. |
-| [Coalition conditional laws](docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws) | **Exact.** |
-
-**Appendix Proposition 9 — very minor typos.** The market-size threshold
-is chosen after $\epsilon$, as in the main theorem and following argument.
-The upper-tail equation uses the upper endpoint $v_\epsilon^+$.
-[Details](docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-9-epsilon-order-and-upper-endpoint).
+| [Appendix Proposition 14](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs) | **Formalization gap (minor).** The bound is proved for colleges already ordered by cutoff. Relating the rounded group of colleges to the paper’s group for every stable matching remains open. **Proof correction.** Equality belongs in the complement of “strictly above.” [Equality at the cutoff](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs). |
+| [Appendix Proposition 15](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs) | **Formalization gap.** The proof also needs enough students in a specified interval. It remains to check the choice of colleges and the constants against the paper. |
 
 ## 5. Remaining Boundaries and Gaps
 
-Appendix Proposition 14 has the source-to-formalization gap described above.
-The source connection for additional local inputs in Appendix Propositions 10
-and 15 remains under review. Additional conditions for the checked appendix
-targets are stated in Section 6.
+The proof of the rate in [Appendix Proposition 4](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot) requires strict separation for large markets. Whether the rate holds without it is open.
+
+[Appendix Proposition 14](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-10-14-and-15-actual-affordance-probabilities-and-local-inputs) assumes the cutoffs have already been sorted. The proof still needs to relate the rounded block to the one in the paper for every stable matching. For Propositions 10 and 15, the supplementary proofs derive intermediate bounds for ordered markets. The comparison with the paper’s choice of groups and constants remains open.
 
 ## 6. Additional Assumptions Beyond Paper
 
-Appendix Proposition 1, Appendix Proposition 7(ii), and Appendix Proposition 8 use the explicit finite-second-moment condition for one iid noise draw. It supplies the one-draw Chebyshev calculation; beta-max concentration by itself controls maxima rather than this single-draw quantity. The [source clarifications](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition) give the result-level scope. Appendix Proposition 4 also uses eventual strict separation; its necessity is not established. No additional condition is used for the four main theorem statements.
+The rates in [Propositions 1, 7(ii) and 8](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-7ii-and-8-one-draw-chebyshev-condition) use a finite second moment for one noise draw. The main theorems do not use this extra moment condition.
 
 ## 7. Proof-Strategy Deviations
 
-The appendix proofs use corrected capacity algebra, event inclusions, natural-number rounding, atom-safe tails, and a finite long-tail-shift bridge for the all-real amplification conclusion. These are proof-level repairs; the appendix target qualifications and open bridge are stated above. Their result-level descriptions are in the [source clarifications](docs/SOURCE_CLARIFICATIONS.md).
+The [appendix proof repairs](docs/SOURCE_CLARIFICATIONS.md#other-appendix-proof-corrections) preserve the four main statements. For Proposition 14, the proof also counts values exactly at the cutoff on the correct side of the inequality.
 
 ## 8. Reusable Formal Infrastructure
 
@@ -66,15 +63,17 @@ None.
 
 ## 10. Source Clarifications and Exact Readings
 
-The [source clarifications](docs/SOURCE_CLARIFICATIONS.md) give the source anchors, corrected formulas, and result-level effects for every material correction or added condition in this report.
+The [pivot convention](docs/SOURCE_CLARIFICATIONS.md#appendix-propositions-3-and-4-the-high-cutoff-block-at-the-pivot) matters when colleges tie. The [coalition convention](docs/SOURCE_CLARIFICATIONS.md#coalition-conditional-laws) specifies where the conditional noise law applies.
 
 ## 11. Paper Issues or Caveats
 
-The three appendix rates above are formalized under the stated one-draw finite-second-moment condition. The source corrections do not alter the economic primitives or the main theorem conclusions.
+[Proposition 1](docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-1-lower-tail-orientation-and-polynomial-rate) concerns the lower tail. [Proposition 9](docs/SOURCE_CLARIFICATIONS.md#appendix-proposition-9-epsilon-order-and-upper-endpoint) allows the market-size threshold to depend on the desired accuracy.
 
 ## 12. Detailed Formalization Evidence
 
-[PaperInterface.lean](PaperInterface.lean) states the paper-facing results and [ProofInterface.lean](ProofInterface.lean) proves their endpoints. The [human review packet](docs/HUMAN_REVIEW_PACKET.pdf) presents the source statements, formalized targets, and proof endpoints together.
+The [original statements](PaperInterface.lean) and [proofs](ProofInterface.lean) cover all four main results. The [rate for Theorem 1](Theorem1FixedHolder.lean#L203) uses a fixed bound on the concentration of student values and a finite second moment for one noise draw. The [market proof of Theorem 2](Theorem2CanonicalSourceUniverse.lean#L640) starts with student preferences, capacities and the clearing rule.
+
+For ordered cutoffs, see the bounds for the [larger group in Proposition 10](Theorem2LiteralSortedLargeFirmAdapter.lean#L168) and the [smaller group in Proposition 15](Theorem2LiteralSortedSmallFirmAdapter.lean#L149). For Proposition 14, the [probability bound](Theorem2TrueValueSourceTransport.lean#L80) and [failure probability ratio](Theorem2LiteralSortedFailureRatioBridge.lean#L20) both depend on the order of the cutoffs.
 
 ## 13. Paper Assumption Provenance
 
@@ -90,13 +89,13 @@ The reusable lower-tail Chebyshev inequality supports the paper's one-draw rate 
 
 ## 16. DAG Audit
 
-[DependencyDAG.tex](docs/DependencyDAG.tex) and [DependencyDAG.pdf](docs/DependencyDAG.pdf) organize the source models, named appendix results, and four main theorems without implementation-helper nodes. The rendered DAG was visually inspected for labels, arrowheads, reading order, and node or edge overlap.
+The [diagram](docs/DependencyDAG.pdf) distinguishes the main results from the narrower appendix bounds.
+
+The rendered PDF was visually inspected on December 27, 2026.
 
 ## 17. Validation Checks
 
-The closeout checks the selected paper-owned Lean targets, their proof endpoints and prerequisite surface. The [closure receipt](FINAL_CLOSURE_RECEIPT.md) records the historical accepted graph; it does not establish the Proposition 14 source bridge described above.
-
-The targeted closeout command is `python3 scripts/run_paper_closeout.py --paper PG24NoisyMatchingMarkets` with the planner-issued identity.
+The [earlier checks](FINAL_CLOSURE_RECEIPT.md) cover the original targets. The additional proofs in Section 12 compile. Comparison of those proofs with the paper remains pending.
 
 ## 18. Paper Definitions Checked
 
@@ -110,7 +109,7 @@ Checked definitions include the two market models, regularity and noise conditio
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md) records the independent direct reviews; the [paper-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) records the paper-model reviews; and [source-proof fidelity](FINAL_CLOSURE_RECEIPT.md) records the source corrections.
+The comparison record covers the earlier statements. The open proof obligations are in Section 5.
 
 ## 21. Source-Coverage Audit Ledger
 

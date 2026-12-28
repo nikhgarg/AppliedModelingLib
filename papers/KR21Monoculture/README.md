@@ -4,6 +4,6 @@ Jon Kleinberg and Manish Raghavan (PNAS, 2021).
 
 Theorems 1–9 and Lemmas 1–8.
 
-[Paper](https://www.pnas.org/doi/10.1073/pnas.2018340118) · [Lean statements](PaperInterface.lean)
+[Paper](https://arxiv.org/abs/2101.05853v2) · [Lean statements](PaperInterface.lean) · [Report](FINAL_VALIDATION_REPORT.md)
 
 Build with `lake build KR21Monoculture`.

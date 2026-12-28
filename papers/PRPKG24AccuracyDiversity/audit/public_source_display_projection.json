@@ -1,9 +1,9 @@
 {
   "generator": "python3 scripts/public_source_display_projection.py",
   "paper_id": "PRPKG24AccuracyDiversity",
-  "private_source_map_sha256": "f15cc966fe4e8d06cb0fb898827b77fc6c5bc6ba0d9e1bd7816631092c51de6d",
+  "private_source_map_sha256": "5d1ceca506d126d91d9e8c766b0de267d467c26bfd86fbbc0db2c0faf5e7cdd1",
   "public_manifest_path": "papers/PRPKG24AccuracyDiversity/audit/public_source_display_projection.json",
-  "public_source_map_sha256": "4a57958efea362ff06a8b7246c1c72f3faca0f89f4c1172a0f9bedf5a855c965",
+  "public_source_map_sha256": "88c058a8f5d5be0a2c27636821740c2d81b6b96d11b3393c5ced060f03435444",
   "raw_source_artifact_included": false,
   "raw_source_display_material": "selected_byte_pinned_source_anchor_quotes",
   "schema": 1,

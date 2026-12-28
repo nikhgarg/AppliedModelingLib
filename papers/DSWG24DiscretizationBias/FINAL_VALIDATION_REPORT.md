@@ -1,72 +1,55 @@
 # Final Validation Report: Addressing Discretization-Induced Bias in Demographic Prediction
 
-Updated: 2026-09-08
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-The formalization proves the zero-information, perfect-classifier, and
-calibrated argmax-bias results, the tightness example, and the joint-decision
-and optimization results. Theorem 2(i) is subject to the boundary in Section 5.
-The standard event form of
-calibration used in Theorem 1(iii) is recorded in the
-[calibration reading](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading).
+Predicting the most likely class for each person maximizes expected accuracy with Bayes probabilities. The predicted class shares can still differ from the population shares. A joint rule can balance accuracy against how closely those shares match a reference distribution. The calibrated bias bound remains open. At full weight on accuracy, ties allow different choices of a most likely class.
 
 ## 2. Closeout Status
 
-- Completion status: formalized, with the Theorem 2(i) gap disclosed below.
-- Selected mathematical scope: Theorems 1–2, their model
-  premises, and Appendix B.1 proof support.
-- Empirical results and implementation code are outside the theorem targets.
+- Completion status: formalized.
+- Section 5 identifies the remaining steps in Theorems 1(iii), 2(i) and 2(iii).
 
 ## 3. Source and Scope
 
 - Paper: *Addressing Discretization-Induced Bias in Demographic Prediction*.
 - Authors: Evan Dong, Aaron Schein, Yixin Wang, and Nikhil Garg.
-- Source version: ACM FAccT 2024 / PNAS Nexus 2025 published version.
+- Source version: [arXiv:2405.16762v1](https://arxiv.org/abs/2405.16762v1), May 27, 2024.
 
 The source inventory retains the main definitions, Equations (1)–(33),
 Theorems 1–2, and Appendix B.1 proof support. Empirical results and
 implementation code are not formal theorem targets.
 
-- Public source: [arXiv:2405.16762](https://arxiv.org/pdf/2405.16762).
-
 ## 4. Researcher Summary of Checked Results
 
 | Result | Comparison with the paper |
 | --- | --- |
-| Theorem 1(i)–(ii); Theorem 1(iii) tightness example | **Exact.** |
-| Theorem 1(iii) general bound | **Exact.** [standard score-event reading](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading) |
-| Theorem 2(i) | **Formalization gap.** The checked optimizer uses a supplied linear expectation and Bayes identity; the general population-law bridge and the comparison with randomized rules remain unproved. |
-| Theorem 2(ii) | **Exact.** |
-| [Theorem 2(iii), weighted clause](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording) | **Corrected result (minor).** The printed claim incorrectly requires `gamma=1`. The public Lean target proves the separate necessary condition that an optimal independent rule agrees almost surely with argmax for `0<=gamma<1`. The note gives a counterexample to the extra weight condition. |
+| Theorem 1(i) | **Exact.** |
+| Theorem 1(ii) | **Exact.** |
+| [Theorem 1(iii) general bound](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading) | **Formalization gap (very minor); source clarification.** Calibration applies to every measurable range of scores, including when an individual score has zero probability. The proof still needs to equate the error calculated from scores with the average error on the true label. |
+| [Theorem 1(iii), tightness](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-the-tightness-example) | **Formalization gap (very minor).** The example reaches the bound with a constant feature. The paper requires a feature that varies. |
+| [Theorem 2(i)](docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge) | **Formalization gap (very minor).** The proof constructs conditional class probabilities from the population. It remains to identify them, up to events of probability zero, with the classifier supplied in the paper. [Original population law](docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge); [Which classifier is used](docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge). |
+| [Theorem 2(ii)](docs/SOURCE_CLARIFICATIONS.md#theorem-2ii-expected-accuracy) | **Exact with source clarification.** Competing rules may randomize and use every observation’s class probabilities. The reference distribution drops out when only accuracy matters. [Information available to competitors](docs/SOURCE_CLARIFICATIONS.md#theorem-2ii-expected-accuracy). |
+| [Theorem 2(iii), independent rules](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording) | **Formalization gap (very minor); corrected result (minor).** The paper says an independent rule can be optimal only at full weight on accuracy. Always picking the most likely class can be optimal below full weight too. When classes tie at full weight, uniqueness remains unresolved in Lean. [Three-observation example](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording); [Criterion for optimality](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording); [Ties at full weight](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-ties-at-full-accuracy-weight); [Pareto terminology](docs/SOURCE_CLARIFICATIONS.md#pareto-optimal-terminology). |
 
 ## 5. Remaining Boundaries and Gaps
 
-For Theorem 2(i), the selected target assumes a linear expectation and Bayes
-identity for every selector. The general source-law bridge to those hypotheses,
-a measurable source optimizer, and a bridge showing domination of admissible
-randomized comparators remain unproved. The source existential statement does
-not require a randomized optimizer. Empirical results and implementation
-code are not formal theorem targets.
+For Theorem 1(iii), the proof still needs to equate the score-based error with the error on the true label and to attain the bound with a feature that varies.
+
+For Theorem 2, the supplement constructs conditional probabilities from the population law. A separately supplied classifier still needs to agree with this version almost surely. In part (ii), competitors see the full set of class probabilities. In part (iii), the [full-weight tie](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-ties-at-full-accuracy-weight) leaves the printed uniqueness claim unresolved in Lean.
 
 ## 6. Additional Assumptions Beyond Paper
 
-Theorem 2(i)'s supplied expectation and Bayes hypotheses are described in
-Section 5; their derivation from the general source model remains open. The
-[scope note](docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge)
-distinguishes the checked hypotheses from the source-law bridge.
+The supplementary proofs use independent observations, at least two classes and more observations than classes. The class probabilities and decision rules are measurable. In [part (i)](docs/SOURCE_CLARIFICATIONS.md#theorem-2i-expectation-and-bayes-bridge) the reference is a measurable probability distribution that may vary with the dataset. [Part (iii)](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording) also uses the paper’s restriction on the reference.
 
 ## 7. Proof-Strategy Deviations
 
-The direct proof of Theorem 1(iii) uses the standard score-event form of
-calibration; the [proof-route note](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading)
-records the source reading and the direct inequality route.
+Theorem 1(iii) uses the [score-event form of calibration](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading). For Theorem 2, the supplement [reconstructs the distribution of the observations](FiniteLabelSourceLawBridge.lean#L280) and compares measurable decision rules directly.
 
 ## 8. Proof Tricks Worth Reusing
 
-Separate transparent atomic proposition specifications from proof theorems,
-and expose the dataset-dependent reference family directly before lifting a
-one-sample improvement into an expected-fidelity statement.
+For a fixed dataset, compare the scores of the finitely many possible prediction vectors. A randomized rule averages these scores. It can tie the best score only by placing all its probability on maximizing vectors.
 
 ## 9. Generalizations, Conjectures, and Extensions
 
@@ -77,24 +60,11 @@ No additional generalization is claimed by this closeout.
 Theorem 1(iii) uses the [standard score-event calibration identity](docs/SOURCE_CLARIFICATIONS.md#theorem-1iii-calibration-reading)
 intended by the source proof.
 
-For Theorem 2(iii), the Lean target proves that, for `0<=gamma<1`, an independent
-maximizer must agree almost surely with argmax. The printed claim's additional
-`gamma=1` necessity is false; the [wording note](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording)
-gives a counterexample. Agreement alone is not asserted to be sufficient.
-
-<!-- BEGIN GENERATED SETTLED REVIEW CONTEXT -->
-<!-- settled-review-context-sha256: 39238d334f8ea4ab69e81489bbdd2e3e3a0dae06309092adc5cf1b76418b73e9 -->
-<!-- settled-review-context-presentation-sha256: 586908814402212e29be7b02a67990c4a302b9f95eaaddecad9625ef132cd516 -->
-### Source readings and additional assumptions
-
-- Calibration uses the standard conditional-expectation event identity intended by the source proof.
-<!-- END GENERATED SETTLED REVIEW CONTEXT -->
+For Theorem 2(iii), an independent optimum at an accuracy weight below one must agree almost surely with the fixed most likely choice. The [example at weight 19/20](docs/SOURCE_CLARIFICATIONS.md#theorem-2iii-weighted-objective-wording) shows why full weight is unnecessary. The [criterion for optimality](SupplementaryResults.lean#L519) allows tied maximizers.
 
 ## 11. Paper Issues or Caveats
 
-The [Pareto vocabulary note](docs/SOURCE_CLARIFICATIONS.md#pareto-optimal-terminology)
-separates the uncredited definition correspondence from the checked
-Theorem 2(iii) comparisons.
+The [paper’s definition of Pareto optimality](docs/SOURCE_CLARIFICATIONS.md#pareto-optimal-terminology) uses a weighted score. Improving the match to the reference without reducing accuracy need not improve that score when accuracy has weight one.
 
 ## 12. Detailed Formalization Evidence
 
@@ -138,23 +108,13 @@ reference-family statements stay paper-local.
 
 ## 16. DAG Audit
 
-`docs/DependencyDAG.pdf` is generated from the current TeX source. It shows the
-Theorem 1 and 2 families, records the source model's `K ≥ 2` premise for
-Theorem 2(i)–(ii), and marks the Theorem 2(i) source-scope gap.
-The updated DAG was visually inspected; its labels and arrows are legible and
-unclipped.
+The [diagram](docs/DependencyDAG.pdf) separates the results on bias from the results on joint decisions. Section 5 explains the open questions.
+
+The rendered PDF was visually inspected on December 27, 2026.
 
 ## 17. Validation Checks
 
-The current non-accepting Lean graph has nine selected specifications, nine proof
-contracts, forty-six paper declaration dependencies, and fourteen library declaration
-dependencies. The recorded [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md)
-contains nine historical matching judgments; the Theorem 2(i) judgment
-predates the gap in Section 5. The
-[paper-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) contains
-eleven matching judgments, and the
-[library-prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) contains none.
-No semantic judgment was issued by this documentation refresh.
+The [earlier receipt](FINAL_CLOSURE_RECEIPT.md) covers eight theorem claims and the definition of the reference family. It predates the [supplementary proofs](SupplementaryResults.lean). Their comparison with the paper is pending.
 
 ## 18. Paper Definitions Checked
 
@@ -172,27 +132,8 @@ and two independently checkable clauses of Theorem 2(iii).
 
 ## 20. Statement Review Evidence
 
-| Selected source item | Source-facing specification | Judgment |
-| --- | --- | --- |
-| `sourcePNq` | `nontrivial_reference_family_definitionSpec` | matches |
-| `theorem1i_no_information_bias` | `theorem1i_no_information_biasSpec` | matches |
-| `theorem1ii_prior_reference_zero_bias` | `theorem1ii_perfect_classifier_zero_biasSpec` | matches |
-| `theorem1iii_argmax_bias_le_mae` | `theorem1iii_argmax_bias_le_maeSpec` | matches |
-| `theorem1iii_tight_binary_example` | `theorem1iii_tight_binary_exampleSpec` | matches |
-| `theorem2i_joint_rule_exists` | `theorem2i_joint_rule_existsSpec` | historical match; see Theorem 2(i) gap in Section 5 |
-| `theorem2ii_argmax_accuracy_maximizing` | `theorem2ii_argmax_accuracy_maximizingSpec` | matches |
-| `theorem2iii_non_argmax_not_pareto` | `theorem2iii_randomized_non_argmax_not_paretoSpec` | matches |
-| `theorem2iii_weighted_objective_maximizer_agrees_argmax` | `theorem2iii_randomized_weighted_objective_maximizer_agrees_argmaxSpec` | historical match; see correction in Section 4 |
-
-These rows preserve the saved source-to-Spec ledger. Its historical match for
-Theorem 2(i) predates the current general-law gap assessment in Section 5;
-the table does not issue or broaden a semantic judgment.
+The [source map](audit/paper_statement_map.json) links the original statements and proofs. The additional proofs cover Theorem [1(i)](SupplementaryResults.lean#L392) and [1(ii)](SupplementaryResults.lean#L402) for general populations. For Theorem 2, see the proofs on [joint decisions](SupplementaryResults.lean#L332), [expected accuracy](SupplementaryResults.lean#L377) and [weighted optimality](SupplementaryResults.lean#L519).
 
 ## 21. Source-Coverage Audit Ledger
 
-The [source map](audit/paper_statement_map.json) retains 96 source records. Its
-inventory summary records 39 direct source targets, nine source-premise
-declarations, 48 proof-support items, and no unassigned source targets. The
-nine selected semantic contracts and their judgments are listed in Section 20;
-all other source records retain their explicit context, support, correction,
-or scope disposition.
+The [source map](audit/paper_statement_map.json) contains 99 entries. Its nine selected contracts cover eight theorem clauses and the definition of the reference family.

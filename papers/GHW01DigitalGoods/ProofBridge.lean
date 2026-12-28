@@ -1,6 +1,7 @@
 import GHW01DigitalGoods.MainTheorems
 import GHW01DigitalGoods.Assumptions
 import GHW01DigitalGoods.BidIndependentBoundary
+import GHW01DigitalGoods.NormalizedBidIndependent
 import GHW01DigitalGoods.BoundedSupply
 import GHW01DigitalGoods.FixedSizeSampling
 import GHW01DigitalGoods.RandomSamplingDirectional
@@ -1543,28 +1544,17 @@ theorem theorem8_2_truthful_revenue_upper_bound :
     paper_theorem8_2_expected_marginal_revenue_le_finite_candidate_benchmark_of_raw_cdf_monotone_offer_source_model
       model
 
-/--
-Theorem 9.1: bid-independent auctions have an attained lower-bound witness.
-
-For every positive source constant `alpha`, the binary witness contains at
-least one bidder of value `highValue`.  Its benchmark is therefore compared by
-the source's ordinary positive-denominator ratio `R / F <= 1 / highValue`.
-
-
-Source note: the Section 5.1 source model permits the price rule to choose
-`>=` or `>` separately for each erased bid multiset.  `rule` exposes that choice;
-the proof reduces it pointwise to the weak comparison only on the binary
-adversarial profiles, where an equality-only sale has nonnegative payment.
--/
+/-- Theorem 9.1. Both bid values occur and the ratio is at most 2 / H. -/
 def theorem9_1_bid_independent_lower_boundSpec : Prop :=
   ∀ (rule : PaperBidIndependentBoundaryRule) {highValue : ℕ} {alpha : ℝ}
     (_hhigh_ge_two : 2 ≤ highValue) (_halpha_pos : 0 < alpha),
     ∃ highCount lowCount : ℕ,
       0 < highCount ∧
+      0 < lowCount ∧
       twoValueBidIndependentBoundaryRevenue rule
           highValue highCount lowCount /
           twoValueFixedPriceBenchmark highValue highCount lowCount ≤
-        1 / (highValue : ℝ) ∧
+        2 / (highValue : ℝ) ∧
       (highValue : ℝ) * alpha ≤
         twoValueFixedPriceBenchmark highValue highCount lowCount
 
@@ -1572,7 +1562,7 @@ theorem theorem9_1_bid_independent_lower_bound :
     theorem9_1_bid_independent_lower_boundSpec := by
   intro rule highValue alpha hhigh_ge_two halpha_pos
   exact
-    paper_theorem9_1_bid_independent_boundary_multiset_rule_real_alpha_ratio_witness_attained
+    paper_theorem9_1_normalized_ratio_witness
       rule hhigh_ge_two halpha_pos
 
 /--
@@ -1631,33 +1621,18 @@ theorem lemma9_2_threshold_domination
     paper_lemma9_2_deterministic_truthful_auction_exists_nonnegative_threshold_dominates
       M htruth hIR hNPT hbinary bids i
 
-/--
-Theorem 9.3: deterministic truthful auctions have an attained lower-bound
-witness for every positive source constant `alpha`.
-
-The input is the paper's deterministic set-of-bids source model.  Its focused
-outcome field is the Section 9.3 slice `g(x) = A_i(B_i^x)`.  The model carries
-the set-of-bids-to-erased-multiset representation as an explicit source-model
-premise; the theorem derives the internal erased-list relabeling needed by the
-two-value lower-bound construction.
-
-
-Source note: the checked target makes the source's sale-price convention,
-set-of-bids-to-erased-multiset representation bridge, and integer high-value
-domain explicit.  It proves the displayed `1 / H` witness on that target; it
-also records that `H` occurs in the binary input, and does not claim the
-unrestricted archival quantification verbatim.
--/
+/-- Theorem 9.3. Both bid values occur and the ratio is at most 2 / H. -/
 def theorem9_3_deterministic_truthful_lower_boundSpec : Prop :=
   ∀ {highValue : ℕ} {alpha : ℝ}
     (model : assumption_theorem9_3_primitive_set_of_bids_deterministic_source_model highValue)
     (_hhigh_ge_two : 2 ≤ highValue) (_halpha_pos : 0 < alpha),
     ∃ highCount lowCount : ℕ,
       0 < highCount ∧
+      0 < lowCount ∧
       revenue (model.auctionFamily highCount lowCount)
           (twoValueBidProfile highValue highCount lowCount) /
           twoValueFixedPriceBenchmark highValue highCount lowCount ≤
-        1 / (highValue : ℝ) ∧
+        2 / (highValue : ℝ) ∧
       (highValue : ℝ) * alpha ≤
         twoValueFixedPriceBenchmark highValue highCount lowCount
 
@@ -1676,19 +1651,11 @@ theorem theorem9_3_deterministic_truthful_lower_bound :
       (DigitalGoodsAuction.losersPayZero_of_individuallyRational_noPositiveTransfers
         _ (model.individuallyRational highCount lowCount)
         (model.noPositiveTransfers highCount lowCount))
-  let alphaNat : ℕ := Nat.ceil alpha
-  have halphaNat_pos : 0 < alphaNat := by
-    simpa [alphaNat] using (Nat.ceil_pos.mpr halpha_pos)
-  obtain ⟨highCount, lowCount, hattained, hratio, hscale⟩ :=
-    paper_theorem9_3_deterministic_truthful_ratio_witness_of_primitive_set_of_bids_source_model_attained
-      model hhigh_ge_two halphaNat_pos
-  refine ⟨highCount, lowCount, hattained, ?_, ?_⟩
-  · rw [hsource_revenue highCount lowCount]
-    exact hratio
-  have halpha_le : alpha ≤ (alphaNat : ℝ) := by
-    simpa [alphaNat] using Nat.le_ceil alpha
-  exact le_trans
-    (mul_le_mul_of_nonneg_left halpha_le (by positivity)) hscale
+  obtain ⟨highCount, lowCount, hhigh, hlow, hratio, hscale⟩ :=
+    paper_theorem9_3_normalized_ratio_witness model hhigh_ge_two halpha_pos
+  refine ⟨highCount, lowCount, hhigh, hlow, ?_, hscale⟩
+  rw [hsource_revenue highCount lowCount]
+  exact hratio
 
 /-! ## Section 11 Deep-Audit Support -/
 

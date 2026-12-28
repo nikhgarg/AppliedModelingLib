@@ -15,6 +15,18 @@
 % review blocks.  Its proportional metrics are preferable to silently missing
 % exact semantic text from a narrower monospace font.
 \setmonofont{DejaVu Sans}
+% DejaVu lacks the indexed infimum/supremum glyphs used in expanded Lean.
+% Switch just those characters, including inside verbatim, without changing
+% the exact review text or the surrounding font.
+\newfontfamily{\reviewmathfont}{Noto Sans Math}
+\newXeTeXintercharclass\reviewmathclass
+\XeTeXcharclass"2A05=\reviewmathclass
+\XeTeXcharclass"2A06=\reviewmathclass
+\XeTeXinterchartoks 0 \reviewmathclass={\begingroup\reviewmathfont}
+\XeTeXinterchartoks \reviewmathclass 0={\endgroup}
+\XeTeXinterchartoks 4095 \reviewmathclass={\begingroup\reviewmathfont}
+\XeTeXinterchartoks \reviewmathclass 4095={\endgroup}
+\XeTeXinterchartokenstate=1
 \usepackage{hyperref}
 \usepackage{amssymb}
 \usepackage{fvextra}
@@ -46,7 +58,7 @@ specifications, and hash-bound raw-source-to-Spec screening records.
 \textbf{Source version:} \parbox[t]{0.76\linewidth}{\raggedright NeurIPS 2024 paper; byte-pinned publication source record}\\
 \textbf{Source record:} \texttt{audit/paper\_statement\_map.json}\\
 \textbf{Rows:} 23\\
-\textbf{Generated:} 2026-09-06\\
+\textbf{Generated:} 2026-10-25\\
 \textbf{Source URL:} \href{https://openreview.net/pdf?id=ZOZjMs3JTs}{official source}
 
 
@@ -75,7 +87,7 @@ reviewer-owned review record.
 
 \section*{Contents}
 \begin{itemize}[leftmargin=1.2em]
-\item \hyperlink{governing-declaration-section-5ef5ef0364b6939c}{Governing Lean declarations (119; supporting context)}
+\item \hyperlink{governing-declaration-section-5ef5ef0364b6939c}{Governing Lean declarations (118; supporting context)}
 \item \hyperlink{paper-prerequisite-section-5ef5ef0364b6939c}{Paper-specific semantic prerequisites (25; not paper claims)}
 \begin{itemize}[leftmargin=1.2em]
 \item \hyperlink{paper-prerequisite-4c12034215b920ef}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Recommendation\allowbreak{}Model.\allowbreak{}raw\allowbreak{}User\allowbreak{}Utility}
@@ -428,22 +440,6 @@ type:
 value:
 fun {n : ℕ} (j : GCG24UserItemFairness.Item n) =>
   ⟨n - 1 - ↑j, GCG24UserItemFairness.OpposingTypes.reverseItem._proof_2 j⟩
-\end{ReviewVerbatim}
-
-\paragraph{Direct retained dependencies}
-\begin{itemize}\raggedright
-\item \hyperlink{governing-declaration-a7c560a429c6e204}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Item}
-\end{itemize}
-\hypertarget{governing-declaration-0f0ce0e25d4f2475}{}
-\subsection*{\small\ttfamily\raggedright GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Opposing\allowbreak{}Types.\allowbreak{}theorem4\allowbreak{}Small\allowbreak{}Value\allowbreak{}Vector}
-\textbf{Declaration location:} paper-local
-\paragraph{Lean declaration body}
-\begin{ReviewVerbatim}
-type:
-{n : ℕ} → ℝ → GCG24UserItemFairness.Item n → ℝ
-
-value:
-fun {n : ℕ} (eps : ℝ) (a : GCG24UserItemFairness.Item n) => min (1 / 2) (eps / (2 * ↑n)) ^ ↑a
 \end{ReviewVerbatim}
 
 \paragraph{Direct retained dependencies}
@@ -3936,7 +3932,9 @@ Ij (x, y, z) = 2β (qj xj + (1 − qj )yj ) + (1 − 2β)zj .
 
 % report-context-presentation-sha256: 57cb044aa01d31cf47462d85a22bfe0dd54ed7c2214956fd1a669361e4a52661
 \paragraph{Settled source reading}
+\begin{sloppypar}
 For Theorem 4, the normalized three-\allowbreak{}type construction uses masses beta, beta, and 1 -\allowbreak{} 2 beta;\allowbreak{} the stated beta range keeps all three masses positive.\allowbreak{}
+\end{sloppypar}
 
 \paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
@@ -3944,25 +3942,24 @@ type:
 {m n : ℕ} →
   (Strue : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 2) →
     (Sest : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 3) →
-      Function.Surjective Strue.types.toType → Function.Surjective Sest.types.toType → ℝ → ℝ → Prop
+      Function.Surjective Strue.types.toType →
+        Function.Surjective Sest.types.toType → ℝ → ℝ → (GCG24UserItemFairness.Item n → ℝ) → Prop
 
 value:
 fun {m n : ℕ} (Strue : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 2)
     (Sest : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 3)
     (hTypesTrue : Function.Surjective Strue.types.toType) (hTypesEst : Function.Surjective Sest.types.toType)
-    (beta eps : ℝ) =>
+    (alpha beta : ℝ) (v : GCG24UserItemFairness.Item n → ℝ) =>
   (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-      GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel (1 / 2)
-        (GCG24UserItemFairness.OpposingTypes.theorem4SmallValueVector eps) ∧
+      GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel alpha v ∧
     (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
-      GCG24UserItemFairness.OpposingTypes.theorem4EstimatedReducedModel beta
-        (GCG24UserItemFairness.OpposingTypes.theorem4SmallValueVector eps)
+      GCG24UserItemFairness.OpposingTypes.theorem4EstimatedReducedModel beta v
 \end{ReviewVerbatim}
 
 \paragraph{Direct retained dependencies}
 \begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-a7c560a429c6e204}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Item}
 \item \hyperlink{governing-declaration-4861612962fb5ac5}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Opposing\allowbreak{}Types.\allowbreak{}theorem4\allowbreak{}Estimated\allowbreak{}Reduced\allowbreak{}Model}
-\item \hyperlink{governing-declaration-0f0ce0e25d4f2475}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Opposing\allowbreak{}Types.\allowbreak{}theorem4\allowbreak{}Small\allowbreak{}Value\allowbreak{}Vector}
 \item \hyperlink{governing-declaration-b87168913e966e7f}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Opposing\allowbreak{}Types.\allowbreak{}two\allowbreak{}Type\allowbreak{}Reduced\allowbreak{}Model}
 \item \hyperlink{governing-declaration-5bf2c3489c614d0a}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Recommendation\allowbreak{}Model.\allowbreak{}Symmetric\allowbreak{}Data}
 \item \hyperlink{governing-declaration-74d9be2e84dd2134}{GCG24\allowbreak{}User\allowbreak{}Item\allowbreak{}Fairness.\allowbreak{}Recommendation\allowbreak{}Model.\allowbreak{}Symmetric\allowbreak{}Data.\allowbreak{}canonical\allowbreak{}Reduction\allowbreak{}Of\allowbreak{}Surjective}
@@ -3975,7 +3972,7 @@ fun {m n : ℕ} (Strue : GCG24UserItemFairness.RecommendationModel.SymmetricData
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
-\textbf{Reason:} Using normalized typeCard/\allowbreak{}m weights, Lean's true reduction has opposing rows with masses 1/\allowbreak{}2 and 1/\allowbreak{}2.\allowbreak{} Its estimated reduction has known opposing rows with masses beta and beta and the averaged cold-\allowbreak{}start row with mass 1-\allowbreak{}2*beta, matching approved context GCG24-\allowbreak{}T4-\allowbreak{}POPULATION-\allowbreak{}MASS-\allowbreak{}01.\allowbreak{}
+\textbf{Reason:} Compared the complete current predicate type and value, its exact declaration body, the source quote and approved population context, and all 20 supplied support displays/\allowbreak{}bodies against the governing source model (physical source lines 116-\allowbreak{}150, 311-\allowbreak{}316, 367-\allowbreak{}377, 443-\allowbreak{}476, 3368-\allowbreak{}3403 and 3884-\allowbreak{}3924).\allowbreak{} The target takes an arbitrary vector v:\allowbreak{} Item n -\allowbreak{}> Real and uses that same v in both canonical reduced-\allowbreak{}model equalities.\allowbreak{} There is no epsilon parameter, geometric-\allowbreak{}value formula, fixed first value, or other value-\allowbreak{}vector restriction.\allowbreak{} Thus every source positive strictly decreasing vector is included, as required by the generic opposing-\allowbreak{}preferences model and its use in Theorem 4.\allowbreak{} Expanding twoTypeReducedModel gives the source true rows v\_\allowbreak{}j and v\_\allowbreak{}(n-\allowbreak{}j+1), with weights alpha and 1-\allowbreak{}alpha.\allowbreak{} Alpha is a free parameter tied by canonical equality to the actual true type counts, so no exact balance condition is imposed on cold-\allowbreak{}start realizations.\allowbreak{} Expanding theorem4EstimatedReducedModel gives the known forward and reversed rows and the arithmetic-\allowbreak{}average cold row (v\_\allowbreak{}j+v\_\allowbreak{}(n-\allowbreak{}j+1))/\allowbreak{}2, with weights beta, beta and 1-\allowbreak{}2*beta.\allowbreak{} The supplied GCG24-\allowbreak{}T4-\allowbreak{}POPULATION-\allowbreak{}MASS-\allowbreak{}01 record is explicitly scoped to this source item;\allowbreak{} the comparison honors its normalized cold-\allowbreak{}share convention, which is also visible in the Appendix E item equation, without reopening that decision.\allowbreak{} Canonical reduction is a displayed construction from representative source utility rows and weights typeCard/\allowbreak{}m.\allowbreak{} For any source population, enumerating its actual two true types and three estimated types supplies the surjective maps and these exact rows and shares.\allowbreak{} Representatives are selected internally from surjectivity and agreement within types, rather than assumed as an additional optimization or reduction certificate.\allowbreak{} Conversely, on the source positive ordered-\allowbreak{}vector domain, the two equalities have exactly these displayed row/\allowbreak{}weight meanings.\allowbreak{} Uniform normalization by m preserves the source population proportions and cancels from normalized item-\allowbreak{}utility ratios.\allowbreak{} The represented-\allowbreak{}type conditions state the source actual groups, not a restriction to a selected vector family or a smaller collection of source populations.\allowbreak{} Defining the row-\allowbreak{}shape predicate for additional abstract vectors or index domains does not exclude any source-\allowbreak{}admissible case.\allowbreak{} The conjunction records both true and estimated displayed reductions, with all parameters and formulas preserved.\allowbreak{} No materially non-\allowbreak{}equivalent corrected-\allowbreak{}target route is supplied, so the verdict is ordinary matches under the displayed source context.\allowbreak{} This is only the selected model-\allowbreak{}predicate semantic judgment:\allowbreak{} no direct theorem, result label, source-\allowbreak{}falsity, proof completion, proof strategy, printed-\allowbreak{}proof correspondence or whole-\allowbreak{}paper acceptance judgment is issued.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -4101,7 +4098,9 @@ M
 
 % report-context-presentation-sha256: cc504ca022d5c84c25222491c8550e89528e360f952ac724ee67dcc4ba698b7f
 \paragraph{Settled source reading}
+\begin{sloppypar}
 For Theorem 4, the normalized three-\allowbreak{}type construction uses masses beta, beta, and 1 -\allowbreak{} 2 beta;\allowbreak{} the stated beta range keeps all three masses positive.\allowbreak{}
+\end{sloppypar}
 
 \paragraph{Lean-expanded paper semantic target}
 \begin{ReviewVerbatim}
@@ -4439,17 +4438,18 @@ we say that they have the same type τ (i) = τ (i′ ). If τ (i) = τ (i′ ) 
   (S : GCG24UserItemFairness.RecommendationModel.SymmetricData m n K) (hTypes : Function.Surjective S.types.toType),
   GCG24UserItemFairness.assumption_positive_recommendation_utilities S.model →
     GCG24UserItemFairness.assumption_proposition2_utility_rows_determine_types S →
-      ∀ (ρsrc : GCG24UserItemFairness.Policy m n) (ell : ℝ)
-        (hsource :
-          (GCG24UserItemFairness.RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S).ActiveBasis ρsrc ell),
-        (∀ (ρ : GCG24UserItemFairness.Policy m n),
-            S.model.UtilityRowSymmetric ρ ↔
-              ∀ (c : GCG24UserItemFairness.UserTypeAssignment.TypeSymmetryLinearConstraintIndex m n),
-                GCG24UserItemFairness.RecommendationModel.policyLinearConstraintHolds
-                  (GCG24UserItemFairness.UserTypeAssignment.typeSymmetryLinearCoefficient S.types c) 0
-                  GCG24UserItemFairness.RecommendationModel.PolicyLinearComparison.eq ρ) ∧
-          (∃ (ρsym : GCG24UserItemFairness.Policy m n),
-              S.model.UtilityRowSymmetric ρsym ∧ S.model.IsOptimalAtLevel 1 ρsym) ∧
+      (∀ (ρ : GCG24UserItemFairness.Policy m n),
+          S.model.UtilityRowSymmetric ρ ↔
+            ∀ (c : GCG24UserItemFairness.UserTypeAssignment.TypeSymmetryLinearConstraintIndex m n),
+              GCG24UserItemFairness.RecommendationModel.policyLinearConstraintHolds
+                (GCG24UserItemFairness.UserTypeAssignment.typeSymmetryLinearCoefficient S.types c) 0
+                GCG24UserItemFairness.RecommendationModel.PolicyLinearComparison.eq ρ) ∧
+        (∃ (ρsym : GCG24UserItemFairness.Policy m n),
+            S.model.UtilityRowSymmetric ρsym ∧ S.model.IsOptimalAtLevel 1 ρsym) ∧
+          ∀ (ρsrc : GCG24UserItemFairness.Policy m n) (ell : ℝ)
+            (a :
+              (GCG24UserItemFairness.RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S).ActiveBasis ρsrc
+                ell),
             (GCG24UserItemFairness.UserTypeAssignment.descendTypePolicy S.types
                   (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc).ActivePairsBound ∧
               (ell = (S.canonicalReductionOfSurjective hTypes).reduced.optimalItemFairness →
@@ -4492,21 +4492,20 @@ we say that they have the same type τ (i) = τ (i′ ). If τ (i) = τ (i′ ) 
 8. assumption: Function.Surjective S.types.toType
 9. assumption: GCG24UserItemFairness.assumption_positive_recommendation_utilities S.model
 10. assumption: GCG24UserItemFairness.assumption_proposition2_utility_rows_determine_types S
-11. parameter: GCG24UserItemFairness.Policy m n
-12. parameter: ℝ
-13. parameter: (GCG24UserItemFairness.RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S).ActiveBasis ρsrc ell
-14. conclusion: (∀ (ρ : GCG24UserItemFairness.Policy m n),
+11. conclusion: (∀ (ρ : GCG24UserItemFairness.Policy m n),
     S.model.UtilityRowSymmetric ρ ↔
       ∀ (c : GCG24UserItemFairness.UserTypeAssignment.TypeSymmetryLinearConstraintIndex m n),
         GCG24UserItemFairness.RecommendationModel.policyLinearConstraintHolds
           (GCG24UserItemFairness.UserTypeAssignment.typeSymmetryLinearCoefficient S.types c) 0
           GCG24UserItemFairness.RecommendationModel.PolicyLinearComparison.eq ρ) ∧
   (∃ (ρsym : GCG24UserItemFairness.Policy m n), S.model.UtilityRowSymmetric ρsym ∧ S.model.IsOptimalAtLevel 1 ρsym) ∧
-    (GCG24UserItemFairness.UserTypeAssignment.descendTypePolicy S.types
-          (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc).ActivePairsBound ∧
-      (ell = (S.canonicalReductionOfSurjective hTypes).reduced.optimalItemFairness →
-        (GCG24UserItemFairness.UserTypeAssignment.descendTypePolicy S.types
-            (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc).SharedItemsBound)
+    ∀ (ρsrc : GCG24UserItemFairness.Policy m n) (ell : ℝ)
+      (a : (GCG24UserItemFairness.RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S).ActiveBasis ρsrc ell),
+      (GCG24UserItemFairness.UserTypeAssignment.descendTypePolicy S.types
+            (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc).ActivePairsBound ∧
+        (ell = (S.canonicalReductionOfSurjective hTypes).reduced.optimalItemFairness →
+          (GCG24UserItemFairness.UserTypeAssignment.descendTypePolicy S.types
+              (AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypes) ρsrc).SharedItemsBound)
 \end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
@@ -4517,7 +4516,7 @@ GCG24UserItemFairness.PaperInterface.proposition2_symmetric_optimum_exists
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
-\textbf{Reason:} Under approved context GCG24-\allowbreak{}P2-\allowbreak{}EQUALITY-\allowbreak{}DEFINED-\allowbreak{}TYPE-\allowbreak{}PARTITION-\allowbreak{}01, agreeWithinTypes plus UtilityRowsDetermineTypes makes declared types exactly the utility-\allowbreak{}row classes.\allowbreak{} The target gives the finite linear characterization of S\_\allowbreak{}symm, existence of a symmetric gamma = 1 optimum, the n+K-\allowbreak{}1 active type-\allowbreak{}item bound for a source-\allowbreak{}coordinate basic feasible solution, and the K-\allowbreak{}1 shared-\allowbreak{}item bound when its objective is optimal.\allowbreak{}
+\textbf{Reason:} Compared the complete quantified Spec and all 76 displayed material dependencies with the verbatim Proposition 2 source bundle and governing canonical source (physical lines 116-\allowbreak{}173, 263-\allowbreak{}325, 1734-\allowbreak{}2074).\allowbreak{} The finite nonempty user/\allowbreak{}item/\allowbreak{}type domains and positive utility premise state the source model and the domains of its minima, maxima and probability simplexes.\allowbreak{} Surjectivity enumerates actual represented types.\allowbreak{} SymmetricData.\allowbreak{}agreeWithinTypes together with the visible utility-\allowbreak{}rows-\allowbreak{}determine-\allowbreak{}types premise gives exactly the equality-\allowbreak{}of-\allowbreak{}complete-\allowbreak{}utility-\allowbreak{}rows partition defined at lines 312-\allowbreak{}316 and 1889-\allowbreak{}1890 and confirmed for this result by GCG24-\allowbreak{}P2-\allowbreak{}EQUALITY-\allowbreak{}DEFINED-\allowbreak{}TYPE-\allowbreak{}PARTITION-\allowbreak{}01;\allowbreak{} no arbitrary refinement or extra economic restriction is substituted.\allowbreak{} The first conjunct describes S\_\allowbreak{}symm for every policy by the finite coordinate equations rho\_\allowbreak{}ij-\allowbreak{}rho\_\allowbreak{}i′j=0 exactly for equal types;\allowbreak{} other pairs give 0=0.\allowbreak{} PMF coordinate equality is equality of the finite recommendation distributions, so this is condition (i), including both directions.\allowbreak{} The second conjunct supplies a utility-\allowbreak{}row-\allowbreak{}symmetric policy optimal for Problem (1) at gamma=1, equivalently Problem (2), which is condition (ii) in the continuing Section 3 maximal-\allowbreak{}item-\allowbreak{}fairness context.\allowbreak{} For the sparsity clauses, UserSymmetricEqualityLP.\allowbreak{}Feasible states the source L/\allowbreak{}Problem (5):\allowbreak{} user simplex rows, nonnegativity, S\_\allowbreak{}symm membership and normalized item equalities I\_\allowbreak{}j=ell.\allowbreak{} Its ActiveBasis is a feasible point with m*n+1 independent active normals over the original m*n+1 user-\allowbreak{}policy/\allowbreak{}objective variables;\allowbreak{} it does not assume either sparsity conclusion or a previously reduced basicness certificate.\allowbreak{} Source type coordinates and symmetric user coordinates are affine copies:\allowbreak{} repeat each type row on its users, with inverse given by representative evaluation.\allowbreak{} The displayed canonical reduction uses the actual positive fiber counts divided by m;\allowbreak{} this common normalization cancels in every item numerator/\allowbreak{}denominator, giving the same item fairness and optimum as the original user model.\allowbreak{} Thus the target includes all source basic feasible points of L, including its type-\allowbreak{}coordinate presentation at lines 2031-\allowbreak{}2070.\allowbreak{} At every such point the descended policy has at most n+K-\allowbreak{}1 nonzero type-\allowbreak{}item pairs.\allowbreak{} For a point whose ell equals the reduced optimal item fairness, it also has at most K-\allowbreak{}1 items with positive probability for two distinct types, exactly the source second bullet and its optimality condition (lines 2072-\allowbreak{}2074).\allowbreak{} For finite PMFs, nonzero probability equals strictly positive probability, so the support counts are faithful.\allowbreak{} Representatives are constructed internally from surjectivity, not supplied as additional theorem certificates.\allowbreak{} No conclusion, source case, formula or material hypothesis is lost.\allowbreak{} The approval states a source-\allowbreak{}faithful type convention, not a materially non-\allowbreak{}equivalent corrected target, so the verdict is ordinary matches.\allowbreak{} This semantic comparison grants no proof-\allowbreak{}coverage, printed-\allowbreak{}proof correspondence, result-\allowbreak{}label or acceptance credit.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -5439,19 +5438,21 @@ We will first prove Lemma 9, as it is a simple result that we will use extensive
 
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
-∀ {n : ℕ} {alpha alpha' : ℝ} {v : GCG24UserItemFairness.Item n → ℝ} {i j : GCG24UserItemFairness.Item n},
+∀ {n : ℕ} {alpha : ℝ} {v : GCG24UserItemFairness.Item n → ℝ},
   0 < alpha →
     alpha < 1 →
-      0 < alpha' →
-        alpha' < 1 →
-          alpha < alpha' →
-            (∀ (j : GCG24UserItemFairness.Item n), 0 < v j) →
-              GCG24UserItemFairness.OpposingTypes.StrictlyDecreasingByIndex v →
-                ↑i < ↑j →
-                  GCG24UserItemFairness.OpposingTypes.pairShare alpha v j <
-                      GCG24UserItemFairness.OpposingTypes.pairShare alpha' v j ∧
+      (∀ (j : GCG24UserItemFairness.Item n), 0 < v j) →
+        GCG24UserItemFairness.OpposingTypes.StrictlyDecreasingByIndex v →
+          (∀ (j : GCG24UserItemFairness.Item n) (alpha' : ℝ),
+              0 < alpha' →
+                alpha' < 1 →
+                  alpha < alpha' →
                     GCG24UserItemFairness.OpposingTypes.pairShare alpha v j <
-                      GCG24UserItemFairness.OpposingTypes.pairShare alpha v i
+                      GCG24UserItemFairness.OpposingTypes.pairShare alpha' v j) ∧
+            ∀ (i j : GCG24UserItemFairness.Item n),
+              ↑i < ↑j →
+                GCG24UserItemFairness.OpposingTypes.pairShare alpha v j <
+                  GCG24UserItemFairness.OpposingTypes.pairShare alpha v i
 \end{ReviewVerbatim}
 
 \paragraph{Retained governing declarations}
@@ -5463,20 +5464,20 @@ We will first prove Lemma 9, as it is a simple result that we will use extensive
 \paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
 1. parameter: ℕ
 2. parameter: ℝ
-3. parameter: ℝ
-4. parameter: GCG24UserItemFairness.Item n → ℝ
-5. parameter: GCG24UserItemFairness.Item n
-6. parameter: GCG24UserItemFairness.Item n
-7. assumption: 0 < alpha
-8. assumption: alpha < 1
-9. assumption: 0 < alpha'
-10. assumption: alpha' < 1
-11. assumption: alpha < alpha'
-12. assumption: ∀ (j : GCG24UserItemFairness.Item n), 0 < v j
-13. assumption: GCG24UserItemFairness.OpposingTypes.StrictlyDecreasingByIndex v
-14. assumption: ↑i < ↑j
-15. conclusion: GCG24UserItemFairness.OpposingTypes.pairShare alpha v j < GCG24UserItemFairness.OpposingTypes.pairShare alpha' v j ∧
-  GCG24UserItemFairness.OpposingTypes.pairShare alpha v j < GCG24UserItemFairness.OpposingTypes.pairShare alpha v i
+3. parameter: GCG24UserItemFairness.Item n → ℝ
+4. assumption: 0 < alpha
+5. assumption: alpha < 1
+6. assumption: ∀ (j : GCG24UserItemFairness.Item n), 0 < v j
+7. assumption: GCG24UserItemFairness.OpposingTypes.StrictlyDecreasingByIndex v
+8. conclusion: (∀ (j : GCG24UserItemFairness.Item n) (alpha' : ℝ),
+    0 < alpha' →
+      alpha' < 1 →
+        alpha < alpha' →
+          GCG24UserItemFairness.OpposingTypes.pairShare alpha v j <
+            GCG24UserItemFairness.OpposingTypes.pairShare alpha' v j) ∧
+  ∀ (i j : GCG24UserItemFairness.Item n),
+    ↑i < ↑j →
+      GCG24UserItemFairness.OpposingTypes.pairShare alpha v j < GCG24UserItemFairness.OpposingTypes.pairShare alpha v i
 \end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
@@ -5487,7 +5488,7 @@ GCG24UserItemFairness.PaperInterface.appendix_d_lemma9_pair_share_algebra
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
-\textbf{Reason:} The source claims pair shares rise with alpha and fall with item index;\allowbreak{} the Spec records exactly those two strict algebraic monotonicity directions.\allowbreak{}
+\textbf{Reason:} Compared the complete quantified Spec and all five displayed supporting definitions with the exact Lemma 9 source bundle (physical source lines 2320-\allowbreak{}2339), its repeated statement and formula at 2340-\allowbreak{}2378, the governing opposing-\allowbreak{}preferences setup at 367-\allowbreak{}397 and 2080-\allowbreak{}2086, and the defining q\_\allowbreak{}j(alpha) expression and domain at 2133-\allowbreak{}2162.\allowbreak{} Expanding pairShare and typeOneShare gives exactly q\_\allowbreak{}j(alpha)=alpha*v\_\allowbreak{}j/\allowbreak{}(alpha*v\_\allowbreak{}j+(1-\allowbreak{}alpha)*v\_\allowbreak{}(n-\allowbreak{}j+1));\allowbreak{} reverseItem implements n-\allowbreak{}j+1 in zero-\allowbreak{}based Fin n notation.\allowbreak{} The positive and strictly decreasing value-\allowbreak{}vector assumptions are the continuing source v1>.\allowbreak{}.\allowbreak{}.\allowbreak{}>vn>0 model.\allowbreak{} The premises 0<alpha<1 and the comparison point 0<alpha′<1 give the Appendix D two-\allowbreak{}type share domain, explicitly used beside the q definition at 2162 and in the Lemma 9 algebra at 2364-\allowbreak{}2369;\allowbreak{} they do not introduce an unsupported model boundary.\allowbreak{} The first conjunct quantifies every item j independently of any ordered pair i<j and every larger alpha′ in that domain, concluding q\_\allowbreak{}j(alpha)<q\_\allowbreak{}j(alpha′).\allowbreak{} It therefore states the source’s strict increase in alpha for each item, including a sole item or a middle item, with no requirement to supply a separate ordered index pair.\allowbreak{} The second conjunct quantifies every i,j with i.\allowbreak{}val<j.\allowbreak{}val and concludes q\_\allowbreak{}j(alpha)<q\_\allowbreak{}i(alpha), which is exactly strict decrease in the item index with its direction preserved.\allowbreak{} Positivity makes each displayed denominator positive.\allowbreak{} The two monotonicities have the same value vector and fixed alpha, but neither is wrongly conditional on a comparison index used only in the other conjunct.\allowbreak{} Fin n is the source finite item indexing, and permitting n=0 adds a vacuous case rather than omitting a source case;\allowbreak{} for n=1 only the index comparison is vacuous while the alpha comparison remains present.\allowbreak{} No formula, quantifier, source-\allowbreak{}admissible domain or conclusion is lost.\allowbreak{} No approved corrected target or additional interpretation is supplied or required.\allowbreak{} This is an ordinary source-\allowbreak{}statement matches verdict, with no proof-\allowbreak{}completion, source-\allowbreak{}proof correspondence/\allowbreak{}grade, result-\allowbreak{}classification or acceptance claim.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -6606,19 +6607,21 @@ v +v
 
 % report-context-presentation-sha256: 57cb044aa01d31cf47462d85a22bfe0dd54ed7c2214956fd1a669361e4a52661
 \paragraph{Settled source reading}
+\begin{sloppypar}
 For Theorem 4, the normalized three-\allowbreak{}type construction uses masses beta, beta, and 1 -\allowbreak{} 2 beta;\allowbreak{} the stated beta range keeps all three masses positive.\allowbreak{}
+\end{sloppypar}
 
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n] (E : GCG24UserItemFairness.EstimatedRecommendationModel m n)
   (Strue : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 2)
   (Sest : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 3)
-  (hTypesTrue : Function.Surjective Strue.types.toType) (hTypesEst : Function.Surjective Sest.types.toType) {beta : ℝ}
-  {v : GCG24UserItemFairness.Item n → ℝ},
+  (hTypesTrue : Function.Surjective Strue.types.toType) (hTypesEst : Function.Surjective Sest.types.toType)
+  {alpha beta : ℝ} {v : GCG24UserItemFairness.Item n → ℝ},
   GCG24UserItemFairness.assumption_theorem4_true_model_reduction E Strue →
     GCG24UserItemFairness.assumption_theorem4_estimated_model_reduction E Sest →
       (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-          GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel (1 / 2) v →
+          GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel alpha v →
         (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
             GCG24UserItemFairness.OpposingTypes.theorem4EstimatedReducedModel beta v →
           (∀ (u : GCG24UserItemFairness.User m), Sest.types.toType u = 0 → Strue.types.toType u = 0) →
@@ -6659,18 +6662,19 @@ For Theorem 4, the normalized three-\allowbreak{}type construction uses masses b
 8. assumption: Function.Surjective Strue.types.toType
 9. assumption: Function.Surjective Sest.types.toType
 10. parameter: ℝ
-11. parameter: GCG24UserItemFairness.Item n → ℝ
-12. assumption: GCG24UserItemFairness.assumption_theorem4_true_model_reduction E Strue
-13. assumption: GCG24UserItemFairness.assumption_theorem4_estimated_model_reduction E Sest
-14. assumption: (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-  GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel (1 / 2) v
-15. assumption: (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
+11. parameter: ℝ
+12. parameter: GCG24UserItemFairness.Item n → ℝ
+13. assumption: GCG24UserItemFairness.assumption_theorem4_true_model_reduction E Strue
+14. assumption: GCG24UserItemFairness.assumption_theorem4_estimated_model_reduction E Sest
+15. assumption: (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
+  GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel alpha v
+16. assumption: (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
   GCG24UserItemFairness.OpposingTypes.theorem4EstimatedReducedModel beta v
-16. assumption: ∀ (u : GCG24UserItemFairness.User m), Sest.types.toType u = 0 → Strue.types.toType u = 0
-17. assumption: ∀ (u : GCG24UserItemFairness.User m), Sest.types.toType u = 1 → Strue.types.toType u = 1
-18. assumption: (↑n)⁻¹ < beta
-19. assumption: GCG24UserItemFairness.assumption_theorem4_universal_value_vector v
-20. conclusion: ∃ (ρ : GCG24UserItemFairness.Policy m n), E.SolvesEstimatedProblem 0 ρ ∧ E.priceOfMisestimation 0 ρ ≤ 1 / 2
+17. assumption: ∀ (u : GCG24UserItemFairness.User m), Sest.types.toType u = 0 → Strue.types.toType u = 0
+18. assumption: ∀ (u : GCG24UserItemFairness.User m), Sest.types.toType u = 1 → Strue.types.toType u = 1
+19. assumption: (↑n)⁻¹ < beta
+20. assumption: GCG24UserItemFairness.assumption_theorem4_universal_value_vector v
+21. conclusion: ∃ (ρ : GCG24UserItemFairness.Policy m n), E.SolvesEstimatedProblem 0 ρ ∧ E.priceOfMisestimation 0 ρ ≤ 1 / 2
 \end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
@@ -6681,7 +6685,7 @@ GCG24UserItemFairness.PaperInterface.theorem4_misestimation_without_fairness_uni
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
-\textbf{Reason:} For selected source\_\allowbreak{}item theorem4\_\allowbreak{}misestimation\_\allowbreak{}without\_\allowbreak{}fairness\_\allowbreak{}universal, the source's `for all \{v\_\allowbreak{}j\}` ranges over the preceding v1 > .\allowbreak{}.\allowbreak{}.\allowbreak{} > vn > 0 opposing-\allowbreak{}preference family, and the expanded target correspondingly takes an arbitrary v satisfying positivity and strict decrease.\allowbreak{} Its reduction equalities, surjective type maps, and hknown0/\allowbreak{}hknown1 premises instantiate exactly the source's opposing true rows, known beta masses, and averaged cold-\allowbreak{}start estimated row, using the approved normalized cold-\allowbreak{}start mass 1 -\allowbreak{} 2 * beta.\allowbreak{} It then existentially supplies a policy solving the estimated gamma = 0 problem and concludes the same price-\allowbreak{}of-\allowbreak{}misestimation bound <= 1 /\allowbreak{} 2.\allowbreak{} The displayed optimization and price dependencies match the source's U\_\allowbreak{}min\textasciicircum{}*(gamma, w-\allowbreak{}hat) and normalized true-\allowbreak{}utility loss formulas.\allowbreak{} Although beta < 1 /\allowbreak{} 2 is not a separate binder in this row, the surjective three-\allowbreak{}type realization and equality of its normalized type weights to beta, beta, and 1 -\allowbreak{} 2 * beta force the corrected cold-\allowbreak{}start weight to be positive, so the target does not admit models outside the approved domain.\allowbreak{} Positive utilities also make the auxiliary zero-\allowbreak{}denominator and zero-\allowbreak{}base branches immaterial.\allowbreak{}
+\textbf{Reason:} Compared the full universally quantified Spec, the exact source bundle and all 48 supplied supporting displays/\allowbreak{}bodies with the governing positive finite model (physical source lines 116-\allowbreak{}225), opposing rows (367-\allowbreak{}374), Theorem 4 setup and first bullet (443-\allowbreak{}468), actual three-\allowbreak{}type interpretation (3368-\allowbreak{}3372), no-\allowbreak{}fairness context (3685-\allowbreak{}3705), and normalized estimated population equation (3884-\allowbreak{}3924).\allowbreak{} Every positive strictly decreasing value vector v remains universally quantified;\allowbreak{} it is not replaced by a chosen small-\allowbreak{}value vector.\allowbreak{} The source threshold beta>1/\allowbreak{}n is preserved.\allowbreak{} Nonempty finite user/\allowbreak{}item domains express the existing minima, maxima and probability simplexes.\allowbreak{} Surjective two-\allowbreak{} and three-\allowbreak{}type assignments enumerate actual source groups, with representative users selected internally.\allowbreak{} Expanding the true/\allowbreak{}estimated model wrappers gives only E.\allowbreak{}trueModel=Strue.\allowbreak{}model and E.\allowbreak{}estimatedModel=Sest.\allowbreak{}model.\allowbreak{} Canonical reductions contain the displayed opposing true rows with arbitrary realized share alpha and the two known estimated rows plus their arithmetic-\allowbreak{}average cold-\allowbreak{}start row, with population weights typeCard/\allowbreak{}m.\allowbreak{} Thus each source finite realization supplies alpha and these model equalities;\allowbreak{} there is no fixed true-\allowbreak{}balance requirement or unproved optimization certificate.\allowbreak{} The two pointwise known-\allowbreak{}class maps express that those users’ preferences are correctly estimated.\allowbreak{} The supplied GCG24-\allowbreak{}T4-\allowbreak{}POPULATION-\allowbreak{}MASS-\allowbreak{}01 context applies to this exact row and fixes the cold share as 1-\allowbreak{}2*beta;\allowbreak{} it is not reopened or silently replaced.\allowbreak{} Positive group counts and this normalization make the estimated shares legitimate.\allowbreak{} The supplied optimization/\allowbreak{}fairness/\allowbreak{}price definitions give exactly a policy solving the estimated Problem (1) at gamma=0 and true price of misestimation at most 1/\allowbreak{}2.\allowbreak{} At gamma=0 in the source positive model, users can receive their favorite items and the true optimal normalized user fairness is 1, so the totalized zero-\allowbreak{}denominator branch does not change the source formula.\allowbreak{} Arbitrary alpha and compatible cold type assignments include every source same-\allowbreak{}distribution realization;\allowbreak{} they do not narrow the source claim.\allowbreak{} All quantifiers, the existence of an estimated optimizer, the gamma=0 argument, and the weak numerical bound are retained.\allowbreak{} The approved population convention is displayed as source context and no materially non-\allowbreak{}equivalent corrected target route is supplied, so the judgment is ordinary matches.\allowbreak{} This source-\allowbreak{}statement comparison grants no proof completion, printed-\allowbreak{}proof correspondence, result classification or acceptance credit.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par
@@ -6905,7 +6909,9 @@ v +v
 
 % report-context-presentation-sha256: cc504ca022d5c84c25222491c8550e89528e360f952ac724ee67dcc4ba698b7f
 \paragraph{Settled source reading}
+\begin{sloppypar}
 For Theorem 4, the normalized three-\allowbreak{}type construction uses masses beta, beta, and 1 -\allowbreak{} 2 beta;\allowbreak{} the stated beta range keeps all three masses positive.\allowbreak{}
+\end{sloppypar}
 
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
@@ -6915,12 +6921,12 @@ For Theorem 4, the normalized three-\allowbreak{}type construction uses masses b
       GCG24UserItemFairness.assumption_theorem4_universal_value_vector v ∧
         ∀ (E : GCG24UserItemFairness.EstimatedRecommendationModel m n)
           (Strue : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 2)
-          (Sest : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 3)
+          (Sest : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 3) (alpha : ℝ)
           (hTypesTrue : Function.Surjective Strue.types.toType) (hTypesEst : Function.Surjective Sest.types.toType),
           GCG24UserItemFairness.assumption_theorem4_true_model_reduction E Strue →
             GCG24UserItemFairness.assumption_theorem4_estimated_model_reduction E Sest →
               (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-                  GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel (1 / 2) v →
+                  GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel alpha v →
                 (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
                     GCG24UserItemFairness.OpposingTypes.theorem4EstimatedReducedModel beta v →
                   (∀ (u : GCG24UserItemFairness.User m), Sest.types.toType u = 0 → Strue.types.toType u = 0) →
@@ -6961,12 +6967,12 @@ For Theorem 4, the normalized three-\allowbreak{}type construction uses masses b
   GCG24UserItemFairness.assumption_theorem4_universal_value_vector v ∧
     ∀ (E : GCG24UserItemFairness.EstimatedRecommendationModel m n)
       (Strue : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 2)
-      (Sest : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 3)
+      (Sest : GCG24UserItemFairness.RecommendationModel.SymmetricData m n 3) (alpha : ℝ)
       (hTypesTrue : Function.Surjective Strue.types.toType) (hTypesEst : Function.Surjective Sest.types.toType),
       GCG24UserItemFairness.assumption_theorem4_true_model_reduction E Strue →
         GCG24UserItemFairness.assumption_theorem4_estimated_model_reduction E Sest →
           (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-              GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel (1 / 2) v →
+              GCG24UserItemFairness.OpposingTypes.twoTypeReducedModel alpha v →
             (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
                 GCG24UserItemFairness.OpposingTypes.theorem4EstimatedReducedModel beta v →
               (∀ (u : GCG24UserItemFairness.User m), Sest.types.toType u = 0 → Strue.types.toType u = 0) →
@@ -6983,7 +6989,7 @@ GCG24UserItemFairness.PaperInterface.theorem4_misestimation_tradeoff
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
-\textbf{Reason:} For selected source\_\allowbreak{}item theorem4\_\allowbreak{}misestimation\_\allowbreak{}tradeoff, GCG24UserItemFairness.\allowbreak{}txt:\allowbreak{}456-\allowbreak{}476 states that for every tolerance eps there exist values \{v\_\allowbreak{}j\} and a policy solving the estimated gamma = 1 problem whose price of misestimation exceeds 1 -\allowbreak{} eps.\allowbreak{} The bound source excerpts fix v1 > .\allowbreak{}.\allowbreak{}.\allowbreak{} > vn > 0, the two opposing true utility rows, two known groups of mass beta, the cold-\allowbreak{}start averaged estimated row, the gamma-\allowbreak{}constrained max-\allowbreak{}min objective, and price as normalized loss in true minimum user utility.\allowbreak{} The expanded target preserves the binder order and conclusion:\allowbreak{} under 0 < eps, 1 /\allowbreak{} n < beta, and beta < 1 /\allowbreak{} 2 it chooses a positive strictly decreasing v and, for every finite realization of the described true and estimated models, produces an estimated-\allowbreak{}optimal gamma = 1 policy with 1 -\allowbreak{} eps < priceOfMisestimation.\allowbreak{} GCG24-\allowbreak{}T4-\allowbreak{}POSITIVE-\allowbreak{}TOLERANCE-\allowbreak{}01 supplies the source-\allowbreak{}faithful 0 < eps reading from the Appendix E requirement v2 < (v1 /\allowbreak{} n) * eps;\allowbreak{} GCG24-\allowbreak{}T4-\allowbreak{}POPULATION-\allowbreak{}MASS-\allowbreak{}01 governs the internally normalized beta, beta, 1 -\allowbreak{} 2 * beta population weights.\allowbreak{} The exact reductions, type-\allowbreak{}weight normalization, known-\allowbreak{}type implications, PMF policy, fairness extrema, and normalized-\allowbreak{}loss dependency match those source conditions.\allowbreak{} Positive values and nonempty finite domains make the displayed zero-\allowbreak{}denominator and zero-\allowbreak{}base branches unreachable, so they do not alter the claim.\allowbreak{}
+\textbf{Reason:} Compared the complete existential high-\allowbreak{}item-\allowbreak{}fairness bullet (canonical source lines 456-\allowbreak{}476), its positive opposing-\allowbreak{}value model (367-\allowbreak{}374, 443-\allowbreak{}453), normalized population context GCG24-\allowbreak{}T4-\allowbreak{}POPULATION-\allowbreak{}MASS-\allowbreak{}01, positive-\allowbreak{}tolerance context GCG24-\allowbreak{}T4-\allowbreak{}POSITIVE-\allowbreak{}TOLERANCE-\allowbreak{}01, Appendix E (3338-\allowbreak{}3705, 3739-\allowbreak{}3925), the full expanded Spec and all 49 displayed dependency targets/\allowbreak{}bodies.\allowbreak{} The Spec selects a positive strictly decreasing v before comparing models and returns a policy optimal for the estimated gamma=1 problem with the same strict price bound >1-\allowbreak{}eps.\allowbreak{} It universally quantifies alpha, so for any source-\allowbreak{}admissible true population choose alpha equal to its actual first-\allowbreak{}type share;\allowbreak{} cold-\allowbreak{}start users may realize either opposing type in any counts, including equal proportions.\allowbreak{} The two known-\allowbreak{}user implications are precisely correct estimation, not an assumption about the returned policy.\allowbreak{} Canonical reductions use exact utility rows and normalized finite population counts, reproducing the source true/\allowbreak{}estimated matrices.\allowbreak{} Surjectivity expresses the actual represented types:\allowbreak{} the source explicitly describes three distinct estimated user types (3368-\allowbreak{}3372), and the continuing type convention indexes users present in the population (311-\allowbreak{}316).\allowbreak{} With approved masses beta,beta,1-\allowbreak{}2 beta, a represented cold-\allowbreak{}start type has positive mass, yielding beta<1/\allowbreak{}2;\allowbreak{} beta=1/\allowbreak{}2 has no such type and is outside this three-\allowbreak{}type source setup.\allowbreak{} NeZero and finite PMFs make the existing nonempty finite recommendation domains explicit.\allowbreak{} Positive eps uses the supplied scoped reading of arbitrarily large price.\allowbreak{} The target therefore specializes to the complete selected source clause for every source-\allowbreak{}admissible instance, while also covering arbitrary realized true shares.\allowbreak{} The scoped setup normalization is honored as supplied;\allowbreak{} no materially non-\allowbreak{}equivalent approved replacement target is selected.\allowbreak{} This semantic match does not establish proof completion or source-\allowbreak{}to-\allowbreak{}Lean proof correspondence;\allowbreak{} no proof boundary was supplied.\allowbreak{}
 \par}
 \reviewmatch{Matches source input}
 \noindent\textbf{Reviewer annotation}\par

@@ -127,8 +127,9 @@
           "formal_meaning": "For the selected Borough's SLA subsystem, Lean makes explicit the full-system well-definedness regularity implicit in the source's GPS/steady-operation language: nonnegative capacity, positive SLA weights, total weight at most one, and total SLA admitted load below capacity. The displayed target tail margin remains the separate condition s_target < C phi_target. Always-backlogged no-guarantee background work is excluded from the SLA load sum because it receives only residual capacity.",
           "id": "LG24-STEADY-SLA-SUBSYSTEM-CONDITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "40ce7cdccfcf8bf902783ad1073aceb73b7f2c0ffdd9f30465ebad684c8a50d9",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "40ce7cdccfcf8bf902783ad1073aceb73b7f2c0ffdd9f30465ebad684c8a50d9",
+          "record_sha256": "94a9e630b8cc629f976165b2c3fe30b20ffdbebe3df970ea7a904980c1dc00f4",
           "source_locator": "cited publication:541-543; cited publication:600-602; cited publication:628-639",
           "why_needed": "The standalone display explicitly states only the target-local margin, while the active remote-past construction needs a stable full SLA subsystem. The source's positive admitted streams and GPS active-set allocation make zero weight for any SLA class incompatible with a well-defined stationary full queue, and aggregate slack is needed for stationarity. The later fixed-load program proves stronger all-cell margins only for policies satisfying its own quantified SLA constraints, together with the positive SLA parameter recorded at :600-602; it cannot silently strengthen the standalone display. This convention exposes the implicit global regularity and keeps its dependency direction honest."
         }
@@ -183,8 +184,9 @@
           "formal_meaning": "The source itself states the independent admitted Poisson streams at rates s after thinning, together with iid unit-mean exponential work. The active Lean route constructs that admitted-stream/Palm model directly at the stated rates and uses it for GPS/FCFS replay.",
           "id": "LG24-POST-THINNING-ADMITTED-POISSON-NORMAL-FORM-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "ce00bff313c28ea951411c2b4c687ffcfc329a52be53904a2918dae77a63dc44",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "ce00bff313c28ea951411c2b4c687ffcfc329a52be53904a2918dae77a63dc44",
+          "record_sha256": "714ce4c00843503a55148bff0af3d063ad447fca459135204de5fac77185c784",
           "source_locator": "cited publication:530-537",
           "why_needed": "The source writes the admitted-stream law explicitly, but the current library does not yet prove a pathwise raw-marked survivor re-enumeration, multiclass pushforward equality, selected-Palm transport, and response-functional correspondence. Calling the direct carrier a derivation from the raw carrier would therefore be false; taking the explicitly stated post-thinning law as the model normal form is precise and does not weaken a named paper conclusion."
         }
@@ -532,8 +534,9 @@
           "formal_meaning": "The source itself states the independent admitted Poisson streams at rates s after thinning, together with iid unit-mean exponential work. The active Lean route constructs that admitted-stream/Palm model directly at the stated rates and uses it for GPS/FCFS replay.",
           "id": "LG24-POST-THINNING-ADMITTED-POISSON-NORMAL-FORM-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "ce00bff313c28ea951411c2b4c687ffcfc329a52be53904a2918dae77a63dc44",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "ce00bff313c28ea951411c2b4c687ffcfc329a52be53904a2918dae77a63dc44",
+          "record_sha256": "714ce4c00843503a55148bff0af3d063ad447fca459135204de5fac77185c784",
           "source_locator": "cited publication:530-537",
           "why_needed": "The source writes the admitted-stream law explicitly, but the current library does not yet prove a pathwise raw-marked survivor re-enumeration, multiclass pushforward equality, selected-Palm transport, and response-functional correspondence. Calling the direct carrier a derivation from the raw carrier would therefore be false; taking the explicitly stated post-thinning law as the model normal form is precise and does not weaken a named paper conclusion."
         },
@@ -543,8 +546,9 @@
           "formal_meaning": "For the selected Borough's SLA subsystem, Lean makes explicit the full-system well-definedness regularity implicit in the source's GPS/steady-operation language: nonnegative capacity, positive SLA weights, total weight at most one, and total SLA admitted load below capacity. The displayed target tail margin remains the separate condition s_target < C phi_target. Always-backlogged no-guarantee background work is excluded from the SLA load sum because it receives only residual capacity.",
           "id": "LG24-STEADY-SLA-SUBSYSTEM-CONDITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "40ce7cdccfcf8bf902783ad1073aceb73b7f2c0ffdd9f30465ebad684c8a50d9",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "40ce7cdccfcf8bf902783ad1073aceb73b7f2c0ffdd9f30465ebad684c8a50d9",
+          "record_sha256": "94a9e630b8cc629f976165b2c3fe30b20ffdbebe3df970ea7a904980c1dc00f4",
           "source_locator": "cited publication:541-543; cited publication:600-602; cited publication:628-639",
           "why_needed": "The standalone display explicitly states only the target-local margin, while the active remote-past construction needs a stable full SLA subsystem. The source's positive admitted streams and GPS active-set allocation make zero weight for any SLA class incompatible with a well-defined stationary full queue, and aggregate slack is needed for stationarity. The later fixed-load program proves stronger all-cell margins only for policies satisfying its own quantified SLA constraints, together with the positive SLA parameter recorded at :600-602; it cannot silently strengthen the standalone display. This convention exposes the implicit global regularity and keeps its dependency direction honest."
         }
@@ -1119,8 +1123,9 @@
           "formal_meaning": "The source itself states the independent admitted Poisson streams at rates s after thinning, together with iid unit-mean exponential work. The active Lean route constructs that admitted-stream/Palm model directly at the stated rates and uses it for GPS/FCFS replay.",
           "id": "LG24-POST-THINNING-ADMITTED-POISSON-NORMAL-FORM-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "ce00bff313c28ea951411c2b4c687ffcfc329a52be53904a2918dae77a63dc44",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "ce00bff313c28ea951411c2b4c687ffcfc329a52be53904a2918dae77a63dc44",
+          "record_sha256": "714ce4c00843503a55148bff0af3d063ad447fca459135204de5fac77185c784",
           "source_locator": "cited publication:530-537",
           "why_needed": "The source writes the admitted-stream law explicitly, but the current library does not yet prove a pathwise raw-marked survivor re-enumeration, multiclass pushforward equality, selected-Palm transport, and response-functional correspondence. Calling the direct carrier a derivation from the raw carrier would therefore be false; taking the explicitly stated post-thinning law as the model normal form is precise and does not weaken a named paper conclusion."
         },
@@ -1130,8 +1135,9 @@
           "formal_meaning": "For the selected Borough's SLA subsystem, Lean makes explicit the full-system well-definedness regularity implicit in the source's GPS/steady-operation language: nonnegative capacity, positive SLA weights, total weight at most one, and total SLA admitted load below capacity. The displayed target tail margin remains the separate condition s_target < C phi_target. Always-backlogged no-guarantee background work is excluded from the SLA load sum because it receives only residual capacity.",
           "id": "LG24-STEADY-SLA-SUBSYSTEM-CONDITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "40ce7cdccfcf8bf902783ad1073aceb73b7f2c0ffdd9f30465ebad684c8a50d9",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "40ce7cdccfcf8bf902783ad1073aceb73b7f2c0ffdd9f30465ebad684c8a50d9",
+          "record_sha256": "94a9e630b8cc629f976165b2c3fe30b20ffdbebe3df970ea7a904980c1dc00f4",
           "source_locator": "cited publication:541-543; cited publication:600-602; cited publication:628-639",
           "why_needed": "The standalone display explicitly states only the target-local margin, while the active remote-past construction needs a stable full SLA subsystem. The source's positive admitted streams and GPS active-set allocation make zero weight for any SLA class incompatible with a well-defined stationary full queue, and aggregate slack is needed for stationarity. The later fixed-load program proves stronger all-cell margins only for policies satisfying its own quantified SLA constraints, together with the positive SLA parameter recorded at :600-602; it cannot silently strengthen the standalone display. This convention exposes the implicit global regularity and keeps its dependency direction honest."
         }
@@ -1243,8 +1249,7 @@
     "validator": "coordinator-source-inventory-review-2026-09-04"
   },
   "source_spec_correspondence_schema": 1,
-  "source_stage": "active private Overleaf cited publication",
-  "source_url": "https://git.overleaf.com/6a0b2ddc9d213ff09b84cb57",
-  "source_version": "Private Overleaf cited publication at 887a5ccdb076b6e811d8cbc34d3b0eed9b5bdb1a; intended compiled transcript",
+  "source_stage": "cited publication record",
+  "source_version": "cited publication record",
   "title": "Redesigning Service Level Agreements: Equity and Efficiency in City Government Operations"
 }

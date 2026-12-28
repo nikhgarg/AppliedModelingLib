@@ -1,33 +1,33 @@
 {
   "schema": 2,
   "paper": "JGS23SupplySideRecommenderSystems",
-  "report_sha256": "1b62db36bf26967e467ee49f7ee7755f6bd38f177969efb1c4bcb43e4f8c5362",
+  "report_sha256": "8c8127192f64abaa92c242bbe70680ab38ca53f5193ecbe4b49f7b0ae72961dc",
   "source_items_sha256": "30dc0c56ea6215cc58c4d1e29a008ad72769f66dbf842844d65ccac4f1801a4b",
-  "all_selected_semantic_review_sha256": "",
-  "report_inventory_complete": false,
+  "all_selected_semantic_review_sha256": "971e83d2f3209ce4b16b008689948b4e68affa95d4ff5bfb4c3747d92b90e3d6",
+  "report_inventory_complete": true,
   "items": {
     "defect/JGS23-ONEPOPULATION-CDF-EXPONENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The one-population corollary gives support through N^(1/beta) but prints F(q) = (q/N)^(beta/(P-1)).",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "One-dimensional law and genre convention",
       "memo_anchor": "one-dimensional-law-and-genre-convention"
     },
     "defect/JGS23-ONE-DIMENSIONAL-UNIQUENESS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The labelled one-dimensional example asserts that its displayed power-law distribution is the unique symmetric equilibrium.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "One-dimensional law and genre convention",
       "memo_anchor": "one-dimensional-law-and-genre-convention"
     },
     "defect/JGS23-ZERO-GENRE-NORMALIZATION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "Genre is defined as p / ||p|| for every p in topological support, without excluding zero.",
       "report_home": 10,
       "memo_heading": "One-dimensional law and genre convention",
@@ -36,9 +36,9 @@
     "defect/JGS23-NECESSARYSUFF-TIE-NULLNESS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The necessary-and-sufficient characterization replaces expected winner mass by marginal maximum CDFs without a score-tie nullness condition.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Two-user characterization, phase results, and profit",
       "memo_anchor": "two-user-characterization-phase-results-and-profit"
     },
@@ -49,16 +49,16 @@
     "defect/JGS23-INFINITE-GENRE-LIMIT-MODEL-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The infinite-producer limiting discussion uses inconsistent indices and the named theorem assumes an angle arccos(...) < 0 and weights alpha_1 = alpha_2 = 2 while requiring weights to sum to one.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Infinite-producer limit",
       "memo_anchor": "infinite-producer-limit"
     },
     "defect/JGS23-INDUCED-COST-GENERAL-DIMENSION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The induced-cost display is stated for two linearly independent users in arbitrary dimension as though the score pair determines the Euclidean production cost.",
       "report_home": 10,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -67,18 +67,18 @@
     "defect/JGS23-NONZERO-SPAN-IMPLICATION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "Lemma nonzero says that a singleton genre lies in the span of the users, parenthetically treating that as implying strictly positive score against every user.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "One-dimensional law and genre convention",
       "memo_anchor": "one-dimensional-law-and-genre-convention"
     },
     "defect/JGS23-SINGLE-GENRE-PROFIT-REGULARITY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "Proposition zeroutilitysinglegenre states that every single-genre equilibrium has zero expected profit.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Two-user characterization, phase results, and profit",
       "memo_anchor": "two-user-characterization-phase-results-and-profit"
     },
@@ -89,16 +89,16 @@
     "defect/JGS23-UTILITY-PROFIT-BRIDGE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "Proposition utility concludes that every symmetric equilibrium has strictly positive profit from the displayed geometric condition.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Two-user characterization, phase results, and profit",
       "memo_anchor": "two-user-characterization-phase-results-and-profit"
     },
     "defect/JGS23-TWO-USER-CALCULUS-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The FOC, secondderiv, and regionscolor lemmas state derivative, sign, and support-curve conclusions for arbitrary-dimensional nonnegative users using C1--C3 without stating derivative-base, graph, density, or SOC hypotheses.",
       "report_home": 10,
       "memo_heading": "Two-user characterization, phase results, and profit",
@@ -107,45 +107,45 @@
     "defect/JGS23-SUPINF-ATTAINMENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "Lemma supinf claims the ratio sup-inf identity for every subset of the strictly positive orthant, including a proof sketch that treats a product argmax as available or approximable without compactness.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Single-genre optimization and thresholds",
       "memo_anchor": "single-genre-optimization-and-thresholds"
     },
     "defect/JGS23-OPTIMIZATION-MINIMAX-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The informal optimization-program lemma equates a single-genre equilibrium condition with an inf-sup equals sup-inf ratio expression; its appendix restatement parameterizes the same display by Ball_m.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Single-genre optimization and thresholds",
       "memo_anchor": "single-genre-optimization-and-thresholds"
     },
     "defect/JGS23-OPT-SINGLE-DIRECTION-IDENTIFICATION-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "Lemma optsingledirection identifies the existence of a symmetric equilibrium with genre {p*} with a ratio bound, then argues through the CDF that the equilibrium must be the canonical ray law.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Single-genre optimization and thresholds",
       "memo_anchor": "single-genre-optimization-and-thresholds"
     },
     "defect/JGS23-CONDITIONGEN-INFIMUM-ATTAINMENT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "Lemma conditiongen states an infimum-over-Ball_m ratio condition for single-genre equilibrium existence without separately stating a minimizer or the regularity used by its fixed-direction and CDF arguments.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Single-genre optimization and thresholds",
       "memo_anchor": "single-genre-optimization-and-thresholds"
     },
     "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "The beta-one, beta-p, and beta corollaries package their conclusions through beta-star even though the source defines beta-star only as a supremum and does not separately establish endpoint attainment or the regularity used by the single-genre route.",
-      "report_home": 4,
+      "report_home": 10,
       "memo_heading": "Single-genre optimization and thresholds",
       "memo_anchor": "single-genre-optimization-and-thresholds"
     },
@@ -156,173 +156,173 @@
     "source/claim_necessarysuff/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "claim_necessarysuff",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The three score conditions alone can admit a profitable deviation. The characterization checks best responses and assumes zero probability of a score tie.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Lemma 2",
+      "memo_anchor": "lemma-2"
     },
     "source/corollary_beta/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "corollary_beta",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The maximization varies the content and fixes the user vector. At the endpoint where the denominator vanishes, the formula gives no finite bound.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Corollary 5",
+      "memo_anchor": "corollary-5"
     },
     "source/corollary_betaone/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "corollary_betaone",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "At exponent one a single-genre equilibrium exists. The compactness and convexity needed by the argument follow from the finite-dimensional norm.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Corollary 2",
+      "memo_anchor": "corollary-2"
     },
     "source/corollary_betap/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "corollary_betap",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The maximum norm remains open. The equality example needs at least two users. With one basis user a single genre works at every exponent.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Corollary 3",
+      "memo_anchor": "corollary-3"
     },
     "source/corollary_onepopulation/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "corollary_onepopulation",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The printed formula for the probability of falling below a quality level can give a value other than one at the highest quality. The exponent must apply to the whole ratio.",
       "report_home": 4,
-      "memo_heading": "One-dimensional law and genre convention",
-      "memo_anchor": "one-dimensional-law-and-genre-convention"
+      "memo_heading": "Corollary 1 and Lemma 3",
+      "memo_anchor": "corollary-1-and-lemma-3"
     },
     "source/corollary_singlegenrestructure/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "corollary_singlegenrestructure",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The equilibrium genre maximizes welfare. Another genre can tie for the maximum without appearing in equilibrium.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Corollary 6",
+      "memo_anchor": "corollary-6"
     },
     "source/corollary_twousers/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "corollary_twousers",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "With two equally sized populations the threshold is $2/(1-\\cos\\theta)$, where $\\theta$ is the angle between their preferences. The proof uses the product criterion to compute the threshold.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Corollary 4",
+      "memo_anchor": "corollary-4"
     },
     "source/definition_infinitegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "definition_infinitegenre",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The payoff formula indexes weights by genre and divides only by positive scores.",
       "report_home": 4,
-      "memo_heading": "Infinite-producer limit",
-      "memo_anchor": "infinite-producer-limit"
+      "memo_heading": "Definition 1",
+      "memo_anchor": "definition-1"
     },
     "source/example_one_dimensional_setup/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "example_one_dimensional_setup",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "With one user and one content dimension, the power-law quality distribution is the unique symmetric mixed equilibrium.",
       "report_home": 4,
-      "memo_heading": "One-dimensional law and genre convention",
-      "memo_anchor": "one-dimensional-law-and-genre-convention"
+      "memo_heading": "Example 1",
+      "memo_anchor": "example-1"
     },
     "source/infinite_producer_model/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "infinite_producer_model",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The payoff formula indexes weights by genre and divides only by positive scores.",
       "report_home": 4,
-      "memo_heading": "Infinite-producer limit",
-      "memo_anchor": "infinite-producer-limit"
+      "memo_heading": "Definition 1",
+      "memo_anchor": "definition-1"
     },
     "source/lemma_cdf/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_cdf",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The probability of quality at most $q$ is $(q^\\beta/N)^{1/(P-1)}$ on the stated interval. At its upper endpoint $N^{1/\\beta}$ this equals one. The printed version generally fails that check. Lemma 3 gives the corrected distribution for a single genre.",
       "report_home": 4,
-      "memo_heading": "One-dimensional law and genre convention",
-      "memo_anchor": "one-dimensional-law-and-genre-convention"
+      "memo_heading": "Corollary 1 and Lemma 3",
+      "memo_anchor": "corollary-1-and-lemma-3"
     },
     "source/lemma_conditiongen/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_conditiongen",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The denominator in a score ratio must be positive. On that domain the optimization result proves the criterion for a single genre. The existence of the optimum follows from the norm and the restrictions on users.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Lemmas 1 and 5 to 7",
+      "memo_anchor": "lemmas-1-and-5-to-7"
     },
     "source/lemma_foc/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_foc",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The first-order equations assume differentiability and an interior optimum. The proof in higher dimensions remains open.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Lemma 10",
+      "memo_anchor": "lemma-10"
     },
     "source/lemma_inducedcost/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_inducedcost",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The cost formula holds in the two-dimensional model. In higher dimensions the cheapest solution can require negative content, which the model forbids.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Lemma 9",
+      "memo_anchor": "lemma-9"
     },
     "source/lemma_nonzero/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_nonzero",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The genre gives each user a positive score but can lie outside the span of the user vectors.",
       "report_home": 4,
-      "memo_heading": "One-dimensional law and genre convention",
-      "memo_anchor": "one-dimensional-law-and-genre-convention"
+      "memo_heading": "Lemma 4",
+      "memo_anchor": "lemma-4"
     },
     "source/lemma_optimizationprogram/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_optimizationprogram",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The denominator in a score ratio must be positive. On that domain the optimization result proves the criterion for a single genre. The existence of the optimum follows from the norm and the restrictions on users.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Lemmas 1 and 5 to 7",
+      "memo_anchor": "lemmas-1-and-5-to-7"
     },
     "source/lemma_optimizationprogramrestated/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_optimizationprogramrestated",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The denominator in a score ratio must be positive. On that domain the optimization result proves the criterion for a single genre. The existence of the optimum follows from the norm and the restrictions on users.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Lemmas 1 and 5 to 7",
+      "memo_anchor": "lemmas-1-and-5-to-7"
     },
     "source/lemma_optsingledirection/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_optsingledirection",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The denominator in a score ratio must be positive. On that domain the optimization result proves the criterion for a single genre. The existence of the optimum follows from the norm and the restrictions on users.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Lemmas 1 and 5 to 7",
+      "memo_anchor": "lemmas-1-and-5-to-7"
     },
     "source/lemma_regionscolor/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_regionscolor",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The slope bound is checked in two dimensions. The derivative is with respect to the first score. The angle only locates the point on the curve.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Lemma 12",
+      "memo_anchor": "lemma-12"
     },
     "source/lemma_secondderiv/corrected_target": {
       "disposition": "not_material",
@@ -331,20 +331,20 @@
     "source/lemma_supinf/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "lemma_supinf",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "For arbitrary positive score sets, the product of scores need not attain its maximum. The proof requires attainment and establishes it for the market in the paper.",
       "report_home": 4,
-      "memo_heading": "Single-genre optimization and thresholds",
-      "memo_anchor": "single-genre-optimization-and-thresholds"
+      "memo_heading": "Lemma 8",
+      "memo_anchor": "lemma-8"
     },
     "source/proposition_finitegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "proposition_finitegenre",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The separate proof covers two dimensions. Theorem 2 handles higher dimensions for finite mixtures with positive weights and smooth quality distributions. It remains to derive those conditions from the paper’s assumptions.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Proposition 10",
+      "memo_anchor": "proposition-10"
     },
     "source/proposition_supportrestriction/corrected_target": {
       "disposition": "not_material",
@@ -353,88 +353,88 @@
     "source/proposition_uniqueness/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "proposition_uniqueness",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The proof needs the score distributions to remain twice continuously differentiable at the endpoints of their supports.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Theorem 2 and Proposition 9",
+      "memo_anchor": "theorem-2-and-proposition-9"
     },
     "source/proposition_utility/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "proposition_utility",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The printed test can predict positive profit when every producer earns zero. The corrected test scales each user’s score by the best score attainable at unit cost.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Proposition 7",
+      "memo_anchor": "proposition-7"
     },
     "source/proposition_zeroutilitysinglegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "proposition_zeroutilitysinglegenre",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "In a single-genre equilibrium the expected profit of each producer is zero.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Proposition 8",
+      "memo_anchor": "proposition-8"
     },
     "source/quality_and_genre_model/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "quality_and_genre_model",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "Only nonzero content has a direction. A single genre concerns this direction even when content magnitudes differ.",
       "report_home": 4,
-      "memo_heading": "One-dimensional law and genre convention",
-      "memo_anchor": "one-dimensional-law-and-genre-convention"
+      "memo_heading": "Theorem 1",
+      "memo_anchor": "theorem-1"
     },
     "source/reparameterized_equilibrium_model/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "reparameterized_equilibrium_model",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The three score conditions alone can admit a profitable deviation. The characterization checks best responses and assumes zero probability of a score tie.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Lemma 2",
+      "memo_anchor": "lemma-2"
     },
     "source/single_and_multi_genre_regimes/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "single_and_multi_genre_regimes",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "Only nonzero content has a direction. A single genre concerns this direction even when content magnitudes differ.",
       "report_home": 4,
-      "memo_heading": "One-dimensional law and genre convention",
-      "memo_anchor": "one-dimensional-law-and-genre-convention"
+      "memo_heading": "Theorem 1",
+      "memo_anchor": "theorem-1"
     },
     "source/theorem_infinitegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "theorem_infinitegenre",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The construction works in any finite dimension for a strictly acute angle. Perpendicular users and the exact planar coordinates in the paper remain open.",
       "report_home": 4,
-      "memo_heading": "Infinite-producer limit",
-      "memo_anchor": "infinite-producer-limit"
+      "memo_heading": "Theorem 3",
+      "memo_anchor": "theorem-3"
     },
     "source/theorem_infinitegenreformal/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "theorem_infinitegenreformal",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "For a strictly acute angle, the construction uses equal weights of one half. Equal payoffs require a different distribution constant and a corrected denominator.",
       "report_home": 4,
-      "memo_heading": "Infinite-producer limit",
-      "memo_anchor": "infinite-producer-limit"
+      "memo_heading": "Theorem 4",
+      "memo_anchor": "theorem-4"
     },
     "source/theorem_phasetransition/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
-      "source_reading": "theorem_phasetransition",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
+      "source_reading": "The proof requires smooth score distributions even at their endpoints. Above the threshold, it also uses smooth quality distributions within each genre.",
       "report_home": 4,
-      "memo_heading": "Two-user characterization, phase results, and profit",
-      "memo_anchor": "two-user-characterization-phase-results-and-profit"
+      "memo_heading": "Theorem 2 and Proposition 9",
+      "memo_anchor": "theorem-2-and-proposition-9"
     },
     "source/theorem_singlegenre/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "theorem_singlegenre",
       "report_home": 7,
       "memo_heading": "Single-genre optimization and thresholds",
@@ -443,7 +443,7 @@
     "report/corrected-target-scope": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "source_reading": "report/corrected-target-scope",
       "report_home": 10,
       "memo_heading": "Source Clarifications",
@@ -456,7 +456,7 @@
     "report/theorem2-equilibrium-reduction": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "8589c322b6727774b08ebd59ea6033cbadd6b8089f9680f6d83dc580b9709402",
+      "memo_sha256": "09c45d278834683e3776d6784d666505855572edc7889e4b293be4bc01e61b3e",
       "memo_heading": "Theorem 2: reduction to the two-user plane",
       "memo_anchor": "theorem-2-reduction-to-the-two-user-plane",
       "report_home": 7,
@@ -1095,11 +1095,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Claim 1 and Proposition 4",
-            "row_sha256": "0e7b9aa84e91f5337c50fd53eafa2c6c55844bbea648b3b39b93fd86e114c619"
+            "report_label": "Claim 1",
+            "row_sha256": "fefb297b90d8a598c303745dd6d9e85da445224616de6ddb6b0c6eb840ecbcfd"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "claim_necessarysuff": {
         "numbering": "numbered",
@@ -1108,7 +1107,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 2",
-            "row_sha256": "39767c0ff72e79eed634ce6b760c37669a15c2eaa256cfe8c19f391e73ffeca1"
+            "row_sha256": "b0aa539a62c3ce9001ddbbe7bb2b3bf77fc13691de0326d9daf85313ce544e06"
           }
         ]
       },
@@ -1119,10 +1118,9 @@
         "row_mappings": [
           {
             "report_label": "Corollary 5",
-            "row_sha256": "b78442a8355ef752d03b8835a4591d22bed39a21029445709bee5b71e7b42a79"
+            "row_sha256": "ab5c9641d940fae571634118b7fefa78a146788f6bfb66b956392ea1830e5163"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "corollary_betaone": {
         "numbering": "numbered",
@@ -1131,10 +1129,9 @@
         "row_mappings": [
           {
             "report_label": "Corollary 2",
-            "row_sha256": "0bd1292b2ab290bb8cebed1142738445bd3571a119e16df23d36c08d3f2fe562"
+            "row_sha256": "953536dd33a9f743580095dba9e4c84296431617a687831756c22e3da7b68f99"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "corollary_betap": {
         "numbering": "numbered",
@@ -1143,10 +1140,9 @@
         "row_mappings": [
           {
             "report_label": "Corollary 3",
-            "row_sha256": "9615f75f409345ab62933e6f23cdc12ea436b578aec299088495e1a1a7f0952e"
+            "row_sha256": "d15136e0fcb1e5d7d37f35c5fc2661c2ab95192a5547329b4fb9a450569db951"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "corollary_onepopulation": {
         "numbering": "numbered",
@@ -1154,11 +1150,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Corollary 1 and Lemma 3",
-            "row_sha256": "660a1ed90eb4505c12613d197c32be7d77b737217bbee55043ab175df5bb9fa6"
+            "report_label": "Corollary 1",
+            "row_sha256": "8b89cded8b6d2da9f1723560afb71f14aee5b70676dfa359331d42e2a47e4b99"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "corollary_singlegenrestructure": {
         "numbering": "numbered",
@@ -1167,10 +1162,9 @@
         "row_mappings": [
           {
             "report_label": "Corollary 6",
-            "row_sha256": "e860f1f1ec71e8cf3c7403c342ea3ff07171c7fc100c78ee4f8e54639286528a"
+            "row_sha256": "9b926bb5da19d1170f51d578db388c8df40cbafc9b71e895b36ae1a887a23e57"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "corollary_twousers": {
         "numbering": "numbered",
@@ -1179,10 +1173,9 @@
         "row_mappings": [
           {
             "report_label": "Corollary 4",
-            "row_sha256": "bc69805c78850db9b16fad9d79a043b31f6a45f97b9e6d322d563c4d423b786d"
+            "row_sha256": "86b629fcbcd017e40678db9cdf1f6bece673d30ad6d444d32229835d31075f5d"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "corollary_twousersprofit": {
         "numbering": "numbered",
@@ -1190,11 +1183,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 5--6, Corollary 7, and Lemma 13",
-            "row_sha256": "e47d40cd482f238aff863b48dc6659bffc1cd37af2cc430d221fa211e4a968c7"
+            "report_label": "Corollary 7",
+            "row_sha256": "41f7c91647d6187245d870cc30715384982720ae0f4dda0de8336d1d6e866e4b"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "example_one_dimensional_setup": {
         "numbering": "numbered",
@@ -1203,7 +1195,7 @@
         "row_mappings": [
           {
             "report_label": "Example 1",
-            "row_sha256": "3fbe6841edfd9d3da842abab5d34a7b2dcc2185eefc041ae55e5d0271e9424e7"
+            "row_sha256": "be396775b6fa6c4283cdd2ddf37363e9d66d213dc5714bb8db857ad7939871c8"
           }
         ]
       },
@@ -1213,11 +1205,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Corollary 1 and Lemma 3",
-            "row_sha256": "660a1ed90eb4505c12613d197c32be7d77b737217bbee55043ab175df5bb9fa6"
+            "report_label": "Lemma 3",
+            "row_sha256": "2ccac68fe917595eeea4b8350db471218e950d271d8b148bbeb710104a38cc04"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "lemma_conditiongen": {
         "numbering": "numbered",
@@ -1225,11 +1216,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1 and 5--8",
-            "row_sha256": "17cf60a2340a8181caef79403d759987b72d7056cbe2fea2a8960ae4708736b0"
+            "report_label": "Lemma 6",
+            "row_sha256": "7e71326b57264731eb0777f8757a74b107a8b81a0d866c06e54c1fc6fa592b45"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "lemma_foc": {
         "numbering": "numbered",
@@ -1238,7 +1228,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 10",
-            "row_sha256": "ea3b775d2a969a5a3f04618ca9d7389725b9a520ffda3e8a1ab79b1c38c89263"
+            "row_sha256": "503134649d93dba7f4e6618a05927d4eef7eb5b7bbb37943ef1315424ca897a9"
           }
         ]
       },
@@ -1249,7 +1239,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 9",
-            "row_sha256": "ef1d7eca94df7006b61dbcefe70ecca2c859aaff640f670abcb3eaf344293af4"
+            "row_sha256": "593bda86b77bb998df657f4e365ab1901b37a8cc2999f013e163f47558b74644"
           }
         ]
       },
@@ -1260,7 +1250,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 4",
-            "row_sha256": "22294e0fab13a107e0cbf619f0c5c50b02bd838d3cce623befca6cec4b2cfb4a"
+            "row_sha256": "aa66d5f4313322d7fcc567cc2ad987eb004923d03206acf2b27589e9cbae8431"
           }
         ]
       },
@@ -1270,11 +1260,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1 and 5--8",
-            "row_sha256": "17cf60a2340a8181caef79403d759987b72d7056cbe2fea2a8960ae4708736b0"
+            "report_label": "Lemma 1",
+            "row_sha256": "f175fe1b336f5a7bf567f6fc2162ddc5031ecd9a1361b6a67bbc26af1e8b3ee8"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "lemma_optimizationprogramrestated": {
         "numbering": "numbered",
@@ -1282,11 +1271,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1 and 5--8",
-            "row_sha256": "17cf60a2340a8181caef79403d759987b72d7056cbe2fea2a8960ae4708736b0"
+            "report_label": "Lemma 5",
+            "row_sha256": "3fa535ec0fe10009056708ff0e6e374953ced4c647d2691c71266cf330885191"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "lemma_optsingledirection": {
         "numbering": "numbered",
@@ -1294,11 +1282,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1 and 5--8",
-            "row_sha256": "17cf60a2340a8181caef79403d759987b72d7056cbe2fea2a8960ae4708736b0"
+            "report_label": "Lemma 7",
+            "row_sha256": "5208134fbe6aa314db18f41f5ea2c6155ed99cc8ec193b4c74a39493bc098f06"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "lemma_regionscolor": {
         "numbering": "numbered",
@@ -1307,7 +1294,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 12",
-            "row_sha256": "ac2a000a41781fe429b7a7f3857dcef73c59f8f56d4cba6b1745b591b8110f45"
+            "row_sha256": "0191fdb31dae13bdb7f90a234afcf0f444ce048292513e50fc038136de85b722"
           }
         ]
       },
@@ -1318,7 +1305,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 11",
-            "row_sha256": "27a03174e3af5f3e7d8015a6cb52dac60b7d408dc0fe0cf4c77e01b6a550ae98"
+            "row_sha256": "cf5bfc9ebdd8fb8bf0b81c52620ff447fb8d2c7a65d1808c7ef96e647d3f703c"
           }
         ]
       },
@@ -1328,11 +1315,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 5--6, Corollary 7, and Lemma 13",
-            "row_sha256": "e47d40cd482f238aff863b48dc6659bffc1cd37af2cc430d221fa211e4a968c7"
+            "report_label": "Lemma 13",
+            "row_sha256": "e93a80205c7c574a0f7b0a3419932692f22b0af189751d3f2dbee4406066db27"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "lemma_supinf": {
         "numbering": "numbered",
@@ -1340,11 +1326,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1 and 5--8",
-            "row_sha256": "17cf60a2340a8181caef79403d759987b72d7056cbe2fea2a8960ae4708736b0"
+            "report_label": "Lemma 8",
+            "row_sha256": "7c3256106a7fd48acdceefffda35868f7d1643b70623dd073447be4aa25995dc"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_atom": {
         "numbering": "numbered",
@@ -1352,11 +1337,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 1--3",
-            "row_sha256": "c061022abd6cbe1909b2c0e935d8a2ca92e43251e3cfeaf48d0afe6f7e0014cf"
+            "report_label": "Proposition 3",
+            "row_sha256": "ef46669f28df5c8356d4e71b0843445f504e10837b15bb3b6d37e85084f8f79e"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_existence": {
         "numbering": "numbered",
@@ -1364,11 +1348,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 1--3",
-            "row_sha256": "c061022abd6cbe1909b2c0e935d8a2ca92e43251e3cfeaf48d0afe6f7e0014cf"
+            "report_label": "Proposition 2",
+            "row_sha256": "d0fe19ac385af4f6ad2cd7587fbc73673161f661e58e91b1b98b665251b06473"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_finitegenre": {
         "numbering": "numbered",
@@ -1377,7 +1360,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 10",
-            "row_sha256": "62fdab746da7044f892054db0f1c9598b9c696fd2f2f3f86410f12dc8936f3d2"
+            "row_sha256": "99040e2e0127372f7ab94345c03f627b66648036ce2be68e47f8e1bf6a5f788e"
           }
         ]
       },
@@ -1387,11 +1370,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 5--6, Corollary 7, and Lemma 13",
-            "row_sha256": "e47d40cd482f238aff863b48dc6659bffc1cd37af2cc430d221fa211e4a968c7"
+            "report_label": "Proposition 6",
+            "row_sha256": "39379ab72ada287bf4b6650b2450c41ea9011b6413d242d60726b75598939655"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_ptwo": {
         "numbering": "numbered",
@@ -1399,11 +1381,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 5--6, Corollary 7, and Lemma 13",
-            "row_sha256": "e47d40cd482f238aff863b48dc6659bffc1cd37af2cc430d221fa211e4a968c7"
+            "report_label": "Proposition 5",
+            "row_sha256": "1462f3336f08ef73f3e282932001d74eb904e8526ffa8ad72296925e5d086cae"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_pure": {
         "numbering": "numbered",
@@ -1411,11 +1392,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 1--3",
-            "row_sha256": "c061022abd6cbe1909b2c0e935d8a2ca92e43251e3cfeaf48d0afe6f7e0014cf"
+            "report_label": "Proposition 1",
+            "row_sha256": "e63ddf4a5a6eb12dbcbe33f696344419a17261a53261c0dd40bc5bda5ca1f275"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_supportrestriction": {
         "numbering": "numbered",
@@ -1423,11 +1403,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Claim 1 and Proposition 4",
-            "row_sha256": "0e7b9aa84e91f5337c50fd53eafa2c6c55844bbea648b3b39b93fd86e114c619"
+            "report_label": "Proposition 4",
+            "row_sha256": "4914083f27637550e456cefc9aa4de11632b0a220cea5c36c495c61c442d3894"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_uniqueness": {
         "numbering": "numbered",
@@ -1435,11 +1414,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorem 2 and Proposition 9",
-            "row_sha256": "71cf84f75a7113653c473e1501d04f3abb931d9df2c060d39d1b9752a957e707"
+            "report_label": "Proposition 9",
+            "row_sha256": "714e991bb06b62c9f19f3b295b307cc5a764a5b38ced04df413ed14cb5c76608"
           }
-        ],
-        "grouping_reason": "The report presents these selected results together."
+        ]
       },
       "proposition_utility": {
         "numbering": "numbered",
@@ -1447,11 +1425,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 7--8",
-            "row_sha256": "231a0b8692972453881951cc1237db084284080126f149e273745288a9458c53"
+            "report_label": "Proposition 7",
+            "row_sha256": "4c29a10fb3364b6e226055371117f221052402e6911eeaabf69188fb97b9e7c9"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "proposition_zeroutilitysinglegenre": {
         "numbering": "numbered",
@@ -1459,11 +1436,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Propositions 7--8",
-            "row_sha256": "231a0b8692972453881951cc1237db084284080126f149e273745288a9458c53"
+            "report_label": "Proposition 8",
+            "row_sha256": "0ca5cd74ca9dd512d91a5244722e4190654cbbb6616d3ae12cd8ba58c60d5a96"
           }
-        ],
-        "grouping_reason": "The report groups adjacent numbered source results under one shared comparison."
+        ]
       },
       "theorem_infinitegenre": {
         "numbering": "numbered",
@@ -1472,7 +1448,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 3",
-            "row_sha256": "c4dc75b206e54bf10daa79ff956865317d92a54dd85e12435ee5adeac5a99cf5"
+            "row_sha256": "97052e4151b48cc499e24e3da6e872714cb56211536cab2c75f6a0d2d6ddecd0"
           }
         ]
       },
@@ -1482,11 +1458,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Definition 1 and Theorem 4",
-            "row_sha256": "db0402712ef07b8c2203846b37519516885f67ff0db145b8b411a159e16cc332"
+            "report_label": "Theorem 4",
+            "row_sha256": "d89a6fb805facfc38ef3689d9e93e2c388c24013277199d3608aa2b9e2c73676"
           }
-        ],
-        "grouping_reason": "The report presents these selected results together."
+        ]
       },
       "theorem_phasetransition": {
         "numbering": "numbered",
@@ -1494,11 +1469,10 @@
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
-            "report_label": "Theorem 2 and Proposition 9",
-            "row_sha256": "71cf84f75a7113653c473e1501d04f3abb931d9df2c060d39d1b9752a957e707"
+            "report_label": "Theorem 2",
+            "row_sha256": "b5cfa6fe4b4e8a9fedc1acf1c9439da7c25736a16b3fd38d6342b333e6e1825f"
           }
-        ],
-        "grouping_reason": "The report presents these selected results together."
+        ]
       },
       "theorem_singlegenre": {
         "numbering": "numbered",
@@ -1507,169 +1481,214 @@
         "row_mappings": [
           {
             "report_label": "Theorem 1",
-            "row_sha256": "67288c3692f56533405671c6e3206c3eeab4fb2372ef4e648d72902e41656c29"
+            "row_sha256": "aa848356a930a704c67bded09ece51bfefdc34663991dad1208776188e8f7ea2"
           }
         ]
       }
     },
     "rows": {
-      "c061022abd6cbe1909b2c0e935d8a2ca92e43251e3cfeaf48d0afe6f7e0014cf": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "660a1ed90eb4505c12613d197c32be7d77b737217bbee55043ab175df5bb9fa6": {
+      "aa848356a930a704c67bded09ece51bfefdc34663991dad1208776188e8f7ea2": {
         "explanation_keys": [
-          "defect/JGS23-ONEPOPULATION-CDF-EXPONENT-01",
-          "source/corollary_onepopulation/corrected_target",
-          "source/lemma_cdf/corrected_target"
+          "source/quality_and_genre_model/corrected_target",
+          "source/single_and_multi_genre_regimes/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "3fbe6841edfd9d3da842abab5d34a7b2dcc2185eefc041ae55e5d0271e9424e7": {
+      "b5cfa6fe4b4e8a9fedc1acf1c9439da7c25736a16b3fd38d6342b333e6e1825f": {
         "explanation_keys": [
-          "defect/JGS23-ONE-DIMENSIONAL-UNIQUENESS-01",
-          "defect/JGS23-ONEPOPULATION-CDF-EXPONENT-01",
+          "source/theorem_phasetransition/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "97052e4151b48cc499e24e3da6e872714cb56211536cab2c75f6a0d2d6ddecd0": {
+        "explanation_keys": [
+          "source/theorem_infinitegenre/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "e63ddf4a5a6eb12dbcbe33f696344419a17261a53261c0dd40bc5bda5ca1f275": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "d0fe19ac385af4f6ad2cd7587fbc73673161f661e58e91b1b98b665251b06473": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "ef46669f28df5c8356d4e71b0843445f504e10837b15bb3b6d37e85084f8f79e": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "8b89cded8b6d2da9f1723560afb71f14aee5b70676dfa359331d42e2a47e4b99": {
+        "explanation_keys": [
+          "source/corollary_onepopulation/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "be396775b6fa6c4283cdd2ddf37363e9d66d213dc5714bb8db857ad7939871c8": {
+        "explanation_keys": [
           "source/example_one_dimensional_setup/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "67288c3692f56533405671c6e3206c3eeab4fb2372ef4e648d72902e41656c29": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "22294e0fab13a107e0cbf619f0c5c50b02bd838d3cce623befca6cec4b2cfb4a": {
+      "f175fe1b336f5a7bf567f6fc2162ddc5031ecd9a1361b6a67bbc26af1e8b3ee8": {
         "explanation_keys": [
-          "defect/JGS23-NONZERO-SPAN-IMPLICATION-01",
-          "source/lemma_nonzero/corrected_target"
+          "source/lemma_optimizationprogram/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "17cf60a2340a8181caef79403d759987b72d7056cbe2fea2a8960ae4708736b0": {
+      "953536dd33a9f743580095dba9e4c84296431617a687831756c22e3da7b68f99": {
         "explanation_keys": [
-          "defect/JGS23-CONDITIONGEN-INFIMUM-ATTAINMENT-01",
-          "source/lemma_conditiongen/corrected_target",
-          "defect/JGS23-OPTIMIZATION-MINIMAX-DOMAIN-01",
-          "defect/JGS23-SUPINF-ATTAINMENT-01",
-          "source/lemma_optimizationprogram/corrected_target",
-          "source/lemma_optimizationprogramrestated/corrected_target",
-          "defect/JGS23-OPT-SINGLE-DIRECTION-IDENTIFICATION-01",
-          "source/lemma_optsingledirection/corrected_target",
-          "source/lemma_supinf/corrected_target"
+          "source/corollary_betaone/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "0bd1292b2ab290bb8cebed1142738445bd3571a119e16df23d36c08d3f2fe562": {
+      "d15136e0fcb1e5d7d37f35c5fc2661c2ab95192a5547329b4fb9a450569db951": {
         "explanation_keys": [
-          "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01",
-          "source/corollary_beta/corrected_target",
-          "source/corollary_betaone/corrected_target",
           "source/corollary_betap/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "b78442a8355ef752d03b8835a4591d22bed39a21029445709bee5b71e7b42a79": {
+      "86b629fcbcd017e40678db9cdf1f6bece673d30ad6d444d32229835d31075f5d": {
         "explanation_keys": [
-          "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01",
-          "source/corollary_beta/corrected_target",
-          "source/corollary_betaone/corrected_target",
-          "source/corollary_betap/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "bc69805c78850db9b16fad9d79a043b31f6a45f97b9e6d322d563c4d423b786d": {
-        "explanation_keys": [
-          "source/corollary_singlegenrestructure/corrected_target",
           "source/corollary_twousers/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "e860f1f1ec71e8cf3c7403c342ea3ff07171c7fc100c78ee4f8e54639286528a": {
+      "ab5c9641d940fae571634118b7fefa78a146788f6bfb66b956392ea1830e5163": {
         "explanation_keys": [
-          "source/corollary_singlegenrestructure/corrected_target",
-          "source/corollary_twousers/corrected_target"
+          "source/corollary_beta/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "0e7b9aa84e91f5337c50fd53eafa2c6c55844bbea648b3b39b93fd86e114c619": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "e47d40cd482f238aff863b48dc6659bffc1cd37af2cc430d221fa211e4a968c7": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "39767c0ff72e79eed634ce6b760c37669a15c2eaa256cfe8c19f391e73ffeca1": {
+      "9b926bb5da19d1170f51d578db388c8df40cbafc9b71e895b36ae1a887a23e57": {
         "explanation_keys": [
-          "defect/JGS23-NECESSARYSUFF-TIE-NULLNESS-01",
+          "source/corollary_singlegenrestructure/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "4914083f27637550e456cefc9aa4de11632b0a220cea5c36c495c61c442d3894": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "1462f3336f08ef73f3e282932001d74eb904e8526ffa8ad72296925e5d086cae": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "39379ab72ada287bf4b6650b2450c41ea9011b6413d242d60726b75598939655": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "41f7c91647d6187245d870cc30715384982720ae0f4dda0de8336d1d6e866e4b": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "4c29a10fb3364b6e226055371117f221052402e6911eeaabf69188fb97b9e7c9": {
+        "explanation_keys": [
+          "source/proposition_utility/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "0ca5cd74ca9dd512d91a5244722e4190654cbbb6616d3ae12cd8ba58c60d5a96": {
+        "explanation_keys": [
+          "source/proposition_zeroutilitysinglegenre/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "b0aa539a62c3ce9001ddbbe7bb2b3bf77fc13691de0326d9daf85313ce544e06": {
+        "explanation_keys": [
           "source/claim_necessarysuff/corrected_target",
           "source/reparameterized_equilibrium_model/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "ef1d7eca94df7006b61dbcefe70ecca2c859aaff640f670abcb3eaf344293af4": {
+      "fefb297b90d8a598c303745dd6d9e85da445224616de6ddb6b0c6eb840ecbcfd": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "0d6018028955faa927c192b734e86e6eb2570358014a26ccf4b56e9e9e350e4d": {
+        "explanation_keys": [
+          "source/definition_infinitegenre/corrected_target",
+          "source/infinite_producer_model/corrected_target"
+        ],
+        "supplemental_reason": "This definition specifies the payoff used by the two-genre construction. It is separate from the 36 numbered results."
+      },
+      "2ccac68fe917595eeea4b8350db471218e950d271d8b148bbeb710104a38cc04": {
+        "explanation_keys": [
+          "source/lemma_cdf/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "aa66d5f4313322d7fcc567cc2ad987eb004923d03206acf2b27589e9cbae8431": {
+        "explanation_keys": [
+          "source/lemma_nonzero/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "3fa535ec0fe10009056708ff0e6e374953ced4c647d2691c71266cf330885191": {
+        "explanation_keys": [
+          "source/lemma_optimizationprogramrestated/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "7e71326b57264731eb0777f8757a74b107a8b81a0d866c06e54c1fc6fa592b45": {
+        "explanation_keys": [
+          "source/lemma_conditiongen/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "5208134fbe6aa314db18f41f5ea2c6155ed99cc8ec193b4c74a39493bc098f06": {
+        "explanation_keys": [
+          "source/lemma_optsingledirection/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "7c3256106a7fd48acdceefffda35868f7d1643b70623dd073447be4aa25995dc": {
+        "explanation_keys": [
+          "source/lemma_supinf/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "593bda86b77bb998df657f4e365ab1901b37a8cc2999f013e163f47558b74644": {
         "explanation_keys": [
           "source/lemma_inducedcost/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "231a0b8692972453881951cc1237db084284080126f149e273745288a9458c53": {
+      "714e991bb06b62c9f19f3b295b307cc5a764a5b38ced04df413ed14cb5c76608": {
         "explanation_keys": [
-          "defect/JGS23-UTILITY-PROFIT-BRIDGE-01",
-          "source/proposition_utility/corrected_target",
-          "defect/JGS23-SINGLE-GENRE-PROFIT-REGULARITY-01",
-          "source/proposition_zeroutilitysinglegenre/corrected_target"
+          "source/proposition_uniqueness/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "9615f75f409345ab62933e6f23cdc12ea436b578aec299088495e1a1a7f0952e": {
-        "explanation_keys": [
-          "defect/JGS23-BETASTAR-COROLLARY-ENDPOINT-01",
-          "source/corollary_beta/corrected_target",
-          "source/corollary_betaone/corrected_target",
-          "source/corollary_betap/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "ea3b775d2a969a5a3f04618ca9d7389725b9a520ffda3e8a1ab79b1c38c89263": {
-        "explanation_keys": [
-          "source/lemma_foc/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "27a03174e3af5f3e7d8015a6cb52dac60b7d408dc0fe0cf4c77e01b6a550ae98": {
-        "explanation_keys": [],
-        "supplemental_reason": ""
-      },
-      "ac2a000a41781fe429b7a7f3857dcef73c59f8f56d4cba6b1745b591b8110f45": {
-        "explanation_keys": [
-          "source/lemma_regionscolor/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "71cf84f75a7113653c473e1501d04f3abb931d9df2c060d39d1b9752a957e707": {
-        "explanation_keys": [
-          "source/proposition_uniqueness/corrected_target",
-          "source/theorem_phasetransition/corrected_target"
-        ],
-        "supplemental_reason": ""
-      },
-      "62fdab746da7044f892054db0f1c9598b9c696fd2f2f3f86410f12dc8936f3d2": {
+      "99040e2e0127372f7ab94345c03f627b66648036ce2be68e47f8e1bf6a5f788e": {
         "explanation_keys": [
           "source/proposition_finitegenre/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "db0402712ef07b8c2203846b37519516885f67ff0db145b8b411a159e16cc332": {
+      "503134649d93dba7f4e6618a05927d4eef7eb5b7bbb37943ef1315424ca897a9": {
         "explanation_keys": [
-          "defect/JGS23-INFINITE-GENRE-LIMIT-MODEL-01",
-          "source/theorem_infinitegenreformal/corrected_target"
+          "source/lemma_foc/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "c4dc75b206e54bf10daa79ff956865317d92a54dd85e12435ee5adeac5a99cf5": {
+      "cf5bfc9ebdd8fb8bf0b81c52620ff447fb8d2c7a65d1808c7ef96e647d3f703c": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "0191fdb31dae13bdb7f90a234afcf0f444ce048292513e50fc038136de85b722": {
         "explanation_keys": [
-          "defect/JGS23-INFINITE-GENRE-LIMIT-MODEL-01",
-          "source/theorem_infinitegenre/corrected_target"
+          "source/lemma_regionscolor/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "e93a80205c7c574a0f7b0a3419932692f22b0af189751d3f2dbee4406066db27": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "d89a6fb805facfc38ef3689d9e93e2c388c24013277199d3608aa2b9e2c73676": {
+        "explanation_keys": [
+          "source/theorem_infinitegenreformal/corrected_target"
         ],
         "supplemental_reason": ""
       }

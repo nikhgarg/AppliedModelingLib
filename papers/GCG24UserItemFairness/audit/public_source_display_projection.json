@@ -1,9 +1,9 @@
 {
   "generator": "python3 scripts/public_source_display_projection.py",
   "paper_id": "GCG24UserItemFairness",
-  "private_source_map_sha256": "6f5b351d593758acb4d115093cf5d139af970ea267831657d1d9b4a5ad6527d8",
+  "private_source_map_sha256": "d9293363dc5ae568b657b8780e5a1be509377e63cb1a7142f1f14ba84866d0d1",
   "public_manifest_path": "papers/GCG24UserItemFairness/audit/public_source_display_projection.json",
-  "public_source_map_sha256": "6908b7c647ef70c92171f4ef66608c2483acdb96109150a4cd399629e04e6aa6",
+  "public_source_map_sha256": "fb756e3e3848e96d5512ba646e57c79c30cf3090593ceeb5bd80369799cb050d",
   "raw_source_artifact_included": false,
   "raw_source_display_material": "selected_byte_pinned_source_anchor_quotes",
   "schema": 1,

@@ -226,6 +226,12 @@ theorem definition_scarce_supply_realizes_spec : definition_scarce_supplySpec :=
   unfold definition_scarce_supplySpec
   exact by intros; rfl
 
+/-- Compare both offers at the lower bid, then raise the threshold for the higher one. -/
+theorem extension_lemma8_1_winning_probability :
+    extension_lemma8_1_winning_probabilitySpec := by
+  intro Agent bid offer _ h i j hij
+  exact (h i j hij.le (bid i) le_rfl).trans (ProbabilityTheory.monotone_cdf (offer j) hij.le)
+
 end
 
 end PaperInterface

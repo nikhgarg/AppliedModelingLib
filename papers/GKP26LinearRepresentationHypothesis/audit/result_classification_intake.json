@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "de897dfc9674ba31a548272f0c10da45aea9026e6ca74d6c8d14807d25936e7d",
+    "FINAL_VALIDATION_REPORT.md": "b931e3a0c78c598ff2de1a5ab68502815cdea0d7de10c364c769ab394b539415",
     "audit/paper_statement_map.json": "0ebe1d240163e5af7b019c293de6018a9bfba0efdff4e24b63b0ede48635cdd9",
     "PaperInterface.lean": "20fa410f495eb48b04b374c26e443ddcdc8b0f6cfa7e76ce9fb98e0680d8b57d"
   },
@@ -29,12 +29,12 @@
     "paper_upper_bound_dimension_isBigO_k_sq_log_m"
   ],
   "transport_state": "historical_only",
-  "reason": "Earlier source reviews predate the current explicit Alon hypothesis; the current source-role and proof-boundary comparisons remain pending.",
+  "reason": "Proposition 11 uses the small-error range. The accepted rank-bound statement is a cited premise in the present proof, and the comparison must preserve this distinction.",
   "blocker_codes": [
-    "retained_basis_unavailable"
+    "legacy_protocol_not_migrated"
   ],
   "resolution_needed": [
-    "Reconcile the retained independent case reviews with the public source roles and current proof boundary."
+    "Check the two parts of Proposition 11 separately and retain the external rank lemma as a proof obligation."
   ],
   "assessment": null,
   "findings": [
@@ -73,7 +73,7 @@
         {
           "artifact_ref": {
             "path": "papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md",
-            "sha256": "de897dfc9674ba31a548272f0c10da45aea9026e6ca74d6c8d14807d25936e7d"
+            "sha256": "b931e3a0c78c598ff2de1a5ab68502815cdea0d7de10c364c769ab394b539415"
           },
           "selector": "whole artifact",
           "kind": "transport"
@@ -98,7 +98,7 @@
       "consequence": "review_blocked",
       "uncertainty": {
         "state": "missing_evidence",
-        "reason": "Earlier source reviews predate the current explicit Alon hypothesis; the current source-role and proof-boundary comparisons remain pending."
+        "reason": "Proposition 11 uses the small-error range. The accepted rank-bound statement is a cited premise in the present proof, and the comparison must preserve this distinction."
       },
       "capture_mode": "retrospective_backfill"
     },
@@ -140,13 +140,13 @@
             "path": "papers/GKP26LinearRepresentationHypothesis/audit/paper_statement_map.json",
             "sha256": "0ebe1d240163e5af7b019c293de6018a9bfba0efdff4e24b63b0ede48635cdd9"
           },
-          "selector": "Proposition 11(ii)\u2013(iii) source anchors",
+          "selector": "Proposition 11(ii)–(iii) source anchors",
           "kind": "source"
         },
         {
           "artifact_ref": {
             "path": "papers/GKP26LinearRepresentationHypothesis/docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md",
-            "sha256": "453a1bf467bf49ffdffdf31d78420a9734cf2c7d02531e80c96372a4349c6e49"
+            "sha256": "c0230cc328bf150d634811512e92b86010e9881025ed891e0488813dc3e736c7"
           },
           "selector": "Proposition 11 error domain and counterexample",
           "kind": "report"
@@ -211,9 +211,9 @@
         {
           "artifact_ref": {
             "path": "papers/GKP26LinearRepresentationHypothesis/FINAL_VALIDATION_REPORT.md",
-            "sha256": "de897dfc9674ba31a548272f0c10da45aea9026e6ca74d6c8d14807d25936e7d"
+            "sha256": "b931e3a0c78c598ff2de1a5ab68502815cdea0d7de10c364c769ab394b539415"
           },
-          "selector": "Section 4, cited Alon rank theorem and Corollary 8",
+          "selector": "Section 4, Lemma 7 — Alon’s rank theorem, Corollary 8 — Rank bound after row scaling",
           "kind": "report"
         },
         {
@@ -265,13 +265,78 @@
         "artifact_path": null,
         "expected_sha256": null
       },
-      "reason": "Earlier source reviews predate the current explicit Alon hypothesis; the current source-role and proof-boundary comparisons remain pending."
+      "reason": "Proposition 11 uses the small-error range. The accepted rank-bound statement is a cited premise in the present proof, and the comparison must preserve this distinction."
+    },
+    {
+      "id": "GKP26LinearRepresentationHypothesis:reporting-inputs:request-2",
+      "finding_id": "GKP26LinearRepresentationHypothesis:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GKP26LinearRepresentationHypothesis",
+        "source_item_ids": [
+          "paper_lower_bound_dimension_isBigO_source_log_source_regime"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GKP26LinearRepresentationHypothesis.linearCompressedSensing_source_scale_le_all_k"
+        ],
+        "artifact_path": "SourceMainPointwiseBounds.lean",
+        "expected_sha256": "5f3d169c8c9fcc93ec15eefd7f255168a8c3f826e0322064095e45808476626b"
+      },
+      "reason": "Compare the three pointwise lower bounds for all k ≥ 2 with Theorems 3 and 12 and Corollary 13, including fixed sparsity. Keep the separate Alon rank assumption scoped to Lemma 7 and Corollary 8."
+    },
+    {
+      "id": "GKP26LinearRepresentationHypothesis:reporting-inputs:request-3",
+      "finding_id": "GKP26LinearRepresentationHypothesis:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GKP26LinearRepresentationHypothesis",
+        "source_item_ids": [
+          "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GKP26LinearRepresentationHypothesis.threshold_source_scale_le_of_k_ge_two"
+        ],
+        "artifact_path": "SourceAllSparsityThresholdBounds.lean",
+        "expected_sha256": "560a4dd23f914289d92c9a9ba9aac8743814dd77bcdc6ac8620f2897f230d8fa"
+      },
+      "reason": "Compare the three pointwise lower bounds for all k ≥ 2 with Theorems 3 and 12 and Corollary 13, including fixed sparsity. Keep the separate Alon rank assumption scoped to Lemma 7 and Corollary 8."
+    },
+    {
+      "id": "GKP26LinearRepresentationHypothesis:reporting-inputs:request-4",
+      "finding_id": "GKP26LinearRepresentationHypothesis:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GKP26LinearRepresentationHypothesis",
+        "source_item_ids": [
+          "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GKP26LinearRepresentationHypothesis.activation_source_scale_le_of_k_ge_two"
+        ],
+        "artifact_path": "SourceAllSparsityThresholdBounds.lean",
+        "expected_sha256": "560a4dd23f914289d92c9a9ba9aac8743814dd77bcdc6ac8620f2897f230d8fa"
+      },
+      "reason": "Compare the three pointwise lower bounds for all k ≥ 2 with Theorems 3 and 12 and Corollary 13, including fixed sparsity. Keep the separate Alon rank assumption scoped to Lemma 7 and Corollary 8."
     }
   ],
   "evidence_refs": [
     {
       "path": "papers/GKP26LinearRepresentationHypothesis/docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md",
-      "sha256": "453a1bf467bf49ffdffdf31d78420a9734cf2c7d02531e80c96372a4349c6e49"
+      "sha256": "c0230cc328bf150d634811512e92b86010e9881025ed891e0488813dc3e736c7"
+    },
+    {
+      "path": "papers/GKP26LinearRepresentationHypothesis/SourceAllSparsityThresholdBounds.lean",
+      "sha256": "560a4dd23f914289d92c9a9ba9aac8743814dd77bcdc6ac8620f2897f230d8fa"
+    },
+    {
+      "path": "papers/GKP26LinearRepresentationHypothesis/SourceMainPointwiseBounds.lean",
+      "sha256": "5f3d169c8c9fcc93ec15eefd7f255168a8c3f826e0322064095e45808476626b"
     }
   ]
 }

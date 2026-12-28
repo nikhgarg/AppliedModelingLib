@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "paper": "LBG22StrategicRanking",
-  "report_sha256": "3298be725fb7dc4dbc32d9c20c9f42e71717f1b2ad2611f223320eb941313e72",
-  "source_items_sha256": "78f298ce6d165f36fb0eb778c407b1caadfc21d4014bde97b2df80db7a6e81e0",
+  "report_sha256": "009e7e11791beca95f723216a0c5f52a6070135bea011284ad81e75949626880",
+  "source_items_sha256": "af69c7b1f2f0c369bbd13de7e04cfedb4e01e61eaa5c11f46d4e8708f53795c0",
   "all_selected_semantic_review_sha256": "6be09e746e0a30f23a1903444ef4c7e3a765914f8970bb9883c914eb0c554334",
   "report_inventory_complete": true,
   "items": {
     "defect/LBG22-C1": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition 3.1",
       "memo_anchor": "proposition-31",
       "report_home": 4,
@@ -18,7 +18,7 @@
     "defect/LBG22-P1": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition 3.1",
       "memo_anchor": "proposition-31",
       "report_home": 7,
@@ -27,7 +27,7 @@
     "defect/LBG22-P2": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Associated normalization and access corrections",
       "memo_anchor": "associated-normalization-and-access-corrections",
       "report_home": 7,
@@ -36,7 +36,7 @@
     "defect/LBG22-P3": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Associated normalization and access corrections",
       "memo_anchor": "associated-normalization-and-access-corrections",
       "report_home": 7,
@@ -45,7 +45,7 @@
     "defect/LBG22-P4": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Associated normalization and access corrections",
       "memo_anchor": "associated-normalization-and-access-corrections",
       "report_home": 7,
@@ -54,7 +54,7 @@
     "defect/LBG22-P5": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Associated normalization and access corrections",
       "memo_anchor": "associated-normalization-and-access-corrections",
       "report_home": 7,
@@ -63,16 +63,16 @@
     "defect/LBG22-C3": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
-      "memo_heading": "Propositions 4.2 and 4.3: exact under clarified weak/strict interpretation",
-      "memo_anchor": "propositions-42-and-43-exact-under-clarified-weakstrict-interpretation",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
+      "memo_heading": "Propositions 4.2 and 4.3: welfare gaps and feasible derivatives",
+      "memo_anchor": "propositions-42-and-43-welfare-gaps-and-feasible-derivatives",
       "report_home": 4,
       "source_reading": "The high-region welfare gap has a strictly positive classical derivative at every feasible cutoff."
     },
     "defect/LBG22-P6": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Associated normalization and access corrections",
       "memo_anchor": "associated-normalization-and-access-corrections",
       "report_home": 7,
@@ -81,7 +81,7 @@
     "defect/LBG22-P7": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Appendix effort comparative statics and Proposition B.1",
       "memo_anchor": "appendix-effort-comparative-statics-and-proposition-b1",
       "report_home": 7,
@@ -90,7 +90,7 @@
     "defect/LBG22-C4": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Appendix effort comparative statics and Proposition B.1",
       "memo_anchor": "appendix-effort-comparative-statics-and-proposition-b1",
       "report_home": 4,
@@ -99,7 +99,7 @@
     "defect/LBG22-P8": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition B.2",
       "memo_anchor": "proposition-b2",
       "report_home": 4,
@@ -108,7 +108,7 @@
     "defect/LBG22-P9": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition B.2",
       "memo_anchor": "proposition-b2",
       "report_home": 7,
@@ -117,7 +117,7 @@
     "defect/LBG22-C5": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition B.2",
       "memo_anchor": "proposition-b2",
       "report_home": 4,
@@ -126,7 +126,7 @@
     "convention/LBG22-KNOWN-PRIORITY-ORDER-BOUNDARY-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Stated model: known priorities and continuum best response",
       "memo_anchor": "stated-model-known-priorities-and-continuum-best-response",
       "report_home": 3,
@@ -135,7 +135,7 @@
     "convention/LBG22-CONTINUUM-AE-BEST-RESPONSE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Stated model: known priorities and continuum best response",
       "memo_anchor": "stated-model-known-priorities-and-continuum-best-response",
       "report_home": 3,
@@ -144,16 +144,16 @@
     "convention/LBG22-WEAK-STRICT-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
-      "memo_heading": "Propositions 4.2 and 4.3: exact under clarified weak/strict interpretation",
-      "memo_anchor": "propositions-42-and-43-exact-under-clarified-weakstrict-interpretation",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
+      "memo_heading": "Propositions 4.2 and 4.3: welfare gaps and feasible derivatives",
+      "memo_anchor": "propositions-42-and-43-welfare-gaps-and-feasible-derivatives",
       "report_home": 10,
       "source_reading": "Section 4 comparisons are weak generally and strict exactly with positive disadvantaged effort; derivative signs are asserted only where derivatives exist."
     },
     "convention/LBG22-HARD-BUDGET-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition B.2",
       "memo_anchor": "proposition-b2",
       "report_home": 4,
@@ -162,7 +162,7 @@
     "source/applicant_welfare/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition 3.1",
       "memo_anchor": "proposition-31",
       "report_home": 4,
@@ -171,7 +171,7 @@
     "source/applicant_welfare/additional_assumptions": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition 3.1",
       "memo_anchor": "proposition-31",
       "report_home": 4,
@@ -180,7 +180,7 @@
     "source/multidimensional_rank/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Appendix effort comparative statics and Proposition B.1",
       "memo_anchor": "appendix-effort-comparative-statics-and-proposition-b1",
       "report_home": 4,
@@ -189,7 +189,7 @@
     "source/weighted_private_utility/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition B.2",
       "memo_anchor": "proposition-b2",
       "report_home": 4,
@@ -198,7 +198,7 @@
     "source/weighted_private_utility/additional_assumptions": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition B.2",
       "memo_anchor": "proposition-b2",
       "report_home": 4,
@@ -207,16 +207,16 @@
     "source/welfare_gap_derivative/corrected_target": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
-      "memo_heading": "Propositions 4.2 and 4.3: exact under clarified weak/strict interpretation",
-      "memo_anchor": "propositions-42-and-43-exact-under-clarified-weakstrict-interpretation",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
+      "memo_heading": "Propositions 4.2 and 4.3: welfare gaps and feasible derivatives",
+      "memo_anchor": "propositions-42-and-43-welfare-gaps-and-feasible-derivatives",
       "report_home": 4,
       "source_reading": "welfare_gap_derivative"
     },
     "report/two-level-welfare-derivative": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition 3.1",
       "memo_anchor": "proposition-31",
       "report_home": 7,
@@ -225,7 +225,7 @@
     "report/normalization-access-and-feasibility": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Associated normalization and access corrections",
       "memo_anchor": "associated-normalization-and-access-corrections",
       "report_home": 7,
@@ -234,7 +234,7 @@
     "report/proposition-b2-global-optimality": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition B.2",
       "memo_anchor": "proposition-b2",
       "report_home": 7,
@@ -243,7 +243,7 @@
     "report/upper-tail-generalizations": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
       "memo_heading": "Proposition 3.1",
       "memo_anchor": "proposition-31",
       "report_home": 9,
@@ -252,9 +252,9 @@
     "report/derivative-regularity": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "50d66b922e288b6d5fa602e3bc1344fb9abe751602dfc98c0b9b3198d54c2692",
-      "memo_heading": "Propositions 4.2 and 4.3: exact under clarified weak/strict interpretation",
-      "memo_anchor": "propositions-42-and-43-exact-under-clarified-weakstrict-interpretation",
+      "memo_sha256": "c3f6659371809e677dd8445e0f8efba77ec324bb24f2011f8a0d629dd355b4b6",
+      "memo_heading": "Propositions 4.2 and 4.3: welfare gaps and feasible derivatives",
+      "memo_anchor": "propositions-42-and-43-welfare-gaps-and-feasible-derivatives",
       "report_home": 4,
       "source_reading": "Where-defined feasible derivatives and finite comparisons do not assert classical differentiability at every cutoff or for every representative of an equilibrium family."
     },
@@ -589,7 +589,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 4.4",
-            "row_sha256": "7760a3848999a0af95aa5e04e0be83a954f4e789c80a76c4db2576d0275e8c2b"
+            "row_sha256": "142cbf565e099ca5ecb51ad97b657569a85c14da1b99d60b45c21755f163a851"
           }
         ]
       },
@@ -600,9 +600,14 @@
         "row_mappings": [
           {
             "report_label": "Proposition 3.1",
-            "row_sha256": "847e65f8b069ae67cba8c1db213bd5e5eb67d0ad4360ccab8ff40785ec971921"
+            "row_sha256": "4c879efdf33251eac161c8c0b3cb6990cee3a85b3bbfbd03000f6a0dcedc906a"
+          },
+          {
+            "report_label": "Proposition 3.1",
+            "row_sha256": "a20b20c5717e808cb21d1eb2a5f082c273a6a9c3d61e0ad49d0edb9f20707e2f"
           }
-        ]
+        ],
+        "split_reason": "The optimum holds in the original model. The separate monotonicity claim requires new conditions."
       },
       "cost_gap": {
         "numbering": "numbered",
@@ -622,7 +627,7 @@
         "row_mappings": [
           {
             "report_label": "Corollary A.1",
-            "row_sha256": "022fb04014c0d3e56a216e427631a231ca001e781eec32179ce6a7e9b611b84e"
+            "row_sha256": "7d87b20fe774b4f851a1b386ee72d78e765a903d2988edee3756d7656a9d1438"
           }
         ]
       },
@@ -633,7 +638,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 4.1",
-            "row_sha256": "613a8f27f7df74911786352e3b02fcca66cef237631016f2665895497461daf6"
+            "row_sha256": "4dce6d51a3c083e55a545c58ea1dfc0121c19acfa5241df46337b7cc40099951"
           }
         ]
       },
@@ -644,7 +649,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 4.2",
-            "row_sha256": "87dc82bdeece4344e4345c709decbcc4517d8366d318229fe3a0524e0acff3c2"
+            "row_sha256": "c7b39903a768efae5aaeabbdd413a05227f46668cc0aedffb7b16404a9e93445"
           }
         ]
       },
@@ -655,7 +660,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma C.1",
-            "row_sha256": "221253dbec3e48ace9b803645790d3b629771e3e6a3976a3dcd5bc1613f0fe8b"
+            "row_sha256": "cfec2446d6f9365893d6fecf7057b43a3f745c91d0b66f42fa3b530062fb3bac"
           }
         ]
       },
@@ -666,7 +671,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition B.1",
-            "row_sha256": "71d9abe33cc10b6944bbe9c1308d3d88bec9063aa812b6b7c55146f5f7fcae32"
+            "row_sha256": "b5a6c9f2641a6f31686b6437559e6ed563edc93a7cd0d71dc173e8dc9c74abc7"
           }
         ]
       },
@@ -677,7 +682,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma C.2",
-            "row_sha256": "016b5ee952ff6f3d24e7f37d7a05fac48e01a9058d7de1a6116bd11e3707f470"
+            "row_sha256": "677459c396c805dea8ee9b13d18d5c29571c07da710cfe7894bd131b4a120aa7"
           }
         ]
       },
@@ -699,7 +704,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 3.2",
-            "row_sha256": "3eb2fe19e99b32fa5725f6f71ed26ea9afb50a05728f6ee27a6dbcdac25d38cd"
+            "row_sha256": "d3a107f97e0ec15bb766c962658a624a5b2220021a65055c834f7077b959681f"
           }
         ]
       },
@@ -721,7 +726,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 2.1",
-            "row_sha256": "20aa606b3e17066fefe6c78e2a28a11feee2c8ecff9a2e7cd89db8705c6bd372"
+            "row_sha256": "a8e121950cd5d58e4a872464778c0834b23d5a5a0577a05b7e01f2a36e7de62d"
           }
         ]
       },
@@ -732,7 +737,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 2.2",
-            "row_sha256": "5a75c5951e156e26736deddd8f67ba3669f8ea49c149c27ce24cbacf4d1ac994"
+            "row_sha256": "c020716c62d5cb48d6e600cc592480a93b95c90d29f61a04928a40c52f0df7eb"
           }
         ]
       },
@@ -743,7 +748,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 3.4",
-            "row_sha256": "228d9e330cf95adecc8d0dd270e7d375a2e631a06a824565f533671372096a79"
+            "row_sha256": "781a65cbab63e4ab0c29f1fbe0846b2e5a1f3b8ee55dc74a07a066c22172f561"
           }
         ]
       },
@@ -754,7 +759,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 3.3",
-            "row_sha256": "5f34f9e7a98ee868054f6f13eb427ea7d2f91d1263a5336a378b4025ac0921bf"
+            "row_sha256": "e5305795a7b98823dfd331423408a14e893c7b63e1949d3eee9b2d0de4921c4d"
           }
         ]
       },
@@ -765,7 +770,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition B.2",
-            "row_sha256": "358e5c6dd0b0cc72d71f5d711c8407425cf790013ee8e8a6fd002f0cc6603961"
+            "row_sha256": "6b10d9ea677e5844e6733092312e63e0f79d688770a999be31affc37f239ddac"
           }
         ]
       },
@@ -776,21 +781,25 @@
         "row_mappings": [
           {
             "report_label": "Proposition 4.3",
-            "row_sha256": "0a42eab25567226f3d3cecd1e38543d001fd6f428e89a41ada7e82c6062afdee"
+            "row_sha256": "d184e77ef443c5ce5bb732c255f3eeb99c292bd022ed5d81bfe72ee443fc4fb2"
           }
         ]
       }
     },
     "rows": {
-      "20aa606b3e17066fefe6c78e2a28a11feee2c8ecff9a2e7cd89db8705c6bd372": {
+      "a8e121950cd5d58e4a872464778c0834b23d5a5a0577a05b7e01f2a36e7de62d": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "5a75c5951e156e26736deddd8f67ba3669f8ea49c149c27ce24cbacf4d1ac994": {
+      "c020716c62d5cb48d6e600cc592480a93b95c90d29f61a04928a40c52f0df7eb": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "847e65f8b069ae67cba8c1db213bd5e5eb67d0ad4360ccab8ff40785ec971921": {
+      "4c879efdf33251eac161c8c0b3cb6990cee3a85b3bbfbd03000f6a0dcedc906a": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "a20b20c5717e808cb21d1eb2a5f082c273a6a9c3d61e0ad49d0edb9f20707e2f": {
         "explanation_keys": [
           "defect/LBG22-C1",
           "source/applicant_welfare/corrected_target",
@@ -798,27 +807,27 @@
         ],
         "supplemental_reason": ""
       },
-      "3eb2fe19e99b32fa5725f6f71ed26ea9afb50a05728f6ee27a6dbcdac25d38cd": {
+      "d3a107f97e0ec15bb766c962658a624a5b2220021a65055c834f7077b959681f": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "5f34f9e7a98ee868054f6f13eb427ea7d2f91d1263a5336a378b4025ac0921bf": {
+      "e5305795a7b98823dfd331423408a14e893c7b63e1949d3eee9b2d0de4921c4d": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "228d9e330cf95adecc8d0dd270e7d375a2e631a06a824565f533671372096a79": {
+      "781a65cbab63e4ab0c29f1fbe0846b2e5a1f3b8ee55dc74a07a066c22172f561": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "613a8f27f7df74911786352e3b02fcca66cef237631016f2665895497461daf6": {
+      "4dce6d51a3c083e55a545c58ea1dfc0121c19acfa5241df46337b7cc40099951": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "87dc82bdeece4344e4345c709decbcc4517d8366d318229fe3a0524e0acff3c2": {
+      "c7b39903a768efae5aaeabbdd413a05227f46668cc0aedffb7b16404a9e93445": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "0a42eab25567226f3d3cecd1e38543d001fd6f428e89a41ada7e82c6062afdee": {
+      "d184e77ef443c5ce5bb732c255f3eeb99c292bd022ed5d81bfe72ee443fc4fb2": {
         "explanation_keys": [
           "defect/LBG22-C3",
           "source/welfare_gap_derivative/corrected_target",
@@ -826,11 +835,11 @@
         ],
         "supplemental_reason": ""
       },
-      "7760a3848999a0af95aa5e04e0be83a954f4e789c80a76c4db2576d0275e8c2b": {
+      "142cbf565e099ca5ecb51ad97b657569a85c14da1b99d60b45c21755f163a851": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "022fb04014c0d3e56a216e427631a231ca001e781eec32179ce6a7e9b611b84e": {
+      "7d87b20fe774b4f851a1b386ee72d78e765a903d2988edee3756d7656a9d1438": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
@@ -838,14 +847,14 @@
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "71d9abe33cc10b6944bbe9c1308d3d88bec9063aa812b6b7c55146f5f7fcae32": {
+      "b5a6c9f2641a6f31686b6437559e6ed563edc93a7cd0d71dc173e8dc9c74abc7": {
         "explanation_keys": [
           "defect/LBG22-C4",
           "source/multidimensional_rank/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "358e5c6dd0b0cc72d71f5d711c8407425cf790013ee8e8a6fd002f0cc6603961": {
+      "6b10d9ea677e5844e6733092312e63e0f79d688770a999be31affc37f239ddac": {
         "explanation_keys": [
           "defect/LBG22-C5",
           "defect/LBG22-P8",
@@ -855,11 +864,11 @@
         ],
         "supplemental_reason": ""
       },
-      "221253dbec3e48ace9b803645790d3b629771e3e6a3976a3dcd5bc1613f0fe8b": {
+      "cfec2446d6f9365893d6fecf7057b43a3f745c91d0b66f42fa3b530062fb3bac": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "016b5ee952ff6f3d24e7f37d7a05fac48e01a9058d7de1a6116bd11e3707f470": {
+      "677459c396c805dea8ee9b13d18d5c29571c07da710cfe7894bd131b4a120aa7": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },

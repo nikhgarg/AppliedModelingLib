@@ -1,25 +1,32 @@
 {
-  "schema": 1,
+  "schema": 2,
   "paper": "GKP26LinearRepresentationHypothesis",
-  "report_sha256": "fc0560ea1ddcd759e25cbc8f30de3a0e9516b9d816020eabaddfc820dcf56b98",
-  "source_items_sha256": "d99eae02b474b436b8360daf2be8a2f7f7372451a4f94d2d4cc2b2f5d4d54495",
+  "report_sha256": "02c49dd9c82e0ac16b06debec2e4ca690f246ea1ef57455ba71d83794fe9a7cc",
+  "source_items_sha256": "23884617d54f6704c3c3d1ecd9c621c9cc618979c3ca6eccfe89c040baed5164",
   "report_inventory_complete": true,
   "items": {
     "defect/LRH-GEOMETRY2-DENOMINATOR-01": {
       "disposition": "memo",
       "memo": "docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md",
-      "memo_sha256": "2cfc23836570056abd8788ec1c16e9814beff30aae80a734279ee1dbdca25872",
-      "memo_heading": "Proposition 11: Denominator Typo"
+      "memo_sha256": "66cbbdb3d792a2c637fd284a5b7e2298806a5f8a41d021e286c4543247a46aec",
+      "memo_heading": "Proposition 11: Normalized correlation bound",
+      "memo_anchor": "proposition-11-normalized-correlation-bound"
     },
     "defect/LRH-GEOMETRY1-MU-SCHEDULE-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "fb82f7e2eebfb19352e029a692b0c622d045c8057c2dc30eba1ea90526d1909f"
+      "memo_sha256": "132233d994f4f5d1512462754fd1b2d64ba0cbf95bb8500330ccd60c2a4390c1",
+      "report_home": 10,
+      "memo_heading": "Proposition 9: choosing the coherence scale",
+      "memo_anchor": "proposition-9-choosing-the-coherence-scale"
     },
     "convention/LRH-COMPRESSED-SENSING-SPARSE-DOMAIN-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "fb82f7e2eebfb19352e029a692b0c622d045c8057c2dc30eba1ea90526d1909f"
+      "memo_sha256": "132233d994f4f5d1512462754fd1b2d64ba0cbf95bb8500330ccd60c2a4390c1",
+      "report_home": 6,
+      "memo_heading": "Nondegenerate parameter domains",
+      "memo_anchor": "nondegenerate-parameter-domains"
     },
     "convention/LRH-RANDOM-INCOHERENCE-NONDEGENERATE-RANGE-01": {
       "disposition": "not_material",
@@ -28,36 +35,359 @@
     "convention/LRH-LOWER-BOUND-NONDEGENERATE-EPSILON-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "fb82f7e2eebfb19352e029a692b0c622d045c8057c2dc30eba1ea90526d1909f"
+      "memo_sha256": "132233d994f4f5d1512462754fd1b2d64ba0cbf95bb8500330ccd60c2a4390c1",
+      "report_home": 6,
+      "memo_heading": "Nondegenerate parameter domains",
+      "memo_anchor": "nondegenerate-parameter-domains"
     },
     "convention/LRH-GEOMETRY2-NONDEGENERATE-EPSILON-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "fb82f7e2eebfb19352e029a692b0c622d045c8057c2dc30eba1ea90526d1909f"
+      "memo_sha256": "132233d994f4f5d1512462754fd1b2d64ba0cbf95bb8500330ccd60c2a4390c1",
+      "report_home": 6,
+      "memo_heading": "Nondegenerate parameter domains",
+      "memo_anchor": "nondegenerate-parameter-domains"
     },
     "source/paper_geometry2_probe_column_correlation_upper_corrected/corrected_target": {
       "disposition": "memo",
       "memo": "docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md",
-      "memo_sha256": "2cfc23836570056abd8788ec1c16e9814beff30aae80a734279ee1dbdca25872",
-      "memo_heading": "Proposition 11: Denominator Typo"
+      "memo_sha256": "66cbbdb3d792a2c637fd284a5b7e2298806a5f8a41d021e286c4543247a46aec",
+      "memo_heading": "Proposition 11: Normalized correlation bound",
+      "memo_anchor": "proposition-11-normalized-correlation-bound"
     },
     "source/paper_geometry2_representation_column_correlation_upper_corrected/corrected_target": {
       "disposition": "memo",
       "memo": "docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md",
-      "memo_sha256": "2cfc23836570056abd8788ec1c16e9814beff30aae80a734279ee1dbdca25872",
-      "memo_heading": "Proposition 11: Denominator Typo"
+      "memo_sha256": "66cbbdb3d792a2c637fd284a5b7e2298806a5f8a41d021e286c4543247a46aec",
+      "memo_heading": "Proposition 11: Normalized correlation bound",
+      "memo_anchor": "proposition-11-normalized-correlation-bound"
     },
     "report/threshold-proof-range": {
       "disposition": "memo",
       "memo": "docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md",
-      "memo_sha256": "056db3e09ab07c69ae9acd0144724f8b5e9acd5f56e211f10f99216919eec767",
+      "memo_sha256": "3eb990512858c8699d6303aa2d2f669dc17aef519387eff7c1993544e78e0f83",
       "memo_heading": "Theorem 12 and Corollary 13: Threshold and Activation Bounds"
     },
     "report/external-rank-boundary": {
       "disposition": "memo",
       "memo": "docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md",
-      "memo_sha256": "ca33d08210febd32e207b36f6a3c31b9711322e5091c11e75ea79eef41106b34",
+      "memo_sha256": "c4c1209a0a89ea4215ffb81b005eef002dc3de3938dcaa4b2268587d974ee4b5",
       "memo_heading": "Lemma 7 and Corollary 8: Alon Rank Bound"
     }
-  }
+  },
+  "result_table": {
+    "schema": 1,
+    "complete": true,
+    "source_inventory": {
+      "schema": 1,
+      "source_artifact_sha256": "c60fc515f127f893dc99f592ac304c06f41e255abdea6bb21f82227187b3dfbc",
+      "discovered_named_result_sha256": "354e4fdaf8db380ab3cf214cde558a003141d0104f8c209db619fb0f2075e60a",
+      "source_format": "tex",
+      "results": {
+        "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime": {
+          "kind": "corollary",
+          "presentations": [
+            {
+              "kind": "corollary",
+              "line_end": 745,
+              "line_start": 736,
+              "presentation": "tex_environment",
+              "presentation_sha256": "2ea892439862c5ece446f50aa63bd2e057b7c1d838ab2344220caeae244a6db5",
+              "source_item_id": "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime",
+              "source_label": "cor:activation-bias"
+            }
+          ],
+          "source_item_ids": [
+            "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime"
+          ]
+        },
+        "paper_compressed_sensing_external_basis_pursuit": {
+          "kind": "theorem",
+          "presentations": [
+            {
+              "kind": "theorem",
+              "line_end": 195,
+              "line_start": 185,
+              "presentation": "tex_environment",
+              "presentation_sha256": "4e6848b07dd680a51e42724bfdfb9c96938f2fdac150babc995ad4717a915be0",
+              "source_item_id": "paper_compressed_sensing_external_basis_pursuit",
+              "source_label": "thm:compressed-sensing"
+            }
+          ],
+          "source_item_ids": [
+            "paper_compressed_sensing_external_basis_pursuit"
+          ]
+        },
+        "paper_geometry1_exists_constructed_matrices_with_dimension_envelope": {
+          "kind": "proposition",
+          "presentations": [
+            {
+              "kind": "proposition",
+              "line_end": 559,
+              "line_start": 547,
+              "presentation": "tex_environment",
+              "presentation_sha256": "2e551581e2e9cad0ce08c1f8e24677458be5d0b4fa6463a8502867a0815eb962",
+              "source_item_id": "paper_geometry1_exists_constructed_matrices_with_dimension_envelope",
+              "source_label": "prop:geometry-1"
+            }
+          ],
+          "source_item_ids": [
+            "paper_geometry1_exists_constructed_matrices_with_dimension_envelope"
+          ]
+        },
+        "paper_geometry2_probe_column_correlation_upper_corrected": {
+          "kind": "proposition",
+          "presentations": [
+            {
+              "kind": "proposition",
+              "line_end": 649,
+              "line_start": 638,
+              "presentation": "tex_environment",
+              "presentation_sha256": "df9d39c6abdf4802e44e1064c82af3e2ae9e9a10db79fdd30ae16fdae5e20eca",
+              "source_item_id": "paper_geometry2_probe_column_correlation_upper_corrected",
+              "source_label": "prop:geometry-2"
+            }
+          ],
+          "source_item_ids": [
+            "paper_geometry2_probe_column_correlation_upper_corrected",
+            "paper_geometry2_representation_column_correlation_upper_corrected",
+            "paper_geometry2_self_column_correlation_lower"
+          ]
+        },
+        "paper_lower_bound_dimension_isBigO_source_log_source_regime": {
+          "kind": "theorem",
+          "presentations": [
+            {
+              "kind": "theorem",
+              "line_end": 225,
+              "line_start": 220,
+              "presentation": "tex_environment",
+              "presentation_sha256": "00f2d0416bf326b24f4b822b59396a368f61a20a595894fd021fb75d80c2eabd",
+              "source_item_id": "paper_lower_bound_dimension_isBigO_source_log_source_regime",
+              "source_label": "thm:lower"
+            }
+          ],
+          "source_item_ids": [
+            "paper_lower_bound_dimension_isBigO_source_log_source_regime"
+          ]
+        },
+        "paper_random_rademacher_strict_incoherence_probability_high_probability": {
+          "kind": "lemma",
+          "presentations": [
+            {
+              "kind": "lemma",
+              "line_end": 418,
+              "line_start": 412,
+              "presentation": "tex_environment",
+              "presentation_sha256": "9b712b2b0fa425f714cc4051caa4b51fad231b89c6c6e9968b7f158a87f63e4c",
+              "source_item_id": "paper_random_rademacher_strict_incoherence_probability_high_probability",
+              "source_label": "prop:incoherent"
+            }
+          ],
+          "source_item_ids": [
+            "paper_random_rademacher_strict_incoherence_probability_high_probability"
+          ]
+        },
+        "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime": {
+          "kind": "theorem",
+          "presentations": [
+            {
+              "kind": "theorem",
+              "line_end": 711,
+              "line_start": 702,
+              "presentation": "tex_environment",
+              "presentation_sha256": "74b8c29557c33ec848d6bba4f28365ce0a4f4b0bf2640855778435d83138da1d",
+              "source_item_id": "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime",
+              "source_label": "thm:threshold"
+            }
+          ],
+          "source_item_ids": [
+            "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime"
+          ]
+        },
+        "paper_upper_bound_dimension_isBigO_k_sq_log_m": {
+          "kind": "theorem",
+          "presentations": [
+            {
+              "kind": "theorem",
+              "line_end": 217,
+              "line_start": 213,
+              "presentation": "tex_environment",
+              "presentation_sha256": "90ccb61ea2539dae730c71ed92d73d27d33b275f11261702198d339792671a3a",
+              "source_item_id": "paper_upper_bound_dimension_isBigO_k_sq_log_m",
+              "source_label": "thm:upper"
+            }
+          ],
+          "source_item_ids": [
+            "paper_upper_bound_dimension_isBigO_k_sq_log_m"
+          ]
+        },
+        "paper_rademacher_incoherent_dimension_real_bigO_envelope_prose": {
+          "kind": "claim",
+          "presentations": [],
+          "source_item_ids": [
+            "paper_rademacher_incoherent_dimension_real_bigO_envelope_prose"
+          ]
+        }
+      }
+    },
+    "source_inventory_sha256": "dc5909f907d62516adfc46e9ed82464520c637d551f661bddc6db5380fcce3d4",
+    "results": {
+      "paper_activation_separation_dimension_isBigO_lower_source_log_original_regime": {
+        "numbering": "numbered",
+        "printed_label": "Corollary 13",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Corollary 13 — Activation and bias",
+            "row_sha256": "7985fc1e67d455b270e14353e53223d0a54051a09cdabaeccdbff99a42bb5171"
+          }
+        ],
+        "grouping_reason": "The row adds the result’s subject to its printed number."
+      },
+      "paper_compressed_sensing_external_basis_pursuit": {
+        "numbering": "numbered",
+        "printed_label": "Theorem 1",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Theorem 1 — Compressed sensing",
+            "row_sha256": "e9ff1c153c32bfd1f2844727df6818819261ab7d4e1bd7d29012d213f136e3d8"
+          }
+        ],
+        "grouping_reason": "The row adds the result’s subject to its printed number."
+      },
+      "paper_geometry1_exists_constructed_matrices_with_dimension_envelope": {
+        "numbering": "numbered",
+        "printed_label": "Proposition 9",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Proposition 9 — Feature geometry construction",
+            "row_sha256": "6e4ec04ff7db79fac70d94c313d6394984b4c76cb3b55f1d9221d4cd9588c9c6"
+          }
+        ],
+        "grouping_reason": "The row adds the result’s subject to its printed number."
+      },
+      "paper_geometry2_probe_column_correlation_upper_corrected": {
+        "numbering": "numbered",
+        "printed_label": "Proposition 11",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Proposition 11 — Norm-constrained feature geometry",
+            "row_sha256": "2927c080adf6126d07cedd4b8db7c55fc312e816d6f22dd29509cab4a8c66ac3"
+          }
+        ],
+        "grouping_reason": "The row collects the three parts of Proposition 11."
+      },
+      "paper_lower_bound_dimension_isBigO_source_log_source_regime": {
+        "numbering": "numbered",
+        "printed_label": "Theorem 3",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Theorem 3 — Lower bound",
+            "row_sha256": "1313ae78d72dbd1a00b31612236493f77b5437ce731dde0f05fa1c35c96dfed9"
+          }
+        ],
+        "grouping_reason": "The row adds the result’s subject to its printed number."
+      },
+      "paper_rademacher_incoherent_dimension_real_bigO_envelope_prose": {
+        "numbering": "unnumbered",
+        "printed_label": "Dimension consequence of Lemma 5",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Lemma 5 — Incoherence of random matrices, and its dimension consequence",
+            "row_sha256": "e473fd9ef4ba073ef8626ed2a7ff3e248c36b09e3ef719ba25a207e60fd870e9"
+          }
+        ],
+        "grouping_reason": "The dimension consequence follows Lemma 5 in unnumbered text and shares its report row."
+      },
+      "paper_random_rademacher_strict_incoherence_probability_high_probability": {
+        "numbering": "numbered",
+        "printed_label": "Lemma 5",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Lemma 5 — Incoherence of random matrices, and its dimension consequence",
+            "row_sha256": "e473fd9ef4ba073ef8626ed2a7ff3e248c36b09e3ef719ba25a207e60fd870e9"
+          }
+        ],
+        "grouping_reason": "The dimension consequence follows Lemma 5 in unnumbered text and shares its report row."
+      },
+      "paper_threshold_separation_dimension_isBigO_lower_source_log_original_regime": {
+        "numbering": "numbered",
+        "printed_label": "Theorem 12",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Theorem 12 — Threshold lower bound",
+            "row_sha256": "0303d90b7aea154ec3efbe6ad4156c1a46fa7b05815098d743b03a5f385fb1ab"
+          }
+        ],
+        "grouping_reason": "The row adds the result’s subject to its printed number."
+      },
+      "paper_upper_bound_dimension_isBigO_k_sq_log_m": {
+        "numbering": "numbered",
+        "printed_label": "Theorem 2",
+        "printed_label_basis": "reviewed_rendered_source",
+        "row_mappings": [
+          {
+            "report_label": "Theorem 2 — Upper bound",
+            "row_sha256": "4f044b73f2aa0c7f19a5b54ae800512b191d1bdb237a773f6b3368d95f6773c8"
+          }
+        ],
+        "grouping_reason": "The row adds the result’s subject to its printed number."
+      }
+    },
+    "rows": {
+      "e9ff1c153c32bfd1f2844727df6818819261ab7d4e1bd7d29012d213f136e3d8": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "4f044b73f2aa0c7f19a5b54ae800512b191d1bdb237a773f6b3368d95f6773c8": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "1313ae78d72dbd1a00b31612236493f77b5437ce731dde0f05fa1c35c96dfed9": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "e473fd9ef4ba073ef8626ed2a7ff3e248c36b09e3ef719ba25a207e60fd870e9": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "6bf9f8af391451126748fa53d71b1577eea7c854e15259913bb4a1b069b5324b": {
+        "explanation_keys": [],
+        "supplemental_reason": "The paper quotes this result as Lemma 7 from Alon. Lean takes the rank bound as a hypothesis."
+      },
+      "14f146771668cd92cdb8afb4611edd8ed4d53171601aa9e5d72a2552506cdf9d": {
+        "explanation_keys": [],
+        "supplemental_reason": "Corollary 8 derives the scaled matrix bound from the same cited theorem."
+      },
+      "6e4ec04ff7db79fac70d94c313d6394984b4c76cb3b55f1d9221d4cd9588c9c6": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "2927c080adf6126d07cedd4b8db7c55fc312e816d6f22dd29509cab4a8c66ac3": {
+        "explanation_keys": [
+          "defect/LRH-GEOMETRY2-DENOMINATOR-01",
+          "source/paper_geometry2_probe_column_correlation_upper_corrected/corrected_target",
+          "source/paper_geometry2_representation_column_correlation_upper_corrected/corrected_target"
+        ],
+        "supplemental_reason": ""
+      },
+      "0303d90b7aea154ec3efbe6ad4156c1a46fa7b05815098d743b03a5f385fb1ab": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "7985fc1e67d455b270e14353e53223d0a54051a09cdabaeccdbff99a42bb5171": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      }
+    }
+  },
+  "all_selected_semantic_review_sha256": "727b11b477cdf71cb75fa6887cfffb5f6f67d38a3759ddb6bb0e0e6416b2bdd4"
 }

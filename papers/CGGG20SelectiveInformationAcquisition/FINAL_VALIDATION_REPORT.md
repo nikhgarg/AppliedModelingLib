@@ -1,6 +1,6 @@
 # Final Validation Report: Fair Allocation through Selective Information Acquisition
 
-Updated: 2026-09-09
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
@@ -26,10 +26,12 @@ programs, empirical simulations, and runtime discussion are outside this scope.
 
 | Result | Comparison with the paper |
 | --- | --- |
-| Definition 1; Appendix Definition 3 | **Exact.** |
-| Theorem 2; Appendix Theorem 6 and Lemma 7 | **Exact with source clarification.** Expected utilities [condition on the full vector of observed estimates used for allocation](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies), and the [equal-cost comparison covers every permitted threshold](docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-6-threshold-domain-proof-route). |
-| Appendix Lemma 4 | **Exact with source clarification.** [Reading](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies). |
-| Appendix Lemma 5 | **Exact after correcting a typo.** [Interpolation](docs/SOURCE_CLARIFICATIONS.md#appendix-lemma-5-interpolation-display); [posterior reading](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies). |
+| [Theorem 2](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies) | **Exact with source clarification.** Expected utility for each applicant is conditional on all the estimates the lender uses to allocate loans. |
+| [Definition 1; Appendix Definition 3](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies) | **Exact with source clarification.** The lender can use the full vector of estimates in deciding who receives a loan. |
+| [Appendix Lemma 4](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies) | **Exact with source clarification.** The expected utility comparison uses the full vector of estimates available to the lender. |
+| [Appendix Lemma 5](docs/SOURCE_CLARIFICATIONS.md#appendix-lemma-5-interpolation-display) | **Exact with source clarification.** At the threshold the lender conditions on the full vector of estimates. **Proof correction (very minor).** The probability of admitting an applicant at the threshold must account for the utility already obtained above it. [Posterior model](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies). |
+| [Appendix Theorem 6](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies) | **Exact with source clarification.** The full vector determines posterior utility. **Proof correction (minor).** Lemma 4 covers positive finite cutoffs. The proof also needs nonpositive cutoffs and the two endpoints. [Theorem 6 proof](docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-6-threshold-domain-proof-route). |
+| [Appendix Lemma 7](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies) | **Exact with source clarification.** The estimate conditions on the full vector used to allocate loans. |
 
 ## 5. Remaining Boundaries and Gaps
 
@@ -57,7 +59,7 @@ None.
 
 The [posterior reading](docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies)
 conditions utility estimates on all information observed by the allocation
-rule. Appendix Lemma 5 has a [typo in its interpolation probability](docs/SOURCE_CLARIFICATIONS.md#appendix-lemma-5-interpolation-display);
+rule. Appendix Lemma 5 has a [proof correction to its interpolation probability](docs/SOURCE_CLARIFICATIONS.md#appendix-lemma-5-interpolation-display);
 correcting it preserves the stated utility and cost conclusions.
 
 ## 11. Paper Issues or Caveats
@@ -91,6 +93,8 @@ observed information.
 The [dependency diagram](docs/DependencyDAG.pdf) connects the screening and
 allocation model to the threshold definitions, Appendix results, and Theorem 2.
 
+The rendered PDF was visually inspected on December 27, 2026.
+
 ## 17. Validation Checks
 
 The paper build and independent mathematical review passed. The
@@ -123,8 +127,7 @@ equal cost or equal utility.
 **Paper statement.** Achievable expected utility or expected cost targets can
 be attained by cost-aware threshold policies.
 
-**Status.** formalized; the source interpolation display is clarified in
-Section 10.
+**Status.** formalized; Section 10 explains the proof correction to the interpolation probability.
 
 ### Appendix Theorem 6 and Appendix Lemma 7
 
@@ -135,8 +138,8 @@ diversity inequalities are replaced by equality constraints.
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The [statement review](FINAL_CLOSURE_RECEIPT.md) compares the
-selected results with the paper; the [model review](FINAL_CLOSURE_RECEIPT.md)
+The statement review compares the
+selected results with the paper; the model review
 checks their governing definitions and assumptions.
 
 ## 21. Source-Coverage Audit Ledger

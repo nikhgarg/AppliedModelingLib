@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "paper": "LG24ServiceLevelAgreements",
-  "report_sha256": "289e66103aa1b5f4b9938bcb543c5e1738179e6d210dd6cd06acd7807adf5e92",
-  "source_items_sha256": "7bed9beb9cef23c2df4cbc954b899de9d7ea91e0b6d6384add6e34e7b8734ef8",
+  "report_sha256": "7840d0082f9b136768d0153ef954aa7ba75d6b064d7e4cb6092b323ca831ea89",
+  "source_items_sha256": "e9ec88598fa85433a9b34b8e42d94455d065ca26172cf9d55c41798566292cef",
   "all_selected_semantic_review_sha256": "f40b55ed711e4c8f8abb1d77537f7fe635ddef3b6baa9252562b58a00f93552f",
   "report_inventory_complete": true,
   "items": {
@@ -18,7 +18,7 @@
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_heading": "Meaning of the all-request fraction",
-      "memo_sha256": "6f116ff9447693e9fe97004e61dff8c2239d567a61af420025da5d2cd5e5c42b",
+      "memo_sha256": "deb7a74297db637afe31b6194d28efedc5bfd4ad52ba1a3f1b31c0c6ed12dc65",
       "memo_anchor": "meaning-of-the-all-request-fraction"
     }
   },
@@ -202,7 +202,7 @@
         "explanation_keys": [],
         "supplemental_reason": "Equation (1) is a selected supplemental stationary response-tail display rather than a named proposition."
       },
-      "1e725c2e8ded9c78cee4c7eff7f4a82cd9c38cc94b55f57695218540d2180784": {
+      "95d7d38c3678529f68ba410970ca5536ab8752035eeacffe980c5e8292368444": {
         "explanation_keys": [],
         "supplemental_reason": "The all-request fraction following Equation (2) is a selected supplemental consequence, with its stationary interpretation linked explicitly."
       }

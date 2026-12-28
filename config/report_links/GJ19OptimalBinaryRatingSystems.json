@@ -1,0 +1,440 @@
+{
+  "schema": 2,
+  "paper": "GJ19OptimalBinaryRatingSystems",
+  "report_sha256": "7573391cdc51b2fb0b755cd4d70d35fc31609f6ac1649f4db5f0b67047acc9e0",
+  "source_files": {
+    "audit/obligation_evidence/current_accepted_graph.json": "617c4d60decbedc58765fd2276b8c08b98c15097b767267cc1b41329744f4997",
+    "audit/obligation_evidence/accepted_graphs/sha256/77/77105f7b1bb6b06fc2ac30ea9bf41555893a086e68239129ce00dbc3722f63ff.json": "af2c2ca6255d658a8082fe0e9d7bbc594530b6f31c12dca017661aa9d7f3daf2",
+    "audit/result_classification.json": "49928fbe111124db0235fe3769b5a3cd8ff828414d5b5ef89e1421c3201f6259"
+  },
+  "documents": {
+    "docs/STATE_EVOLUTION.md": "583abf2fed28fad5a83d2189e794748d8e5b68f37387934c9e44a93c14d8ba26",
+    "docs/UNIFORM_QUANTILE_LIMIT.md": "fa27aa9f7955f45dbdd6dd8067aadc63fd1b8eb3e0e94061eb2fafd993ea8bc6",
+    "docs/SOURCE_CLARIFICATIONS.md": "16fc36181c3df6910123c5caf5673fcdf5783a7e4616ee2841bc6f9c01b459a0"
+  },
+  "rows": [
+    {
+      "result": "Appendix B.1: state update",
+      "row_sha256": "30f17dbb6d43de72e16bfaf67353ebfab6be9202f86ca58b23e5c9f82864ba91",
+      "links": [
+        {
+          "label": "State update",
+          "href": "docs/STATE_EVOLUTION.md#appendix-b1-the-forward-state-law"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Corollary C.1",
+      "row_sha256": "31ca8c3171864437b8627f8c2597f5d89dc735fc6f91a2e3cc3188bfe186078c",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary C.2",
+      "row_sha256": "3b2220ed14e3b870f6719f7fb80ac1e513de18d23406e82b8baec271ca451f0e",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary C.3",
+      "row_sha256": "345cf992bf9256c2b6dc8be627950b44a313d1d18805ff72f68d7686091ef8e4",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary C.4",
+      "row_sha256": "e201b23dcbbcb6ad01ec66cc259350d96a0afea1ab14bdd57d79748fcdf9f579",
+      "links": [
+        {
+          "label": "Whole-sequence extension",
+          "href": "docs/UNIFORM_QUANTILE_LIMIT.md"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Adjacent-rate formula",
+      "row_sha256": "c09238ff0cc94be4a6235b0f8529094ee6feb97f282a989f13e031d8be3bb1e8",
+      "links": [
+        {
+          "label": "Strictness in the proof",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "990966859cfb7a4ac7513bfb382bed3bf22e0b34dba12660543912f347c8df39"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 3.1 (equalization)",
+      "row_sha256": "3e902bf42fae2387323efb01dcbc24c4f4d7d708e7e8e94a6b5f56d834081ff4",
+      "links": [
+        {
+          "label": "Strictness in the proof",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "990966859cfb7a4ac7513bfb382bed3bf22e0b34dba12660543912f347c8df39"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma B.1 (matching-rate shift)",
+      "row_sha256": "66334cd8e7e6fc6c2dc91ff5ca54d0815e9d5dcc1824dc1b8a9b742265f2bfdb",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma B.2 proof: fixed-mesh learning",
+      "row_sha256": "d49f785151d5073c221b0bbedea8dd49bb011e09a0f288f1f46fbb37a745198f",
+      "links": [
+        {
+          "label": "Learning assumptions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#learning-and-measurable-question-scope",
+          "paragraph_sha256": "bfc270e62c6328e9ac1cafa2d307c56761c415e27ad6a6438aa0a4cfa1313a4d"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma B.2 (learning)",
+      "row_sha256": "a3d19e28931901da5bf51859e1c1ebded870bd773ac3ff6bff9ebcf4ce230765",
+      "links": [
+        {
+          "label": "Learning assumptions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#learning-and-measurable-question-scope",
+          "paragraph_sha256": "bfc270e62c6328e9ac1cafa2d307c56761c415e27ad6a6438aa0a4cfa1313a4d"
+        },
+        {
+          "label": "Positive-mass questions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#learning-and-measurable-question-scope",
+          "paragraph_sha256": "5306ef2f29688e75424f18efd8bcee665d4b45d4f6ff64209da90aa3c8c1ec39"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma B.3 (learning)",
+      "row_sha256": "b7d85e9532fd2218b0471edf8bbbc60bb9ccd1b5a88a7de81e77e0ffebe690dd",
+      "links": [
+        {
+          "label": "Learning assumptions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#learning-and-measurable-question-scope",
+          "paragraph_sha256": "bfc270e62c6328e9ac1cafa2d307c56761c415e27ad6a6438aa0a4cfa1313a4d"
+        },
+        {
+          "label": "Positive-mass questions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#learning-and-measurable-question-scope",
+          "paragraph_sha256": "5306ef2f29688e75424f18efd8bcee665d4b45d4f6ff64209da90aa3c8c1ec39"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.10",
+      "row_sha256": "0279cd17cb1f544d6c0cc076d552e76894b8eaeb7ccea9f06ef6fb9e0fb5fbdc",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.11",
+      "row_sha256": "a96bb3d0d36f80ff59942fd5ebb46dca1e79d462fb98403693011a3242ec47ba",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.12",
+      "row_sha256": "1ebac7a80771502aa1a6b99ea04953532aab645c2d596d1dd71b734b34a95b0d",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.1",
+      "row_sha256": "4ebe5ae979a74d43c02f1ce7de0ecfee1a266e0371058a3937ae20f42d1770de",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.2",
+      "row_sha256": "f72afbabdc1841be0aa28acd996266e871a746fcb6e1e55c1b591e491d6a8a56",
+      "links": [
+        {
+          "label": "KL formula correction",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "4fc97f44c6fa85b3f0aab1fb9803db0bb928877bd8ccf1c320c263ded5e004d0"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma C.3",
+      "row_sha256": "0204908c40bd62248f0d7e36618167304c39350df63c1ff2435508931f2671cb",
+      "links": [
+        {
+          "label": "Cross-bin comparisons",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+          "paragraph_sha256": "2264d1dc34abfa5f5d063b39003b21bdcd317f7d83154205c4644d0013aac248"
+        },
+        {
+          "label": "Uniformity in the proof",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "0f6268d5a608aa43a515d3a926dd11c38faf12ea33f76a7ecc79a10c8a9c4bcd"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma C.4",
+      "row_sha256": "970d76b9f079cca519c9de78c510cd9b380e8f7739ce035c81de1121ff061b41",
+      "links": [
+        {
+          "label": "Cross-bin comparisons",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+          "paragraph_sha256": "2264d1dc34abfa5f5d063b39003b21bdcd317f7d83154205c4644d0013aac248"
+        },
+        {
+          "label": "Uniformity in the proof",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "0f6268d5a608aa43a515d3a926dd11c38faf12ea33f76a7ecc79a10c8a9c4bcd"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma C.5",
+      "row_sha256": "9bb9d5f6ce0ae6807cf0d27ecd5986af22f026b9112cdb8c46497b34cbf2f708",
+      "links": [
+        {
+          "label": "Endpoint formulas",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "fac46573556f329e29267d26be76160ca54e5401f664c76150842df8811fc9c9"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.6",
+      "row_sha256": "9cd153a2697249b34d954fd392827e220171fadb71b49deff87be1dbaa8c7ffa",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.7",
+      "row_sha256": "847c3b812e36cc6416d13ecf569b0904ac69a6309ce55ffda9c5c6752d9d92f3",
+      "links": [
+        {
+          "label": "Finite-rate condition",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-c7-finite-rate-refinement"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma C.8",
+      "row_sha256": "bb6498f115053e402864b3b80b5a791e32932636e104b27f3142b8ff6aef4aeb",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.9",
+      "row_sha256": "1331fa8b48d93ca69bfd792f24b51ddb9585b31983f3822be710b4e02615bbc0",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Binary-response model",
+      "row_sha256": "f7db325183a0bee988b136ca5b0cdc0dedcd59da387f9626a9375d2f74bf675d",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Equation (5): L1 design",
+      "row_sha256": "715e33ebd115739df8de83a6f74c02df2ee87a06936d2a0b5ef0f41fc6f37b6b",
+      "links": [
+        {
+          "label": "Measurable questions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#learning-and-measurable-question-scope",
+          "paragraph_sha256": "7554b5aee409b609fc9418a1245014ca0c1fb191da291772f953599d8920cc74"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 3.1: equation (3)",
+      "row_sha256": "568d72b78c2eb446f9ec2be87f8bec6a2e62d3eb828e77c4e1b850266d7404a4",
+      "links": [
+        {
+          "label": "Cross-bin comparisons",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+          "paragraph_sha256": "2264d1dc34abfa5f5d063b39003b21bdcd317f7d83154205c4644d0013aac248"
+        },
+        {
+          "label": "Uniformity in the proof",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "0f6268d5a608aa43a515d3a926dd11c38faf12ea33f76a7ecc79a10c8a9c4bcd"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3.1: cell coefficients",
+      "row_sha256": "bacf108ebd072c61593f91e624157af0e3eabcaa56579af8f0a89a22c2dd0da5",
+      "links": [
+        {
+          "label": "Cell coefficients",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+          "paragraph_sha256": "559ce7c93fd91e9cf2d3d7e0ece75948248a3ce5a2640150448fff5ee751a0db"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3.1: optimal discretization",
+      "row_sha256": "a5762196755bb2e35fdf19fe7970af14bb8b9c85bb2049831f3e853d8d8b3f6a",
+      "links": [
+        {
+          "label": "Cross-bin comparisons",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+          "paragraph_sha256": "2264d1dc34abfa5f5d063b39003b21bdcd317f7d83154205c4644d0013aac248"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3.2",
+      "row_sha256": "7471fadb584183cd1c6dcd17c27fa77c685032ba7d0b3ffd63feec36b561b80c",
+      "links": [
+        {
+          "label": "Cross-bin comparisons",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-and-lemmas-c3c4-cross-bin-ranking-rates",
+          "paragraph_sha256": "2264d1dc34abfa5f5d063b39003b21bdcd317f7d83154205c4644d0013aac248"
+        },
+        {
+          "label": "Algorithm 1 formulas",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#local-formulas-and-proof-clarifications",
+          "paragraph_sha256": "ec4cc5479178eed988e43c7e2fde6c2e0f0bb7e22f467a154ab4f2887c9b2b6b"
+        },
+        {
+          "label": "Runtime bound",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-32-an-explicit-grid-and-runtime-bound"
+        },
+        {
+          "label": "Uniform matching proof",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#uniform-matching-proof-witness"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem B.1",
+      "row_sha256": "724a1d353bed9699cec5f64f7be591184b294b304f3745a85857ea63608def37",
+      "links": [
+        {
+          "label": "Whole-sequence extension",
+          "href": "docs/UNIFORM_QUANTILE_LIMIT.md"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem C.1",
+      "row_sha256": "2577653a375ef8e81603966bdca4dff0d2179b2619343e8f9f1298a43db4c589",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ],
+  "display_order": [
+    "a5762196755bb2e35fdf19fe7970af14bb8b9c85bb2049831f3e853d8d8b3f6a",
+    "568d72b78c2eb446f9ec2be87f8bec6a2e62d3eb828e77c4e1b850266d7404a4",
+    "bacf108ebd072c61593f91e624157af0e3eabcaa56579af8f0a89a22c2dd0da5",
+    "7471fadb584183cd1c6dcd17c27fa77c685032ba7d0b3ffd63feec36b561b80c",
+    "3e902bf42fae2387323efb01dcbc24c4f4d7d708e7e8e94a6b5f56d834081ff4",
+    "c09238ff0cc94be4a6235b0f8529094ee6feb97f282a989f13e031d8be3bb1e8",
+    "f7db325183a0bee988b136ca5b0cdc0dedcd59da387f9626a9375d2f74bf675d",
+    "715e33ebd115739df8de83a6f74c02df2ee87a06936d2a0b5ef0f41fc6f37b6b",
+    "30f17dbb6d43de72e16bfaf67353ebfab6be9202f86ca58b23e5c9f82864ba91",
+    "66334cd8e7e6fc6c2dc91ff5ca54d0815e9d5dcc1824dc1b8a9b742265f2bfdb",
+    "724a1d353bed9699cec5f64f7be591184b294b304f3745a85857ea63608def37",
+    "a3d19e28931901da5bf51859e1c1ebded870bd773ac3ff6bff9ebcf4ce230765",
+    "d49f785151d5073c221b0bbedea8dd49bb011e09a0f288f1f46fbb37a745198f",
+    "b7d85e9532fd2218b0471edf8bbbc60bb9ccd1b5a88a7de81e77e0ffebe690dd",
+    "4ebe5ae979a74d43c02f1ce7de0ecfee1a266e0371058a3937ae20f42d1770de",
+    "f72afbabdc1841be0aa28acd996266e871a746fcb6e1e55c1b591e491d6a8a56",
+    "2577653a375ef8e81603966bdca4dff0d2179b2619343e8f9f1298a43db4c589",
+    "0204908c40bd62248f0d7e36618167304c39350df63c1ff2435508931f2671cb",
+    "970d76b9f079cca519c9de78c510cd9b380e8f7739ce035c81de1121ff061b41",
+    "9bb9d5f6ce0ae6807cf0d27ecd5986af22f026b9112cdb8c46497b34cbf2f708",
+    "31ca8c3171864437b8627f8c2597f5d89dc735fc6f91a2e3cc3188bfe186078c",
+    "3b2220ed14e3b870f6719f7fb80ac1e513de18d23406e82b8baec271ca451f0e",
+    "9cd153a2697249b34d954fd392827e220171fadb71b49deff87be1dbaa8c7ffa",
+    "847c3b812e36cc6416d13ecf569b0904ac69a6309ce55ffda9c5c6752d9d92f3",
+    "bb6498f115053e402864b3b80b5a791e32932636e104b27f3142b8ff6aef4aeb",
+    "345cf992bf9256c2b6dc8be627950b44a313d1d18805ff72f68d7686091ef8e4",
+    "1331fa8b48d93ca69bfd792f24b51ddb9585b31983f3822be710b4e02615bbc0",
+    "e201b23dcbbcb6ad01ec66cc259350d96a0afea1ab14bdd57d79748fcdf9f579",
+    "0279cd17cb1f544d6c0cc076d552e76894b8eaeb7ccea9f06ef6fb9e0fb5fbdc",
+    "a96bb3d0d36f80ff59942fd5ebb46dca1e79d462fb98403693011a3242ec47ba",
+    "1ebac7a80771502aa1a6b99ea04953532aab645c2d596d1dd71b734b34a95b0d"
+  ]
+}

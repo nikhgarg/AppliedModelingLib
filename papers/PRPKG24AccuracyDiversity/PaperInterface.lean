@@ -1786,42 +1786,49 @@ theorem equation26_uniform_profile_sup_eq_normalized_constant
 
 /-! ## Propositions -/
 
-/-- Proposition 2: corrected uniform top-`k` route sufficient for asymptotics. -/
-theorem proposition2 : type_of%
-    (@proposition2_uniform_top_k_corrected_sequence_homogeneity_of_paper_bound) :=
-  @proposition2_uniform_top_k_corrected_sequence_homogeneity_of_paper_bound
-
 /--
-Corrected Proposition 2 source endpoint.  It keeps the finite statement and
-the downstream homogeneity conclusion together: the printed `(m + 1) / n`
-error is replaced by the proved `(2m + 1) / n` error, whose vanishing still
-gives the advertised square-root share limit.
+The corrected finite error bound holds for each eligible pair `N, k`.  If a
+schedule is positive and eligible eventually, its optimal allocations converge
+to the square-root profile.  The corrected finite error is `(2m + 1) / n`.
 -/
 theorem proposition2_corrected_finite_and_sequence_source
     {T : ℕ} [NeZero T]
-    (likelihood : ItemType T → ℝ) (kseq : ℕ → ℕ)
-    (hlike_pos : ∀ t, 0 < likelihood t)
-    (hkpos : ∀ N, 0 < N → 0 < kseq N)
-    (hbound :
-      ∀ N, 0 < N →
-        (kseq N : ℝ) + 1 ≤
-          (N : ℝ) * uniformSqrtMinShare likelihood - T)
-    (seq :
-      OptimalAllocationSequence
-        (fun N => uniformTopKConsumptionModel likelihood (kseq N))) :
-    (∀ N, 0 < N → ∀ a : CountAllocation T,
-      (uniformTopKConsumptionModel likelihood (kseq N)).IsOptimalAtTotal N a →
+    (likelihood : ItemType T → ℝ)
+    (hlike_pos : ∀ t, 0 < likelihood t) :
+    (∀ (N k : ℕ), 0 < N → 0 < k → ∀ a : CountAllocation T,
+      (k : ℝ) + 1 ≤ (N : ℝ) * uniformSqrtMinShare likelihood - T →
+      (uniformTopKConsumptionModel likelihood k).IsOptimalAtTotal N a →
         (proposition2SqrtProfile likelihood).Approx a
           ((2 * (Fintype.card (ItemType T) : ℝ) + 1) / (N : ℝ))) ∧
-      seq.toAllocationSequence.ConvergesToProfile
-        (proposition2SqrtProfile likelihood) := by
+    (∀ kseq : ℕ → ℕ,
+      (∀ᶠ N in Filter.atTop, 0 < kseq N ∧
+        (kseq N : ℝ) + 1 ≤ (N : ℝ) * uniformSqrtMinShare likelihood - T) →
+      ∀ seq : OptimalAllocationSequence
+        (fun N => uniformTopKConsumptionModel likelihood (kseq N)),
+        seq.toAllocationSequence.ConvergesToProfile
+          (proposition2SqrtProfile likelihood)) := by
   constructor
-  · intro N hNpos a hopt
+  · intro N k hNpos hkpos a hbound hopt
     exact proposition2_uniform_top_k_corrected_finite_of_paper_bound
-      likelihood N (kseq N) hNpos (hkpos N hNpos) hlike_pos a
-      (hbound N hNpos) hopt
-  · exact proposition2_uniform_top_k_corrected_sequence_homogeneity_of_paper_bound
-      likelihood kseq hlike_pos hkpos hbound seq
+      likelihood N k hNpos hkpos hlike_pos a hbound hopt
+  · intro kseq heligible seq
+    let C : ℝ := 2 * (Fintype.card (ItemType T) : ℝ) + 1
+    apply AllocationSequence.convergesToProfile_of_eventual_approx
+      seq.toAllocationSequence (proposition2SqrtProfile likelihood)
+      (fun N => C / (N : ℝ))
+    · apply AppliedModelingLib.Math.ExactInvRate_implies_TendsToZero
+      refine ⟨C, ?_, fun N => rfl⟩
+      dsimp [C]
+      positivity
+    · filter_upwards [heligible, Filter.eventually_gt_atTop 0] with N hN hNpos
+      exact proposition2_uniform_top_k_corrected_finite_of_paper_bound
+        likelihood N (kseq N) hNpos hN.1 hlike_pos (seq.allocation N) hN.2
+        (seq.optimal N)
+
+/-- Proposition 2: corrected finite and eventual sequence conclusions. -/
+theorem proposition2 : type_of%
+    (@proposition2_corrected_finite_and_sequence_source) :=
+  @proposition2_corrected_finite_and_sequence_source
 
 /--
 Proposition 4: two-measure symmetry-driven kernel endpoint with the
@@ -2578,22 +2585,20 @@ theorem corollary1Spec_proof : corollary1Spec := by
 def proposition2_corrected_finite_and_sequence_sourceSpec : Prop :=
   ∀
     {T : ℕ} [NeZero T]
-    (likelihood : ItemType T → ℝ) (kseq : ℕ → ℕ)
-    (hlike_pos : ∀ t, 0 < likelihood t)
-    (hkpos : ∀ N, 0 < N → 0 < kseq N)
-    (hbound :
-      ∀ N, 0 < N →
-        (kseq N : ℝ) + 1 ≤
-          (N : ℝ) * uniformSqrtMinShare likelihood - T)
-    (seq :
-      OptimalAllocationSequence
-        (fun N => uniformTopKConsumptionModel likelihood (kseq N))),
-    (∀ N, 0 < N → ∀ a : CountAllocation T,
-      (uniformTopKConsumptionModel likelihood (kseq N)).IsOptimalAtTotal N a →
+    (likelihood : ItemType T → ℝ)
+    (hlike_pos : ∀ t, 0 < likelihood t),
+    (∀ (N k : ℕ), 0 < N → 0 < k → ∀ a : CountAllocation T,
+      (k : ℝ) + 1 ≤ (N : ℝ) * uniformSqrtMinShare likelihood - T →
+      (uniformTopKConsumptionModel likelihood k).IsOptimalAtTotal N a →
         (proposition2SqrtProfile likelihood).Approx a
           ((2 * (Fintype.card (ItemType T) : ℝ) + 1) / (N : ℝ))) ∧
-      seq.toAllocationSequence.ConvergesToProfile
-        (proposition2SqrtProfile likelihood)
+    (∀ kseq : ℕ → ℕ,
+      (∀ᶠ N in Filter.atTop, 0 < kseq N ∧
+        (kseq N : ℝ) + 1 ≤ (N : ℝ) * uniformSqrtMinShare likelihood - T) →
+      ∀ seq : OptimalAllocationSequence
+        (fun N => uniformTopKConsumptionModel likelihood (kseq N)),
+        seq.toAllocationSequence.ConvergesToProfile
+          (proposition2SqrtProfile likelihood))
 
 theorem proposition2_corrected_finite_and_sequence_sourceSpec_proof : proposition2_corrected_finite_and_sequence_sourceSpec := by
   exact proposition2_corrected_finite_and_sequence_source

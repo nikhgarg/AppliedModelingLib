@@ -2,7 +2,7 @@
   "schema": 1,
   "paper": "PRPKG24AccuracyDiversity",
   "summaries": {
-    "PRPKG24-BOUNDED-PDF-MEASURE-01": "Theorem 1(ii): an upper-bounded conditional value law \u2192 an upper-bounded law with nonnegative values almost surely. The current allocation proof does not establish the translated negative-value domain.",
-    "PRPKG24-POSITIVE-PREFERENCE-SUPPORT-01": "All-coordinate share limits: possibly zero type masses \u2192 strictly positive mass for every named type."
+    "PRPKG24-BOUNDED-PDF-MEASURE-01": "The density has its standard probability-measure meaning. Theorem 1(ii) separately uses nonnegative values almost surely. Finite lower support for Lemma 1 and Lemma D.2 is an additional condition, shown separately below.",
+    "PRPKG24-POSITIVE-PREFERENCE-SUPPORT-01": "All-coordinate share limits: possibly zero type masses → strictly positive mass for every named type."
   }
 }

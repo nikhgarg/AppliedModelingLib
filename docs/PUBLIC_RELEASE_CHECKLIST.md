@@ -96,7 +96,21 @@ then run the [dataframe join](CLASSIFICATION_RECORDS.md#join-the-reviewed-public
 Pin the projected comparison, report and referenced source notes in `scope.json`.
 Keep private judgments, source excerpts and review packets out of this export.
 
-For a results-only paper, check the following before publication.
+For an approved `result_index`, publish the generated result names, Lean
+destinations and source editions. Keep any edition change attached to the
+result that uses it. The two permitted report files are the generated table
+and `audit/checked_results.json`. Verify both against their independent
+review and the exact Lean digest.
+
+For every report, [check the row file and export the joined
+tables](CLASSIFICATION_RECORDS.md#join-report-rows-proofs-and-memo-links).
+Verify the source items, proof endpoints and memo destinations separately.
+For full reports, check the memo inventory against the projected sources.
+Use the existing private assessment to compute the public source digest.
+Do not replace an assessment with a new one to accommodate a changed hash.
+Review the links in the rendered page and retain the release inputs in Git.
+
+For a paper in `scope_only` mode, check the following before publication.
 
 - [ ] Match the result numbers and any partial clauses against the exact
       source version, Lean statements and reviewed evidence. Keep the human

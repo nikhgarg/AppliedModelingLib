@@ -1,0 +1,106 @@
+{
+  "schema": 2,
+  "paper": "CGGG20SelectiveInformationAcquisition",
+  "report_sha256": "af0f0a144e7dbdae82ebc011c23b4bd1a121bba8bceb9f285286093da1907bb1",
+  "source_files": {
+    "audit/paper_statement_map.json": "32beeb36ae27cde4320a7d1be54d8fddbbc0c1434c1372058fa7938e0f96d229",
+    "audit/obligation_evidence/current_accepted_graph.json": "0a6a396a145f6d55c0aa074588bccfac18e68bd4c18dd05b94f0f22bb9839609",
+    "audit/obligation_evidence/accepted_graphs/sha256/a9/a9dbc590ee96d410c0d9f4e6148dbf98535404dd7fb885b92d7f194f6755baaf.json": "80a7d37edc65ff371121fbac63da5164077713320828489236580c9e4e37990b",
+    "docs/REPORT_MEMO_COVERAGE.json": "90f6624d0ac31d9f9b59d202de7c13f09c8eb62a877a725c6d11e4674279125a"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "f96a70ba64476f729d7ee2ae8136310a59b83c3d352d8486cecf8d01265c6d9a"
+  },
+  "rows": [
+    {
+      "result": "Theorem 2",
+      "row_sha256": "3cddc4bad843ff52f493bda1c8ca8fb5a1ff7f05a9685cf16e2960b93db02ad3",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies",
+          "label": "Posterior model"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Definition 1; Appendix Definition 3",
+      "row_sha256": "1c2db522c24fdf07173daf04ad4f85c0fdddd13ce9cc8e19380eb148661ab945",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies",
+          "label": "Posterior model"
+        }
+      ],
+      "source_item_ids": [
+        "definition1",
+        "definition3"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Lemma 4",
+      "row_sha256": "b2b816f922456193035967abe300f554ed5944eca28a41e6bd2d47d44b954e3b",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies",
+          "label": "Posterior model"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Lemma 5",
+      "row_sha256": "5e9d84f171de14dd31f802095eb86e7fcaed906b1c87d918987e7eadaea29ffa",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-lemma-5-interpolation-display",
+          "label": "Interpolation proof"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies",
+          "label": "Posterior model"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Theorem 6",
+      "row_sha256": "b3cf789532b9a2368e63cfe9622a04bd2a618e544a9b3556791a910739d985ef",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies",
+          "label": "Posterior model"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-6-threshold-domain-proof-route",
+          "label": "Theorem 6 proof"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Lemma 7",
+      "row_sha256": "5d10a3f0ba53975d3595bc6e7424d1dee81ce8d6483aab9a23683f8f003d1a1b",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#full-vector-posterior-reading-for-allocation-policies",
+          "label": "Posterior model"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    }
+  ]
+}

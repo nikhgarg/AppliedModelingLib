@@ -1,0 +1,117 @@
+{
+  "schema": 2,
+  "paper": "NoothigattuEtAl2020PairwiseComparisons",
+  "report_sha256": "30b2f8ea2b1164c220bd39432a6054e768f3801e1343b09bfca84cd79a7a9844",
+  "source_files": {
+    "audit/result_classification.json": "c971bd2100fe1b2767a8a19431c8898db03bafe9c2511d592367b1ac44b66d68"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md": "cb6c83638d166758f1e6a7b875a6df05a1448b16945443e90de7992839f4b5ea"
+  },
+  "rows": [
+    {
+      "result": "Lemma 2.1",
+      "row_sha256": "4894ce19913e54b7488ca7e84f7d3836a4939e924582f38df01b6f01dd5a1e12",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 2.2",
+      "row_sha256": "9fe5a5efd4f6888879c33c1920dd86f76195df33aa4b9fde5c132d1286d2c581",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 2.3",
+      "row_sha256": "9cf2b1ea626e3b122894812fb14a4f994f5a3a1086d3eb4c48c1d578fea9d830",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#lemma-23-distinct-alternatives",
+          "label": "Distinct alternatives"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 2.4",
+      "row_sha256": "8dd5779f814877b4011fbb5902d54dca6618698f0e8faedaa4c8e65863831afd",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 3.2",
+      "row_sha256": "738e9ad64f8289ba566bf9a0783eca1202be8ff25fca2c993032bc163c82f6fc",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 4.2",
+      "row_sha256": "71c4fdf71979c518471b7facb42af41a74d21131e84d25752a62f261816c2fcc",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#finite-concavity-proof-for-monotonicity",
+          "label": "Monotonicity proof"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#differentiability-under-the-source-link-assumptions",
+          "label": "Differentiability"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 5.3",
+      "row_sha256": "87a70906ed88089c347f5bf8bea5dd7663e75a3c2b146b07eba2a98cd434ec82",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#counterexample-proofs-for-theorems-53-and-63",
+          "label": "Counterexample proof"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 6.3",
+      "row_sha256": "29bdfbf0d611f7a5737ba86b07747335e53183b26528d4b52e672001c9a7c7e4",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#counterexample-proofs-for-theorems-53-and-63",
+          "label": "Counterexample proof"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Claim A.1",
+      "row_sha256": "c76c4cf56be475646cb87a5069ecd125d38e03aa393f101a55962c83e4083722",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Claim C.1",
+      "row_sha256": "5f60c0737d130d8aaaf842e637e8f888054f9eadf2802da9d8f44b1ab6a7ee30",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

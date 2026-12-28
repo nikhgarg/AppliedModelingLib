@@ -1,15 +1,15 @@
 # Final Validation Report: How Many Features Can a Language Model Store Under the Linear Representation Hypothesis?
 
-Updated: 2026-11-07
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-Formalized. The cited Alon rank theorem remains an unproved external hypothesis for its Lean restatement and Corollary 8. The checked lower-bound, threshold, and activation endpoints do not use it; their source-scope comparisons remain pending.
+Formalized. Lean proves the three lower bounds in Theorems 3 and 12 and Corollary 13 without assuming Alon’s rank theorem. Only the separate restatement of that cited theorem and Corollary 8 use it as a hypothesis.
 
 ## 2. Closeout Status
 
-- Completion status: formalized, with the cited Alon-lemma limitation disclosed.
-- The development covers compressed sensing, incoherence, and capacity bounds, with the remaining proof boundaries below; human review is pending.
+- Completion status: formalized.
+- The result table gives the parameter ranges and identifies the two conditional statements.
 
 ## 3. Source and Scope
 
@@ -19,30 +19,30 @@ Garg, Kleinberg, and Peng, [*How Many Features Can a Language Model Store Under 
 
 | Result | Comparison with the paper |
 | --- | --- |
-| [Theorem 1 — Compressed sensing](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains) | **Exact with source clarification.** The finite construction covers the paper’s intended $k=O(\log m)$ regime. |
+| [Theorem 1 — Compressed sensing](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains) | **Exact with source clarification.** The proof uses $1\le k$ and $2k\le m$. These hold for sufficiently large $m$ in the paper’s intended sparse regime $k=O(\log m)$. |
 | Theorem 2 — Upper bound | **Exact.** |
-| [Theorem 3 — Lower bound](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md) | **Comparison pending.** The Lean endpoint is checked for $0<\epsilon<1$ without the cited Alon hypothesis; its asymptotic source scope remains under review. |
+| [Theorem 3 — Lower bound](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains) | **Exact with source clarification.** The lower bound uses $0<\epsilon<1$, $k\ge2$ and $5k^3<\epsilon^2m$. It includes fixed $k$ in this range. [Independent proof](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md#main-lower-bounds). |
 | Lemma 5 — Incoherence of random matrices, and its dimension consequence | **Exact.** |
-| [Lemma 7 — Alon’s rank theorem](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md) | **Cited external theorem; an explicit hypothesis in Lean.** |
-| [Corollary 8 — Rank bound after row scaling](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md) | **Exact conditional on Lemma 7.** |
+| [Lemma 7 — Alon’s rank theorem](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md#lemma-7) | **Formalization gap (substantive).** Lean assumes the cited bound on the rank of a matrix close to the identity. This external result remains unproved. Theorems 3 and 12 and Corollary 13 have direct proofs that do not use it. |
+| [Corollary 8 — Rank bound after row scaling](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md#corollary-8) | **Formalization gap (minor).** The row-scaling step is proved, but the conclusion still depends on the unproved rank bound in Lemma 7. |
 | [Proposition 9 — Feature geometry construction](docs/SOURCE_CLARIFICATIONS.md#proposition-9-choosing-the-coherence-scale) | **Exact.** |
-| [Proposition 11 — Norm-constrained feature geometry](docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md) | **Very minor source-domain qualification; comparison pending.** The printed denominator is proved for $1\le k$, $0<\epsilon<1$, and $\gamma\ge1$. The unrestricted printed tolerance has a checked counterexample. |
-| [Theorem 12 — Threshold lower bound](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md) | **Comparison pending.** The checked endpoint does not use the cited Alon hypothesis; the asymptotic source scope remains under review. |
-| [Corollary 13 — Activation and bias](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md) | **Comparison pending.** The checked endpoint does not use the cited Alon hypothesis; the asymptotic source scope remains under review. |
-
-Theorem 3 retains its displayed lower restriction on $\epsilon$; the notes explain the nontrivial accuracy range and Proposition 11’s separate tolerance-domain qualification.
+| [Proposition 11 — Norm-constrained feature geometry](docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md#proposition-11-normalized-correlation-bound) | **Exact with source clarification.** The printed range $\epsilon>0$ is read as $0<\epsilon<1$ with positive sparsity. Both bounds keep the printed denominator $1-\epsilon$. The unrestricted claim fails at $\epsilon=2$. [Parameter range](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains). |
+| [Theorem 12 — Threshold lower bound](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md#theorem-12) | **Exact.** |
+| [Corollary 13 — Activation and bias](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md#corollary-13) | **Exact.** |
 
 ## 5. Remaining Boundaries and Gaps
 
-[Lemma 7](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md), the cited Alon rank theorem, has not been proved in this Lean development. Corollary 8 and the separate restatement use it as an external assumption. The checked endpoints for Theorem 3, Theorem 12, and Corollary 13 do not; their source-scope comparisons remain pending.
+[Lemma 7](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md) quotes a rank bound from Alon. Lean assumes that result and derives Corollary 8 by rescaling the rows of a matrix. Neither statement is needed for the three main lower bounds.
 
 ## 6. Additional Assumptions Beyond Paper
 
-The source-compatible accuracy conventions are explained in the [parameter-domain note](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains).
+The [parameter ranges](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains) follow the sparse, small-error interpretation of the paper. Only Lemma 7 and Corollary 8 depend on the cited rank theorem.
 
 ## 7. Proof-Strategy Deviations
 
-[Theorem 12 and Corollary 13](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md): use a symmetric-power submatrix argument and $k^2\leq42d$ from a trace/Frobenius bound on the intermediate range. The checked asymptotic filter’s correspondence to the source remains under review.
+[Theorem 3](docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md#main-lower-bounds) combines two arguments that avoid the cited rank bound. [Proposition 9](docs/SOURCE_CLARIFICATIONS.md#proposition-9-choosing-the-coherence-scale) uses a smaller coherence parameter to achieve the claimed error without changing the dimension bound.
+
+For [Theorem 12](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md#theorem-12), the paper’s submatrix can be too small for its rank argument. A second estimate covers the remaining range, proving the result for every $k\ge2$ with $k^2<m$. [Corollary 13](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md#corollary-13) reduces a monotone activation to a threshold.
 
 ## 8. Proof Tricks Worth Reusing
 
@@ -56,9 +56,9 @@ None. The native proof of the cited rank theorem remains a formalization obligat
 
 ## 10. Source Clarifications and Exact Readings
 
-- [Proposition 9](docs/SOURCE_CLARIFICATIONS.md#proposition-9-choosing-the-coherence-scale): a smaller auxiliary coherence scale establishes the stated construction.
-- [Proposition 11](docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md): the printed denominator holds on the checked $0<\epsilon<1$ range. The unrestricted tolerance has a separate counterexample; the intended small-error range is a very minor wording qualification.
-- [Parameter domains](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains): the accuracy range and intended sparse regime for compressed sensing.
+- [Proposition 9](docs/SOURCE_CLARIFICATIONS.md#proposition-9-choosing-the-coherence-scale) uses a smaller coherence parameter to obtain the same dimension bound.
+- [Proposition 11](docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md#proposition-11-normalized-correlation-bound) uses the small-error range $0<\epsilon<1$. Both correlation bounds have the printed denominator $1-\epsilon$.
+- The [parameter note](docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains) lists the accuracy and sparsity conventions.
 
 ## 11. Paper Issues and Source Notes
 
@@ -66,72 +66,42 @@ Proposition 11’s tolerance-domain qualification is explained in Section 10. Th
 
 ## 12. Detailed Formalization Evidence
 
-The source-facing interface presents each of the 11 selected paper claims once
-as a transparent semantic target. The cited Alon rank theorem is an explicit
-hypothesis of its separate restatement and scaling corollary. The corollary and
-paper-local reductions from that hypothesis are checked Lean derivations. The
-[final closure receipt](FINAL_CLOSURE_RECEIPT.md) records the partial
-obligation graph.
+The [lower bound in Theorem 3](SourceMainPointwiseBounds.lean#L314) and the bounds in [Theorem 12](SourceAllSparsityThresholdBounds.lean#L9) and [Corollary 13](SourceAllSparsityThresholdBounds.lean#L22) hold for each allowed pair $(m,k)$. The [feature bound](PaperInterface.lean#L2517) and the [probe bound](PaperInterface.lean#L2543) use the printed denominator in Proposition 11.
 
 ## 13. Paper Assumption Provenance
 
-The [assumption ledger](FINAL_CLOSURE_RECEIPT.md) classifies the cited
-Alon normalized-rank theorem as a partial proof boundary, matching Section 5.
-The historical [prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) records matches for the three paper-local semantic prerequisites. No other
-standalone paper-facing assumption is listed.
+Lemma 7 states the cited Alon rank bound. Corollary 8 uses it after rescaling the rows. The original review matched all three paper-specific prerequisites.
 
 ## 14. Displayed Formula Provenance
 
-The [statement map](audit/paper_statement_map.json) routes the compressed
-sensing, incoherence, geometry, rank, threshold, and activation formulas. The
-historical [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md) records the older weaker denominator targets. The newer printed-denominator proof is in the [source note](docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md); its source comparison remains pending. The
-threshold and activation calculations are documented in the
-[asymptotic-scope memo](docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md).
+The earlier estimates used the weaker denominator $(1-\epsilon)^2$. The [pairwise argument](docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md#proposition-11-normalized-correlation-bound) proves the printed denominator $1-\epsilon$ in both parts of Proposition 11.
 
 ## 15. Library Lift Pass
 
-Reusable components include finite Euclidean nets, concentration bounds,
-finite compressed-sensing recovery, rank normalization, and trace/Frobenius
-rank inequalities. The [library ledger](FINAL_CLOSURE_RECEIPT.md)
-records 19 direct matches and two corrected-target matches. A native
-proof of the normalized Alon theorem remains future work.
+The reusable results cover finite Euclidean nets, concentration bounds, compressed sensing, rank normalization and trace inequalities. The original review recorded 19 direct matches and two matches to corrected targets.
 
 ## 16. DAG Audit
 
-The [dependency DAG](docs/DependencyDAG.pdf) separates the cited rank theorem from the checked lower, threshold, and activation endpoints. Their source-scope comparisons remain pending. Its
-[TeX source](docs/DependencyDAG.tex) and rendered PDF were inspected for
-readability, arrow direction, and overlap.
+The [dependency diagram](docs/DependencyDAG.pdf) separates the two conditional rank statements from Theorems 3 and 12 and Corollary 13.
+
+The rendered PDF was visually inspected on December 27, 2026.
 
 ## 17. Validation Checks
 
-The [focused-build receipt](FINAL_CLOSURE_RECEIPT.md) records the earlier paper build. The current paper interface, including the printed-denominator targets and the explicit Alon hypothesis, has been checked against the public Lean dependencies.
+The current paper interface has been checked against the public Lean dependencies. It includes the two printed denominators in Proposition 11 and the explicit Alon hypothesis in Lemma 7 and Corollary 8.
 
 ## 18. Paper Definitions Checked
 
-The checked source definitions are linear compressed-sensing dimension,
-the linear recovery condition, and incoherence. Their paper-local and
-reusable mathematical prerequisites are recorded in the
-[statement map](audit/paper_statement_map.json),
-[prerequisite ledger](FINAL_CLOSURE_RECEIPT.md), and
-[library ledger](FINAL_CLOSURE_RECEIPT.md).
+The [statement map](audit/paper_statement_map.json) covers linear compressed-sensing dimension, linear recovery and incoherence.
 
 ## 19. Named Theorem Statements Checked
 
-The 11 selected targets cover the compressed-sensing construction, random
-incoherence, the upper and lower bounds, Propositions 9 and 11, the
-threshold theorem, the activation/bias corollary, and the cited-rank reduction
-summarized in Section 4. The cited rank-theorem restatement remains conditional as described in Section 5; source-scope comparisons for the three lower-bound endpoints remain pending.
+Section 4 lists the numbered results. The two statements conditional on the cited rank bound are Lemma 7 and Corollary 8.
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The [source-to-Spec ledger](FINAL_CLOSURE_RECEIPT.md) contains
-11 historical judgments: nine matches and two corrected-target matches
-for the older weaker Proposition 11 targets. The comparison with Proposition 11’s printed denominator remains under review. The [human-review packet](docs/HUMAN_REVIEW_PACKET.pdf) displays the historically reviewed weaker targets and identifies the newer printed-denominator proof. The [source audit](docs/AGENT_SOURCE_AUDIT.md) also predates those targets; use the current Proposition 11 source note for the new proof. [status.json](status.json) separately records that
-human review remains 0 of 11 rows.
+The [historical closure receipt](FINAL_CLOSURE_RECEIPT.md) and [human review packet](docs/HUMAN_REVIEW_PACKET.pdf) cover the older bounds. Section 12 links the proofs of the current bounds.
 
 ## 21. Source-Coverage Audit Ledger
 
-The historical [coverage ledger](FINAL_CLOSURE_RECEIPT.md) contains 15 items: 11
-covered, two support-only, and two covered by the older corrected targets. It does not adopt the new target comparisons. The
-[statement map](audit/paper_statement_map.json) supplies the complete source
-inventory and route assignments.
+The [statement map](audit/paper_statement_map.json) contains 15 entries. The original review covered 11 directly, two through earlier corrected statements and two as supporting material.

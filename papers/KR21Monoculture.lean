@@ -50,6 +50,7 @@ import KR21Monoculture.Theorem2OuterConditionalSource
 import KR21Monoculture.LaplaceSourceNormalization
 import KR21Monoculture.PlackettLuceOuterSource
 import KR21Monoculture.GumbelRUMPlackettLuce
+import KR21Monoculture.ScaleOneGumbelVariance
 import KR21Monoculture.SignedWelfareSource
 import KR21Monoculture.SignedWelfareEquilibrium
 import KR21Monoculture.AppendixBSmoothingStability

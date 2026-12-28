@@ -15,7 +15,7 @@
   "authors": "Evan Dong, Aaron Schein, Yixin Wang, and Nikhil Garg",
   "build_target": "lake build DSWG24DiscretizationBias",
   "formalization_boundaries": [
-    "Theorem 2(i): the bridges from an arbitrary source law to the target’s all-function expectation and selector-wise Bayes identity, a measurable optimizer, and domination of admissible randomized comparators remain unproved."
+    "The older Theorem 2(i) statement assumes a general expectation and a Bayes identity. The supplementary proof covers measurable joint decisions and randomized competitors for the reconstructed conditional probabilities. Identifying a separately supplied classifier with this version still needs justification."
   ],
   "human_review": {
     "mismatch_rows": 0,
@@ -27,7 +27,7 @@
   },
   "human_summary": "",
   "id": "DSWG24DiscretizationBias",
-  "main_caveat": "Theorem 2(i) has a general-law formalization gap: the selected target assumes a linear expectation and Bayes identity for every selector; the general source-law and randomized-comparison bridges remain unproved. The generic Pareto vocabulary route is excluded from selected theorem credit; the checked Theorem 2(iii) conclusions do not depend on that wrapper.",
+  "main_caveat": "Three results need more work in Lean. Theorem 1(iii) needs the link between calibrated scores and label error and a tight example with a feature that varies. Theorem 2(i) needs to identify the given classifier with the conditional class probabilities. Theorem 2(iii) needs to address uniqueness when classes tie.",
   "paper_interface": {
     "declaration_rows": 64,
     "line_count": 341,

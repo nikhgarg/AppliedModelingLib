@@ -1,0 +1,387 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "GGSG19TopThree",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "198ac2da37fea81d65c4d11f7b70f32702fb73ecf7833555e20f3d0743fc2892",
+    "audit/paper_statement_map.json": "dd603b13942186c41e168c2f6b62f8ddc78fd56a0eb75dd2e221ad2f72dcd3dd",
+    "PaperInterface.lean": "79fc249aa66e7eb50a794944bc54a03693b02af99b6438844ab70d011a5894d3",
+    "ProofInterface.lean": "5c3e9f564bd91029ab7011356c0a64575a2d309ef161668278c200718dcd1b60"
+  },
+  "source_map_item_ids": [
+    "algorithm_efficient_mallows_arbitrary_pair_joint_location_dp",
+    "assumption_mallows_nontrivial_winner_and_parameter_domain",
+    "assumption_mallows_repeated_insertion_parameter_domain",
+    "assumption_nontrivial_k_approval_cutoffs",
+    "assumption_pairwise_approval_ternary_gap_domain",
+    "assumption_randomized_mechanism_probability_weights",
+    "example_disjoint_one_and_two_approval_winners",
+    "example_randomization_helps_Durham_numeric",
+    "example_randomization_helps_constructed_distribution",
+    "formula_approval_one_sided_probabilities",
+    "formula_outcome_error_QN",
+    "formula_randomized_pair_and_outcome_rates",
+    "model_arbitrary_ordered_tier_goal",
+    "model_cumulative_scores_ranking_and_outcome",
+    "model_expected_score_limit_and_tier_outcome",
+    "model_finite_iid_strict_rankings",
+    "model_k_approval_score",
+    "model_k_ranking_score",
+    "model_mallows_ranking_mass_and_parameter_domain",
+    "model_randomized_scoring_mechanism",
+    "model_reasonable_positional_scoring_rules",
+    "proof_constructed_all_other_cutoffs_worse",
+    "proof_constructed_design_invariance_and_feasibility",
+    "proof_constructed_other_pairs_not_pivotal",
+    "proof_constructed_randomization_strictly_improves_minimum",
+    "proof_mallows_common_pivotal_pair",
+    "proof_mallows_four_candidate_approval_probabilities_and_rates",
+    "proof_mallows_four_candidate_joint_location_matrix",
+    "proof_mallows_repeated_insertion_probability",
+    "proof_prop1_cutoff_rule_witness",
+    "proof_prop1_expected_gap_and_slln",
+    "proof_prop1_score_summation_by_parts",
+    "proof_prop2_chernoff_chain",
+    "proof_prop2_ldp_identity",
+    "proof_prop2_log_mgf_and_rate",
+    "proof_prop2_sample_size_formula",
+    "proof_prop2_score_gap_random_variable",
+    "proof_prop3_closed_rate_substitution",
+    "proof_prop3_optimizer",
+    "proof_prop3_ternary_log_mgf",
+    "proof_prop3_ternary_score_gap_law",
+    "proof_prop4_finite_log_sum_min_rate",
+    "proof_prop4_union_bound_and_M_sq",
+    "proof_theorem1_convexity_jensen_step",
+    "proof_theorem1_hessian_psd_calculation",
+    "proof_theorem1_randomized_pair_mgf",
+    "proof_theorem1_static_pair_rate",
+    "proof_theorem1_uniform_pair_to_goal_step",
+    "proof_theorem2_convex_average_to_max_component",
+    "proof_theorem2_convex_composition",
+    "proof_theorem2_mixed_approval_probabilities",
+    "remark_approval_rate_monotonicity",
+    "source_corollary_mallows_randomization_no_improvement_positive_noise",
+    "source_corollary_mallows_randomization_no_improvement_zero_noise",
+    "source_definition1_design_invariance",
+    "source_definition2_large_deviation_rate",
+    "source_definition3_rate_optimality",
+    "source_proposition1_design_invariance_iff_strict_prefix_separation",
+    "source_proposition2_pairwise_learning_rate_and_bound",
+    "source_proposition3_k_approval_closed_pairwise_rate",
+    "source_proposition4_finite_sample_M_sq_bound",
+    "source_proposition4_outcome_exact_minimum_rate",
+    "source_theorem1_randomized_scoring_no_improvement",
+    "source_theorem2_randomized_k_approval_fixed_pair_no_improvement",
+    "source_theorem_mallows_W_approval_not_rate_optimal",
+    "source_theorem_randomized_approval_can_help_W_selection"
+  ],
+  "transport_state": "historical_only",
+  "reason": "The selected graph covers the earlier finite-sample and rate comparisons. The fixed-pair statement in Theorem 2 has changed.",
+  "blocker_codes": [
+    "legacy_protocol_not_migrated"
+  ],
+  "resolution_needed": [
+    "Reconcile the fixed-pair result with its selected proof and keep numerical illustrations outside the theorem inventory."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "GGSG19TopThree:reporting-inputs",
+      "kind": "unavailable_evidence",
+      "stage": "intake",
+      "affected_scopes": [
+        {
+          "paper": "GGSG19TopThree",
+          "source_item_ids": [
+            "algorithm_efficient_mallows_arbitrary_pair_joint_location_dp",
+            "assumption_mallows_nontrivial_winner_and_parameter_domain",
+            "assumption_mallows_repeated_insertion_parameter_domain",
+            "assumption_nontrivial_k_approval_cutoffs",
+            "assumption_pairwise_approval_ternary_gap_domain",
+            "assumption_randomized_mechanism_probability_weights",
+            "example_disjoint_one_and_two_approval_winners",
+            "example_randomization_helps_Durham_numeric",
+            "example_randomization_helps_constructed_distribution",
+            "formula_approval_one_sided_probabilities",
+            "formula_outcome_error_QN",
+            "formula_randomized_pair_and_outcome_rates",
+            "model_arbitrary_ordered_tier_goal",
+            "model_cumulative_scores_ranking_and_outcome",
+            "model_expected_score_limit_and_tier_outcome",
+            "model_finite_iid_strict_rankings",
+            "model_k_approval_score",
+            "model_k_ranking_score",
+            "model_mallows_ranking_mass_and_parameter_domain",
+            "model_randomized_scoring_mechanism",
+            "model_reasonable_positional_scoring_rules",
+            "proof_constructed_all_other_cutoffs_worse",
+            "proof_constructed_design_invariance_and_feasibility",
+            "proof_constructed_other_pairs_not_pivotal",
+            "proof_constructed_randomization_strictly_improves_minimum",
+            "proof_mallows_common_pivotal_pair",
+            "proof_mallows_four_candidate_approval_probabilities_and_rates",
+            "proof_mallows_four_candidate_joint_location_matrix",
+            "proof_mallows_repeated_insertion_probability",
+            "proof_prop1_cutoff_rule_witness",
+            "proof_prop1_expected_gap_and_slln",
+            "proof_prop1_score_summation_by_parts",
+            "proof_prop2_chernoff_chain",
+            "proof_prop2_ldp_identity",
+            "proof_prop2_log_mgf_and_rate",
+            "proof_prop2_sample_size_formula",
+            "proof_prop2_score_gap_random_variable",
+            "proof_prop3_closed_rate_substitution",
+            "proof_prop3_optimizer",
+            "proof_prop3_ternary_log_mgf",
+            "proof_prop3_ternary_score_gap_law",
+            "proof_prop4_finite_log_sum_min_rate",
+            "proof_prop4_union_bound_and_M_sq",
+            "proof_theorem1_convexity_jensen_step",
+            "proof_theorem1_hessian_psd_calculation",
+            "proof_theorem1_randomized_pair_mgf",
+            "proof_theorem1_static_pair_rate",
+            "proof_theorem1_uniform_pair_to_goal_step",
+            "proof_theorem2_convex_average_to_max_component",
+            "proof_theorem2_convex_composition",
+            "proof_theorem2_mixed_approval_probabilities",
+            "remark_approval_rate_monotonicity",
+            "source_corollary_mallows_randomization_no_improvement_positive_noise",
+            "source_corollary_mallows_randomization_no_improvement_zero_noise",
+            "source_definition1_design_invariance",
+            "source_definition2_large_deviation_rate",
+            "source_definition3_rate_optimality",
+            "source_proposition1_design_invariance_iff_strict_prefix_separation",
+            "source_proposition2_pairwise_learning_rate_and_bound",
+            "source_proposition3_k_approval_closed_pairwise_rate",
+            "source_proposition4_finite_sample_M_sq_bound",
+            "source_proposition4_outcome_exact_minimum_rate",
+            "source_theorem1_randomized_scoring_no_improvement",
+            "source_theorem2_randomized_k_approval_fixed_pair_no_improvement",
+            "source_theorem_mallows_W_approval_not_rate_optimal",
+            "source_theorem_randomized_approval_can_help_W_selection"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GGSG19TopThree/FINAL_VALIDATION_REPORT.md",
+            "sha256": "198ac2da37fea81d65c4d11f7b70f32702fb73ecf7833555e20f3d0743fc2892"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GGSG19TopThree/audit/paper_statement_map.json",
+            "sha256": "dd603b13942186c41e168c2f6b62f8ddc78fd56a0eb75dd2e221ad2f72dcd3dd"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GGSG19TopThree/PaperInterface.lean",
+            "sha256": "79fc249aa66e7eb50a794944bc54a03693b02af99b6438844ab70d011a5894d3"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GGSG19TopThree/ProofInterface.lean",
+            "sha256": "5c3e9f564bd91029ab7011356c0a64575a2d309ef161668278c200718dcd1b60"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The selected graph covers the earlier finite-sample and rate comparisons. The fixed-pair statement in Theorem 2 has changed."
+      },
+      "capture_mode": "contemporaneous"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "GGSG19TopThree:reporting-inputs:request-1",
+      "finding_id": "GGSG19TopThree:reporting-inputs",
+      "requested_kind": "retained_graph",
+      "supplier_owner": "retained Lean audit evidence",
+      "selector": {
+        "paper": "GGSG19TopThree",
+        "source_item_ids": [
+          "algorithm_efficient_mallows_arbitrary_pair_joint_location_dp",
+          "assumption_mallows_nontrivial_winner_and_parameter_domain",
+          "assumption_mallows_repeated_insertion_parameter_domain",
+          "assumption_nontrivial_k_approval_cutoffs",
+          "assumption_pairwise_approval_ternary_gap_domain",
+          "assumption_randomized_mechanism_probability_weights",
+          "example_disjoint_one_and_two_approval_winners",
+          "example_randomization_helps_Durham_numeric",
+          "example_randomization_helps_constructed_distribution",
+          "formula_approval_one_sided_probabilities",
+          "formula_outcome_error_QN",
+          "formula_randomized_pair_and_outcome_rates",
+          "model_arbitrary_ordered_tier_goal",
+          "model_cumulative_scores_ranking_and_outcome",
+          "model_expected_score_limit_and_tier_outcome",
+          "model_finite_iid_strict_rankings",
+          "model_k_approval_score",
+          "model_k_ranking_score",
+          "model_mallows_ranking_mass_and_parameter_domain",
+          "model_randomized_scoring_mechanism",
+          "model_reasonable_positional_scoring_rules",
+          "proof_constructed_all_other_cutoffs_worse",
+          "proof_constructed_design_invariance_and_feasibility",
+          "proof_constructed_other_pairs_not_pivotal",
+          "proof_constructed_randomization_strictly_improves_minimum",
+          "proof_mallows_common_pivotal_pair",
+          "proof_mallows_four_candidate_approval_probabilities_and_rates",
+          "proof_mallows_four_candidate_joint_location_matrix",
+          "proof_mallows_repeated_insertion_probability",
+          "proof_prop1_cutoff_rule_witness",
+          "proof_prop1_expected_gap_and_slln",
+          "proof_prop1_score_summation_by_parts",
+          "proof_prop2_chernoff_chain",
+          "proof_prop2_ldp_identity",
+          "proof_prop2_log_mgf_and_rate",
+          "proof_prop2_sample_size_formula",
+          "proof_prop2_score_gap_random_variable",
+          "proof_prop3_closed_rate_substitution",
+          "proof_prop3_optimizer",
+          "proof_prop3_ternary_log_mgf",
+          "proof_prop3_ternary_score_gap_law",
+          "proof_prop4_finite_log_sum_min_rate",
+          "proof_prop4_union_bound_and_M_sq",
+          "proof_theorem1_convexity_jensen_step",
+          "proof_theorem1_hessian_psd_calculation",
+          "proof_theorem1_randomized_pair_mgf",
+          "proof_theorem1_static_pair_rate",
+          "proof_theorem1_uniform_pair_to_goal_step",
+          "proof_theorem2_convex_average_to_max_component",
+          "proof_theorem2_convex_composition",
+          "proof_theorem2_mixed_approval_probabilities",
+          "remark_approval_rate_monotonicity",
+          "source_corollary_mallows_randomization_no_improvement_positive_noise",
+          "source_corollary_mallows_randomization_no_improvement_zero_noise",
+          "source_definition1_design_invariance",
+          "source_definition2_large_deviation_rate",
+          "source_definition3_rate_optimality",
+          "source_proposition1_design_invariance_iff_strict_prefix_separation",
+          "source_proposition2_pairwise_learning_rate_and_bound",
+          "source_proposition3_k_approval_closed_pairwise_rate",
+          "source_proposition4_finite_sample_M_sq_bound",
+          "source_proposition4_outcome_exact_minimum_rate",
+          "source_theorem1_randomized_scoring_no_improvement",
+          "source_theorem2_randomized_k_approval_fixed_pair_no_improvement",
+          "source_theorem_mallows_W_approval_not_rate_optimal",
+          "source_theorem_randomized_approval_can_help_W_selection"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [],
+        "artifact_path": null,
+        "expected_sha256": null
+      },
+      "reason": "The selected graph covers the earlier finite-sample and rate comparisons. The fixed-pair statement in Theorem 2 has changed."
+    },
+    {
+      "id": "GGSG19TopThree:reporting-inputs:request-2",
+      "finding_id": "GGSG19TopThree:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GGSG19TopThree",
+        "source_item_ids": [
+          "source_proposition2_pairwise_learning_rate_and_bound"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GGSG19TopThree.pairwiseError_le_finiteSampleBound"
+        ],
+        "artifact_path": "FiniteSampleBound.lean",
+        "expected_sha256": "299999e1d8f24cd3a2e7c7b06cadbd61a3f22e64d02762be8cd00f7eb5602ea8"
+      },
+      "reason": "The selected graph covers the earlier finite-sample and rate comparisons. The fixed-pair statement in Theorem 2 has changed."
+    },
+    {
+      "id": "GGSG19TopThree:reporting-inputs:request-3",
+      "finding_id": "GGSG19TopThree:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GGSG19TopThree",
+        "source_item_ids": [
+          "source_proposition4_finite_sample_M_sq_bound"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GGSG19TopThree.outcomeError_le_card_sq_mul_finiteSampleBound"
+        ],
+        "artifact_path": "FiniteSampleBound.lean",
+        "expected_sha256": "299999e1d8f24cd3a2e7c7b06cadbd61a3f22e64d02762be8cd00f7eb5602ea8"
+      },
+      "reason": "The selected graph covers the earlier finite-sample and rate comparisons. The fixed-pair statement in Theorem 2 has changed."
+    },
+    {
+      "id": "GGSG19TopThree:reporting-inputs:request-4",
+      "finding_id": "GGSG19TopThree:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GGSG19TopThree",
+        "source_item_ids": [
+          "source_theorem1_randomized_scoring_no_improvement"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GGSG19TopThree.randomizedScoringActual_outcomeExtendedRate_le_static_of_weighted_score"
+        ],
+        "artifact_path": "Theorem1ExtendedRateBridge.lean",
+        "expected_sha256": "49797d2807c45bf0056c63c5da4eda7a1b711782e3f74c1bd824fd3f64b80401"
+      },
+      "reason": "The selected graph covers the earlier finite-sample and rate comparisons. The fixed-pair statement in Theorem 2 has changed."
+    },
+    {
+      "id": "GGSG19TopThree:reporting-inputs:request-5",
+      "finding_id": "GGSG19TopThree:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GGSG19TopThree",
+        "source_item_ids": [
+          "source_theorem2_randomized_k_approval_fixed_pair_no_improvement"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GGSG19TopThree.source_theorem2_fullUniformTie_crossTier_noRandomizationImprovement_source"
+        ],
+        "artifact_path": "Theorem2SourceRateBridge.lean",
+        "expected_sha256": "8b5c39fbd06c760b47f050f8c5dc03c7ed42d7f922fda6ee502dd5691a002fb0"
+      },
+      "reason": "The selected graph covers the earlier finite-sample and rate comparisons. The fixed-pair statement in Theorem 2 has changed."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "papers/GGSG19TopThree/FiniteSampleBound.lean",
+      "sha256": "299999e1d8f24cd3a2e7c7b06cadbd61a3f22e64d02762be8cd00f7eb5602ea8"
+    },
+    {
+      "path": "papers/GGSG19TopThree/Theorem1ExtendedRateBridge.lean",
+      "sha256": "49797d2807c45bf0056c63c5da4eda7a1b711782e3f74c1bd824fd3f64b80401"
+    },
+    {
+      "path": "papers/GGSG19TopThree/Theorem2SourceRateBridge.lean",
+      "sha256": "8b5c39fbd06c760b47f050f8c5dc03c7ed42d7f922fda6ee502dd5691a002fb0"
+    }
+  ]
+}

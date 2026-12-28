@@ -31,6 +31,12 @@ theorem source_unnumbered_iff_restatement_refutesSpec :
   have hboundary := source_iff_converse_boundary_counterexample
   exact hboundary.2 ((hiff boundaryFlipStrategy).mpr hboundary.1)
 
+/-- The forward restatement follows from the source-domain no-free-lunch theorem. -/
+theorem source_unnumbered_forward_restatement_provesSpec :
+    source_unnumbered_forward_restatementSpec := by
+  intro n inst C
+  exact source_theorem1_no_free_lunch_source C
+
 /-- Checked endpoint for Proposition 7. -/
 theorem source_proposition7_fixed_deferral_provesSpec :
     source_proposition7_fixed_deferralSpec := by

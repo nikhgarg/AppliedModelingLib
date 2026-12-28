@@ -1,0 +1,189 @@
+{
+  "schema": 2,
+  "paper": "FreundSchapire1997Hedge",
+  "report_sha256": "8b8645f843ec2a6f86c8d93e56aecb0a9c276ab64bd81a7ae9b6243974ec2988",
+  "source_files": {
+    "audit/result_classification.json": "b0a99f0eb6c89d19c1272bd0d21f5f4cedfca4832a7cf68188e5a37984c077a4"
+  },
+  "documents": {
+    "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md": "cea314c53ef68519ff07cba7b5949e2d9aa41064aebfd77c3ca0b97120598c53"
+  },
+  "rows": [
+    {
+      "result": "Lemma 1",
+      "row_sha256": "1387750487c32685988eb488e746dd10ed07eda215464e1a5d574a977fc09a19",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-1-and-theorem-2-the-hedge-parameter-endpoints",
+          "label": "Parameter domain"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "bae009b3f7c623555c93c16010dc0ec19a0d7f108e1e357a29b48dfb01663d11",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-1-and-theorem-2-the-hedge-parameter-endpoints",
+          "label": "Parameter domain",
+          "paragraph_sha256": "8ad38bb60f84b3321cc32402a1b5ec79a2c784001080624b3cd90e269f8c8d03"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "355211852a3f5139f2c07cfb7b050b5182be766a91ba65e219abc10c9c91da2c",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 4",
+      "row_sha256": "27656188dbf4a68787e4aa593072af4c1569964af02ef8f87dcc409fa4d022de",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-4-and-theorem-5-tuning-domains-and-closed-formulas",
+          "label": "Tuning formula",
+          "paragraph_sha256": "df5014f5444a684496e3368cd11076e32c10bbfc6219c9cceab6fad6a8866375"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 5",
+      "row_sha256": "7197a1b65911ffa3c773e64c4dadc7a15ee6bf36c5b1f25133cdb546b7d59023",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-4-and-theorem-5-tuning-domains-and-closed-formulas",
+          "label": "Tuning formula",
+          "paragraph_sha256": "eaaa640100631ae780791e101c28efe3ff3127a0a04bf232d683fb90a45e3ffa"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 6",
+      "row_sha256": "51a1b0034029e7c5bf0df4845512cc5b46ac9a716d290164bb3fc1dfadcca0ab",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions",
+          "label": "Endpoint convention"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equation (21)",
+      "row_sha256": "2e8acfbbbe5b648560fb7f11f2b6acf0c64e06537e03ac6bb618914432be534d",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions",
+          "label": "Endpoint convention"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equation (22)",
+      "row_sha256": "e56b044d3f93e03962bc6ad3cf6108b9ea8f2cc80bc72cb6f343ddef5e8bd4bf",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-6-and-equations-2122-endpoint-executions",
+          "label": "Endpoint convention"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equation (23)",
+      "row_sha256": "4c390195cd8d2c44f5d6af3d02ccde42ee2c08a06b42ee46e31b0bda3dc8098f",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#lemma-4-and-theorem-5-tuning-domains-and-closed-formulas",
+          "label": "Accuracy domain",
+          "paragraph_sha256": "c0e44d64c3dfc707940bf1203be4bfd62e9b9c26c2d3829d287de1feb2fe0746"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 8",
+      "row_sha256": "ed16f621cedbe403e482a22e0a9c151644c8a032bc493eecc65e4fdb1390c893",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 9",
+      "row_sha256": "53e4d9ab990ecba88f4a04aedbb9c3dffdd326aeb2b81249c8e842672c7c7a72",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorem-9-the-normalized-soft-vote",
+          "label": "Vote domain"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 10",
+      "row_sha256": "2eddc855065c846e2781995adfc74cd079616c236952f50b54a65d5f7a305067",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms",
+          "label": "Endpoint convention"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 11",
+      "row_sha256": "ccf8c423aa471c11472681458dbc4445947865136780b2f73aebaa4bcfad787a",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms",
+          "label": "Endpoint convention"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 12",
+      "row_sha256": "53848e0f83e23e0bcc7bf3574cf5d998998f6f7ece1c465af03578c640318794",
+      "links": [
+        {
+          "href": "docs/SOURCE_FORMULA_DOMAINS_AND_THEOREM9_CORRECTION.md#theorems-1012-endpoints-in-the-variant-algorithms",
+          "label": "Endpoint convention"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    }
+  ]
+}

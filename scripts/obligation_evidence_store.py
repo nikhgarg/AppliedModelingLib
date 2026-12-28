@@ -46,6 +46,7 @@ try:
     from scripts.obligation_paper_bundle import (
         PaperObligationBundle,
         PaperObligationBundleError,
+        INDEX_DOCUMENT_BUNDLE_SCHEMA,
         build_accepting_paper_obligation_bundle,
         build_paper_obligation_bundle,
         validate_paper_obligation_bundle,
@@ -87,6 +88,7 @@ except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
     from obligation_paper_bundle import (
         PaperObligationBundle,
         PaperObligationBundleError,
+        INDEX_DOCUMENT_BUNDLE_SCHEMA,
         build_accepting_paper_obligation_bundle,
         build_paper_obligation_bundle,
         validate_paper_obligation_bundle,
@@ -1319,7 +1321,14 @@ def load_paper_obligation_bundle(
             "paper obligation bundle object references malformed identities"
         )
     graph = _load_graph_object(root, paper, raw_graph_sha256)
-    index_path = _paper_index_path(root, paper, raw_index_sha256)
+    # A semantic index can have several fully validated projections.
+    # Schema 3 binds the exact document in addition to its semantic key.
+    document = raw_index_sha256
+    if bundle_value.get("schema") == INDEX_DOCUMENT_BUNDLE_SCHEMA:
+        document = bundle_value.get("paper_index_document_sha256")
+        if not isinstance(document, str) or not SHA256_RE.fullmatch(document):
+            raise ObligationEvidenceStoreError("malformed paper index document identity")
+    index_path = _paper_index_path(root, paper, document)
     index_value = _load_json_object(index_path, "paper obligation index")
     try:
         paper_index = validate_paper_obligation_index(
@@ -1482,7 +1491,9 @@ def _store_paper_obligation_bundle(
 
     graph_path = _graph_object_path(root, paper, graph.graph_sha256)
     _store_immutable_object(graph_path, graph.projection(), "obligation graph object")
-    index_path = _paper_index_path(root, paper, index.index_sha256)
+    index_path = _paper_index_path(
+        root, paper, bundle.paper_index_document_sha256 or index.index_sha256
+    )
     _store_immutable_object(index_path, index.projection(), "paper obligation index")
     bundle_path = _bundle_path(root, paper, bundle.bundle_sha256)
     _store_immutable_object(bundle_path, bundle.projection(), "paper obligation bundle")

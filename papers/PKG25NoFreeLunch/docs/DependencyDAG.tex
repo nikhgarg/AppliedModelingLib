@@ -76,7 +76,7 @@
 \draw[dag_arrow] (Strategy.south) -- (Lemma8.north);
 \draw[dag_arrow] (Partition.south west) -- (Lemma8.north east);
 \draw[dag_arrow] (JointLaw.south east) -- (P9Witnesses.north west);
-\draw[dag_arrow] (Strategy.south east) -- (P9Witnesses.north west);
+\draw[dag_arrow] (Strategy.south east) -- ([xshift=9mm]P9Witnesses.north west);
 \draw[dag_arrow] (Partition) -- (P9Witnesses);
 \draw[dag_arrow] (Prop6.south east) -- (Prop7.north west);
 \draw[dag_arrow] (Lemma8.south west) -- (Prop7.north east);
@@ -89,10 +89,14 @@
   \textbf{Source clarifications and corrections --- not caveats.}
   Event calibration makes the null-fiber reading explicit; the strategy acts
   on the unit cube with at least one agent; finite measurable cells make the
-  partition recipe well-defined. The checked formalization also establishes the
-  loss/accuracy complement, half-tie counterexample, Proposition 6 index,
-  boundary-converse counterexample, positive-$\epsilon$ domain, and repaired
-  Proposition 9 denominator. The forward Theorem 1 statement is unchanged.
+  partition recipe well-defined. The current selected endpoints prove the
+  forward theorem and the two stated replacements. The memo gives written
+  full-source-domain counterexamples to the archival strict-dominance sentence
+  and converse. Separate retained Lean facts give pointwise half-tie equality
+  and a boundary counterexample on the older real-profile strategy interface;
+  neither is credited as a current full-source-domain Lean refutation.
+  The loss/accuracy complement and the local mixture, positive-$\epsilon$, and
+  denominator repairs support the unchanged five-result proof route.
 };
 
 \draw[dag_dashed_arrow] (Notes.north) -- (Theorem1.south);

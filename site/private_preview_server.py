@@ -54,18 +54,19 @@ def paper_artifact_navigation(path: Path) -> str:
 
 
 def render_markdown_artifact(
-    path: Path, *, css_url: str = "/styles/site.css", navigation: str | None = None
+    path: Path, *, css_url: str = "/styles/site.css", navigation: str | None = None,
+    markdown: str | None = None,
 ) -> bytes:
     """Render report prose while keeping source-only generator comments hidden."""
 
     result = subprocess.run(
         [
-            "pandoc", "--from=markdown+gfm_auto_identifiers", "--to=html5",
+            "pandoc", "--from=markdown+gfm_auto_identifiers+tex_math_single_backslash", "--to=html5",
             "--standalone", "--strip-comments", "--mathml",
             "--metadata", f"pagetitle={path.stem.replace('_', ' ').title()}",
             f"--css={css_url}",
         ],
-        input=path.read_text(encoding="utf-8"),
+        input=path.read_text(encoding="utf-8") if markdown is None else markdown,
         text=True, capture_output=True, check=True, timeout=15,
     )
     return result.stdout.replace(

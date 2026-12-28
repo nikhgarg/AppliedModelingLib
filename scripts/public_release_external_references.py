@@ -62,8 +62,11 @@ def validate_reference(payload: object, paper: str) -> dict:
                    for key in ("lean_files", "lean_lines"))):
         raise ValueError(f"{paper}: invalid revision-pinned Lean code count")
     links = payload["links"]
-    expected = set(LINK_LABELS) if selected == "full" else {"lean_statements", "repository"}
-    if not isinstance(links, dict) or set(links) != expected:
+    allowed = ({"lean_statements", "repository"},)
+    if selected == "full":
+        # A separate theorem index is optional when the report lists the results.
+        allowed = ({"repository"}, {"repository", "report", "lean_statements"}, set(LINK_LABELS))
+    if not isinstance(links, dict) or set(links) not in allowed:
         raise ValueError(f"{paper}: incomplete external links")
     repository = links["repository"]
     if not isinstance(repository, str) or not re.fullmatch(
@@ -73,9 +76,16 @@ def validate_reference(payload: object, paper: str) -> dict:
     for key, url in links.items():
         if not isinstance(url, str) or any(c.isspace() for c in url):
             raise ValueError(f"{paper}: invalid {key} URL")
-        if key != "repository" and not url.startswith(repository + "/blob/"):
+        if key == "repository":
+            continue
+        # Require both a revision and a file. GitHub normalizes relative segments.
+        prefix = repository + "/blob/"
+        parts = url.removeprefix(prefix).split("/")
+        if (not url.startswith(prefix) or len(parts) < 2
+                or any(part in {".", ".."} or not re.fullmatch(r"[A-Za-z0-9_.+~-]+", part)
+                       for part in parts)):
             raise ValueError(f"{paper}: {key} must link into the external repository")
-    if selected == "scope_only" and not links["lean_statements"].endswith(".lean"):
+    if "lean_statements" in links and not links["lean_statements"].endswith(".lean"):
         raise ValueError(f"{paper}: expected a direct Lean link")
     return payload
 
@@ -124,6 +134,9 @@ def load_references(repo: Path, paths: set[str], *, check_readmes: bool = True) 
             validate_reference_folder(reference, paths | {f"papers/{reference['id']}/README.md"},
                                       render_readme(reference))
         references.append(reference)
+    repositories = {r["links"]["repository"].casefold().removesuffix(".git") for r in references}
+    if len(repositories) != len(references):
+        raise ValueError("Repeated external repository in project totals")
     return references
 
 
@@ -132,14 +145,11 @@ def render_rows(references: list[dict]) -> str:
     lines = [indent + BEGIN]
     for reference in references:
         links = reference["links"]
-        note = html.escape(reference.get("results", "Maintained in a separate repository."))
-        folder = f"papers/{reference['id']}/README.md"
-        anchor = (
-            f'<a href="https://github.com/nikhgarg/AppliedModelingLib/blob/main/{folder}" '
-            f'data-local-artifact-href="/artifacts/{folder}">Reference folder</a>'
-        )
         artifacts = " ".join(f'<a href="{html.escape(links[key], quote=True)}">{label}</a>'
                              for key, label in LINK_LABELS.items() if key in reference["links"])
+        details = f'<div class="artifact-links">{artifacts}</div>'
+        if "results" in reference:
+            details += f'<p class="paper-note">{html.escape(reference["results"])}</p>'
         lines.extend([
             indent + f'<tr data-external-reference="{reference["id"]}">',
             indent + "  <td>",
@@ -149,7 +159,7 @@ def render_rows(references: list[dict]) -> str:
             indent + f'  <td>{reference["status"].capitalize()}</td>',
             indent + '  <td aria-label="Human review recorded in the external repository">—</td>',
             indent + f'  <td>{reference["code"]["lean_lines"]:,}</td>',
-            indent + f'  <td><div class="artifact-links">{artifacts} {anchor}</div><p class="paper-note">{note}</p></td>',
+            indent + f'  <td>{details}</td>',
             indent + "</tr>",
         ])
     return "\n".join([*lines, indent + END])

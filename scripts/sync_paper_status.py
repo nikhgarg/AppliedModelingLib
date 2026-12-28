@@ -2425,7 +2425,8 @@ def human_status_rows(
         if payload.get("public_documentation") in documentation.SCOPE_MODES:
             paper = payload["id"]
             prefix = f"papers/{paper}/"
-            report = payload["public_documentation"] == "report"
+            report = payload["public_documentation"] in documentation.REPORT_MODES
+            index = payload["public_documentation"] in ("result_index", "checked_report")
             rows.append({
                 **{key: payload[key] for key in (
                     "id", "title", "authors", "publication", "publication_year", "source_url",
@@ -2440,8 +2441,9 @@ def human_status_rows(
                 "paper_folder": prefix.rstrip("/"), "review_entrypoint": prefix + (documentation.REPORT if report else "README.md"),
                 "artifacts": {
                     "paper_interface": prefix + "PaperInterface.lean", "readme": prefix + "README.md",
-                    **({"report": prefix + documentation.REPORT,
-                        "result_classification": prefix + documentation.COMPARISON} if report else {}),
+                    **({"report": prefix + documentation.REPORT} if report else {}),
+                    **({"checked_results": prefix + documentation.INDEX} if index else
+                       {"result_classification": prefix + documentation.COMPARISON} if report else {}),
                 },
             })
             continue
@@ -3150,7 +3152,7 @@ def site_paper_artifact_links(row: dict[str, Any]) -> str:
     if row.get("public_documentation") in documentation.SCOPE_MODES:
         interface = artifact_anchor("Lean statements", row["artifacts"]["paper_interface"])
         report = (artifact_anchor("Report", row["review_entrypoint"]) + " "
-                  if row["public_documentation"] == "report" else "")
+                  if row["public_documentation"] in documentation.REPORT_MODES else "")
         return f'<div class="artifact-links">{report}{interface} <a href="{html_escape(repository_url)}">Repo</a></div>'
     links = [artifact_anchor("Report", row["review_entrypoint"])]
     artifacts = row.get("artifacts")

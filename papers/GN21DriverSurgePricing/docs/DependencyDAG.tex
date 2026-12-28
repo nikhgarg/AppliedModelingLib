@@ -5,20 +5,21 @@
 \begin{tikzpicture}[node distance=1.1cm and 2.2cm,
   every node/.style={font=\sffamily\small}]
 
-\dagPaperMetadata{Driver Surge Pricing}{Nikhil Garg and Hamid Nazerzadeh}{Management Science / arXiv v4}{2021}{https://arxiv.org/pdf/1905.07544}
+\dagPaperMetadata{Driver Surge Pricing}{Nikhil Garg and Hamid Nazerzadeh}{Management Science / arXiv v4}{2022 (journal), 2021 (arXiv v4)}{https://arxiv.org/pdf/1905.07544}
 \dagPaperLegendRightOfMetadata{
   \node[dag_model, dag_template_legend] (legModel) {formalized\\model};
   \node[dag_lemma, right=0.35cm of legModel, dag_template_legend] (legLemma) {formalized\\lemma};
   \node[dag_result, right=0.35cm of legLemma, dag_template_legend] (legResult) {formalized\\result};
+  \node[dag_partial, right=0.35cm of legResult, dag_template_legend] (legPart) {limited\\scope};
 }
-\daglegend{(legModel)(legLemma)(legResult)}{Legend}
+\daglegend{(legModel)(legLemma)(legResult)(legPart)}{Legend}
 
 \begin{dagPaperBody}
 \begin{scope}[yshift=-0.8cm]
 
-\node[dag_model, text width=4.8cm] (Model) at (0,0) {
+\node[dag_model, text width=4.1cm] (Model) at (-0.55,0) {
   \textbf{Model and IC definitions}\\
-  measurable trip-length policies; single-state and two-state dynamic incentive compatibility
+  drivers choose which trip lengths to accept in each state
 };
 
 \node[dag_lemma, text width=4.7cm] (Renewal) at (6.2,0) {
@@ -33,7 +34,7 @@
 
 \node[dag_lemma, text width=4.5cm] (Lemma2) at (18.6,0) {
   \textbf{Lemma 2}\\
-  two-state CTMC switch probability has the stated closed form
+  the switch probability depends on time and both transition rates
 };
 
 \node[dag_lemma, text width=4.7cm] (Lemma3) at (24.8,0) {
@@ -47,7 +48,7 @@
 };
 
 \node[dag_result, text width=4.7cm] (Prop31) at (6.2,-4.4) {
-  \textbf{Proposition 3.1}\\
+  \textbf{Section 3.1 proposition}\\
   affine single-state prices with $0 \le a \le m/\lambda$ are incentive compatible
 };
 
@@ -58,17 +59,17 @@
 
 \node[dag_result, text width=4.7cm] (Lemma4) at (0,-8.8) {
   \textbf{Lemma 4}\\
-  reward-cutoff optimal threshold exists and is unique up to null off-boundary sets
+  the optimal threshold is unique up to ties and sets of probability zero
 };
 
 \node[dag_lemma, text width=4.7cm] (Lemma5) at (6.2,-8.8) {
   \textbf{Lemma 5}\\
-  endpoint-complete variation gives canonical forms; the zero-density case is stated explicitly
+  the shape of the response determines which trip lengths a driver accepts
 };
 
-\node[dag_lemma, text width=4.7cm] (Lemma6) at (12.4,-8.8) {
+\node[dag_partial, text width=4.7cm] (Lemma6) at (12.4,-8.8) {
   \textbf{Lemma 6}\\
-  endpoint reward derivatives have the sign of the normalized response
+  for one acceptance interval, the derivative sign follows the response at positive density
 };
 
 \node[dag_lemma, text width=4.7cm] (Lemmas78) at (18.6,-8.8) {
@@ -76,24 +77,24 @@
   affine positive-additive responses are quasi-convex; negative-additive responses are quasi-concave
 };
 
-\node[dag_lemma, text width=4.7cm] (Lemmas910) at (24.8,-8.8) {
+\node[dag_partial, text width=4.7cm] (Lemmas910) at (24.8,-8.8) {
   \textbf{Lemmas 9--10}\\
-  structured surge and non-surge ratio intervals make endpoint derivatives positive
+  for a single interval, the derivative is positive at positive density under the assumed price bounds
 };
 
 \node[dag_result, text width=4.8cm] (Thm4) at (18.6,-13.2) {
   \textbf{Theorem 4}\\
-  six price-case forms and all optima, with uniform and empty-baseline cases stated explicitly
+  the price and derivative conditions in each state determine which trip lengths an optimal driver accepts
 };
 
 \node[dag_result, text width=5.1cm] (Thm2) at (30.8,-8.8) {
   \textbf{Theorem 2}\\
-  multiplicative pricing yields reject-long/reject-short optimal-policy forms; an explicit instance has positive finite cutoff deviations in both states
+  with multiplicative prices, optimal drivers can reject long non-surge trips and short surge trips
 };
 
 \node[dag_result, text width=5.1cm] (Thm3) at (30.8,-13.2) {
   \textbf{Theorem 3}\\
-  structured CTMC prices give defined-reward IC and a.e. accept-all uniqueness on the denominator-valid source domain
+  one price schedule makes all surge trips and non-surge trips below a cutoff optimal
 };
 
 % Verified support edges.
@@ -121,9 +122,7 @@
 \draw[dag_arrow] (Lemmas910.south west) -- (Thm4.north east);
 \draw[dag_arrow] (Lemma3.south east) to[out=-25,in=130] (Thm2.north);
 \draw[dag_arrow] (Thm4.east) to[out=15,in=-145] (Thm2.south west);
-\draw[dag_arrow] (Lemmas910.south east) -- (Thm3.north west);
-\draw[dag_arrow, rounded corners=6pt]
-  (Thm4.south) -- ++(0,-0.85) -| (Thm3.south);
+\draw[dag_arrow, rounded corners=6pt] (Lemma3.east) -- ++(9.45,0) |- (Thm3.east);
 
 \end{scope}
 \end{dagPaperBody}

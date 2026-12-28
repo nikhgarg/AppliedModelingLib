@@ -1,0 +1,168 @@
+{
+  "schema": 2,
+  "paper": "GKP26LinearRepresentationHypothesis",
+  "report_sha256": "b931e3a0c78c598ff2de1a5ab68502815cdea0d7de10c364c769ab394b539415",
+  "source_files": {
+    "audit/paper_statement_map.json": "0ebe1d240163e5af7b019c293de6018a9bfba0efdff4e24b63b0ede48635cdd9",
+    "audit/obligation_evidence/current_accepted_graph.json": "ff5491ac0851878a66e12bd65b87dc23c86c59149d52b6f39cf041d8195fcf9a",
+    "audit/obligation_evidence/accepted_graphs/sha256/71/71823f76be388a60c7216354f2e6185cbe2244588872c281d3748f74c223fcff.json": "09270925f8d5ddb7a3245f9bc57587c32b4a103465a07b8660aeaf66c0cf5d1e",
+    "docs/REPORT_MEMO_COVERAGE.json": "b54b5e45ae85ac6752a47a9260d4f4093f962dc847195fd3fdfffbe7d2382c60"
+  },
+  "documents": {
+    "docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md": "872c0a1c7c5694e9d85045768ff179419c7d35f2ef549bb32fff8214d31f7b6f",
+    "docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md": "c0230cc328bf150d634811512e92b86010e9881025ed891e0488813dc3e736c7",
+    "docs/SOURCE_CLARIFICATIONS.md": "5f710479cc1ea52dbdde84e738bd37135743d4862dd5f8f3400335487ea7e699",
+    "docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md": "e1ada4f02cccf65c489f582eeea764c4c2dcbdfcdf2532d82ecd14a1a1e10c56"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1 — Compressed sensing",
+      "row_sha256": "e9ff1c153c32bfd1f2844727df6818819261ab7d4e1bd7d29012d213f136e3d8",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains",
+          "label": "Parameter range",
+          "paragraph_sha256": "71ac221d23aafe001eed0f0bac2bd7f473257b75f20061b2041a8ed6cc92a977"
+        }
+      ],
+      "supporting_item_ids": [
+        "paper_linear_compressed_sensing_dimension_value",
+        "paper_linear_recovery_condition_iff"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2 — Upper bound",
+      "row_sha256": "4f044b73f2aa0c7f19a5b54ae800512b191d1bdb237a773f6b3368d95f6773c8",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 3 — Lower bound",
+      "row_sha256": "1313ae78d72dbd1a00b31612236493f77b5437ce731dde0f05fa1c35c96dfed9",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains",
+          "label": "Parameter range",
+          "paragraph_sha256": "371d723655358353478938e7d5b43498074ff34a5ba66ed8dc8c00ea146ee7d6"
+        },
+        {
+          "label": "Independent proof",
+          "href": "docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md#main-lower-bounds"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma 5 — Incoherence of random matrices, and its dimension consequence",
+      "row_sha256": "e473fd9ef4ba073ef8626ed2a7ff3e248c36b09e3ef719ba25a207e60fd870e9",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 7 — Alon’s rank theorem",
+      "row_sha256": "6bf9f8af391451126748fa53d71b1577eea7c854e15259913bb4a1b069b5324b",
+      "links": [
+        {
+          "label": "Rank assumption",
+          "href": "docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md#lemma-7"
+        }
+      ],
+      "source_item_ids": [
+        "paper_alon_normalized_rank_bound_external"
+      ],
+      "categories": {
+        "formalization_gap": "substantive"
+      }
+    },
+    {
+      "result": "Corollary 8 — Rank bound after row scaling",
+      "row_sha256": "14f146771668cd92cdb8afb4611edd8ed4d53171601aa9e5d72a2552506cdf9d",
+      "links": [
+        {
+          "label": "Scaling argument",
+          "href": "docs/ALON_RANK_COROLLARY_SOURCE_NOTE.md#corollary-8"
+        }
+      ],
+      "source_item_ids": [
+        "paper_alon_scaled_rank_corollary"
+      ],
+      "categories": {
+        "formalization_gap": "minor"
+      }
+    },
+    {
+      "result": "Proposition 9 — Feature geometry construction",
+      "row_sha256": "6e4ec04ff7db79fac70d94c313d6394984b4c76cb3b55f1d9221d4cd9588c9c6",
+      "links": [
+        {
+          "label": "Proof correction",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-9-choosing-the-coherence-scale"
+        }
+      ],
+      "supporting_item_ids": [
+        "paper_geometry1_correlation_envelope_errors_tend_to_zero"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 11 — Norm-constrained feature geometry",
+      "row_sha256": "2927c080adf6126d07cedd4b8db7c55fc312e816d6f22dd29509cab4a8c66ac3",
+      "links": [
+        {
+          "href": "docs/GEOMETRY2_DENOMINATOR_SOURCE_NOTE.md#proposition-11-normalized-correlation-bound",
+          "label": "Correlation bounds"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#nondegenerate-parameter-domains",
+          "label": "Parameter range",
+          "paragraph_sha256": "e7f4ed5925fd16367d594f208208962328f2cbe187bda3a599ce75b6b83e282b"
+        }
+      ],
+      "proof_item_ids": [
+        "paper_geometry2_probe_column_correlation_upper_corrected",
+        "paper_geometry2_representation_column_correlation_upper_corrected",
+        "paper_geometry2_self_column_correlation_lower"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 12 — Threshold lower bound",
+      "row_sha256": "0303d90b7aea154ec3efbe6ad4156c1a46fa7b05815098d743b03a5f385fb1ab",
+      "links": [
+        {
+          "label": "Proof correction",
+          "href": "docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md#theorem-12"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Corollary 13 — Activation and bias",
+      "row_sha256": "7985fc1e67d455b270e14353e53223d0a54051a09cdabaeccdbff99a42bb5171",
+      "links": [
+        {
+          "label": "Threshold reduction",
+          "href": "docs/THRESHOLD_ACTIVATION_ASYMPTOTIC_SCOPE_MEMO.md#corollary-13"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

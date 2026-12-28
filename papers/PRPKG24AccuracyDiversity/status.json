@@ -77,7 +77,6 @@
     }
   ],
   "artifacts": {
-    "pending_result_classification_intake": "papers/PRPKG24AccuracyDiversity/audit/result_classification_intake.json",
     "assumptions": "papers/PRPKG24AccuracyDiversity/Assumptions.lean",
     "dependency_dag_pdf": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.pdf",
     "dependency_dag_tex": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.tex",
@@ -99,7 +98,7 @@
     "reviewed_rows": 0,
     "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
     "stale_rows": 0,
-    "total_rows": 25,
+    "total_rows": 26,
     "uncertain_rows": 0
   },
   "human_summary": "Proposition 2's printed finite bound appears to miss a factor of 2; Lean proves the corrected finite bound, which is sufficient for the asymptotic 1/2-homogeneity result.",
@@ -122,11 +121,11 @@
   ],
   "paper_interface": {
     "declaration_rows": 133,
-    "line_count": 3068,
+    "line_count": 3073,
     "maintainability_issue": "The large interface separates the selected transparent specifications from proof endpoints, governing definitions, and supplemental material.",
     "oversized": true,
     "path": "papers/PRPKG24AccuracyDiversity/PaperInterface.lean",
-    "review_rows": 25,
+    "review_rows": 26,
     "review_rows_meaning": "25 selected source-facing claims. Governing definitions are reviewed separately; Example 1 is supplemental."
   },
   "repository_visibility": "public",
@@ -243,6 +242,7 @@
       "example1_calibrated_log_relaxationSpec"
     ],
     "include_names": [
+      "example1_calibrated_log_relaxationSpec",
       "theorem1_i_formulaSpec",
       "theorem1_ii_formulaSpec",
       "theorem1_iii_formulaSpec",
@@ -300,6 +300,7 @@
     "proposition_spec_proofs": {
       "corollary1Spec": "corollary1Spec_proof",
       "corollary3_iid_bernoulli_conclusionSpec": "corollary3_iid_bernoulli_conclusionSpec_proof",
+      "example1_calibrated_log_relaxationSpec": "example1_calibrated_log_relaxationSpec_proof",
       "lemma1_bounded_topk_loss_asymptotic_of_pdf_sourceSpec": "lemma1_bounded_topk_loss_asymptotic_of_pdf_sourceSpec_proof",
       "lemmaD1_i_corrected_uniform_optimizer_shares_sourceSpec": "lemmaD1_i_corrected_uniform_optimizer_shares_sourceSpec_proof",
       "lemmaD1_ii_corrected_powerTail_optimizer_shares_sourceSpec": "lemmaD1_ii_corrected_powerTail_optimizer_shares_sourceSpec_proof",
@@ -370,6 +371,13 @@
           "lemmaD4_corrected_pareto_fixed_rank_sourceSpec",
           "lemmaD5Spec",
           "proposition5_iid_topk_identitySpec"
+        ],
+        "title": "Additional source results"
+      },
+      {
+        "id": "additional_source_results",
+        "names": [
+          "example1_calibrated_log_relaxationSpec"
         ],
         "title": "Additional source results"
       }

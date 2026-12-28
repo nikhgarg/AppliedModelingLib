@@ -768,6 +768,38 @@ print(json.dumps(blocked))
             with mock.patch.object(contract, "graph_engine_projection", return_value=new_engine):
                 self.assertEqual(contract.validated_graph_carrier_inventory(
                     context.folder, context, graph_request=request, repository_root=root), inventory)
+                surface = SimpleNamespace(
+                    declaration_inventory=inventory, graph_request=request,
+                    build_input_provider=object(), semantic_targets={},
+                    paper_semantic_targets={}, library_semantic_targets={},
+                    library_declaration_sources={}, carrier_reused=True,
+                )
+                context.issued_by_builder = True
+                context.surface = surface
+                current = contract.graph_context_input_sha256(context, repository_root=root)
+                self.assertNotEqual(old_sha, current)
+                def actual():
+                    return contract.realization_context_sha256(context, surface, repository_root=root)
+
+                self.assertEqual(actual(), old_sha)
+                self.assertEqual(contract.builder_issued_v11_lean_review_graph_carrier(
+                    context.folder, context, repository_root=root), context.v11_lean_review_graph_payload)
+                checkpoint = contract.checkpoint_builder_issued_v11_lean_review_graph(
+                    context.folder, context, repository_root=root)
+                from scripts.closeout_content_store import load_closeout_object
+                self.assertEqual(load_closeout_object(root, checkpoint, expected_kind="v11_lean_review_graph"),
+                                 context.v11_lean_review_graph_payload)
+                surface.carrier_reused = False
+                self.assertEqual(actual(), current)
+                surface.carrier_reused = True
+                surface.declaration_inventory = {"schema": 1, "declarations": ["other"]}
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    actual()
+                surface.declaration_inventory = inventory
+                surface.graph_request = {**request, "schema": 2}
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    actual()
+                surface.graph_request = request
                 with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
                     contract.validated_graph_carrier_inventory(
                         root / "other" / context.folder.name, context,
@@ -776,6 +808,8 @@ print(json.dumps(blocked))
                     contract.validated_graph_carrier_inventory(
                         context.folder, context, graph_request={**request, "schema": 2}, repository_root=root)
                 path.write_bytes(raw + b" ")
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    actual()
                 with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
                     contract.validated_graph_carrier_inventory(
                         context.folder, context, graph_request=request, repository_root=root)
@@ -790,6 +824,8 @@ print(json.dumps(blocked))
                         changed.folder, changed, graph_request=request, repository_root=root)
             changed_engine = {**new_engine, "sources": [{"path": "producer", "sha256": "e" * 64}]}
             with mock.patch.object(contract, "graph_engine_projection", return_value=changed_engine):
+                with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
+                    actual()
                 with self.assertRaises(contract.V11LeanReviewGraphCarrierMismatch):
                     contract.validated_graph_carrier_inventory(
                         context.folder, context, graph_request=request, repository_root=root)

@@ -1,0 +1,296 @@
+{
+  "schema": 2,
+  "paper": "LBG22StrategicRanking",
+  "report_sha256": "c3713638774808b98dc80ff06620f196fd2db5907045e6e139dc3e7c3ef53b6f",
+  "source_files": {
+    "audit/paper_statement_map.json": "045b3e8b0ae0b9a8702657128a923280e9c1cf2b1116b205d5608a271c0642da",
+    "audit/obligation_evidence/current_accepted_graph.json": "ebe7469364afab39d9cf49aaca96c15a450e1e05e3a0047f1d623dab987eb1b3",
+    "audit/obligation_evidence/accepted_graphs/sha256/69/69319b9edee55b5deee58c4412af71b1c142d166ef7433d24bca39c57861e869.json": "22a28738554c420d832061372d876d4f86eb13b15d493ad1926ec7229eceb553",
+    "docs/REPORT_MEMO_COVERAGE.json": "5bd3213183045b823a84651bf1725745028609498f92c4883ad51df40fee38a8"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "131f4676cd258186a8e12db779a03572cc8059a4780d614f3e95fb1d3f8eeebd"
+  },
+  "rows": [
+    {
+      "result": "Proposition 2.1: rank preservation",
+      "row_sha256": "a8e121950cd5d58e4a872464778c0834b23d5a5a0577a05b7e01f2a36e7de62d",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response",
+          "label": "Tie priorities"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2.2: second-price effort",
+      "row_sha256": "c020716c62d5cb48d6e600cc592480a93b95c90d29f61a04928a40c52f0df7eb",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response",
+          "label": "Tie priorities"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 3.1, welfare optimum",
+      "row_sha256": "4c879efdf33251eac161c8c0b3cb6990cee3a85b3bbfbd03000f6a0dcedc906a",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-31",
+          "label": "Regularity conditions"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 3.1, cutoff comparison",
+      "row_sha256": "a20b20c5717e808cb21d1eb2a5f082c273a6a9c3d61e0ad49d0edb9f20707e2f",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-31",
+          "label": "Regularity conditions"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "corrected_result": "substantive",
+        "additional_assumptions": "substantive"
+      }
+    },
+    {
+      "result": "Proposition 3.2: private utility",
+      "row_sha256": "d3a107f97e0ec15bb766c962658a624a5b2220021a65055c834f7077b959681f",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#associated-normalization-and-access-corrections",
+          "label": "Proof correction",
+          "paragraph_sha256": "ce291cc5491019c7ea5d73ba8348f9780c2514bd0e8fc73badcb102c3a3608de"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 3.3: three-level improvement",
+      "row_sha256": "e5305795a7b98823dfd331423408a14e893c7b63e1949d3eee9b2d0de4921c4d",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#associated-normalization-and-access-corrections",
+          "label": "Replacement example",
+          "paragraph_sha256": "12c13047e270b009f60411e34f805df2c3817d1ebf86f2a760bf68a74c4edbcd"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 3.4: societal utility",
+      "row_sha256": "781a65cbab63e4ab0c29f1fbe0846b2e5a1f3b8ee55dc74a07a066c22172f561",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#associated-normalization-and-access-corrections",
+          "label": "Proof correction",
+          "paragraph_sha256": "70f56e42381e7440134b23f29d6706b586a388acdcb4d3598aba726471ebacaa"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 4.1: group equilibrium",
+      "row_sha256": "4dce6d51a3c083e55a545c58ea1dfc0121c19acfa5241df46337b7cc40099951",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#associated-normalization-and-access-corrections",
+          "label": "Quantile definition",
+          "paragraph_sha256": "0b689dc60ef3448cfa75666f3a36c9bfb58911938621e897686743a9a28c312f"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 4.2: welfare gap",
+      "row_sha256": "c7b39903a768efae5aaeabbdd413a05227f46668cc0aedffb7b16404a9e93445",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#propositions-42-and-43-welfare-gaps-and-feasible-derivatives",
+          "label": "Strictness conditions",
+          "paragraph_sha256": "0f76fec6841886bc33a7d119f83a44ccca6239543b4b151b1fda669dfd677ec4"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 4.3: gap comparative statics",
+      "row_sha256": "d184e77ef443c5ce5bb732c255f3eeb99c292bd022ed5d81bfe72ee443fc4fb2",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#propositions-42-and-43-welfare-gaps-and-feasible-derivatives",
+          "label": "Comparative statics",
+          "paragraph_sha256": "87b9ed1a3d04143a28b817f8311a99536ea54e3a9ea07a15c2fb112350f87d46"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 4.4: access",
+      "row_sha256": "142cbf565e099ca5ecb51ad97b657569a85c14da1b99d60b45c21755f163a851",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#associated-normalization-and-access-corrections",
+          "label": "Proof correction",
+          "paragraph_sha256": "3647bd8892a52c2800e2453f639abaed8d6cba2fc8aa9b05d031bcc739eb5ed7"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Corollary A.1: effort comparative statics",
+      "row_sha256": "7d87b20fe774b4f851a1b386ee72d78e765a903d2988edee3756d7656a9d1438",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-effort-comparative-statics-and-proposition-b1",
+          "label": "Proof index range",
+          "paragraph_sha256": "fc5052ce8abf9dbce974e326e290298a09f5d737a026c8c5c5534dfd7a04b198"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Remark A.2: ties in pre-effort skill",
+      "row_sha256": "bd6b754c11d0c380d6803c7f7ee5243f34041922a0038152ca7adcfb39457114",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition B.1: multidimensional ranking",
+      "row_sha256": "b5a6c9f2641a6f31686b6437559e6ed563edc93a7cd0d71dc173e8dc9c74abc7",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-effort-comparative-statics-and-proposition-b1",
+          "label": "Reward ordering",
+          "paragraph_sha256": "d9f92d9efc2c2417d72a5d10b4e84c483beddee58375cfddc9f043acb1f31c7b"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor"
+      }
+    },
+    {
+      "result": "Proposition B.2: weighted utility",
+      "row_sha256": "6b10d9ea677e5844e6733092312e63e0f79d688770a999be31affc37f239ddac",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-b2",
+          "label": "Regularity conditions"
+        },
+        {
+          "label": "Tie priorities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response"
+        }
+      ],
+      "categories": {
+        "corrected_result": "substantive",
+        "additional_assumptions": "substantive"
+      }
+    },
+    {
+      "result": "Lemma C.1: tied scores",
+      "row_sha256": "cfec2446d6f9365893d6fecf7057b43a3f745c91d0b66f42fa3b530062fb3bac",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response",
+          "label": "Tie priorities"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma C.2: null deviations",
+      "row_sha256": "677459c396c805dea8ee9b13d18d5c29571c07da710cfe7894bd131b4a120aa7",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#stated-model-known-priorities-and-continuum-best-response",
+          "label": "Null deviations"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.3: cost-gap ordering",
+      "row_sha256": "048755189c41b06939ead24c8b007e3808b516b96026f952cc13bbde1ea66c0a",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma C.4: production-gap ordering",
+      "row_sha256": "34952e3e70184af2be5964142f0e4bb98f9a9e74e97e8db61b59909ad7e0482d",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

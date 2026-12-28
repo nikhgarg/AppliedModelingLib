@@ -9,7 +9,29 @@ from scripts.tests.test_public_release_external_references import fixture_refere
 
 class ResultListTests(unittest.TestCase):
     def setUp(self):
+        # Validate these miniature repository fixtures against their own
+        # independent row inventory. No live release records are part of them.
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+        from scripts import public_release_report_rows as records
+
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        validator = Path(directory.name)
+        (validator / Path(records.REGISTRY).name).write_text(json.dumps({"schema": 1, "reports": {}}))
+        source = patch.object(records, "__file__", str(validator / Path(records.__file__).name))
+        source.start()
+        self.addCleanup(source.stop)
+        self.pins = {name: json.dumps({"schema": 1, "reports": {}}).encode()
+                     for name in (docs.review.BINDINGS, records.REGISTRY)}
+        self.registry = validator / Path(docs.review.BINDINGS).name
+        self.registry.write_bytes(self.pins[docs.review.BINDINGS])
+        module = patch.object(docs.review, "__file__", str(self.registry.with_suffix(".py")))
+        module.start()
+        self.addCleanup(module.stop)
         self.files = {
+            **self.pins,
             "papers/Example.lean": b"import Example.PaperInterface\n",
             "papers/Example/PaperInterface.lean": b"theorem example : True := trivial\n",
         }
@@ -41,6 +63,26 @@ class ResultListTests(unittest.TestCase):
                 self.check()
             self.files[key] = self.files[key][:-1]
 
+    def test_missing_and_forged_review_registry_are_rejected(self):
+        self.check()
+        self.files.pop(docs.review.BINDINGS)
+        with self.assertRaisesRegex(ValueError, "omits"):
+            self.check()
+        self.files[docs.review.BINDINGS] = b'{"schema":1,"reports":{"extra":{}}}'
+        with self.assertRaisesRegex(ValueError, "replace"):
+            self.check()
+
+    def test_full_guard_uses_the_same_reader_for_records_and_memos(self):
+        from unittest.mock import patch
+        from scripts import public_release_memo_coverage as coverage
+
+        read, paths = self.files.__getitem__, set(self.files)
+        expected = self.check()
+        with patch.object(coverage, "check_all", side_effect=ValueError("stale memo")) as check:
+            with self.assertRaisesRegex(ValueError, "stale memo"):
+                docs.check_candidate(paths, read)
+        check.assert_called_once_with({}, paths, read, expected)
+
     def test_prose_and_extra_fields_are_rejected(self):
         for change in ({"results": "Theorem 2 has an error."}, {"audit": "text"},
                        {"human_review": "10/1"}, {"repository_visibility": "private_only"}):
@@ -51,7 +93,7 @@ class ResultListTests(unittest.TestCase):
                 self.check()
 
     def test_full_report_requires_opt_in(self):
-        self.files = {"papers/Test/status.json": b'{"repository_visibility":"public"}'}
+        self.files = {**self.pins, "papers/Test/status.json": b'{"repository_visibility":"public"}'}
         with self.assertRaises(ValueError):
             self.check()
         self.files[docs.POLICY] = b'{"Test":"full"}'
@@ -95,7 +137,6 @@ class ResultListTests(unittest.TestCase):
             self.files[prefix + "README.md"] = docs.render_readme(row).encode()
             self.files[prefix + "scope.json"] = json.dumps(row).encode()
 
-        from unittest.mock import patch
         from scripts.classification_rules import digest
         comparison["public_content_sha256"] = digest(comparison)
         self.files[prefix + docs.COMPARISON] = json.dumps(comparison).encode()
@@ -104,9 +145,8 @@ class ResultListTests(unittest.TestCase):
         approved = {"Example": dict(scope=hashlib.sha256(scope).hexdigest(),
                                      files=digest(json.loads(scope)["report_files"]),
                                      content=comparison["public_content_sha256"])}
-        trust = patch.object(docs.review, "reviewed_reports", return_value=approved)
-        trust.start()
-        self.addCleanup(trust.stop)
+        self.files[docs.review.BINDINGS] = json.dumps({"schema": 1, "reports": approved}).encode()
+        self.registry.write_bytes(self.files[docs.review.BINDINGS])
         with self.assertRaises(ValueError):
             self.check()
         self.files[docs.POLICY] = b'{"Example":"report"}'

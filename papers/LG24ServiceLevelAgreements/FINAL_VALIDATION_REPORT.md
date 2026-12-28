@@ -1,5 +1,5 @@
 # Final Validation Report: Redesigning Service Level Agreements: Equity and Efficiency in City Government Operations
-Updated: 2026-09-09
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
@@ -27,14 +27,14 @@ prose are not part of this formalization.
 
 ## 4. Researcher Summary of Checked Results
 
-| Result | Comparison with source |
+| Result | Comparison with the paper |
 | --- | --- |
 | Proposition 2.1 (equivalent reciprocal-capacity representation) | **Exact.** |
 | Propositions 2.2 and 2.3 (extreme efficiency and extreme equity) | **Exact.** |
 | Proposition 2.4 (price of equity) | **Exact.** |
 | Proposition 2.5 (centralization gain) | **Exact.** |
 | Equation (1) (stationary response-time tail) | **Exact.** |
-| Unnumbered all-request fraction consequence following Equation (2) | **Exact with source clarification:** stationary probability/intensity fraction, without a raw-arrival empirical-frequency limit. [Reading](docs/SOURCE_CLARIFICATIONS.md#meaning-of-the-all-request-fraction). |
+| [Unnumbered all-request fraction consequence following Equation (2)](docs/SOURCE_CLARIFICATIONS.md#meaning-of-the-all-request-fraction) | **Exact with source clarification.** The fraction is the long-run rate of timely requests divided by the arrival rate in a stationary system. This does not claim that the observed fraction converges along each arrival sequence. |
 
 ## 5. Remaining Boundaries and Gaps
 
@@ -122,14 +122,7 @@ are readable, with no clipping.
 
 ## 17. Validation Checks
 
-All ten selected source-to-Lean comparisons are reviewed. The current
-Lean-owned graph verifies their specification/proof pairings and contains no
-placeholder proof or separate paper assumption. Strict closeout completed all
-ten checks on 2026-09-06; the [closure receipt](FINAL_CLOSURE_RECEIPT.md)
-records the accepted graph and focused build. Currentness can be checked with
-`python3 scripts/final_closure_receipt.py --paper LG24ServiceLevelAgreements --check`.
-
-
+The [closure receipt](FINAL_CLOSURE_RECEIPT.md) records the September 6, 2026 build and the checks on ten statement and proof pairs.
 
 ## 18. Paper Definitions Checked
 
@@ -206,7 +199,7 @@ conditions. Both are formalized; neither imports a cited-tail conclusion.
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The current [source-to-Lean ledger](FINAL_CLOSURE_RECEIPT.md)
+The current source-to-Lean ledger
 records ten matching independent agent comparisons. These include the expanded
 model definitions governing each statement. No independent human row review
 has been recorded.

@@ -3960,8 +3960,8 @@ def graph_native_source_spec_realization_receipts(
     receipts, errors = graph_native_realization_receipts_from_inventory(
         source_map=payload,
         inventory=graph_surface.declaration_inventory,
-        context_input_sha256=v11_graph.graph_context_input_sha256(
-            evidence_context,
+        context_input_sha256=v11_graph.realization_context_sha256(
+            evidence_context, graph_surface,
             repository_root=ROOT,
         ),
         expected_paper_declarations=graph_surface.paper_semantic_targets,

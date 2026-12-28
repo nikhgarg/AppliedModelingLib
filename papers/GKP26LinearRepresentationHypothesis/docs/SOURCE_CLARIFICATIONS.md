@@ -4,7 +4,7 @@
 
 ## Proposition 9: choosing the coherence scale
 
-- **Auxiliary scale:** replace $\mu=\epsilon/[k(1+\lambda^2)]$ by
+- **Proof correction.** Replace $\mu=\epsilon/[k(1+\lambda^2)]$ by
   $$
   \mu=\frac{\epsilon\lambda^2}
   {4(k+1)(1+\lambda)^2(1+\lambda^2)(1+2\lambda)},
@@ -17,7 +17,7 @@
 ## Nondegenerate parameter domains
 
 - **Theorem 1 (compressed sensing):** the finite construction is proved for $1\leq k$ and $2k\leq m$. The paper identifies $k=O(\log m)$ as its intended regime in [Section 1.2](https://arxiv.org/html/2602.11246v1#S1.SS2); since $k/m\to0$, the finite cutoff holds for all sufficiently large $m$. The checked bound therefore proves the stated $d=O(k\log(m/k))$ asymptotic conclusion in that regime.
-- **Theorem 3 (lower bound):** use the nontrivial accuracy range $0<\epsilon<1$, together with the displayed lower restriction on $\epsilon$. Since features lie in $[-1,1]$, tolerance $\epsilon>1$ already permits the zero predictor. The endpoint $\epsilon=1$ is outside the checked result.
+- **Theorem 3 (lower bound):** the [proof](../SourceMainPointwiseBounds.lean#L314) covers every $k\ge2$ with $5k^3<\epsilon^2m$ and $0<\epsilon<1$, including fixed $k$. Since features lie in $[-1,1]$, tolerance $\epsilon>1$ already permits the zero predictor. The endpoint $\epsilon=1$ is outside the checked result.
 - **Proposition 11:** retain $0<\epsilon<1$, the printed $\gamma\ge1$, and the ordinary positive-integer sparsity convention $1\le k$. Both printed one-power denominators are proved on that range by a pairwise-pivot argument. The source's own sparsity-level uses of $k$, including divisions by $k$ and explicit $k\ge1$ uses in the same framework, support this convention; proof use of $e_i$ alone is not treated as a theorem-statement amendment. Separately, $\epsilon=2$, $\gamma=1$, and $A=B=I_2$ satisfy full recovery but violate both printed inequalities, so the unrestricted literal $\epsilon>0$ wording needs the recorded very-minor range qualification.
 
 **Source:** compressed sensing, `cited publication:184-199`, intended regime `:227`; lower bound, `:220-227`; Proposition 11, `:638-680`.

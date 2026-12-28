@@ -5,7 +5,7 @@
 |---|---|
 | Final status | Formalized |
 | Paper reference | [A No Free Lunch Theorem for Human-AI Collaboration](https://ojs.aaai.org/index.php/AAAI/article/view/33574) by Kenny Peng, Nikhil Garg, Jon Kleinberg; AAAI, 2025. |
-| Lines of Code | 8,372 |
+| Lines of Code | 8,383 |
 
 ## Key Links
 

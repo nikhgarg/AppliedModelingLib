@@ -1,5 +1,13 @@
-# Source Clarifications
+# Seat shares under two-party voting
+
+## Initial candidate list
+
+**Source clarification for Proposition 1.** The proposition gives a minimum number of candidates per party. It leaves implicit which candidates are in the count at the start. We read the two party lists as disjoint and exhaustive. Everyone on either list starts in the count.
 
 ## Proposition 1: floor-Droop arithmetic
 
-- Appendix C's temporary assumption that turnout `V` is divisible by `M+1` → exact floor-Droop arithmetic for every turnout in Proposition 1, where `M` is the seat count. With `Q=floor(V/(M+1))+1`, use `(M+1)(Q-1) <= V < (M+1)Q` and the source bound `V >= M(M+1)`. This supplies the nondivisible cases of the same rounded-seat conclusion without adding a turnout assumption.
+**Proof adjustment.** Appendix C simplifies the calculation by taking the number of voters $V$ to be divisible by $M+1$, where $M$ is the number of seats. The proposition allows any $V\ge M(M+1)$. The proof uses the rounded quota $Q=\lfloor V/(M+1)\rfloor+1$ directly. The inequalities
+$$
+(M+1)(Q-1)\le V < (M+1)Q
+$$
+give the same seat guarantee even when the division leaves a remainder.

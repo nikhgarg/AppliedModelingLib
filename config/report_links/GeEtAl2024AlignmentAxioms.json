@@ -1,0 +1,254 @@
+{
+  "schema": 3,
+  "paper": "GeEtAl2024AlignmentAxioms",
+  "report_sha256": "1459d8e3d09c0c6766e9076ab9ef9baf9a59958e75e74cafcec65057441ee98f",
+  "scope_sha256": "280dd53e1439a2875a0c8966d822f79fe2e516516f344d969ca8d073f07b44b1",
+  "source_files": {
+    "audit/checked_results.json": "40c1a934107b81ab36f2404b13f8930c47f08dd164aa54aca55946c13885838a"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md": "632659a3805c01fc6cd67cfe2f881e48e9ade0252b5fa9dc79032db933446266"
+  },
+  "rows": [
+    {
+      "row_sha256": "7336b2fdec836436a1a06e15a1c1f15474850cf60e75362a548f7f026f6a34e2",
+      "result": "Theorem 3.1",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "theorem3_1"
+      ],
+      "component_ids": [
+        "theorem3_1"
+      ]
+    },
+    {
+      "row_sha256": "52695d5ad1f891a92e5ff9fa39a450a9107c13db8ee4a34fa035f3885f81e53c",
+      "result": "Lemma 3.2",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Loss assumptions",
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#loss-assumptions"
+        }
+      ],
+      "source_item_ids": [
+        "lemma3_2"
+      ],
+      "component_ids": [
+        "lemma3_2"
+      ]
+    },
+    {
+      "row_sha256": "d84cd129f8b4d7b2c80d24f94a04fa428256527ce6af23cae1fee548ec101375",
+      "result": "Lemma 3.3",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "lemma3_3"
+      ],
+      "component_ids": [
+        "lemma3_3"
+      ]
+    },
+    {
+      "row_sha256": "105d87f06abea56817f9a32baa3619761ae4380d2041781530d19f5d032d11bd",
+      "result": "Lemma 3.4",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "lemma3_4"
+      ],
+      "component_ids": [
+        "lemma3_4"
+      ]
+    },
+    {
+      "row_sha256": "e54f6cce1e78ee5f27018cb846dd72a6b6675340fd2df8e9bcf0d7d7b1d7862c",
+      "result": "Lemma 3.5",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Perturbing the copies",
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#perturbing-the-copies"
+        }
+      ],
+      "source_item_ids": [
+        "lemma3_5"
+      ],
+      "component_ids": [
+        "lemma3_5"
+      ]
+    },
+    {
+      "row_sha256": "f3c11d2cdbd8e18031c2ea828d4d99b33a9a90c8260d668d24956a3590fe769f",
+      "result": "Theorem 3.6",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "theorem3_6"
+      ],
+      "component_ids": [
+        "theorem3_6"
+      ]
+    },
+    {
+      "row_sha256": "9435e6ee97ff8659c2deaed0fde59ec4eba00d4e6c2a960a2d27b528d4f26135",
+      "result": "Theorem 3.7 and its consequences",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Majority examples",
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#majority-examples"
+        }
+      ],
+      "source_item_ids": [
+        "theorem3_7_and_attached_consequences"
+      ],
+      "component_ids": [
+        "theorem3_7_and_attached_consequences"
+      ]
+    },
+    {
+      "row_sha256": "cdfd7471d4dad9fea6ba14ae6d60ae42d3a9749353fa28ab1f7c0ac8a41db413",
+      "result": "Theorem 4.3",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Copeland ties",
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#copeland-ties"
+        }
+      ],
+      "source_item_ids": [
+        "theorem4_3"
+      ],
+      "component_ids": [
+        "theorem4_3"
+      ]
+    },
+    {
+      "row_sha256": "a3a137fbd429de696b90788d852524f5871683d9f8de291e08c9dd7cc799a85a",
+      "result": "Observations after Definition 2.2",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "pmc_ranking_uniqueness_and_nonexistence"
+      ],
+      "component_ids": [
+        "pmc_ranking_uniqueness_and_nonexistence"
+      ]
+    },
+    {
+      "row_sha256": "5cc02a6e9bb946552455784a8eb37c995f079e5a21ed9dda91e4fdafbf4001ee",
+      "result": "Appendix B (PMC example)",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "appendix_b_unique_pmc_infeasible_example"
+      ],
+      "component_ids": [
+        "appendix_b_unique_pmc_infeasible_example"
+      ]
+    },
+    {
+      "row_sha256": "4f3e65146e435a27888c8e359e8266994c18c83cd8ea7ec7aae01fc9e3ec08a6",
+      "result": "Theorem C.2",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "theoremC_2"
+      ],
+      "component_ids": [
+        "theoremC_2"
+      ]
+    },
+    {
+      "row_sha256": "d8fbeb5ccc722ebb1e8d6e6eea23e90c4d02730bfc3c1a8ac70c9fbe0457b1ec",
+      "result": "Theorem C.3",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Kemeny ties",
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#kemeny-ties"
+        }
+      ],
+      "source_item_ids": [
+        "theoremC_3"
+      ],
+      "component_ids": [
+        "theoremC_3"
+      ]
+    },
+    {
+      "row_sha256": "9cdadeb5fce5cc82c05e85a9cf340d6c1bee4d5b8a4755ecce3190ca8c0b891d",
+      "result": "Theorem C.4",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "theoremC_4"
+      ],
+      "component_ids": [
+        "theoremC_4"
+      ]
+    },
+    {
+      "row_sha256": "45148d5850d02415fd5228a9f20c2150c68c71acce6f4ba1f4606d869795c8ca",
+      "result": "Theorem C.5",
+      "categories": {
+        "exact": null
+      },
+      "links": [],
+      "source_item_ids": [
+        "theoremC_5"
+      ],
+      "component_ids": [
+        "theoremC_5"
+      ]
+    },
+    {
+      "row_sha256": "b22154f7a81c553057dc81603c1de4146831d39c53d8fbfa18a546766adc5e91",
+      "result": "Theorem C.6",
+      "categories": {
+        "source_clarification": null
+      },
+      "links": [
+        {
+          "label": "Plurality ties",
+          "href": "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md#plurality-ties"
+        }
+      ],
+      "source_item_ids": [
+        "theoremC_6"
+      ],
+      "component_ids": [
+        "theoremC_6"
+      ]
+    }
+  ]
+}

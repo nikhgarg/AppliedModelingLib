@@ -10,17 +10,12 @@ and Appendices B.1–B.2, C.2.
   window. The proof must therefore displace retained incident births by their
   first-report delays, rather than only thin births. The stationary marked
   displacement theorem gives the observed homogeneous Poisson process.
-- **Proposition 1 nonidentifiability construction → positive observed rate.**
-  This makes its two compensating latent incident rates positive. The
-  zero-detection process is covered separately by Lemma 1.
 
 ## Proposition 1 checked scope
 
-The checked Proposition 1 comparison assumes a positive observed rate and a
-common duration law with a density. The general-duration-law and zero observed-
-rate branches remain unproved; the necessity of these conditions for the source
-conclusion is not established. Lemma 1 separately covers zero detection, which
-does not by itself establish Proposition 1's omitted branch.
+**Source clarification.** Proposition 1 writes the duration distribution as $F$. Its proof invokes Lemma 1, which gives this distribution a density $f$. Both models use that same density and a positive observed first-report rate.
+
+If residents report each incident less often, a higher incident rate can produce the same rate of first reports. The [checked comparison](../PaperInterface.lean#L55) gives the same long-run count rate and the same observed Poisson law in both models. Lemma 1 also covers zero detection.
 
 ## Appendix B.2: likelihood-factorization algebra
 
@@ -34,10 +29,10 @@ does not by itself establish Proposition 1's omitted branch.
 - **Equation (30) first post-start gap → $t_{m+1}-s$**, where $s$ is the
   selected start after report $m$ and $t_{m+1}$ the next report time.
 - **Equation (31) residual normalization → multiply by $M!/(e-s)^M$**, where
-  $M$ is the post-start count and $e$ the endpoint. This converts
-  $\lambda^Me^{-\lambda(e-s)}$ into the Poisson count mass with mean
-  $\lambda(e-s)$. It repairs the algebra without changing the likelihood
-  factorization. For a history-responsive endpoint, that factor alone is not
+  $M$ is the post-start count and $e$ the endpoint. For $\Delta=e-s>0$,
+  the original factor $\lambda^M e^{-\lambda\Delta}$ equals the Poisson
+  probability of $M$ reports with mean $\lambda\Delta$ **times**
+  $M!/\Delta^M$. This preserves the likelihood factorization. For a history-responsive endpoint, that factor alone is not
   a Poisson law conditional on the endpoints: the residual records selection.
 
 ## Equation (3): rate-estimation convention

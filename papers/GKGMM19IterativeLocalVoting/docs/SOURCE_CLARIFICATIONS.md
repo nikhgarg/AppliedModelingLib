@@ -1,13 +1,14 @@
-# Source clarifications
+# Source clarifications and proof notes
+
+The notes below distinguish how to read the model from changes to the proofs.
+The [product-domain assumption for Proposition 2](PROPOSITION2_C1_CORRECTION.md#c1-corrected-target)
+has a separate memo.
 
 These notes refer to the [published JAIR article](https://www.jair.org/index.php/jair/article/view/11358).
-The separate [Proposition 2 note](PROPOSITION2_C1_CORRECTION.md#c1-corrected-target)
-explains the convergence target when constraints couple coordinates.
 
 ## Proposition 2's coordinatewise Model B
 
-- **Response convention:** the general normalized-gradient step → the
-  coordinatewise rule used for Proposition 2. Each non-tied coordinate moves
+- **Source clarification.** Proposition 2 uses the coordinatewise rule from its proof. Each non-tied coordinate moves
   the full $L^\infty$ query radius toward its sampled ideal, followed by
   Algorithm 1's projection onto the feasible set. The Appendix C.5 proof
   uses this step away from crossings of the ideal.
@@ -23,9 +24,9 @@ $L^\infty$ normalization. Their balance is a weighted median.
 
 ## Theorem 3's full-space and projected readings
 
-- **Two conclusions:** for a finite voter population, the zero-field result
+- **Corrected result (substantive).** For a finite voter population, the zero-field result
   holds under an explicit tail feasibility condition. On bounded convex domains,
-  the formalization also proves the alternative: the limiting aggregate field
+  the proof gives a weaker conclusion. The limiting aggregate field
   is zero or that condition fails. Here $G(x)$ is the population mean of voters' normalized
   utility gradients; the condition requires a positive step in $G(x^*)$ to
   remain feasible from the relevant late iterates. A binding constraint can
@@ -43,14 +44,14 @@ remains unresolved.
 
 ## Algorithm 1's query and projection
 
-- **Zero gradient:** the undefined normalized-gradient step → staying at the
-  current point.
+- **Source clarification.** In Model B the voter stays at the current point
+  when the gradient is zero. This makes the response rule well-defined.
 
 <a id="definition-2-weights-and-appendix-theorem-5-bias"></a>
 
 ## Appendix Theorem 5: random bias
 
-- **Random bias:** Appendix Theorem 5's almost-sure summability condition is
+- **Source clarification.** Appendix Theorem 5's almost-sure summability condition is
   read sample by sample. The bias may depend on past observations; it need not
   have a deterministic summable envelope. The process and conditional
   expectations use the usual measurability and adaptedness conventions.
@@ -63,8 +64,9 @@ These conditions concern the stochastic update in Appendix C.1.
 
 ## Appendix Theorem 5: nonunique minimizers
 
-- **Extension used by the main proofs:** convergence to a unique minimizer
-  → convergence to a point in the minimizer set. The paper's models permit
+- **Proof correction in Theorem 1 and Proposition 2.** The proofs need
+  convergence to a point in the minimizer set even when the minimizer is
+  not unique. The paper's models permit
   nonunique medians: the density equal to one on $[-1,-1/2]$ and $[1/2,1]$
   gives every point of $[-1/2,1/2]$ the same expected absolute distance.
   Convergence of the distance to minimizers, together with compactness,
@@ -74,7 +76,10 @@ These conditions concern the stochastic update in Appendix C.1.
 
 ## Appendix Lemma 2: the infinity-one case
 
-- **Heading typo:** $(p=1,q=\infty)$ → $(p=\infty,q=1)$ in the proof on
+**Proof correction.** Lemma 2 must account for overshooting the ideal
+point. Its probability bound and the statement of Theorem 1 are unchanged.
+
+- **Heading typo.** $(p=1,q=\infty)$ → $(p=\infty,q=1)$ in the proof on
   page 351 (Appendix C.7), matching the displayed utility and query norms.
 - **Exceptional event in the proof:** near ties → near ties or crossing the
   active coordinate's ideal. If $i_0$ maximizes $|x_i-v_i|$, the crossing
@@ -90,9 +95,9 @@ These conditions concern the stochastic update in Appendix C.1.
 
 ## Proposition 1 and Appendix Lemma 4
 
-- **Event containment in the proof:** proximity in some coordinate block is
-  contained in a union of coordinate slabs, rather than a full-vector
-  Euclidean ball. With ideal point $v$ and current point $x$, the slabs are
+- **Proof correction.** A point can be close in one block and far away
+  in another. The probability bound in Lemma 4 and the statement of
+  Proposition 1 are unchanged. Each block event lies in a coordinate slab. With ideal point $v$ and current point $x$, the slabs are
   $|v_i-x_i|<r$. Bounded support (C1) and bounded density (C3) bound their
   union's probability by $O(r)$, proving Lemma 4's stated estimate for
   Proposition 1. Lemma 4 is stated in Appendix C.5 and proved in C.7.

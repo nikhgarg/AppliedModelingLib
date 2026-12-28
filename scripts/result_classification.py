@@ -630,7 +630,7 @@ def _current_basis(folder: Path, *, context=None,
     from scripts.current_closeout.evidence_transaction import (
         build_current_v11_context_with_graph_checkpoint,
     )
-    from scripts.current_closeout.lean_review_graph import graph_context_input_sha256
+    from scripts.current_closeout.lean_review_graph import graph_context_input_sha256, realization_context_sha256
     from scripts.current_closeout.primary_gate import evaluate_current_v11_primary_gate
     from scripts.current_closeout.realization import (
         graph_native_realization_receipts_from_inventory,
@@ -705,7 +705,8 @@ def _current_basis(folder: Path, *, context=None,
     if native_errors or (not reporting_only and not primary.accepted):
         raise ClassificationError("frozen proof/axiom gate is not current")
     signatures = semantic_signature_sha256s_from_inventory(surface.declaration_inventory)
-    native_context_sha256 = graph_context_input_sha256(context, repository_root=root)
+    producer_sha256 = graph_context_input_sha256(context, repository_root=root)
+    native_context_sha256 = realization_context_sha256(context, surface, repository_root=root)
     receipts, errors = graph_native_realization_receipts_from_inventory(
         source_map=context.statement_map, inventory=surface.declaration_inventory,
         context_input_sha256=native_context_sha256,
@@ -819,7 +820,8 @@ def _current_basis(folder: Path, *, context=None,
                      or (folder / CLASSIFICATION_PATH).read_bytes() != retained_classification_bytes)):
             raise ClassificationError("accepted native realization preimage changed during classification")
     if (context.changed_input_paths()
-            or graph_context_input_sha256(context, repository_root=root) != native_context_sha256):
+            or graph_context_input_sha256(context, repository_root=root) != producer_sha256
+            or realization_context_sha256(context, surface, repository_root=root) != native_context_sha256):
         raise ClassificationError("native proof inventory or producer changed during classification")
     return ClassificationBasis(folder.name, graph_sha256, items, True, supplementary_proofs,
                                argument_materials=argument_materials,
@@ -842,7 +844,7 @@ def inventory_native_basis(folder: Path, *, context=None) -> ClassificationBasis
     from scripts.current_closeout.evidence_transaction import (
         build_current_v11_context_with_graph_checkpoint,
     )
-    from scripts.current_closeout.lean_review_graph import graph_context_input_sha256
+    from scripts.current_closeout.lean_review_graph import graph_context_input_sha256, realization_context_sha256
     from scripts.current_closeout.primary_gate import evaluate_current_v11_primary_gate
     from scripts.current_closeout.realization import (
         graph_native_realization_receipts_from_inventory,
@@ -921,7 +923,8 @@ def inventory_native_basis(folder: Path, *, context=None) -> ClassificationBasis
         raise ClassificationError("inventory native proof/axiom gate is not current: "
                                   + "; ".join(native_gate_errors))
     signatures = semantic_signature_sha256s_from_inventory(surface.declaration_inventory)
-    native_context_sha256 = graph_context_input_sha256(context, repository_root=root)
+    producer_sha256 = graph_context_input_sha256(context, repository_root=root)
+    native_context_sha256 = realization_context_sha256(context, surface, repository_root=root)
     receipts, receipt_errors = graph_native_realization_receipts_from_inventory(
         source_map=context.statement_map,
         inventory=surface.declaration_inventory,
@@ -1037,7 +1040,8 @@ def inventory_native_basis(folder: Path, *, context=None) -> ClassificationBasis
             "source_status": copy.deepcopy(dict(status)),
         }
     if (context.changed_input_paths()
-            or graph_context_input_sha256(context, repository_root=root) != native_context_sha256):
+            or graph_context_input_sha256(context, repository_root=root) != producer_sha256
+            or realization_context_sha256(context, surface, repository_root=root) != native_context_sha256):
         raise ClassificationError("native proof inventory or producer changed during inventory qualification")
     return ClassificationBasis(
         folder.name,

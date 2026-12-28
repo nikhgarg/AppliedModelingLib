@@ -1,5 +1,5 @@
 # Final Validation Report: Designing Informative Rating Systems: Evidence from an Online Labor Market
-Updated: 2026-09-09
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
@@ -24,8 +24,10 @@ independent. The scope covers ranking objectives, convergence, and Theorem 1.
 
 | Result | Comparison with the paper |
 | --- | --- |
-| Theorem 1; Appendix Lemmas 1–2 | **Exact with source clarification.** [Indices](docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading), [probability calculation](docs/GOVERNING_MODEL_CLARIFICATION.md#average-scores-and-the-probability-calculation), [population model](docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population). |
-| Pairwise and uniform-ranking objectives | **Exact.** |
+| [Theorem 1](docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading) | **Exact under additional assumptions (very minor); typos (very minor); source clarification.** The minimum ends at the second-to-last seller type because the last type has no next neighbor. Strict comparisons exclude the bottom rating, which everyone reaches. Each type receives ratings at a positive rate on a scale with at least two levels. Ratings are independent given quality. [Averages and probabilities](docs/GOVERNING_MODEL_CLARIFICATION.md#average-scores-and-the-probability-calculation); [Population model](docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population); [Rating histories](docs/GOVERNING_MODEL_CLARIFICATION.md#model-readings). |
+| [Appendix Lemma 1](docs/GOVERNING_MODEL_CLARIFICATION.md#average-scores-and-the-probability-calculation) | **Exact with typos (very minor); source clarification.** The average of $n$ ratings uses exactly $n$ terms. Sellers have independent rating histories. **Proof correction (minor).** The probability bound counts discrete outcomes directly. [Theorem 1 indices](docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading); [Population model](docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population); [Rating histories](docs/GOVERNING_MODEL_CLARIFICATION.md#model-readings). |
+| [Appendix Lemma 2](docs/GOVERNING_MODEL_CLARIFICATION.md#average-scores-and-the-probability-calculation) | **Exact with typos (very minor); source clarification.** The same indexing change and independence convention apply. Upper and lower bounds differing by a fixed factor give the same exponential rate. [Theorem 1 indices](docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading); [Population model](docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population); [Rating histories](docs/GOVERNING_MODEL_CLARIFICATION.md#model-readings). |
+| [Pairwise and uniform-ranking objectives](docs/GOVERNING_MODEL_CLARIFICATION.md#from-individual-ratings-to-the-seller-population) | **Exact with source clarification.** The measures average over the seller population and each seller’s rating history. |
 
 ## 5. Remaining Boundaries and Gaps
 
@@ -33,7 +35,7 @@ None for the stated independent-rating model.
 
 ## 6. Additional Assumptions Beyond Paper
 
-None.
+Each seller type must receive ratings at a [positive rate](docs/GOVERNING_MODEL_CLARIFICATION.md#model-readings). The scale must have at least two levels.
 
 ## 7. Proof-Strategy Deviations
 
@@ -59,7 +61,7 @@ and clarifies the [time indices in the population update](docs/GOVERNING_MODEL_C
 
 ## 11. Paper Issues or Caveats
 
-None beyond the source clarifications in Section 10.
+In Theorem 1 the last seller type has no next neighbor, and every seller reaches the bottom rating. The [indexing typos](docs/GOVERNING_MODEL_CLARIFICATION.md#theorem-1-reading) exclude these two comparisons. Section 6 gives the conditions on rating rates and the number of levels.
 
 ## 12. Detailed Formalization Evidence
 
@@ -69,9 +71,9 @@ proofs.
 
 ## 13. Paper Assumption Provenance
 
-The [model review](FINAL_CLOSURE_RECEIPT.md) covers independent
+The model review covers independent
 rating histories and positive rating-arrival rates. The
-[library review](FINAL_CLOSURE_RECEIPT.md) checks the definitions
+library review checks the definitions
 used from the shared library.
 
 ## 14. Displayed Formula Provenance
@@ -89,6 +91,8 @@ ratings, and exponential probability bounds.
 
 The [dependency diagram](docs/DependencyDAG.pdf) traces the model and Appendix
 lemmas to Theorem 1.
+
+The rendered PDF was visually inspected on December 27, 2026.
 
 ## 17. Validation Checks
 
@@ -112,14 +116,14 @@ rate functions used in Theorem 1.
 
 ## 20. Paper-Facing Statement Validator Ledger
 
-The [statement review](FINAL_CLOSURE_RECEIPT.md) compares the
+The statement review compares the
 selected results with the source. Further formula comparisons appear in the
-[formula review](FINAL_CLOSURE_RECEIPT.md), with source clarifications in
-the [source-fidelity record](FINAL_CLOSURE_RECEIPT.md).
+formula review, with source clarifications in
+the source-fidelity record.
 
 ## 21. Source-Coverage Audit Ledger
 
 The [source inventory](audit/paper_statement_map.json) lists the model,
 formulas, Appendix claims, convergence statements, and Theorem 1. The
-[coverage review](FINAL_CLOSURE_RECEIPT.md) records how these are covered
+coverage review records how these are covered
 by the formalization.

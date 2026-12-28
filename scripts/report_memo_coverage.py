@@ -1086,6 +1086,51 @@ def _required_result_explanation_keys(
     return result
 
 
+def reader_exclusion_reason(assessment, raw_items, result_id, report):
+    """An unnumbered empirical illustration can stay in the inventory without a row.
+
+    Check against the source map and the pinned inventory independently of the
+    display mapping. Never relax accepted-classification or memo obligations.
+    """
+    prefix = f"Invalid reader exclusion for {result_id}: "
+    table = assessment["result_table"]
+    if (type(assessment.get("schema")) is not int or assessment["schema"] != 2
+            or assessment.get("report_inventory_complete") is not True
+            or table.get("schema") != _RESULT_TABLE_SCHEMA or table.get("complete") is not True
+            or assessment.get("report_sha256") != report_content_sha256(report)):
+        raise ValueError(prefix + "expected current, complete schema-2 report coverage")
+
+    item = raw_items.get(result_id)
+    if (not isinstance(item, dict) or item.get("source_kind") != "example"
+            or item.get("source_status") != "empirical_support_example"
+            or item.get("claim_bearing") is not True
+            or not isinstance(item.get("semantic_contract"), dict)
+            or item.get("source_presentation_alias") is not None):
+        raise ValueError(prefix + "the source map must identify an empirical support example")
+
+    inventory = table.get("source_inventory")
+    entries = inventory.get("results") if isinstance(inventory, dict) else None
+    expected = {"kind": "example", "presentations": [], "source_item_ids": [result_id]}
+    if (not isinstance(entries, dict) or entries.get(result_id) != expected
+            or table.get("source_inventory_sha256") != _canonical_sha256(inventory)):
+        raise ValueError(prefix + "expected one pinned example without a named presentation")
+
+    mapping = table["results"][result_id]
+    if (set(mapping) != {"numbering", "printed_label", "printed_label_basis",
+                         "row_mappings", "reader_exclusion"}
+            or mapping["numbering"] != "unnumbered"
+            or mapping["printed_label_basis"] != "reviewed_rendered_source"
+            or not isinstance(mapping["printed_label"], str) or not mapping["printed_label"].strip()
+            or mapping["row_mappings"] != []):
+        raise ValueError(prefix + "expected a reviewed unnumbered label and no row mapping")
+    exclusion = mapping["reader_exclusion"]
+    reason = exclusion.get("reason") if isinstance(exclusion, dict) else None
+    if (not isinstance(reason, str) or not reason or reason != reason.strip()
+            or not reason.isprintable() or set(exclusion) != {"reason"}):
+        raise ValueError(prefix + "record one explicit reason for omitting the illustration")
+    return reason
+
+
 def _result_table_errors(
     folder: Path,
     report: str,
@@ -1135,6 +1180,15 @@ def _result_table_errors(
         prefix = f"result_table.results.{result_id}"
         if not isinstance(mapping, dict):
             errors.append(prefix + " is not an object")
+            continue
+        if "reader_exclusion" in mapping:
+            try:
+                reader_exclusion_reason(assessment, raw_items, result_id, report)
+            except ValueError as exc:
+                errors.append(str(exc))
+            required_by_result[result_id] = _required_result_explanation_keys(
+                raw_items, [result_id], coverage_items
+            )
             continue
         allowed = {
             "numbering",

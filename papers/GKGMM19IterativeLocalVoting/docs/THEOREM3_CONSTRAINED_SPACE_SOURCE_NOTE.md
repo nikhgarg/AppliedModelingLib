@@ -1,35 +1,50 @@
 # Theorem 3: full-space result and constrained-space alternative
 
-## The two formal results
+**Corrected result (substantive).** The change concerns what we can conclude when
+the voting process converges on a bounded decision space.
 
-The formalization separates the paper’s zero-direction conclusion from the
-effect of projection onto a constrained decision space.
+<a id="the-two-formal-results"></a>
+
+## Original and revised statements
+
+**Original statement.** If the voting process converges to $x^*$, the voters’
+average direction of improvement at $x^*$ is zero. The paper calls such a
+point a directional equilibrium. Theorem 3 states this for a bounded, closed,
+convex set of feasible decisions.
+
+**Revised statement.** In full space, convergence still implies that the
+average direction is zero. On a bounded domain, the finite-voter result
+allows a second possibility. Either the average direction is zero, or the
+boundary prevents a step in that direction as the process approaches its limit.
+
+For example, suppose the current budget is already at its cap. A voter asks
+to increase it. Bringing the proposal back within the cap leaves the budget
+unchanged, even though the voter asked to move it. The proof in Appendix C.6
+adds the proposed steps. Algorithm 1 adds the steps after projection.
+
+## Checked cases
+
+Each voter proposes a direction of improvement. We average the voters’
+utility gradients after scaling each nonzero gradient to unit length.
+Write $G(x)$ for this average at $x$. Both cases concern Model B with
+Euclidean steps and a uniformly continuous $G$.
 
 ### Full-space result
 
-Under the explicit full-space condition, every aggregate direction is feasible.
-The public full-space target proves zero aggregate directional field for a
-fixed limit under an almost-sure convergence premise. This field is the
-population average of voters’ normalized utility gradients. The target does not
-itself establish the conclusion for a sample-dependent limit.
+When every direction is feasible, almost surely every convergent trajectory
+has $G(x^*)=0$. The [proof](../SupplementaryResults.lean#L605) allows a
+general voter population and a limit that depends on the voters drawn.
 
 ### Constrained-space alternative
 
-For a finite voter population and a constrained decision space, the formalization proves an alternative:
-either the limiting aggregate field is zero, or the feasibility condition used
-by the zero-field argument fails. Constraints can prevent a step in the aggregate
-direction even when that direction is nonzero.
-
-The condition requires a positive step in the limiting aggregate direction to
-remain feasible from the relevant late iterates. The alternative concerns this
-trajectory condition; it does not assert that every aggregate direction is
-blocked at the limiting point.
+On a bounded convex domain, the [finite-voter proof](../PaperInterface.lean#L3841)
+gives $G(x^*)=0$ or failure of the [feasibility condition](SOURCE_CLARIFICATIONS.md#theorem-3s-full-space-and-projected-readings).
+The condition asks whether some positive step along $G(x^*)$ remains feasible
+from each relevant late iterate. The second case concerns those iterates,
+so it need not mean that every direction is blocked at the limit.
 
 ## Relation to the paper
 
-Theorem 3 and Appendix C.6 state the zero-direction conclusion. The full-space
-result establishes its fixed-limit case under the explicit full-space condition.
-The constrained alternative is an additional result for the projected setting;
-it does not establish the unrestricted zero-field conclusion on every bounded
-convex domain. The [precise feasibility condition](SOURCE_CLARIFICATIONS.md#theorem-3s-full-space-and-projected-readings)
-is recorded in the source clarification.
+The change is specific to the projected voting process. The definition of
+directional equilibrium stays the same. Extending the constrained proof to
+the paper’s general voter distribution remains open.

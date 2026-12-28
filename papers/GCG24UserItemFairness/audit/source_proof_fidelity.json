@@ -15,10 +15,10 @@
       "source_locator": "cited publication:444-452, Section 4 Theorem 4 population setup",
       "statement_impact": "source_statement",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "This is a localized arithmetic typo in the main-text model description. The adjacent Appendix E equation and the Lean model use the normalized weights beta, beta, and 1 - 2 beta, under the same substantive beta domain. The advertised Theorem 4 endpoint is proved for that coherent source model, so the issue is a documented formalized note rather than a caveat or partial boundary."
+      "status_impact_rationale": "The main-text three-type display has masses beta,beta,1-beta, while Appendix E and the explicit Lean model use normalized masses beta,beta,1-2 beta. The population-display correction and its recorded formalized-note disposition are retained. This normalization issue does not determine the separate interpretation of exact aggregate true-population balance versus every finite random realization."
     },
     {
-      "acceptance_condition": "Lean derives the corrected center value from the full Problem 11 optimality equations and checks an admissible source-domain witness for which the corrected value differs from the printed display.",
+      "acceptance_condition": "The corrected source-facing target is proved within its explicit equality-LP hypotheses. Any claim that the archival center formula is false throughout the relevant source scope requires a separate complete source-domain argument or authenticated source-domain refutation; the numerical diagnostic alone does not establish that condition.",
       "affected_source_locators": [
         "cited publication:3899-3924",
         "cited publication:4290-4332"
@@ -27,12 +27,12 @@
       "id": "GCG24-E15-CENTER-MIRROR-01",
       "repair_obligation": "Retain both mirrored known-type contributions in the center item equation. With q_t = 1/2 and the center symmetry, solve the full Problem 11 equation to obtain lambda = 1 / (1 + L_t), while leaving the noncenter formulas unchanged.",
       "resolution": "corrected_source_statement",
-      "resolution_evidence": "appendix_e_lemma15_optimal_solution_full_closed_form proves all corrected coordinates for every global optimum. appendix_e_lemma15_printed_center_value_counterexample checks n = 3, beta = 2/5, q_t = 1/2, and L_t = 4/3: the full item equation gives 3/7, whereas the printed expression gives 9/25.",
+      "resolution_evidence": "appendix_e_lemma15_optimal_solution_full_closed_form is the checked corrected-target endpoint. appendix_e_lemma15_printed_center_value_counterexample checks beta bounds and the scalar values 3/7 and 9/25 at n=3, beta=2/5, q_t=1/2, L_t=4/3. It does not establish that these parameters realize an optimal center-pivot source witness, and its retained transport assurance is recorded_only.",
       "source_claim": "At the center pivot, the source displays lambda = (2 beta q_t + (1 - 2 beta)) / (1 + q_t L_t).",
       "source_locator": "cited publication:4290-4332, Appendix E Lemma 15 center-pivot derivation and displayed value",
       "statement_impact": "source_statement",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "This is an Appendix E display/derivation typo. Lean proves the corrected full characterization and a concrete counterexample to the printed value, while all substantive advertised main-text results and the full audited inventory remain directly closed. It is a documented post-formalization source note, not a paper-level caveat."
+      "status_impact_rationale": "The formalized corrected characterization retains the noncenter formulas and uses lambda=1/(1+L_t) at the center. The source proof omits a mirrored contribution, supporting a suspected local display repair. The selected numerical diagnostic compares scalar formulas; it supplies no full-source-domain refutation. The existing corrected-target approval and its formalized-note disposition are retained."
     }
   ],
   "model_conventions": [

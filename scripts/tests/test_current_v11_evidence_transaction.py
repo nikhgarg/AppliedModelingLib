@@ -75,6 +75,61 @@ if loaded:
                     repository_root=root,
                 )
 
+    def test_explicit_plan_freezes_only_the_exact_selected_producer_context(self) -> None:
+        import hashlib
+        from scripts.closeout_content_store import store_closeout_object
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            folder = root / "papers" / "Fixture"
+            audit = folder / "audit"
+            self._write_json(folder / "status.json", {
+                "status": "formalized",
+                "review_surface": {"require_source_spec_correspondence": True},
+            })
+            self._write_json(audit / "paper_statement_map.json", {"items": {}})
+            self._write_json(root / "papers" / "audit_config.json", {"schema": 1})
+            (root / "lakefile.toml").write_text('name = "fixture"\\n')
+            raw = b'{"data":"producer"}'
+            key = hashlib.sha256(raw).hexdigest()
+            pin = audit / "retained-review-inputs" / key
+            pin.parent.mkdir()
+            pin.write_bytes(raw)
+            extra = pin.with_name("0" * 64)
+            extra.write_bytes(b"unused")
+
+            def acquire():
+                return CurrentV11EvidenceSnapshotRoot.acquire(folder, repository_root=root)
+
+            def reference(value):
+                return store_closeout_object(root, {"context_input_sha256": value},
+                                             kind="v11_lean_review_graph")
+
+            self.assertIsNone(acquire().build_v11(None).json_snapshot(pin))
+            self.assertIsNone(acquire().build_v11(reference("../" + key)).json_snapshot(pin))
+            ref = reference(key)
+            tx = acquire()
+            context = tx.build_v11(ref)
+            self.assertEqual(context.json_snapshot(pin).raw_bytes, raw)
+            self.assertIsNone(context.json_snapshot(extra))
+            pin.write_bytes(raw + b" ")
+            self.assertIn(pin, context.changed_input_paths())
+            with self.assertRaises(ValueError):
+                acquire().build_v11(ref)
+            pin.unlink()
+            self.assertIsNone(acquire().build_v11(ref).json_snapshot(pin))
+            extra.write_bytes(raw)
+            pin.symlink_to(extra)
+            with self.assertRaises(ValueError):
+                acquire().build_v11(ref)
+            pin.unlink()
+            pin.write_bytes(raw)
+            tx = acquire()
+            tx.transaction.snapshot(pin)
+            pin.write_bytes(raw + b" ")
+            with self.assertRaises(ValueError):
+                tx.build_v11(ref)
+
     def test_exact_input_set_comes_from_one_frozen_selector(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)

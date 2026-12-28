@@ -81,6 +81,15 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
                 scope_path = report.parent / "scope.json"
                 if scope_path.exists():
                     scope = json.loads(scope_path.read_text(encoding="utf-8"))
+                    if policy.get(report.parent.name) == "result_index":
+                        from scripts import public_release_result_index as result_index
+                        self.assertEqual(scope["public_documentation"], "result_index")
+                        self.assertEqual(scope["id"], report.parent.name)
+                        selected = result_index.check_files(scope, lambda name: (ROOT / name).read_bytes())
+                        self.assertEqual(selected, {str(report.relative_to(ROOT)),
+                            f"papers/{report.parent.name}/{result_index.INDEX}"})
+                        self.assertTrue(result_index.table(text))
+                        continue
                     self.assertEqual(policy.get(report.parent.name), "report")
                     self.assertEqual(scope["public_documentation"], "report")
                     self.assertIn(report.name, scope["report_files"])

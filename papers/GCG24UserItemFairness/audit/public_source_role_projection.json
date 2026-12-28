@@ -1,6 +1,6 @@
 {
   "acceptance_credential": false,
-  "accepted_graph_sha256": "e9df2a6817bef27523e8f49b054f0a47994c0bccb01740d2302dd4c1b6b8b02c",
+  "accepted_graph_sha256": "1dd12a72b9241c9c9967725e2ea1b01cdf3a7c370bc15334468ae71ad8d4b053",
   "bindings_by_source_item": {
     "appendix_c_lemma2_item_fairness_equality_lp_solution_set": {
       "accepted_source_role_contract_sha256": "c09b92ec6ce609fc3a6f3c5dd73a42330a857021aaefb024976859ada081a856",
@@ -461,13 +461,13 @@
   },
   "paper": "GCG24UserItemFairness",
   "private_role_material_included": false,
-  "private_source_map_material_sha256": "0ead93625f2ce66590e77a67238a5ce08bcd8f1486bda79a82b6559b351f3277",
-  "private_source_map_sha256": "6f5b351d593758acb4d115093cf5d139af970ea267831657d1d9b4a5ad6527d8",
+  "private_source_map_material_sha256": "0ca33acd82f2b735d1baf8002138b04366f276192814d9660147549430a76c91",
+  "private_source_map_sha256": "d9293363dc5ae568b657b8780e5a1be509377e63cb1a7142f1f14ba84866d0d1",
   "projection_contract_sha256": "ed0964edc9c70f5ce087ce9bf134712ca40c7964ecaefd403309ac9a1b47d34d",
-  "public_display_manifest_material_sha256": "b5859216f0359260fcafbadc02933bacf140e4c17e69d5ce1989a930cde1c9c7",
-  "public_display_manifest_sha256": "9e646c12d62ba6bea8ae533a68302aa1aae3dc7ec98f840463767d7fdb88d6de",
-  "public_source_map_material_sha256": "5094ffceafb1a3a57d260bd66fd7c7869a22c68179d43347277c5aa5b82663bf",
-  "public_source_map_sha256": "6908b7c647ef70c92171f4ef66608c2483acdb96109150a4cd399629e04e6aa6",
+  "public_display_manifest_material_sha256": "a88164d50d0f88e39a598dd1b6d4f0a6f6c7b2530a2ddec84be1362ab1fbf11a",
+  "public_display_manifest_sha256": "5ef1a4f0db421d005ff1f60488ebd39424eb71a860d738c1b5f8344284f20743",
+  "public_source_map_material_sha256": "e19b98661a3babb9c62bec5ef09f033a958a4aa3e8bc2330216af4388e5d6b2b",
+  "public_source_map_sha256": "fb756e3e3848e96d5512ba646e57c79c30cf3090593ceeb5bd80369799cb050d",
   "raw_private_approval_material_included": false,
   "schema": 1
 }

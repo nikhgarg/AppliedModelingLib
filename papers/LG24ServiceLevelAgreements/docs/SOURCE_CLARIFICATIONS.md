@@ -1,4 +1,6 @@
-# Source assumptions for the queueing model
+# The fraction of timely requests
+
+**Source clarification.** The paper compares rates in a stationary system. The calculation includes requests that never enter the queue.
 
 ## Meaning of the all-request fraction
 

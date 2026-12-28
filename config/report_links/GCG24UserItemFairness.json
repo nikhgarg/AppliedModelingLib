@@ -1,0 +1,99 @@
+{
+  "schema": 2,
+  "paper": "GCG24UserItemFairness",
+  "report_sha256": "e975ad79aac4d8ca5c6221155b53a0dd26f1a4e31c4ea4d696ada5c1f07bbb02",
+  "source_files": {
+    "audit/paper_statement_map.json": "fb756e3e3848e96d5512ba646e57c79c30cf3090593ceeb5bd80369799cb050d",
+    "audit/obligation_evidence/current_accepted_graph.json": "0e07fbaaaf845381de9423650839f2471515d1baac0324f76ff3ac9e7d05a454",
+    "audit/obligation_evidence/accepted_graphs/sha256/1d/1dd12a72b9241c9c9967725e2ea1b01cdf3a7c370bc15334468ae71ad8d4b053.json": "3bfae022ec5719cd06392f718d26ef1f3e7a865ed310e8c081cab655d58f1c36",
+    "docs/REPORT_MEMO_COVERAGE.json": "a3db08904b05bbf31bc59e3ab19f72157fa376dcd4b4ed587241a0b8bb904725"
+  },
+  "documents": {
+    "docs/APPENDIX_E_LEMMA15_SOURCE_NOTE.md": "475d7c4c3e98675e1a330909999b4d30c2e88656205486de3e5312cf21fb479d",
+    "docs/SOURCE_CLARIFICATIONS.md": "5db2eedcdd8ceafd6f926dc0568e11785c3e54895d14823b27594aca0e93ecb9"
+  },
+  "rows": [
+    {
+      "result": "Propositions 1--2",
+      "row_sha256": "2d9af327b2d7eb2b1a8fd73c809e5a44bd0f5c7b6c9fc5a580e660c5059b9396",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "355211852a3f5139f2c07cfb7b050b5182be766a91ba65e219abc10c9c91da2c",
+      "links": [],
+      "proof_item_ids": [
+        "theorem3_price_decreases_first_half",
+        "theorem3_price_increases_second_half"
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 4",
+      "row_sha256": "4f07d2e0bdf2fa84e778c86bb9ac869aca6e09d2d117c9c761a42b6b9a1c01b1",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-4-population-masses-and-positive-tolerance-section-5-p-7-appendix-e-p-39",
+          "label": "Population masses"
+        },
+        {
+          "label": "Proof of both bounds",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-4-realized-true-type-proportions-and-proof-route"
+        }
+      ],
+      "proof_item_ids": [
+        "theorem4_misestimation_tradeoff",
+        "theorem4_misestimation_without_fairness_universal"
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Appendix C Lemmas 1--2",
+      "row_sha256": "02c2e6866ec59aebc0409afd21f60913b47def5d8a747bd63ffc3096fc168797",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix D Lemmas 3--11",
+      "row_sha256": "e64753a99829229c6ae76f4af06e2c6421ddd3abffca0f31e14712a4a3b93bb5",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix E Lemmas 12--14 and 16--17",
+      "row_sha256": "3dd59527c836d0838b8bf23024ceec7681523cc828a750f3c0e866db98071176",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Appendix E Lemma 15",
+      "row_sha256": "ec341d21eeb720a58d33bb1eb284b94729dc820dfbb6080c5a7c4c25760026ad",
+      "links": [
+        {
+          "href": "docs/APPENDIX_E_LEMMA15_SOURCE_NOTE.md#center-formula-correction-in-appendix-e-lemma-15",
+          "label": "Center formula correction"
+        },
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-e-lemma-15-center-display-appendix-e-p-38",
+          "label": "Center formula"
+        }
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    }
+  ]
+}

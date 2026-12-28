@@ -1,0 +1,188 @@
+{
+  "schema": 2,
+  "paper": "PG23MonocultureMatching",
+  "report_sha256": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121",
+  "source_files": {
+    "audit/paper_statement_map.json": "abe5b4eac10e85cb022610fc6c88bb2e747067f0814fe39dc3736fc32de7b3b9",
+    "audit/obligation_evidence/current_accepted_graph.json": "d7ae6a90a1abe99a4e2736bbbdaa7941b5d795ee3e92adf58fad56e7283da2d7",
+    "audit/obligation_evidence/accepted_graphs/sha256/59/5991735710ceb751e4ff88f098649723a876989e1a24d2ee8e13c91527968a6f.json": "f0897a9aac580c43e03697bcc3f853b4d31d31a71d8b0b836b6f0f4f0e4a5bd7",
+    "docs/REPORT_MEMO_COVERAGE.json": "e696ecd2b884e077455089ea36bc2765f7c0c5d240fbcd10b98f31640a024ac5"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "c073ede5ecadf9ea518c2c3c9ea66f063cf068c5d492c95601118b26946b4748"
+  },
+  "rows": [
+    {
+      "result": "Lemma 1",
+      "row_sha256": "df6cda4cde7e4839ac488a9ccf63a36a507b77bc27dc46cb569840e7730cce19",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 2",
+      "row_sha256": "2aa0122f6c8e52937cfe2b2b1fd4b3f3883de991f34c09c948d7130e675e909b",
+      "links": [
+        {
+          "label": "Cutoff assumptions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-2"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 3",
+      "row_sha256": "066daf19ad7c784fb70f617d42019bd2ca5974a6c2bb222dc62a7b84103338f6",
+      "links": [
+        {
+          "label": "Cutoff ties",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-3"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Corollary 4",
+      "row_sha256": "669f7c5e8078376f08861b56269f71473897f9daea2b0dbd85457e6f37bd2ee3",
+      "links": [
+        {
+          "label": "Equal cutoffs",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#corollary-4"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 1",
+      "row_sha256": "2d5620e7d432e224bb23f06f243085df46e7c417d8a81e29851607a6245fdf70",
+      "links": [
+        {
+          "label": "Welfare assumptions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "acbf06f1991bce9aa8a3115dfdd04934cc0eaca43979bb5f020b52c2b87f92c5",
+      "links": [
+        {
+          "label": "One college",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "very_minor",
+        "corrected_result": "very_minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma 5",
+      "row_sha256": "308ffc5004a2919491546f7cbdf8a8999c35fed9f963da33f9f2ce21c6d23141",
+      "links": [
+        {
+          "label": "Cutoff assumption",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#lemma-5"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "34638fcb2b4d1cff421ed30090c1ffa1c02bd3b54964a38b2ebc854d22e138a7",
+      "links": [
+        {
+          "label": "Comparing access",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-3"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 6",
+      "row_sha256": "2bbe93630b9567d1f997f000c02184b8770d3640f9b08b75a2057bfca2d2b4eb",
+      "links": [
+        {
+          "label": "Shared scores",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-6"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "substantive",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Uniform maximum example",
+      "row_sha256": "5ee7a116a2b29930c8ddf4d09429e1aaf3bc671931f9d85400c87e232ba28f7e",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#uniform-maximum-concentration-example",
+          "label": "Formula corrections"
+        }
+      ],
+      "source_presentation_id": "candidate_001",
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 7",
+      "row_sha256": "c32946fb3c8ba8eadec26e55e38657a806ee277c2400e0755b8a7f0bdd9b2bf6",
+      "links": [
+        {
+          "label": "Proof correction",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-7"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 8",
+      "row_sha256": "a8776fa5566c4637aeb1b72535372bfd1c3eb9ddbd27ab6d00cece83876fd068",
+      "links": [
+        {
+          "label": "Interval correction",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-8"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 9",
+      "row_sha256": "7b25dd593c59dacfceebce127a2e68649ce0f00c919a8f19cdcd518e02491bde",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 10",
+      "row_sha256": "8dea188631d78b7323ce7cb2511f345320e1fad6947efc5652617a312b327e63",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

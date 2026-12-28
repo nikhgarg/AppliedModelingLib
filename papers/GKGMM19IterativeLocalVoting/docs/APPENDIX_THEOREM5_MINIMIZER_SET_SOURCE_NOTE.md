@@ -1,7 +1,9 @@
 # Appendix Theorem 5 and nonunique minimizers
 
-This is a proof-route correction, not a counterexample to the paper's
-convergence claims.
+**Proof correction in Theorem 1 and Proposition 2.** Both proofs use
+Appendix Theorem 5 where several points can minimize cost. The proof below
+extends the convergence argument to that case. Appendix Theorem 5 remains
+valid as stated.
 
 The printed Appendix Theorem 5 (`cited publication:1995-2035`) assumes that the
 convex objective has a **unique** minimizer `x*` and concludes almost-sure

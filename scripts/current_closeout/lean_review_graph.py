@@ -789,6 +789,29 @@ def validated_graph_carrier_inventory(
     )
 
 
+def realization_context_sha256(context, surface, *, repository_root: Path) -> str:
+    """Bind a proof to the graph that produced it, including its hash utility.
+
+    Select a saved context only through the existing exact carrier check.
+    Acquisition and mutation detection still use the live producer identity.
+    """
+    current = graph_context_input_sha256(context, repository_root=repository_root)
+    if getattr(surface, "carrier_reused", False) is not True:
+        return current
+    carrier = context.v11_lean_review_graph_payload
+    if not isinstance(carrier, Mapping):
+        raise V11LeanReviewGraphCarrierMismatch("reused graph lacks its original carrier")
+    if carrier.get("context_input_sha256") == current:
+        return current
+    inventory = validated_graph_carrier_inventory(
+        context.folder, context, graph_request=surface.graph_request,
+        repository_root=repository_root,
+    )
+    if inventory is None or inventory != surface.declaration_inventory:
+        raise V11LeanReviewGraphCarrierMismatch("reused graph differs from the checked inventory")
+    return carrier["context_input_sha256"]
+
+
 @dataclass(frozen=True)
 class V11LeanReviewGraphProjection:
     """Strict Lean-owned semantic projection before reviewer-ledger joins."""
@@ -2024,9 +2047,8 @@ def builder_issued_v11_lean_review_graph_carrier(
     return _operational_graph_carrier(
         paper=folder.name,
         source_semantic_lane=V11_LEAN_CLAIM_GRAPH_EVIDENCE_LANE,
-        context_input_sha256=graph_context_input_sha256(
-            context,
-            repository_root=repository_root,
+        context_input_sha256=realization_context_sha256(
+            context, surface, repository_root=repository_root,
         ),
         graph_request=surface.graph_request,
         inventory=surface.declaration_inventory,
@@ -2245,9 +2267,16 @@ def checkpoint_builder_issued_v11_lean_review_graph(
 
         material = _graph_context_input(context, repository_root=repository_root)
         raw = json.dumps(material, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("utf-8")
-        if hashlib.sha256(raw).hexdigest() != carrier["context_input_sha256"]:
-            raise ValueError("graph context changed during checkpoint")
-        retain_paper_bytes(repository_root, folder.name, raw)
+        if hashlib.sha256(raw).hexdigest() == carrier["context_input_sha256"]:
+            retain_paper_bytes(repository_root, folder.name, raw)
+        else:
+            # Never relabel the old inventory with a new tool. Require the
+            # retained original bytes, even when the producer is compatible.
+            surface = builder_issued_v11_lean_review_surface(folder, context)
+            if (not getattr(surface, "carrier_reused", False)
+                    or realization_context_sha256(context, surface, repository_root=repository_root)
+                    != carrier["context_input_sha256"]):
+                raise ValueError("graph context changed during checkpoint")
 
         reference = store_closeout_object(
             repository_root,
@@ -2259,10 +2288,7 @@ def checkpoint_builder_issued_v11_lean_review_graph(
             "acceptance_credential": False,
             "operational_scheduling_only": True,
             "paper": folder.name,
-            "context_input_sha256": graph_context_input_sha256(
-                context,
-                repository_root=repository_root,
-            ),
+            "context_input_sha256": carrier["context_input_sha256"],
             "graph_reference": reference,
         }
         atomic_write_json(
@@ -2423,8 +2449,10 @@ def current_v11_lean_review_graph_checkpoint_reference(
                 return None
             validated_v11_graph_request(carrier["graph_request"])
             current_request = _current_checkpoint_graph_request(repository_root, folder, context)
-            if (prepared["context_input_sha256"] == context_input_sha256
-                    and carrier["graph_request"] == current_request):
+            if (carrier["graph_request"] == current_request
+                    and _compatible_carrier_context_sha256(
+                        folder, context, carrier, repository_root=repository_root,
+                        snapshot_bytes=frozen_selector_bytes, current_sha=context_input_sha256) is not None):
                 return dict(reference)
             # A valid but stale prepared graph cannot hide a newer local one.
     except (OSError, RuntimeError, TypeError, ValueError, UnicodeDecodeError):

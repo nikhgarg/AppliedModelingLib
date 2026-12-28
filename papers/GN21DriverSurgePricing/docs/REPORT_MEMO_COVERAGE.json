@@ -3,7 +3,7 @@
   "items": {
     "convention/GN21-FINITE-ENDPOINT-CALCULUS-REGULARITY-01": {
       "disposition": "not_material",
-      "reason": "The finite derivative and sign facts are the source variation calculations, not a new economic restriction."
+      "reason": "The derivative identities use ordinary calculus. Lemmas 6, 9 and 10 separately record integrability, continuity at the moving endpoint and the restriction to one interval."
     },
     "convention/GN21-IID-RENEWAL-CYCLE-MODEL-01": {
       "disposition": "not_material",
@@ -18,7 +18,7 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "policy-domain-and-endpoint-regularity",
       "memo_heading": "Policy domain and endpoint regularity",
-      "memo_sha256": "ffbabba9f92b392f673236dbe7b30127de41499351bd6b4543d9461bd8611306",
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e",
       "report_home": 4,
       "source_reading": "For the direct Lemma 5 route only, the source's continuity-in-policy assumption is used along each finite endpoint-coordinate family, including the compactified boundary representatives, so the corresponding finite endpoint reward map is continuous on the shape-specific compact domain. This is the precise source-model premise represented by the visible `hendpoint_continuous` binder; it supplies compact maximizer existence but no optimizer, policy form, dominance inequality, or strictness conclusion."
     },
@@ -27,7 +27,7 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "policy-domain-and-endpoint-regularity",
       "memo_heading": "Policy domain and endpoint regularity",
-      "memo_sha256": "ffbabba9f92b392f673236dbe7b30127de41499351bd6b4543d9461bd8611306",
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e",
       "report_home": 4,
       "source_reading": "Lemma 5 explicitly assumes that Rhat is continuous in its open measurable policy argument. The current Lean interface totalizes Rhat to arbitrary `TripPolicy` values and expresses that continuity as `GN21SymmDiffContinuousAt` at every such value. The resulting global extension is a visible source-model regularity: it supplies only continuity at policy arguments, never a policy form, reward comparison, maximizer, or strictness conclusion."
     },
@@ -36,7 +36,7 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "policy-domain-and-endpoint-regularity",
       "memo_heading": "Policy domain and endpoint regularity",
-      "memo_sha256": "ffbabba9f92b392f673236dbe7b30127de41499351bd6b4543d9461bd8611306",
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e",
       "report_home": 4,
       "source_reading": "Lemma 5 states its response-shape property for every policy in the displayed near-optimal reward band after defining the policy domain to be open measurable subsets of positive trip lengths. The current Lean endpoint totalizes policies to arbitrary `TripPolicy` values and asks for the five response shapes at every such reward-admissible value. In the two quasi cases, its core predicates quantify strictly positive trip lengths and the two visible `hzero_*` binders supply the boundary-at-zero comparisons used by the finite endpoint-vector proof. Together these are a visible source-model regularity for the current direct variation engine, not a literal restatement of the printed domain wording."
     },
@@ -45,12 +45,22 @@
       "reason": "The source renewal-reward expression uses finite real mean trip and cycle lengths. For its nonnegative trip lengths, finite mean is precisely the finite-first-moment domain, not an additional restriction on that reading."
     },
     "convention/GN21-T1-PAYOUT-NONNEGATIVITY-01": {
-      "disposition": "not_material",
-      "reason": "The source payout domain derives the hourly-rate sign inside the theorem interface and changes no source premise or conclusion."
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Single-state payouts",
+      "memo_anchor": "single-state-payouts",
+      "report_home": 4,
+      "source_reading": "The single-state cutoff comparison reads per-trip payouts as nonnegative.",
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e"
     },
     "convention/GN21-T3-NONNEGATIVE-TARGET-RATE-CONVENTION-01": {
-      "disposition": "not_material",
-      "reason": "The source target-rate domain derives the sign inside the theorem interface and changes no source premise or conclusion."
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Theorem 3 proof route",
+      "memo_anchor": "theorem-3-proof-route",
+      "report_home": 4,
+      "source_reading": "The non-surge target earnings rate is nonnegative, including zero. The proof correction is separate.",
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e"
     },
     "convention/GN21-T4-CANONICAL-PAIR-COMPACTNESS-CONTINUITY-REGULARITY-01": {
       "disposition": "not_material",
@@ -81,110 +91,143 @@
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
       "memo_anchor": "theorem-3-proof-route",
       "memo_heading": "Theorem 3 proof route",
-      "memo_sha256": "ffbabba9f92b392f673236dbe7b30127de41499351bd6b4543d9461bd8611306",
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e",
       "report_home": 7,
       "source_reading": "The Lemma 9 quantifier-scope gap and the direct two-case route that preserves Theorem 3."
+    },
+    "report/two-optimal-cutoffs": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Two optimal cutoffs",
+      "memo_anchor": "two-optimal-cutoffs",
+      "report_home": 4,
+      "source_reading": "An optimal policy in one setting rejects some trips in both states. Gains from changing just one state at a time are a further property of the example.",
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e"
+    },
+    "report/affine-policy-conditions": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Policies in the two states",
+      "memo_anchor": "policies-in-the-two-states",
+      "report_home": 4,
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e"
+    },
+    "report/endpoint-regularity": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Endpoint derivatives",
+      "memo_anchor": "endpoint-derivatives",
+      "report_home": 4,
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e"
+    },
+    "report/price-ratio-existence": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Surge price interval",
+      "memo_anchor": "surge-price-interval",
+      "report_home": 4,
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e"
+    },
+    "report/non-surge-interval": {
+      "disposition": "memo",
+      "memo": "docs/SOURCE_CLARIFICATIONS.md",
+      "memo_heading": "Non-surge derivative",
+      "memo_anchor": "non-surge-derivative",
+      "report_home": 4,
+      "memo_sha256": "1ba7d6c6b70262ed894141b4bcfa760efb5fbd924941dec8be63dc5808e9c58e"
     }
   },
   "paper": "GN21DriverSurgePricing",
   "report_inventory_complete": true,
-  "report_sha256": "908947595f00f64a0b95a94358052870a5bb8bd702e93436a618ff7630022f85",
+  "report_sha256": "fbf2defd0a4b9c9b71d504bda9cec402067489f735c54bba7024a631f9e2a087",
   "result_table": {
     "complete": true,
     "results": {
       "review_lemma10_nonsurge_derivative_positive_of_acceptAll_bounds": {
-        "grouping_reason": "The report groups the four derivative and response-shape lemmas as one exact block.",
         "numbering": "numbered",
         "printed_label": "Lemma 10",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Lemmas 6--8 and 10",
-            "row_sha256": "d5450ab830842f1bac244703d7ee431df955e7c0adf54bde232bb7269b087849"
+            "report_label": "Lemma 10",
+            "row_sha256": "3baf1d57c82590cf96438d087c03d5acaaaf55143e082e0e4a53eead62ecd0bd"
           }
         ]
       },
       "review_lemma1_measured_dynamic_reward_decomposition": {
-        "grouping_reason": "The report groups the three renewal and switching lemmas as one exact block.",
         "numbering": "numbered",
         "printed_label": "Lemma 1",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1--3",
-            "row_sha256": "4f6c2d5d9df5ba584b45d3754273a2798dfd505f7cc1bcec20b3d6aeca20ae39"
+            "report_label": "Lemma 1",
+            "row_sha256": "29e24c43c2a2d98fe0b78408eb4e8aeb379a53cad14c163ad2d6c53d55b787f3"
           }
         ]
       },
       "review_lemma2_switch_probability_formula": {
-        "grouping_reason": "The report groups the three renewal and switching lemmas as one exact block.",
         "numbering": "numbered",
         "printed_label": "Lemma 2",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1--3",
-            "row_sha256": "4f6c2d5d9df5ba584b45d3754273a2798dfd505f7cc1bcec20b3d6aeca20ae39"
+            "report_label": "Lemma 2",
+            "row_sha256": "d317f59a532b26557280b5ff7b344c3385075ca0a39bc5fe80d03991746a99c3"
           }
         ]
       },
       "review_lemma3_measured_time_fraction_formula": {
-        "grouping_reason": "The report groups the three renewal and switching lemmas as one exact block.",
         "numbering": "numbered",
         "printed_label": "Lemma 3",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Lemmas 1--3",
-            "row_sha256": "4f6c2d5d9df5ba584b45d3754273a2798dfd505f7cc1bcec20b3d6aeca20ae39"
+            "report_label": "Lemma 3",
+            "row_sha256": "ef5e4d4a98bbbd41e4919b8ba60f81e7a0a0970cdbbc4a246d210310e16e0da0"
           }
         ]
       },
       "review_lemma4_single_state_threshold_uniqueness": {
-        "grouping_reason": "The report groups Theorem 1, the source's unnumbered Proposition in Section 3.1, and Lemma 4 as the single-state result block.",
         "numbering": "numbered",
         "printed_label": "Lemma 4",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
             "report_label": "Lemma 4",
-            "row_sha256": "5107fd289d4c9be3973f751a53bb7e1d201cdfdfbd1e6435db3937c4de442b11"
+            "row_sha256": "522a2a98d837a8b518d77b345e8cb9edf1e134486e217921e958cceddd87e867"
           }
         ]
       },
       "review_lemma6_upper_endpoint_derivative_formula": {
-        "grouping_reason": "The report groups the four derivative and response-shape lemmas as one exact block.",
         "numbering": "numbered",
         "printed_label": "Lemma 6",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Lemmas 6--8 and 10",
-            "row_sha256": "d5450ab830842f1bac244703d7ee431df955e7c0adf54bde232bb7269b087849"
+            "report_label": "Lemma 6",
+            "row_sha256": "b7f4e238f33ddab12fcd280df0c0478037858213b3300c90f2f9b7634d64fc5d"
           }
         ]
       },
       "review_lemma7_affine_positive_additive_response_quasi_convex": {
-        "grouping_reason": "The report groups the four derivative and response-shape lemmas as one exact block.",
         "numbering": "numbered",
         "printed_label": "Lemma 7",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Lemmas 6--8 and 10",
-            "row_sha256": "d5450ab830842f1bac244703d7ee431df955e7c0adf54bde232bb7269b087849"
+            "report_label": "Lemma 7",
+            "row_sha256": "208406306de3ff40b92ff670be9fe3da3023c2f7e1605a9b38f3060a661830cd"
           }
         ]
       },
       "review_lemma8_affine_negative_additive_response_quasi_concave": {
-        "grouping_reason": "The report groups the four derivative and response-shape lemmas as one exact block.",
         "numbering": "numbered",
         "printed_label": "Lemma 8",
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Lemmas 6--8 and 10",
-            "row_sha256": "d5450ab830842f1bac244703d7ee431df955e7c0adf54bde232bb7269b087849"
+            "report_label": "Lemma 8",
+            "row_sha256": "0fa9f03b84f8275dd5f31c5b524be82235c6af42c86c43bb92b0e735f66efb8f"
           }
         ]
       },
@@ -195,31 +238,30 @@
         "row_mappings": [
           {
             "report_label": "Lemma 9",
-            "row_sha256": "97bf0d54e30e8d4474d21409af9bf9339d5ca7524458ffcb0f6b86c6feb40824"
+            "row_sha256": "a6699d7a9febf95a6bfd4a7028fdc4baac9ff721bc090cb44ab4ecff71581e04"
           }
         ]
       },
       "review_proposition3_1_affine_single_state_ic": {
-        "grouping_reason": "The report groups Theorem 1, the source's unnumbered Proposition in Section 3.1, and Lemma 4 as the single-state result block.",
+        "grouping_reason": "The paper identifies this unnumbered proposition by its location in Section 3.1.",
         "numbering": "unnumbered",
         "printed_label": "Single-state affine-pricing proposition",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
             "report_label": "Proposition in Section 3.1",
-            "row_sha256": "5107fd289d4c9be3973f751a53bb7e1d201cdfdfbd1e6435db3937c4de442b11"
+            "row_sha256": "86838e0d880f3a879cb35830417616fb470328bd612ed7a23471309089df7330"
           }
         ]
       },
       "review_theorem1_single_state_threshold_best_response": {
-        "grouping_reason": "The report groups Theorem 1, the source's unnumbered Proposition in Section 3.1, and Lemma 4 as the single-state result block.",
         "numbering": "numbered",
         "printed_label": "Theorem 1",
         "printed_label_basis": "reviewed_rendered_source",
         "row_mappings": [
           {
             "report_label": "Theorem 1",
-            "row_sha256": "5107fd289d4c9be3973f751a53bb7e1d201cdfdfbd1e6435db3937c4de442b11"
+            "row_sha256": "4ffdf0fa5562d9e95a987f7120eb7e0fc8bf27321c981b2765f84f99a83a3659"
           }
         ]
       },
@@ -230,7 +272,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 2",
-            "row_sha256": "996056617597900df82b7d432d1d3010d32a491d9e8672952f79bdb487f04c35"
+            "row_sha256": "a7b80053be2f3dbaf848ea74cc41d3e709e14c85600e1b19ffbaabc4a469eb8c"
           }
         ]
       },
@@ -241,7 +283,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 3",
-            "row_sha256": "80f08809c79249b9909830d222a75d7c1687a451df226b3d76c96990aebea86f"
+            "row_sha256": "7a92ecd814de61cef696d3801815a0e5f7e45a7765b30102af18e7858ca97668"
           }
         ]
       },
@@ -252,7 +294,7 @@
         "row_mappings": [
           {
             "report_label": "Lemma 5",
-            "row_sha256": "45822437798bbce175b5546572a9a46167c0c7057057b80b1e86792de4e22306"
+            "row_sha256": "f0e4283ce4ddd0841dbaefcd91af98d983aa4cc1c8a911cbb1144d4ae90c52f3"
           }
         ]
       },
@@ -263,29 +305,59 @@
         "row_mappings": [
           {
             "report_label": "Theorem 4",
-            "row_sha256": "e5bd248ecabfb74b021654ca22582ba9240a2b789b945c63da3b7dc0f2de90d8"
+            "row_sha256": "03024f15a917f3fa9250e14b88da84714175179edb6a53b196409534050a3326"
           }
         ]
       }
     },
     "rows": {
-      "0d24bd70e422d42890b2b7391e692677ff6fed5f4674f85a8cff1677ac379deb": {
-        "explanation_keys": [],
-        "supplemental_reason": "This row records source model and incentive-compatibility definitions, not a theorem-like result."
+      "4ffdf0fa5562d9e95a987f7120eb7e0fc8bf27321c981b2765f84f99a83a3659": {
+        "explanation_keys": [
+          "convention/GN21-T1-PAYOUT-NONNEGATIVITY-01"
+        ],
+        "supplemental_reason": ""
       },
-      "4f6c2d5d9df5ba584b45d3754273a2798dfd505f7cc1bcec20b3d6aeca20ae39": {
+      "a7b80053be2f3dbaf848ea74cc41d3e709e14c85600e1b19ffbaabc4a469eb8c": {
+        "explanation_keys": [
+          "report/two-optimal-cutoffs"
+        ],
+        "supplemental_reason": ""
+      },
+      "7a92ecd814de61cef696d3801815a0e5f7e45a7765b30102af18e7858ca97668": {
+        "explanation_keys": [
+          "convention/GN21-T3-NONNEGATIVE-TARGET-RATE-CONVENTION-01"
+        ],
+        "supplemental_reason": ""
+      },
+      "86838e0d880f3a879cb35830417616fb470328bd612ed7a23471309089df7330": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "5107fd289d4c9be3973f751a53bb7e1d201cdfdfbd1e6435db3937c4de442b11": {
+      "29e24c43c2a2d98fe0b78408eb4e8aeb379a53cad14c163ad2d6c53d55b787f3": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "80f08809c79249b9909830d222a75d7c1687a451df226b3d76c96990aebea86f": {
+      "d317f59a532b26557280b5ff7b344c3385075ca0a39bc5fe80d03991746a99c3": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "45822437798bbce175b5546572a9a46167c0c7057057b80b1e86792de4e22306": {
+      "ef5e4d4a98bbbd41e4919b8ba60f81e7a0a0970cdbbc4a246d210310e16e0da0": {
+        "explanation_keys": [],
+        "supplemental_reason": ""
+      },
+      "03024f15a917f3fa9250e14b88da84714175179edb6a53b196409534050a3326": {
+        "explanation_keys": [
+          "report/affine-policy-conditions"
+        ],
+        "supplemental_reason": ""
+      },
+      "522a2a98d837a8b518d77b345e8cb9edf1e134486e217921e958cceddd87e867": {
+        "explanation_keys": [
+          "convention/GN21-T1-PAYOUT-NONNEGATIVITY-01"
+        ],
+        "supplemental_reason": ""
+      },
+      "f0e4283ce4ddd0841dbaefcd91af98d983aa4cc1c8a911cbb1144d4ae90c52f3": {
         "explanation_keys": [
           "convention/GN21-L5-GLOBAL-POLICY-CONTINUITY-REGULARITY-01",
           "convention/GN21-L5-ENDPOINT-COMPACTNESS-CONTINUITY-01",
@@ -293,21 +365,35 @@
         ],
         "supplemental_reason": ""
       },
-      "97bf0d54e30e8d4474d21409af9bf9339d5ca7524458ffcb0f6b86c6feb40824": {
+      "b7f4e238f33ddab12fcd280df0c0478037858213b3300c90f2f9b7634d64fc5d": {
+        "explanation_keys": [
+          "report/endpoint-regularity"
+        ],
+        "supplemental_reason": ""
+      },
+      "208406306de3ff40b92ff670be9fe3da3023c2f7e1605a9b38f3060a661830cd": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "996056617597900df82b7d432d1d3010d32a491d9e8672952f79bdb487f04c35": {
+      "0fa9f03b84f8275dd5f31c5b524be82235c6af42c86c43bb92b0e735f66efb8f": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "d5450ab830842f1bac244703d7ee431df955e7c0adf54bde232bb7269b087849": {
-        "explanation_keys": [],
+      "a6699d7a9febf95a6bfd4a7028fdc4baac9ff721bc090cb44ab4ecff71581e04": {
+        "explanation_keys": [
+          "report/price-ratio-existence"
+        ],
         "supplemental_reason": ""
       },
-      "e5bd248ecabfb74b021654ca22582ba9240a2b789b945c63da3b7dc0f2de90d8": {
-        "explanation_keys": [],
+      "3baf1d57c82590cf96438d087c03d5acaaaf55143e082e0e4a53eead62ecd0bd": {
+        "explanation_keys": [
+          "report/non-surge-interval"
+        ],
         "supplemental_reason": ""
+      },
+      "fe4bfb9a39d6a44021a9990dda297f9c5066cb900cde8ed4894832b7ef0714f7": {
+        "explanation_keys": [],
+        "supplemental_reason": "This row records source model and incentive-compatibility definitions, not a theorem-like result."
       }
     },
     "schema": 1,
@@ -650,5 +736,5 @@
     "source_inventory_sha256": "aaf5d7446e3359e02499e7c33bc2700c09c977e8b8ae71eb00e408b0f912f197"
   },
   "schema": 2,
-  "source_items_sha256": "6b0197d4cfcf022cd8df465b751713c5bde5197b00c1ee19736827152e72b49d"
+  "source_items_sha256": "a519b5e0882c05c0897563ebf21f7270f44701dd66a641ec8cfc8b15d13d189b"
 }

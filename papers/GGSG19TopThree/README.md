@@ -5,7 +5,7 @@
 |---|---|
 | Final status | Formalized |
 | Paper reference | [Who is in Your Top Three? Optimizing Learning in Elections with Many Candidates](https://arxiv.org/pdf/1906.08160) by Nikhil Garg; Lodewijk Gelauff; Sukolsak Sakshuwong; Ashish Goel; HCOMP, 2019. |
-| Lines of Code | 38,678 |
+| Lines of Code | 39,909 |
 
 ## Key Links
 

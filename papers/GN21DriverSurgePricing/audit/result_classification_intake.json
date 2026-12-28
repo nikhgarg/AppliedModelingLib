@@ -1,0 +1,497 @@
+{
+  "schema": 2,
+  "artifact_kind": "pending_result_classification_intake",
+  "paper": "GN21DriverSurgePricing",
+  "state": "pending",
+  "acceptance_credential": false,
+  "input_files": {
+    "FINAL_VALIDATION_REPORT.md": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0",
+    "audit/paper_statement_map.json": "e1c9f52e5f9db748e5f5096155a7b5679a601daf60ea29fa4d0c1f1c34e29e4e",
+    "PaperInterface.lean": "5eef423787edfad3b0a1eaf4de5f01baf29b34d7a49aebeb186ae58a36c55ff7",
+    "ProofInterface.lean": "2b1724e5cf32fbe415afee63ff9675302e8dbf8d46080a951cf9a583204d43f2"
+  },
+  "source_map_item_ids": [
+    "assumption_affine_response_shape_domains",
+    "assumption_affine_single_state_parameter_domain",
+    "assumption_dynamic_time_fraction_denominators",
+    "assumption_fixed_response_policy_form_conditions",
+    "assumption_nonsurge_derivative_source_bounds",
+    "assumption_single_state_defined_reward_domain",
+    "assumption_surge_derivative_source_bounds",
+    "assumption_switch_rate_domain",
+    "assumption_theorem3_source_data_domain",
+    "assumption_upper_endpoint_derivative_domain",
+    "condition_lemma5_component_variation",
+    "condition_lemma6_endpoint_derivative_data",
+    "gn21_lemma10_appendix_presentation",
+    "gn21_lemma1_appendix_presentation",
+    "gn21_lemma2_appendix_presentation",
+    "gn21_lemma3_appendix_presentation",
+    "gn21_lemma6_appendix_presentation",
+    "gn21_lemma7_appendix_presentation",
+    "gn21_lemma8_appendix_presentation",
+    "gn21_lemma9_appendix_presentation",
+    "gn21_theorem3_appendix_presentation",
+    "model_dynamic_iid_renewal_cycle_bridge",
+    "model_policy_equalities_modulo_null_sets",
+    "model_theorem3_nonnegative_target_rate_convention",
+    "review_definition_dynamic_defined_reward",
+    "review_definition_dynamic_ic",
+    "review_definition_single_state_ic",
+    "review_definition_threshold_policy",
+    "review_lemma10_nonsurge_derivative_positive_of_acceptAll_bounds",
+    "review_lemma1_measured_dynamic_reward_decomposition",
+    "review_lemma2_switch_probability_formula",
+    "review_lemma3_measured_time_fraction_formula",
+    "review_lemma4_single_state_threshold_uniqueness",
+    "review_lemma6_upper_endpoint_derivative_formula",
+    "review_lemma7_affine_positive_additive_response_quasi_convex",
+    "review_lemma8_affine_negative_additive_response_quasi_concave",
+    "review_lemma9_surge_derivative_positive_of_acceptAll_bounds",
+    "review_proposition3_1_affine_single_state_ic",
+    "review_remark1_switch_probability_per_time_strictAntiOn",
+    "review_remark3_switch_probability_per_time_tendsto_at_zero",
+    "review_remark4_switch_time_minus_switch_probability_nonneg",
+    "review_section2_single_state_renewal_reward_iid_bridge",
+    "review_theorem1_single_state_threshold_best_response",
+    "review_theorem2_multiplicative_policy_shape_source_claim",
+    "review_theorem2_multiplicative_positive_finite_cutoff_not_ic_both_states",
+    "review_theorem3_structured_pricing",
+    "source_definition_incentive_compatible",
+    "source_definition_surge_state",
+    "source_lemma5_full_variational_policy_forms",
+    "source_remark2_structured_derivative_kernel_algebra",
+    "source_remark2_structured_scaled_earning_algebra",
+    "source_theorem4_full_structural_policy_forms"
+  ],
+  "transport_state": "historical_only",
+  "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval.",
+  "blocker_codes": [
+    "legacy_protocol_not_migrated"
+  ],
+  "resolution_needed": [
+    "Preserve the comparison for the joint optimum. Check the remaining obligations for multiple intervals and a feasible price ratio separately."
+  ],
+  "assessment": null,
+  "findings": [
+    {
+      "id": "GN21DriverSurgePricing:reporting-inputs",
+      "kind": "unavailable_evidence",
+      "stage": "intake",
+      "affected_scopes": [
+        {
+          "paper": "GN21DriverSurgePricing",
+          "source_item_ids": [
+            "assumption_affine_response_shape_domains",
+            "assumption_affine_single_state_parameter_domain",
+            "assumption_dynamic_time_fraction_denominators",
+            "assumption_fixed_response_policy_form_conditions",
+            "assumption_nonsurge_derivative_source_bounds",
+            "assumption_single_state_defined_reward_domain",
+            "assumption_surge_derivative_source_bounds",
+            "assumption_switch_rate_domain",
+            "assumption_theorem3_source_data_domain",
+            "assumption_upper_endpoint_derivative_domain",
+            "condition_lemma5_component_variation",
+            "condition_lemma6_endpoint_derivative_data",
+            "gn21_lemma10_appendix_presentation",
+            "gn21_lemma1_appendix_presentation",
+            "gn21_lemma2_appendix_presentation",
+            "gn21_lemma3_appendix_presentation",
+            "gn21_lemma6_appendix_presentation",
+            "gn21_lemma7_appendix_presentation",
+            "gn21_lemma8_appendix_presentation",
+            "gn21_lemma9_appendix_presentation",
+            "gn21_theorem3_appendix_presentation",
+            "model_dynamic_iid_renewal_cycle_bridge",
+            "model_policy_equalities_modulo_null_sets",
+            "model_theorem3_nonnegative_target_rate_convention",
+            "review_definition_dynamic_defined_reward",
+            "review_definition_dynamic_ic",
+            "review_definition_single_state_ic",
+            "review_definition_threshold_policy",
+            "review_lemma10_nonsurge_derivative_positive_of_acceptAll_bounds",
+            "review_lemma1_measured_dynamic_reward_decomposition",
+            "review_lemma2_switch_probability_formula",
+            "review_lemma3_measured_time_fraction_formula",
+            "review_lemma4_single_state_threshold_uniqueness",
+            "review_lemma6_upper_endpoint_derivative_formula",
+            "review_lemma7_affine_positive_additive_response_quasi_convex",
+            "review_lemma8_affine_negative_additive_response_quasi_concave",
+            "review_lemma9_surge_derivative_positive_of_acceptAll_bounds",
+            "review_proposition3_1_affine_single_state_ic",
+            "review_remark1_switch_probability_per_time_strictAntiOn",
+            "review_remark3_switch_probability_per_time_tendsto_at_zero",
+            "review_remark4_switch_time_minus_switch_probability_nonneg",
+            "review_section2_single_state_renewal_reward_iid_bridge",
+            "review_theorem1_single_state_threshold_best_response",
+            "review_theorem2_multiplicative_policy_shape_source_claim",
+            "review_theorem2_multiplicative_positive_finite_cutoff_not_ic_both_states",
+            "review_theorem3_structured_pricing",
+            "source_definition_incentive_compatible",
+            "source_definition_surge_state",
+            "source_lemma5_full_variational_policy_forms",
+            "source_remark2_structured_derivative_kernel_algebra",
+            "source_remark2_structured_scaled_earning_algebra",
+            "source_theorem4_full_structural_policy_forms"
+          ],
+          "clause_ids": []
+        }
+      ],
+      "clause_scope": "whole_items",
+      "lean_targets": [],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/audit/paper_statement_map.json",
+            "sha256": "e1c9f52e5f9db748e5f5096155a7b5679a601daf60ea29fa4d0c1f1c34e29e4e"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/PaperInterface.lean",
+            "sha256": "5eef423787edfad3b0a1eaf4de5f01baf29b34d7a49aebeb186ae58a36c55ff7"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/ProofInterface.lean",
+            "sha256": "2b1724e5cf32fbe415afee63ff9675302e8dbf8d46080a951cf9a583204d43f2"
+          },
+          "selector": "whole artifact",
+          "kind": "transport"
+        }
+      ],
+      "consequence": "review_blocked",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "GN21DriverSurgePricing:lemma6-open-policies",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "GN21DriverSurgePricing",
+          "source_item_ids": [
+            "review_lemma6_upper_endpoint_derivative_formula"
+          ],
+          "clause_ids": [
+            "lemma6.endpoint_derivative_and_sign"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "GN21DriverSurgePricing.PaperInterface.review_lemma6_upper_endpoint_derivative_formulaSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+          },
+          "selector": "Section 4, Lemma 6",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/PaperInterface.lean",
+            "sha256": "5eef423787edfad3b0a1eaf4de5f01baf29b34d7a49aebeb186ae58a36c55ff7"
+          },
+          "selector": "review_lemma6_upper_endpoint_derivative_formulaSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Derive the endpoint formula when the driver also accepts trips in other intervals."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "GN21DriverSurgePricing:lemma9-ratio-and-policies",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "GN21DriverSurgePricing",
+          "source_item_ids": [
+            "review_lemma9_surge_derivative_positive_of_acceptAll_bounds"
+          ],
+          "clause_ids": [
+            "lemma9.surge_derivative_positive"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "GN21DriverSurgePricing.PaperInterface.review_lemma9_surge_derivative_positive_of_acceptAll_boundsSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+          },
+          "selector": "Section 4, Lemma 9",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/PaperInterface.lean",
+            "sha256": "5eef423787edfad3b0a1eaf4de5f01baf29b34d7a49aebeb186ae58a36c55ff7"
+          },
+          "selector": "review_lemma9_surge_derivative_positive_of_acceptAll_boundsSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Establish feasibility of the surge price interval and extend the comparison to arbitrary open acceptance sets."
+      },
+      "capture_mode": "contemporaneous"
+    },
+    {
+      "id": "GN21DriverSurgePricing:lemma10-open-policies",
+      "kind": "unproved_obligation",
+      "stage": "proof",
+      "affected_scopes": [
+        {
+          "paper": "GN21DriverSurgePricing",
+          "source_item_ids": [
+            "review_lemma10_nonsurge_derivative_positive_of_acceptAll_bounds"
+          ],
+          "clause_ids": [
+            "lemma10.nonsurge_derivative_positive"
+          ]
+        }
+      ],
+      "clause_scope": "selected_clauses",
+      "lean_targets": [
+        {
+          "declaration": "GN21DriverSurgePricing.PaperInterface.review_lemma10_nonsurge_derivative_positive_of_acceptAll_boundsSpec",
+          "target_sha256": null
+        }
+      ],
+      "evidence": [
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
+            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+          },
+          "selector": "Section 4, Lemma 10",
+          "kind": "report"
+        },
+        {
+          "artifact_ref": {
+            "path": "papers/GN21DriverSurgePricing/PaperInterface.lean",
+            "sha256": "5eef423787edfad3b0a1eaf4de5f01baf29b34d7a49aebeb186ae58a36c55ff7"
+          },
+          "selector": "review_lemma10_nonsurge_derivative_positive_of_acceptAll_boundsSpec",
+          "kind": "lean"
+        }
+      ],
+      "consequence": "possible_formalization_mismatch",
+      "uncertainty": {
+        "state": "missing_evidence",
+        "reason": "Derive the non-surge comparison and the required bounds for arbitrary open acceptance sets."
+      },
+      "capture_mode": "contemporaneous"
+    }
+  ],
+  "context_requests": [
+    {
+      "id": "GN21DriverSurgePricing:reporting-inputs:request-1",
+      "finding_id": "GN21DriverSurgePricing:reporting-inputs",
+      "requested_kind": "retained_graph",
+      "supplier_owner": "retained Lean audit evidence",
+      "selector": {
+        "paper": "GN21DriverSurgePricing",
+        "source_item_ids": [
+          "assumption_affine_response_shape_domains",
+          "assumption_affine_single_state_parameter_domain",
+          "assumption_dynamic_time_fraction_denominators",
+          "assumption_fixed_response_policy_form_conditions",
+          "assumption_nonsurge_derivative_source_bounds",
+          "assumption_single_state_defined_reward_domain",
+          "assumption_surge_derivative_source_bounds",
+          "assumption_switch_rate_domain",
+          "assumption_theorem3_source_data_domain",
+          "assumption_upper_endpoint_derivative_domain",
+          "condition_lemma5_component_variation",
+          "condition_lemma6_endpoint_derivative_data",
+          "gn21_lemma10_appendix_presentation",
+          "gn21_lemma1_appendix_presentation",
+          "gn21_lemma2_appendix_presentation",
+          "gn21_lemma3_appendix_presentation",
+          "gn21_lemma6_appendix_presentation",
+          "gn21_lemma7_appendix_presentation",
+          "gn21_lemma8_appendix_presentation",
+          "gn21_lemma9_appendix_presentation",
+          "gn21_theorem3_appendix_presentation",
+          "model_dynamic_iid_renewal_cycle_bridge",
+          "model_policy_equalities_modulo_null_sets",
+          "model_theorem3_nonnegative_target_rate_convention",
+          "review_definition_dynamic_defined_reward",
+          "review_definition_dynamic_ic",
+          "review_definition_single_state_ic",
+          "review_definition_threshold_policy",
+          "review_lemma10_nonsurge_derivative_positive_of_acceptAll_bounds",
+          "review_lemma1_measured_dynamic_reward_decomposition",
+          "review_lemma2_switch_probability_formula",
+          "review_lemma3_measured_time_fraction_formula",
+          "review_lemma4_single_state_threshold_uniqueness",
+          "review_lemma6_upper_endpoint_derivative_formula",
+          "review_lemma7_affine_positive_additive_response_quasi_convex",
+          "review_lemma8_affine_negative_additive_response_quasi_concave",
+          "review_lemma9_surge_derivative_positive_of_acceptAll_bounds",
+          "review_proposition3_1_affine_single_state_ic",
+          "review_remark1_switch_probability_per_time_strictAntiOn",
+          "review_remark3_switch_probability_per_time_tendsto_at_zero",
+          "review_remark4_switch_time_minus_switch_probability_nonneg",
+          "review_section2_single_state_renewal_reward_iid_bridge",
+          "review_theorem1_single_state_threshold_best_response",
+          "review_theorem2_multiplicative_policy_shape_source_claim",
+          "review_theorem2_multiplicative_positive_finite_cutoff_not_ic_both_states",
+          "review_theorem3_structured_pricing",
+          "source_definition_incentive_compatible",
+          "source_definition_surge_state",
+          "source_lemma5_full_variational_policy_forms",
+          "source_remark2_structured_derivative_kernel_algebra",
+          "source_remark2_structured_scaled_earning_algebra",
+          "source_theorem4_full_structural_policy_forms"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [],
+        "artifact_path": null,
+        "expected_sha256": null
+      },
+      "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval."
+    },
+    {
+      "id": "GN21DriverSurgePricing:reporting-inputs:request-2",
+      "finding_id": "GN21DriverSurgePricing:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GN21DriverSurgePricing",
+        "source_item_ids": [
+          "review_lemma1_measured_dynamic_reward_decomposition"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GN21DriverSurgePricing.CalendarResults.review_lemma1_measured_dynamic_reward_decomposition"
+        ],
+        "artifact_path": "CalendarResults.lean",
+        "expected_sha256": "0274d34252b11556266e52845f7b681b82c0dda0f2444d132a47d0a96069e0b9"
+      },
+      "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval."
+    },
+    {
+      "id": "GN21DriverSurgePricing:reporting-inputs:request-3",
+      "finding_id": "GN21DriverSurgePricing:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GN21DriverSurgePricing",
+        "source_item_ids": [
+          "review_lemma2_switch_probability_formula"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GN21DriverSurgePricing.CalendarResults.review_lemma2_switch_probability_formula"
+        ],
+        "artifact_path": "CalendarResults.lean",
+        "expected_sha256": "0274d34252b11556266e52845f7b681b82c0dda0f2444d132a47d0a96069e0b9"
+      },
+      "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval."
+    },
+    {
+      "id": "GN21DriverSurgePricing:reporting-inputs:request-4",
+      "finding_id": "GN21DriverSurgePricing:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GN21DriverSurgePricing",
+        "source_item_ids": [
+          "review_lemma3_measured_time_fraction_formula"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GN21DriverSurgePricing.CalendarResults.review_lemma3_measured_time_fraction_formula"
+        ],
+        "artifact_path": "CalendarResults.lean",
+        "expected_sha256": "0274d34252b11556266e52845f7b681b82c0dda0f2444d132a47d0a96069e0b9"
+      },
+      "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval."
+    },
+    {
+      "id": "GN21DriverSurgePricing:reporting-inputs:request-5",
+      "finding_id": "GN21DriverSurgePricing:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GN21DriverSurgePricing",
+        "source_item_ids": [
+          "review_theorem2_multiplicative_policy_shape_source_claim"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GN21DriverSurgePricing.CalendarResults.review_theorem2_optimal_positive_finite_cutoff_parameters"
+        ],
+        "artifact_path": "CalendarResults.lean",
+        "expected_sha256": "0274d34252b11556266e52845f7b681b82c0dda0f2444d132a47d0a96069e0b9"
+      },
+      "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval."
+    },
+    {
+      "id": "GN21DriverSurgePricing:reporting-inputs:request-6",
+      "finding_id": "GN21DriverSurgePricing:reporting-inputs",
+      "requested_kind": "review_issuance",
+      "supplier_owner": "reporting judge issuance",
+      "selector": {
+        "paper": "GN21DriverSurgePricing",
+        "source_item_ids": [
+          "review_theorem3_structured_pricing"
+        ],
+        "clause_ids": [],
+        "lean_declarations": [
+          "GN21DriverSurgePricing.CalendarResults.review_theorem3_calendar"
+        ],
+        "artifact_path": "CalendarResults.lean",
+        "expected_sha256": "0274d34252b11556266e52845f7b681b82c0dda0f2444d132a47d0a96069e0b9"
+      },
+      "reason": "The cutoff example uses one joint optimum. The proofs of Lemmas 6, 9 and 10 still cover a single acceptance interval."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "papers/GN21DriverSurgePricing/CalendarResults.lean",
+      "sha256": "0274d34252b11556266e52845f7b681b82c0dda0f2444d132a47d0a96069e0b9"
+    }
+  ]
+}

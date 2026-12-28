@@ -1,4 +1,22 @@
+import GJ19OptimalBinaryRatingSystems.SourceRightLimitMatching
+import GJ19OptimalBinaryRatingSystems.SourceAdaptivePopulationSearch
+import GJ19OptimalBinaryRatingSystems.SourceAllLevelContracts
 import GJ19OptimalBinaryRatingSystems.ProofBridge
+import GJ19OptimalBinaryRatingSystems.PairwiseBoundaryRates
+import GJ19OptimalBinaryRatingSystems.PopulationSpearmanBridge
+import GJ19OptimalBinaryRatingSystems.EquispacedAttainment
+import GJ19OptimalBinaryRatingSystems.SourceRuntimeBound
+import GJ19OptimalBinaryRatingSystems.SourceBernoulliEndpointBoundary
+import GJ19OptimalBinaryRatingSystems.SourceComplementRates
+import GJ19OptimalBinaryRatingSystems.SourceLexicographicDesign
+import GJ19OptimalBinaryRatingSystems.SourceGeneralLexicographicDesign
+import GJ19OptimalBinaryRatingSystems.EssentialSourceRuntimeBound
+import GJ19OptimalBinaryRatingSystems.SourceFiniteStepAdjacentRate
+import GJ19OptimalBinaryRatingSystems.SourceUnshiftedUniformConvergence
+import GJ19OptimalBinaryRatingSystems.SourceGeneralQuestionDesign
+import GJ19OptimalBinaryRatingSystems.SourceStateEvolution
+
+import GJ19OptimalBinaryRatingSystems.LiteralCellInfimumRefutation
 
 namespace GJ19OptimalBinaryRatingSystems
 
@@ -112,36 +130,47 @@ def paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUn
         (Set.Icc (0 : ℝ) 1)) : Prop :=
   theoremB1UniformOptimalSubsequencePrincipleTo betaSeq quantileSeq quantileLimit
 
-/-- Source-facing semantic target for `definitionC1_kendall_spearman_population_objectives`. -/
-def definitionC1_kendall_spearman_population_objectivesSpec
-    (M : ℕ) (s : ℕ → ℝ) : Prop :=
-  kendallConstantWeightIntervalObjective M s =
-      (1 - ∑ i : Fin M, (s (i.1 + 1) - s i.1) ^ 2) / 2 ∧
-    spearmanLinearWeightIntervalObjective M s =
-      (1 - ∑ i : Fin M, (s (i.1 + 1) - s i.1) ^ 3) / 6
+/-- Definition C.1's Kendall population objective under the actual independent
+floor-count Bernoulli sample law. Ties contribute zero to the signed comparison. -/
+def sourceKendallPopulationObjective
+    (β : sourceQualityDomain → ℝ) (hβ0 : ∀ θ, 0 ≤ β θ) (hβ1 : ∀ θ, β θ ≤ 1)
+    (g : ℝ → ℝ) (k : ℕ) : ℝ :=
+  2 * ∫ q in {q : ℝ × ℝ | q.2 < q.1},
+    sourcePopulationPkKernel β hβ0 hβ1 (fun θ => g θ.val) k q
+    ∂(populationQualityMeasure.prod populationQualityMeasure)
 
-/-- Source-facing semantic target for `paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objective`. -/
+/-- Definition C.1's Spearman population objective under the same sampled law.
+Only the first and second qualities are ordered; the third quality is free. -/
+def sourceSpearmanPopulationObjective
+    (β : sourceQualityDomain → ℝ) (hβ0 : ∀ θ, 0 ≤ β θ) (hβ1 : ∀ θ, β θ ≤ 1)
+    (g : ℝ → ℝ) (k : ℕ) : ℝ :=
+  populationSpearmanTripleObjective
+    (sourcePopulationPkKernel β hβ0 hβ1 (fun θ => g θ.val) k)
+
+/-- C.10: the source triple-quality population objective reduces to the
+ordered-pair objective with weight equal to the quality difference. -/
 def paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objectiveSpec
-    (M : ℕ) (s : ℕ → ℝ) (h0 : s 0 = 0) (hM : s M = 1) : Prop :=
-  spearmanLinearWeightOrderedPairIntervalObjective M s =
-    spearmanLinearWeightIntervalObjective M s
+    (β : sourceQualityDomain → ℝ) (hβ0 : ∀ θ, 0 ≤ β θ) (hβ1 : ∀ θ, β θ ≤ 1)
+    (hβ : Monotone β) (g : ℝ → ℝ) (hg : SourceMatchingFunction g) (k : ℕ) : Prop :=
+  sourceSpearmanPopulationObjective β hβ0 hβ1 g k =
+    populationSpearmanWeightedObjective
+      (sourcePopulationPkKernel β hβ0 hβ1 (fun θ => g θ.val) k)
 
-/-- Source-facing semantic target for `paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispaced`. -/
+/-- C.11: exactly the equispaced finite feasible partitions maximize the
+constant-weight cell-integral objective of equation (27). -/
 def paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispacedSpec
-    {M : ℕ} [Nonempty (Fin M)]
-    (s : ℕ → ℝ) (h0 : s 0 = 0) (hM : s M = 1) : Prop :=
-  (∑ i : Fin M, ∑ j : Fin M,
-      if i < j then
-        (s (i.1 + 1) - s i.1) * (s (j.1 + 1) - s j.1)
-      else 0) ≤
-    (1 - (M : ℝ)⁻¹) / 2
+    {M : ℕ} (hM : 0 < M) (s : ℕ → ℝ) : Prop :=
+  AppliedModelingLib.Optimization.IsMaximizerOn
+      (finiteIntervalPartitionFeasible M) (kendallCellIntegralObjective M) s ↔
+    ∀ k : ℕ, k ≤ M → s k = equispacedIntervalCutpoint M k
 
-/-- Source-facing semantic target for `paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispaced`. -/
+/-- C.12: the same equispaced finite feasible partitions maximize the
+quality-difference-weighted cell-integral objective of equation (28). -/
 def paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispacedSpec
-    {M : ℕ} [Nonempty (Fin M)]
-    (s : ℕ → ℝ) (hmono : Monotone s) (h0 : s 0 = 0) (hM : s M = 1) : Prop :=
-  spearmanLinearWeightOrderedPairIntervalObjective M s ≤
-    (1 - ((M : ℝ)⁻¹) ^ 2) / 6
+    {M : ℕ} (hM : 0 < M) (s : ℕ → ℝ) : Prop :=
+  AppliedModelingLib.Optimization.IsMaximizerOn
+      (finiteIntervalPartitionFeasible M) (spearmanCellIntegralObjective M) s ↔
+    ∀ k : ℕ, k ≤ M → s k = equispacedIntervalCutpoint M k
 
 /-- Source-facing semantic target for the bundled definition `source_quality_domain`. -/
 def source_quality_domainSpec : Prop :=
@@ -171,9 +200,22 @@ def appendixB1_active_setSpec : Prop :=
 def appendixB1_transition_kernelSpec : Prop :=
   (GJ19OptimalBinaryRatingSystems.ProofBridge.appendixB1_transition_kernel = GJ19OptimalBinaryRatingSystems.sourceAppendixBTransitionKernel)
 
-/-- Source-facing semantic target for the bundled definition `appendixB1_state_update`. -/
+/--
+The one-time source state obeys the atomic forward rectangle law.
+The state is the uniform-quality mixture of its conditional empirical-score laws.
+The source readings use exactly `n` ratings, zero score for an empty sample,
+and the `k` to `k+1` active set with the queried quality restriction.
+Measurability is required only for the probability function on source qualities;
+this statement makes no multitime or pathwise population assertion.
+-/
 def appendixB1_state_updateSpec : Prop :=
-  (GJ19OptimalBinaryRatingSystems.ProofBridge.appendixB1_state_update = GJ19OptimalBinaryRatingSystems.sourceAppendixBStateUpdateMass)
+  ∀ (k : ℕ) (g : ℝ → ℝ) (hg : SourceMatchingFunction g)
+    (β : sourceQualityDomain → ℝ) (hβ : Measurable β)
+    (hβ0 : ∀ θ, 0 ≤ β θ) (hβ1 : ∀ θ, β θ ≤ 1)
+    (Θ X : Set ℝ), MeasurableSet Θ → MeasurableSet X →
+    sourceActualSystemState (k + 1) g hg β hβ hβ0 hβ1 (Set.prod Θ X) =
+      sourceAppendixBStateUpdateMass k g (populationSourceExtension β)
+        (sourceActualSystemState k g hg β hβ hβ0 hβ1) Θ X
 
 /-- Source-facing semantic target for `SourceQuestionDistribution`. -/
 def section4_question_distributionSpec {Y : Type*} [Fintype Y] (H : Y → ℝ) : Prop :=
@@ -194,6 +236,22 @@ def section4_l1_design_objectiveSpec
   GJ19OptimalBinaryRatingSystems.sourceQuestionDesignL1Objective (Representative := Representative) (Y := Y) (quality := quality) (β := β) (ψHat := ψHat) (H := H) =
     ∑ i : Representative,
         |β (quality i) - ∑ y : Y, ψHat i y * H y|
+
+/-- Equation (5) minimizes empirical L1 discrepancy over probability laws.
+Measurable probability-valued response estimates give defined expectations
+for every competing law; no optimizer-existence or solver claim is asserted. -/
+def section4_general_question_designSpec
+    {Representative Y : Type*} [Fintype Representative] [MeasurableSpace Y]
+    (quality : Representative → ℝ) (β : ℝ → ℝ)
+    (ψHat : Representative → Y → ℝ)
+    (hψ : ∀ i, Measurable (ψHat i))
+    (hzero : ∀ i y, 0 ≤ ψHat i y) (hone : ∀ i y, ψHat i y ≤ 1)
+    (H : MeasureTheory.ProbabilityMeasure Y) : Prop :=
+  SourceQuestionLawFeasible ψHat H ∧
+    (SourceGeneralQuestionDesignSolution quality β ψHat H ↔
+      ∀ other : MeasureTheory.ProbabilityMeasure Y,
+        sourceGeneralQuestionDesignL1Objective quality β ψHat H ≤
+          sourceGeneralQuestionDesignL1Objective quality β ψHat other)
 
 /-- Source-facing semantic target for `SourceQuestionDesignSolution`. -/
 def section4_question_design_solutionSpec
@@ -253,6 +311,28 @@ def theorem31_source_cell_matching_rate_eq_lower_cutpointSpec
     (hg : MonotoneOn g (Set.Icc (cut i.val) (cut (i.val + 1)))) : Prop :=
   sourceCellMatchingRate cut g i = g (cut i.val)
 
+/-- Under the source's essential-infimum clarification, a proper interval
+cell's coefficient is the original matching function's right limit at its lower
+cutpoint. This identifies the coefficient; population-rate and optimizer claims
+remain separate. No continuity premise or change to the sampling law is used. -/
+def theorem31_source_cell_essential_rate_at_cutpointSpec
+    {n : ℕ} (cut : Fin (n + 1) → ℝ) (g : ℝ → ℝ) (i : Fin n)
+    (hcut : StrictMono cut) (hzero : cut 0 = 0)
+    (hone : cut (Fin.last n) = 1)
+    (hg : MonotoneOn g sourceQualityDomain) : Prop :=
+  sourceEssentialCellCoefficients cut g i =
+    sourceRightLimitMatching g (cut i.castSucc)
+
+/-- The existing source-model bridge supplies the clarified coefficient formula. -/
+theorem theorem31_source_cell_essential_rate_at_cutpoint
+    {n : ℕ} (cut : Fin (n + 1) → ℝ) (g : ℝ → ℝ) (i : Fin n)
+    (hcut : StrictMono cut) (hzero : cut 0 = 0)
+    (hone : cut (Fin.last n) = 1)
+    (hg : MonotoneOn g sourceQualityDomain) :
+    theorem31_source_cell_essential_rate_at_cutpointSpec cut g i hcut hzero hone hg :=
+  congrFun (sourceEssentialCellCoefficients_eq_rightLimitMatching
+    cut hcut hzero hone g hg) i
+
 /-- Theorem 3.1 formula optimization for strict source partitions with at least
 three cells. Matching-rate infima and value integrals use the same disjoint cells;
 the identification with the exponent of `W - W_k` remains separate. -/
@@ -271,6 +351,44 @@ def theorem31_source_matching_function_lexicographic_formulaSpec {m : ℕ} (hm :
         (fun design => sourceAllCrossCellValue weight design.1)
         (fun design => binaryEndpointAwareAdjacentRateObjective design.2
           (sourceFiniteSampleRate g design.1)) (s, levels)
+
+/-- Theorem 3.1: primitive source data give a value-then-rate optimal actual
+rating curve for every positive level budget. Both comparisons use the
+cross-bin population objectives, with the zero-gap endpoints included. -/
+def source_theorem31_crossBin_lexicographicDesignSpec (M : ℕ) (hM : 0 < M)
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g)
+    (w : ℝ × ℝ → ℝ) (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) : Prop :=
+    ∃ βstar : ℝ → ℝ,
+      ∃ hβstar : ∀ θ ∈ sourceQualityDomain, 0 ≤ βstar θ ∧ βstar θ ≤ 1,
+      Monotone βstar ∧ lemmaC4FiniteRangeOnIoo βstar 0 1 ∧
+      (βstar '' Set.Ioo (0 : ℝ) 1).ncard ≤ M ∧
+      ∃ rate : WithTop ℝ, (0 : WithTop ℝ) < rate ∧
+        HasExtendedExponentialRate
+          (fun n => sourcePopulationCrossBinLimitingObjective (fun θ => βstar θ.val) w -
+            sourcePopulationCrossBinFiniteObjective (fun θ => βstar θ.val)
+              (fun θ => (hβstar θ.val θ.property).1) (fun θ => (hβstar θ.val θ.property).2)
+              (fun θ => g θ.val) w n) rate ∧
+        (∀ β : ℝ → ℝ, ∀ _hβmono : MonotoneOn β sourceQualityDomain,
+          ∀ _hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1,
+          ∀ _hfinite : lemmaC4FiniteRangeOnIoo β 0 1,
+          (β '' Set.Ioo (0 : ℝ) 1).ncard ≤ M →
+            sourcePopulationCrossBinLimitingObjective (fun θ => β θ.val) w ≤
+              sourcePopulationCrossBinLimitingObjective (fun θ => βstar θ.val) w) ∧
+        ∀ β : ℝ → ℝ, ∀ _hβmono : MonotoneOn β sourceQualityDomain,
+          ∀ hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1,
+          ∀ _hfinite : lemmaC4FiniteRangeOnIoo β 0 1,
+          (β '' Set.Ioo (0 : ℝ) 1).ncard ≤ M →
+          sourcePopulationCrossBinLimitingObjective (fun θ => β θ.val) w =
+            sourcePopulationCrossBinLimitingObjective (fun θ => βstar θ.val) w →
+          ∃ competitorRate : WithTop ℝ, (0 : WithTop ℝ) < competitorRate ∧
+            HasExtendedExponentialRate
+              (fun n => sourcePopulationCrossBinLimitingObjective (fun θ => β θ.val) w -
+                sourcePopulationCrossBinFiniteObjective (fun θ => β θ.val)
+                  (fun θ => (hβ θ.val θ.property).1) (fun θ => (hβ θ.val θ.property).2)
+                  (fun θ => g θ.val) w n) competitorRate ∧
+            competitorRate ≤ rate
 
 /-- Source-facing semantic target for `lemmaB1_matching_rate_shift`. -/
 def lemmaB1_matching_rate_shiftSpec
@@ -429,38 +547,66 @@ def theorem32_weighted_nested_bisection_outputSpec
           (1 - 1 / ((m + 1 : ℕ) : ℝ)) (1 - grid)).2
       candidate lastLow
 
-/-- Source-facing semantic target for `theorem32_weighted_nested_bisection_loss_and_runtime`. -/
+/-- Theorem 3.2's literal NestedBisection runner has one complexity constant
+for each fixed source matching function, uniform in finite discretizations
+with at least three levels and positive tolerances. The optimized quantity here
+is the finite adjacent-rate formula;
+this statement does not identify it with the variable-matching population
+objective's exponent in equation (3). The logarithm uses the working tolerance
+`min eps 1`, agreeing with `log₂(M / eps)` on the small-error domain. -/
 def theorem32_weighted_nested_bisection_loss_and_runtimeSpec
-    {m : ℕ} (hm : 1 < m)
-    (optimal sampleRate : Fin (m + 2) → ℝ)
-    (eps : ℝ)
-    (hoptimalLevels : BinaryEndpointLevelVector optimal)
-    (heq : BinaryEndpointAwareAdjacentRatesEqualize optimal sampleRate)
-    (hsample_pos : ∀ idx : Fin (m + 2), 0 < sampleRate idx)
-    (hsample_mono :
-      ∀ {a b : Fin (m + 2)}, a.val ≤ b.val → sampleRate a ≤ sampleRate b)
-    (hfirst_sample :
-      sampleRate
-          (adjacentHighIndex (firstAdjacentIndex : Fin (m + 1))) = 1)
-    (heps : 0 < eps) : Prop :=
-  let grid := theorem32WeightedSourceGrid sampleRate eps
-  let lastLower : ℝ := 1 - 1 / ((m + 1 : ℕ) : ℝ)
-  let sourceDepthBudget : ℝ :=
-    max (((1 - grid) - lastLower) / 2) 1
-  let runtimeLog : ℝ :=
-    Real.logb 2 (max 1 (sourceDepthBudget / grid)) + 2
-  0 < grid ∧
-    ∃ L : ℕ,
-      ((L + 1 : ℕ) : ℝ) ≤ runtimeLog ∧
-        binaryEndpointAwareAdjacentRateObjective optimal sampleRate -
-            binaryEndpointAwareAdjacentRateObjective
-              (theorem32WeightedNestedBisectionOutput
-                m (L + 1) L sampleRate grid) sampleRate ≤ eps ∧
-          nestedBisectionOperationCount (m + 2) (L + 1) L ≤
-            AppliedModelingLib.Optimization.nestedBisectionStepBound (m + 2) L ∧
-          ((nestedBisectionOperationCount
-              (m + 2) (L + 1) L : ℕ) : ℝ) ≤
-            ((m + 2 : ℕ) : ℝ) * runtimeLog ^ 2
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) : Prop :=
+  ∃ C : ℝ, 0 < C ∧
+    ∀ (m : ℕ) (_hm : 0 < m) (cut : Fin (m + 3) → ℝ),
+      cut 0 = 0 → cut (Fin.last (m + 2)) = 1 → Monotone cut →
+      ∀ eps : ℝ, 0 < eps →
+        let cutNat : ℕ → ℝ := fun k =>
+          cut ⟨min k (m + 2), Nat.lt_succ_of_le (Nat.min_le_right _ _)⟩
+        ∃ grid : ℝ, 0 < grid ∧ ∃ L : ℕ,
+          BinaryEndpointLevelVector
+            (theorem32WeightedNestedBisectionOutput m (L + 1) L
+              (sourceCellMatchingRate cutNat g) grid) ∧
+          (∀ levels : Fin (m + 2) → ℝ, BinaryEndpointLevelVector levels →
+            binaryEndpointAwareAdjacentRateObjective levels (sourceCellMatchingRate cutNat g) -
+              binaryEndpointAwareAdjacentRateObjective
+                (theorem32WeightedNestedBisectionOutput m (L + 1) L
+                  (sourceCellMatchingRate cutNat g) grid) (sourceCellMatchingRate cutNat g) ≤ eps) ∧
+          ((nestedBisectionOperationCount (m + 2) (L + 1) L : ℕ) : ℝ) ≤
+            ((m + 2 : ℕ) : ℝ) * C *
+              (Real.logb 2 (((m + 2 : ℕ) : ℝ) / min eps 1)) ^ 2
+
+/-- Theorem 3.2: the literal level-search runner approximates the actual
+cross-bin gap rate at fixed proper source cuts. A single constant depends
+only on the source matching function. Primary-cut search and coefficient
+evaluation are not included in the operation count. -/
+def source_theorem32_crossBin_level_searchSpec
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) : Prop :=
+  ∃ C : ℝ, 0 < C ∧
+    ∀ (m : ℕ) (hm : 0 < m) (cut : Fin ((m + 2) + 1) → ℝ),
+      StrictMono cut → cut 0 = 0 → cut (Fin.last (m + 2)) = 1 →
+      ∀ eps : ℝ, 0 < eps →
+        ∃ grid : ℝ, 0 < grid ∧ ∃ L : ℕ,
+          let returned := theorem32WeightedNestedBisectionOutput m (L + 1) L
+            (sourceEssentialCellCoefficients cut g) grid
+          ∃ hreturned : BinaryEndpointLevelVector returned,
+            (((nestedBisectionOperationCount (m + 2) (L + 1) L : ℕ) : ℝ) ≤
+              ((m + 2 : ℕ) : ℝ) * C *
+                (Real.logb 2 (((m + 2 : ℕ) : ℝ) / min eps 1)) ^ 2) ∧
+            ∀ (w : ℝ × ℝ → ℝ),
+              (∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1) →
+              (∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+                q.2 < q.1 → 0 < w q) →
+              0 < binaryEndpointAwareAdjacentRateObjective returned
+                (sourceEssentialCellCoefficients cut g) ∧
+              HasExponentialRate (sourceEndpointPopulationGap cut returned hreturned g w)
+                (binaryEndpointAwareAdjacentRateObjective returned
+                  (sourceEssentialCellCoefficients cut g)) ∧
+              ∀ (levels : Fin (m + 2) → ℝ) (hlevels : BinaryEndpointLevelVector levels),
+                HasExponentialRate (sourceEndpointPopulationGap cut levels hlevels g w)
+                  (binaryEndpointAwareAdjacentRateObjective levels
+                    (sourceEssentialCellCoefficients cut g)) ∧
+                binaryEndpointAwareAdjacentRateObjective levels (sourceEssentialCellCoefficients cut g) -
+                  binaryEndpointAwareAdjacentRateObjective returned (sourceEssentialCellCoefficients cut g) ≤ eps
 
 /-- Source-facing semantic target for the bundled definition `source_definition_pairwise_accuracy_eq1`. -/
 def source_definition_pairwise_accuracy_eq1Spec : Prop :=
@@ -547,20 +693,22 @@ def source_theorem31_adjacent_rate_eq3Spec
           sourceCellMatchingRate cutpoints g (adjacentLowIndex j) *
             paperBernoulliKL a tLo)
 
-/-- Source-facing semantic target for `source_lemma31_equalization_eq4`. -/
+/-- Lemma 3.1: the feasible equalizer is unique, and precisely the feasible
+maximizers equalize all adjacent rates. -/
 def source_lemma31_equalization_eq4Spec
-    {m : ℕ} (hm : 1 < m)
+    {m : ℕ} (hm : 0 < m)
     (sampleRate : Fin (m + 2) → ℝ)
     (hsample_pos :
       ∀ k : ℕ, k < m + 2 → 0 < binaryEndpointSampleRateNat sampleRate k) : Prop :=
-  ∃! levels : Fin (m + 2) → ℝ,
+  (∃! levels : Fin (m + 2) → ℝ,
     BinaryEndpointLevelVector levels ∧
-      BinaryEndpointAwareAdjacentRatesEqualize levels sampleRate ∧
-      AppliedModelingLib.Optimization.IsMaximizerOn
+      BinaryEndpointAwareAdjacentRatesEqualize levels sampleRate) ∧
+  ∀ levels : Fin (m + 2) → ℝ, BinaryEndpointLevelVector levels →
+    (AppliedModelingLib.Optimization.IsMaximizerOn
         (BinaryEndpointLevelVector : (Fin (m + 2) → ℝ) → Prop)
         (fun xs : Fin (m + 2) → ℝ =>
           binaryEndpointAwareAdjacentRateObjective xs sampleRate)
-        levels
+        levels ↔ BinaryEndpointAwareAdjacentRatesEqualize levels sampleRate)
 
 /-- Source-facing semantic target for the bundled definition `source_theoremB1_quantile_representation`. -/
 def source_theoremB1_quantile_representationSpec : Prop :=
@@ -710,41 +858,24 @@ def paper_lemmaB3_unknownTypeExperiment_uniform_convergence_of_ranking_trackingS
                     (E L) (rankRepresentative L θ) y N ω)
                   (psi θ y) < ε
 
-/-- Source-facing semantic target for `source_lemmaC1_pairwise_error_rate_from_derivatives`. -/
+/-- C.1: the actual empirical score-gap left tail has the support-safe
+Legendre threshold rate for every source-admissible ordered quality pair,
+including degenerate Bernoulli endpoint laws. -/
 def source_lemmaC1_pairwise_error_rate_from_derivativesSpec
-    {Seller Pair : Type*}
-    (successProb : Seller → ℝ)
+    (successProb : sourceQualityDomain → ℝ)
     (hprob0 : ∀ θ, 0 ≤ successProb θ)
     (hprob1 : ∀ θ, successProb θ ≤ 1)
-    (hprob_pos : ∀ θ, 0 < successProb θ)
-    (hprob_lt_one : ∀ θ, successProb θ < 1)
-    (sampleRate : Seller → ℝ)
-    (pairHi pairLo : Pair → Seller)
-    (hpositive_hi : ∀ p : Pair, 0 < sampleRate (pairHi p))
-    (hpositive_lo : ∀ p : Pair, 0 < sampleRate (pairLo p))
-    (a z : Pair → ℝ)
-    (hz : ∀ p : Pair, z p ≤ 0)
-    (hderiv_hi :
-      ∀ p : Pair,
-        HasDerivAt
-          (fun t : ℝ =>
-            (binaryRatingModel successProb hprob0 hprob1).logMGF
-              (pairHi p) t)
-          (a p) (z p * (sampleRate (pairHi p))⁻¹))
-    (hderiv_lo :
-      ∀ p : Pair,
-        HasDerivAt
-          (fun t : ℝ =>
-            (binaryRatingModel successProb hprob0 hprob1).logMGF
-              (pairLo p) t)
-          (a p) (-(z p * (sampleRate (pairLo p))⁻¹))) : Prop :=
-  Nonempty
-    (PairwiseThresholdRateTopLdpCertificate
-      (binaryRatingModel successProb hprob0 hprob1)
-      sampleRate pairHi pairLo)
+    (hprob_mono : Monotone successProb)
+    (sampleRate : ℝ → ℝ) (hsample : SourceMatchingFunction sampleRate)
+    (hi lo : sourceQualityDomain) (horder : lo < hi) : Prop :=
+  HasExtendedExponentialRate
+    (twoSampleFloorScoreGapLeftTailProb (binaryRatingModel successProb hprob0 hprob1)
+      (fun θ => sampleRate θ.val) hi lo)
+    (pairwiseSellerThresholdRateTop (binaryRatingModel successProb hprob0 hprob1)
+      (fun θ => sampleRate θ.val) hi lo)
 
-/-- Source-facing semantic target for `source_lemmaC2_binary_complement_rate`. -/
-def source_lemmaC2_binary_complement_rateSpec
+/-- Interior Bernoulli complement rate in its analytic closed form. -/
+def source_lemmaC2_binary_complement_rate_interiorSpec
     {Seller : Type*}
     (successProb : Seller → ℝ)
     (hprob0 : ∀ θ, 0 ≤ successProb θ)
@@ -760,6 +891,25 @@ def source_lemmaC2_binary_complement_rateSpec
     (weightedBernoulliClosedThresholdRate
       (sampleRate hi) (sampleRate lo)
       (successProb hi) (successProb lo))
+
+/-- The actual source comparison complement has the weighted Bernoulli
+law rate, with deterministic probabilities and impossible events included. -/
+def source_lemmaC2_binary_complement_rateSpec
+    (successProb : sourceQualityDomain → ℝ)
+    (hprob0 : ∀ θ, 0 ≤ successProb θ)
+    (hprob1 : ∀ θ, successProb θ ≤ 1)
+    (hprob_mono : Monotone successProb)
+    (sampleRate : ℝ → ℝ) (hsample : SourceMatchingFunction sampleRate)
+    (hi lo : sourceQualityDomain) (horder : lo < hi) : Prop :=
+  HasExtendedExponentialRate
+    (twoSampleFloorPkComplementErrorProb
+      (binaryRatingModel successProb hprob0 hprob1)
+      (fun θ => sampleRate θ.val) hi lo)
+    (sInf (Set.range fun a : ℝ =>
+      withTopRealScale (sampleRate hi.val)
+        (sourceBernoulliLawRate a (successProb hi) (hprob0 hi) (hprob1 hi)) +
+      withTopRealScale (sampleRate lo.val)
+        (sourceBernoulliLawRate a (successProb lo) (hprob0 lo) (hprob1 lo))))
 
 /-- Source-facing semantic target for `source_theoremC1_laplace_principle`. -/
 def source_theoremC1_laplace_principleSpec
@@ -853,6 +1003,35 @@ def paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uniform
           ∫ x in P.support, weight x * kernel k x ∂μ)
         (rate minComponent)
 
+/-- C.3: primitive finite-step data determine the exact adjacent extended
+rate of the actual cross-bin population gap, including every effective
+level count and deterministic endpoint probabilities. -/
+def source_lemmaC3_crossBin_adjacent_rateSpec
+    (β g : ℝ → ℝ) (hβmono : MonotoneOn β sourceQualityDomain)
+    (hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1)
+    (hfinite : lemmaC4FiniteRangeOnIoo β 0 1) (hg : SourceMatchingFunction g)
+    (w : ℝ × ℝ → ℝ) (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) : Prop :=
+    (0 : WithTop ℝ) < sourceFiniteStepAdjacentExtendedRate β g hβmono hβ hfinite ∧
+      HasExtendedExponentialRate
+        (fun n => sourcePopulationCrossBinLimitingObjective (fun θ => β θ.val) w -
+          sourcePopulationCrossBinFiniteObjective (fun θ => β θ.val)
+            (fun θ => (hβ θ.val θ.property).1) (fun θ => (hβ θ.val θ.property).2)
+            (fun θ => g θ.val) w n)
+        (sourceFiniteStepAdjacentExtendedRate β g hβmono hβ hfinite)
+
+/-- Equation (3): the actual finite-step population gap has the adjacent
+rate, using the same source rule, floor samples and essential cell coefficients. -/
+def source_theorem31_crossBin_adjacent_rateSpec
+    (β g : ℝ → ℝ) (hβmono : MonotoneOn β sourceQualityDomain)
+    (hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1)
+    (hfinite : lemmaC4FiniteRangeOnIoo β 0 1) (hg : SourceMatchingFunction g)
+    (w : ℝ × ℝ → ℝ) (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) : Prop :=
+  source_lemmaC3_crossBin_adjacent_rateSpec β g hβmono hβ hfinite hg w hnorm hpositive
+
 /-- Source-facing semantic target for `paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rate`. -/
 def paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rateSpec
     (μ : Measure ℝ) [SFinite μ] [MeasureTheory.IsFiniteMeasure (μ.prod μ)]
@@ -903,6 +1082,23 @@ def paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_sourc
         ¬ AppliedModelingLib.Probability.ExponentialRateCertificate
           (lemmaC4TieErasedSourceWbar μ R.weight
             (lemmaC4RawSourcePbarKernel R)) rate))
+
+/-- C.4: one source rating rule has a positive extended convergence rate
+exactly when it is a finite step rule. The objectives compare different
+rating bins; an eventually zero gap has rate `⊤`. -/
+def source_lemmaC4_crossBin_positive_rate_iff_stepSpec
+    (β g : ℝ → ℝ) (hβmono : MonotoneOn β sourceQualityDomain)
+    (hβ : ∀ θ ∈ sourceQualityDomain, 0 ≤ β θ ∧ β θ ≤ 1)
+    (hg : SourceMatchingFunction g) (w : ℝ × ℝ → ℝ)
+    (hnorm : ∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1)
+    (hpositive : ∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+      q.2 < q.1 → 0 < w q) : Prop :=
+  (∃ r : WithTop ℝ, (0 : WithTop ℝ) < r ∧
+    HasExtendedExponentialRate
+      (fun n => sourcePopulationCrossBinLimitingObjective (fun θ => β θ.val) w -
+        sourcePopulationCrossBinFiniteObjective (fun θ => β θ.val)
+          (fun θ => (hβ θ.val θ.property).1) (fun θ => (hβ θ.val θ.property).2)
+          (fun θ => g θ.val) w n) r) ↔ lemmaC4FiniteStepOnIoo β 0 1
 
 /-- Source-facing semantic target for `source_remarkC2_weighted_kl_separation_monotonicity`. -/
 def source_remarkC2_weighted_kl_separation_monotonicitySpec
@@ -973,7 +1169,11 @@ def source_lemmaC5_refinement_equations24_25Spec : Prop :=
     weightedBernoulliClosedThresholdRate 1 1
         (bernoulliInteriorEqualSplit pLo pHi) pLo =
       weightedBernoulliClosedThresholdRate 1 1 pHi
-        (bernoulliInteriorEqualSplit pLo pHi))
+        (bernoulliInteriorEqualSplit pLo pHi)) ∧
+  (∀ {pLo pHi : ℝ} (hpLo0 : 0 ≤ pLo) (hpHi1 : pHi ≤ 1) (hlt : pLo < pHi),
+    (bernoulliHellingerBase (bernoulliInteriorEqualSplit pLo pHi) pHi) ^ 2 =
+      (1 + bernoulliHellingerBase pLo pHi) / 2)
+
 
 /-- Source-facing semantic target for `source_lemmaC8_uniform_first_level_polynomial_lower_bound`. -/
 def source_lemmaC8_uniform_first_level_polynomial_lower_boundSpec
@@ -1080,10 +1280,69 @@ def source_corollaryC4_kendall_spearman_subsequenceSpec
       TendstoUniformlyOn
         (fun N : ℕ => fun θ : ℝ =>
           canonicalUniformEqualizedClampedFloorBetaSeq
-            (theoremB1SubsequenceIndex C N) θ)
+            (2 ^ N) θ)
         betaLimit atTop (Set.Icc (0 : ℝ) 1)
 
+/-- Lemma 3.1 for every M=m+2≥2: the feasible equalizer is unique and the
+maximizers of the extended source rate are exactly the feasible equalizers.
+The two-level rate is infinite, rather than the real-logarithm value at zero. -/
+def source_lemma31_all_levels_equalization_eq4Spec
+    {m : ℕ} (sampleRate : Fin (m + 2) → ℝ)
+    (hsample_pos : ∀ k : ℕ, k < m + 2 →
+      0 < binaryEndpointSampleRateNat sampleRate k) : Prop :=
+  (∃! levels : Fin (m + 2) → ℝ,
+    BinaryEndpointLevelVector levels ∧
+      BinaryEndpointAwareAdjacentRatesEqualize levels sampleRate) ∧
+  ∀ levels : Fin (m + 2) → ℝ, BinaryEndpointLevelVector levels →
+    ((∀ alt : Fin (m + 2) → ℝ, BinaryEndpointLevelVector alt →
+        sourceEndpointExtendedAdjacentRate alt sampleRate ≤
+          sourceEndpointExtendedAdjacentRate levels sampleRate) ↔
+      BinaryEndpointAwareAdjacentRatesEqualize levels sampleRate)
+
+/-- Theorem 3.2 for every M=m+2≥2 at fixed proper cuts. The literal runner
+uses zero outer/inner search steps at two levels, and the existing nested
+iteration schedule otherwise. Its actual cross-bin gap has the displayed
+extended rate. The additive comparison is ordered addition, so perfect
+separation is stated as exact top-rate optimality without subtracting tops.
+The count concerns search/comparison calls, not writing the output vector. -/
+def source_theorem32_crossBin_all_levels_searchSpec
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) : Prop :=
+  ∃ C : ℝ, 0 < C ∧
+    ∀ (m : ℕ) (cut : Fin ((m + 2) + 1) → ℝ),
+      StrictMono cut → cut 0 = 0 → cut (Fin.last (m + 2)) = 1 →
+      ∀ eps : ℝ, 0 < eps →
+        ∃ grid : ℝ, 0 < grid ∧ ∃ outerSteps innerSteps : ℕ,
+          let returned := theorem32WeightedNestedBisectionOutput m outerSteps innerSteps
+            (sourceEssentialCellCoefficients cut g) grid
+          ∃ hreturned : BinaryEndpointLevelVector returned,
+            (m = 0 → outerSteps = 0 ∧ innerSteps = 0) ∧
+            (0 < m → outerSteps = innerSteps + 1) ∧
+            (((nestedBisectionOperationCount (m + 2) outerSteps innerSteps : ℕ) : ℝ) ≤
+              ((m + 2 : ℕ) : ℝ) * C *
+                (Real.logb 2 (((m + 2 : ℕ) : ℝ) / min eps 1)) ^ 2) ∧
+            ∀ (w : ℝ × ℝ → ℝ),
+              (∫ q, w q ∂lemmaC4SourceOrderedPairMeasure = 1) →
+              (∀ q : ℝ × ℝ, q.1 ∈ sourceQualityDomain → q.2 ∈ sourceQualityDomain →
+                q.2 < q.1 → 0 < w q) →
+              (0 : WithTop ℝ) <
+                sourceEndpointExtendedAdjacentRate returned (sourceEssentialCellCoefficients cut g) ∧
+              HasExtendedExponentialRate (sourceEndpointPopulationGap cut returned hreturned g w)
+                (sourceEndpointExtendedAdjacentRate returned (sourceEssentialCellCoefficients cut g)) ∧
+              ∀ (levels : Fin (m + 2) → ℝ) (hlevels : BinaryEndpointLevelVector levels),
+                HasExtendedExponentialRate (sourceEndpointPopulationGap cut levels hlevels g w)
+                  (sourceEndpointExtendedAdjacentRate levels (sourceEssentialCellCoefficients cut g)) ∧
+                sourceEndpointExtendedAdjacentRate levels (sourceEssentialCellCoefficients cut g) ≤
+                  sourceEndpointExtendedAdjacentRate returned (sourceEssentialCellCoefficients cut g) +
+                    (eps : WithTop ℝ)
+
 end
+
+/-- Theorem 3.2 for the adaptive first-width-exit procedure: one pair of
+calibration and runtime constants controls the actual sampled population
+rate for every proper source partition and positive requested tolerance. -/
+def source_theorem32_crossBin_adaptive_searchSpec
+    (g : ℝ → ℝ) (hg : SourceMatchingFunction g) : Prop :=
+  SourceAdaptivePopulationAccuracyAndRuntime g hg
 
 end PaperInterface
 end GJ19OptimalBinaryRatingSystems

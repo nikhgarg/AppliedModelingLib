@@ -5,7 +5,7 @@
 |---|---|
 | Final status | Formalized |
 | Paper reference | [User-item fairness tradeoffs in recommendations](https://openreview.net/pdf?id=ZOZjMs3JTs) by Sophie Greenwood, Sudalakshmee Chiniah, and Nikhil Garg; NeurIPS, 2024. |
-| Lines of Code | 51,656 |
+| Lines of Code | 52,113 |
 
 ## Key Links
 

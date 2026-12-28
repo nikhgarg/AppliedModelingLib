@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "ff712b3fd9cd61fa42afe79fba145a7ad60cac671b0d8cfa43ca67d5975d0f2a",
+    "FINAL_VALIDATION_REPORT.md": "1940950c0c3cd4632fc3ebda0e17fc798911cf944cd30b1243fa7fa7e5977922",
     "audit/paper_statement_map.json": "7aa078430563137f70b40d7494c490a0eda03cdfeabb49caf4da81e5fe7402ce",
     "PaperInterface.lean": "053daa0c20412be405b1743574ea48bfd974544c12349ea9aafc4e8aca6c762a",
     "ProofInterface.lean": "5d87e69cee3f45518f3e719d39c6c69931239015f5bd990c7a8c870eb07d9d3d"
@@ -43,12 +43,12 @@
     "theorem3_projected_source_model"
   ],
   "transport_state": "historical_only",
-  "reason": "The earlier classification has not been authenticated against the current public proof graph; this source-scoped record is pending and grants no acceptance.",
+  "reason": "Theorem 3 has a proof on the full space. The paper also considers a bounded domain, for which projection can block the step.",
   "blocker_codes": [
-    "retained_basis_unavailable"
+    "legacy_protocol_not_migrated"
   ],
   "resolution_needed": [
-    "Review each selected source scope against the exact public proof surface and current graph."
+    "Review the supplementary theorem separately. The bounded-domain case remains open."
   ],
   "assessment": null,
   "findings": [
@@ -78,9 +78,9 @@
         {
           "artifact_ref": {
             "path": "papers/GKGMM19IterativeLocalVoting/FINAL_VALIDATION_REPORT.md",
-            "sha256": "ff712b3fd9cd61fa42afe79fba145a7ad60cac671b0d8cfa43ca67d5975d0f2a"
+            "sha256": "1940950c0c3cd4632fc3ebda0e17fc798911cf944cd30b1243fa7fa7e5977922"
           },
-          "selector": "Section 4 and Section 5 gap disclosure",
+          "selector": "Section 4, Theorem 3",
           "kind": "report"
         },
         {

@@ -1,4 +1,5 @@
 import GCG24UserItemFairness.PaperInterface
+import GCG24UserItemFairness.UnbalancedMisestimation
 
 import GCG24UserItemFairness.ProofBridge
 
@@ -74,13 +75,11 @@ theorem appendix_d_lemma8_selected_pivot_stitching
   exact GCG24UserItemFairness.ProofBridge.appendix_d_lemma8_selected_pivot_stitching (n := n) (alpha := alpha) (alpha' := alpha') (v := v) (halpha0 := halpha0) (halpha1 := halpha1) (halpha0' := halpha0') (halpha1' := halpha1') (halpha_le := halpha_le) (halpha_half := halpha_half) (halpha_half' := halpha_half') (hpos := hpos) (hdec := hdec)
 
 theorem appendix_d_lemma9_pair_share_algebra
-    {n : ℕ} {alpha alpha' : ℝ} {v : Item n → ℝ} {i j : Item n}
+    {n : ℕ} {alpha : ℝ} {v : Item n → ℝ}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (halpha0' : 0 < alpha') (halpha1' : alpha' < 1)
-    (halpha_lt : alpha < alpha') (hpos : ∀ j : Item n, 0 < v j)
-    (hdec : OpposingTypes.StrictlyDecreasingByIndex v)
-    (hij : i.val < j.val) : appendix_d_lemma9_pair_share_algebraSpec (n := n) (alpha := alpha) (alpha' := alpha') (v := v) (i := i) (j := j) (halpha0 := halpha0) (halpha1 := halpha1) (halpha0' := halpha0') (halpha1' := halpha1') (halpha_lt := halpha_lt) (hpos := hpos) (hdec := hdec) (hij := hij) := by
-  exact GCG24UserItemFairness.ProofBridge.appendix_d_lemma9_pair_share_algebra (n := n) (alpha := alpha) (alpha' := alpha') (v := v) (i := i) (j := j) (halpha0 := halpha0) (halpha1 := halpha1) (halpha0' := halpha0') (halpha1' := halpha1') (halpha_lt := halpha_lt) (hpos := hpos) (hdec := hdec) (hij := hij)
+    (hpos : ∀ j : Item n, 0 < v j)
+    (hdec : OpposingTypes.StrictlyDecreasingByIndex v) : appendix_d_lemma9_pair_share_algebraSpec (n := n) (alpha := alpha) (v := v) (halpha0 := halpha0) (halpha1 := halpha1) (hpos := hpos) (hdec := hdec) := by
+  exact GCG24UserItemFairness.ProofBridge.appendix_d_lemma9_pair_share_algebra (n := n) (alpha := alpha) (v := v) (halpha0 := halpha0) (halpha1 := halpha1) (hpos := hpos) (hdec := hdec)
 
 theorem appendix_d_lemma10_active_optimizer_pivot_at_or_before_midpoint
     {n : ℕ} [NeZero n] {alpha : ℝ} {v : Item n → ℝ}
@@ -208,11 +207,8 @@ theorem proposition2_symmetric_optimum_exists
     (hTypes : Function.Surjective S.types.toType)
     (hPos : assumption_positive_recommendation_utilities S.model)
     (hRowsDetermineTypes :
-      assumption_proposition2_utility_rows_determine_types S)
-    (ρsrc : Policy m n) (ell : ℝ)
-    (hsource : RecommendationModel.UserSymmetricEqualityLP.ActiveBasis
-      (RecommendationModel.UserSymmetricEqualityLP.ofSymmetricData S) ρsrc ell) : proposition2_symmetric_optimum_existsSpec (m := m) (n := n) (K := K) (S := S) (hTypes := hTypes) (hPos := hPos) (hRowsDetermineTypes := hRowsDetermineTypes) (ρsrc := ρsrc) (ell := ell) (hsource := hsource) := by
-  exact GCG24UserItemFairness.ProofBridge.proposition2_symmetric_optimum_exists (m := m) (n := n) (K := K) (S := S) (hTypes := hTypes) (hPos := hPos) (hRowsDetermineTypes := hRowsDetermineTypes) (ρsrc := ρsrc) (ell := ell) (hsource := hsource)
+      assumption_proposition2_utility_rows_determine_types S) : proposition2_symmetric_optimum_existsSpec (m := m) (n := n) (K := K) (S := S) (hTypes := hTypes) (hPos := hPos) (hRowsDetermineTypes := hRowsDetermineTypes) := by
+  exact GCG24UserItemFairness.ProofBridge.proposition2_symmetric_optimum_exists (m := m) (n := n) (K := K) (S := S) (hTypes := hTypes) (hPos := hPos) (hRowsDetermineTypes := hRowsDetermineTypes)
 
 theorem theorem3_price_decreases_first_half
     {m n : ℕ} [NeZero m] [NeZero n]
@@ -259,12 +255,12 @@ theorem theorem4_misestimation_without_fairness_universal
     (Sest : RecommendationModel.SymmetricData m n 3)
     (hTypesTrue : Function.Surjective Strue.types.toType)
     (hTypesEst : Function.Surjective Sest.types.toType)
-    {beta : ℝ} {v : Item n → ℝ}
+    {alpha beta : ℝ} {v : Item n → ℝ}
     (htrue : assumption_theorem4_true_model_reduction E Strue)
     (hestimated : assumption_theorem4_estimated_model_reduction E Sest)
     (hredTrue :
       (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-        OpposingTypes.twoTypeReducedModel (1 / 2 : ℝ) v)
+        OpposingTypes.twoTypeReducedModel alpha v)
     (hredEst :
       (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
         OpposingTypes.theorem4EstimatedReducedModel beta v)
@@ -286,9 +282,9 @@ theorem theorem4_misestimation_without_fairness_universal
     (hbeta := hbeta) (hvalue := hvalue)
 
 /--
-Theorem 4's single existential high-item-fairness source bullet.  The two
-cold-user true-type cases are discharged inside `ProofBridge`; they are not
-premises of the paper-facing statement.
+Theorem 4's high-item-fairness source bullet for arbitrary realized true-type
+proportions.  The correctly estimated groups bound both true population
+shares from below; no exact balance of the cold-start true types is needed.
 -/
 theorem theorem4_misestimation_tradeoff
     {m n : ℕ} [NeZero m] [NeZero n]
@@ -296,22 +292,51 @@ theorem theorem4_misestimation_tradeoff
     (hparams : assumption_theorem4_parameter_domain n beta eps) :
     theorem4_misestimation_tradeoffSpec
       (m := m) (n := n) (beta := beta) (eps := eps) hparams := by
-  rcases hparams with ⟨heps, hbeta, _⟩
-  refine ⟨OpposingTypes.theorem4SmallValueVector (n := n) eps, ?_, ?_⟩
-  · exact ⟨OpposingTypes.theorem4SmallValueVector_pos (n := n) (eps := eps) heps,
-      OpposingTypes.theorem4SmallValueVector_strictlyDecreasing
-        (n := n) (eps := eps) heps⟩
-  · intro E Strue Sest hTypesTrue hTypesEst htrue hestimated hredTrue hredEst
-      hknown0 hknown1
-    obtain ⟨_, ρ, hsolves, hlarge⟩ :=
-      GCG24UserItemFairness.ProofBridge.theorem4_misestimation_tradeoff
-        (m := m) (n := n) (E := E) (Strue := Strue) (Sest := Sest)
-        (hTypesTrue := hTypesTrue) (hTypesEst := hTypesEst) (beta := beta)
-        (eps := eps) (htrue := htrue) (hestimated := hestimated)
-        (hredTrue := hredTrue) (hredEst := hredEst) (hknown0 := hknown0)
-        (hknown1 := hknown1) (heps := heps) (hbeta := hbeta)
-    exact ⟨(Sest.canonicalReductionOfSurjective hTypesEst).liftedPolicy ρ,
-      hsolves, hlarge⟩
+  rcases hparams with ⟨heps, hbeta, hbeta_half⟩
+  have hn : 2 < n := OpposingTypes.theorem4_at_least_three_items_of_beta_domain hbeta hbeta_half
+  have hnpos : 0 < (n : ℝ) := by exact_mod_cast NeZero.pos n
+  have hbeta_pos : 0 < beta := lt_trans (inv_pos.mpr hnpos) hbeta
+  let eta : ℝ := min (eps / 2) (beta / 2)
+  have heta : 0 < eta := lt_min (by positivity) (by positivity)
+  let v : Item n → ℝ := OpposingTypes.theorem4SmallValueVector (n := n) eta
+  have hv : ∀ j, 0 < v j := OpposingTypes.theorem4SmallValueVector_pos heta
+  have hdec : OpposingTypes.StrictlyDecreasingByIndex v :=
+    OpposingTypes.theorem4SmallValueVector_strictlyDecreasing heta
+  have hfirst : v OpposingTypes.theorem4FirstItem = 1 :=
+    OpposingTypes.theorem4SmallValueVector_first_eq_one
+  have hsecond_eta (hn' : 1 < n) : v (OpposingTypes.theorem4SecondItem hn') < eta / (n : ℝ) := by
+    rw [show v (OpposingTypes.theorem4SecondItem hn') =
+        min (1 / 2 : ℝ) (eta / (2 * (n : ℝ))) from
+      OpposingTypes.theorem4SmallValueVector_second_eq_ratio hn']
+    exact OpposingTypes.theorem4SmallValueVector_ratio_lt_eps_div_card heta
+  have hsmall : v OpposingTypes.theorem4LastItem ≤ beta * (n : ℝ)⁻¹ / 2 := by
+    have hlast : (OpposingTypes.theorem4LastItem : Item n) ≠ OpposingTypes.theorem4FirstItem := by
+      intro h
+      have hval := congrArg Fin.val h
+      simp [OpposingTypes.theorem4LastItem, OpposingTypes.reverseItem] at hval
+      omega
+    have hle := OpposingTypes.theorem4_value_le_second_of_ne_first (by omega : 1 < n) hdec hlast
+    have hη : eta / (n : ℝ) ≤ (beta / 2) / (n : ℝ) :=
+      div_le_div_of_nonneg_right (min_le_right _ _) hnpos.le
+    have heq : (beta / 2) / (n : ℝ) = beta * (n : ℝ)⁻¹ / 2 := by
+      rw [div_eq_mul_inv]; ring
+    exact (hle.trans (hsecond_eta _).le).trans (hη.trans_eq heq)
+  have hsecond (hn' : 1 < n) : v (OpposingTypes.theorem4SecondItem hn') <
+      (eps / 2) / (n : ℝ) * v OpposingTypes.theorem4FirstItem := by
+    rw [hfirst, mul_one]
+    exact (hsecond_eta _).trans_le (div_le_div_of_nonneg_right (min_le_left _ _) hnpos.le)
+  refine ⟨v, ⟨hv, hdec⟩, ?_⟩
+  intro E Strue Sest alpha hTypesTrue hTypesEst htrue hestimated hredTrue hredEst hknown0 hknown1
+  let repsTrue : UserTypeAssignment.TypeRepresentatives Strue.types :=
+    AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypesTrue
+  let repsEst : UserTypeAssignment.TypeRepresentatives Sest.types :=
+    AppliedModelingLib.Policy.FiberRepresentatives.ofSurjective hTypesEst
+  obtain ⟨ρ, hsolve, hprice⟩ := E.theorem4_highFairness_of_small_endpoints
+    (Strue.canonicalReductionOfSurjective hTypesTrue)
+    (Sest.canonicalReductionOfSurjective hTypesEst)
+    repsTrue repsEst hbeta hbeta_half heps hv hdec hfirst hsmall hsecond
+    htrue hestimated hredTrue hredEst hknown0 hknown1
+  exact ⟨(Sest.canonicalReductionOfSurjective hTypesEst).liftedPolicy ρ, hsolve, hprice⟩
 
 end
 

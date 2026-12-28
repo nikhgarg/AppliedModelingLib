@@ -1,0 +1,67 @@
+{
+  "schema": 2,
+  "paper": "Naor1969QueueTolls",
+  "report_sha256": "0cd0144607f861236fe7c3036d50aca3c19152b89c03358f72081e4be6b402dc",
+  "source_files": {
+    "audit/result_classification.json": "cd62f1f9d185a760aef4ac4bcd4fb6d6402b14f0c1b735bad5e4cccbfe33d9c4"
+  },
+  "documents": {},
+  "rows": [
+    {
+      "result": "Equations (3)–(4): stationary law",
+      "row_sha256": "1ad927381a76ea1aba50a8ce792f429af7097f7f9263cf1306ac99c73bddacea",
+      "links": [],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equations (12)–(16): individual threshold",
+      "row_sha256": "8d98789bf2b25bfb342274ea6c4bb15a6ea1f17730fa782da6e963fc30812633",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Equations (27)–(31): threshold ordering",
+      "row_sha256": "fdf52c13ac2b51f8d8143329ae13e56dd50b69fd5d4e269d4ea451fb598b6a6d",
+      "links": [],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equations (17)–(25): welfare optimum",
+      "row_sha256": "c5c8cf775a8b667436a4762ff1806381fb243e357bdcc1dab222864b20eda755",
+      "links": [],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Equation (26): implementing toll",
+      "row_sha256": "b3c52673da59e0cafd3015b3e62d92502fb8bf28ae8565c70feedfcf65a63c22",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Equations (5)–(11): stationary performance",
+      "row_sha256": "7b167406a15f63ab25f0e6d4fe4e3274ae3e938be59957ccfbf7e6078e95ac6d",
+      "links": [],
+      "categories": {
+        "source_clarification": null
+      }
+    }
+  ],
+  "display_order": [
+    "1ad927381a76ea1aba50a8ce792f429af7097f7f9263cf1306ac99c73bddacea",
+    "7b167406a15f63ab25f0e6d4fe4e3274ae3e938be59957ccfbf7e6078e95ac6d",
+    "8d98789bf2b25bfb342274ea6c4bb15a6ea1f17730fa782da6e963fc30812633",
+    "c5c8cf775a8b667436a4762ff1806381fb243e357bdcc1dab222864b20eda755",
+    "b3c52673da59e0cafd3015b3e62d92502fb8bf28ae8565c70feedfcf65a63c22",
+    "fdf52c13ac2b51f8d8143329ae13e56dd50b69fd5d4e269d4ea451fb598b6a6d"
+  ]
+}

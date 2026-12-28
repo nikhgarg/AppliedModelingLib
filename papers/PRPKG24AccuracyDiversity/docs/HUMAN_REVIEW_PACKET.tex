@@ -15,6 +15,18 @@
 % review blocks.  Its proportional metrics are preferable to silently missing
 % exact semantic text from a narrower monospace font.
 \setmonofont{DejaVu Sans}
+% DejaVu lacks the indexed infimum/supremum glyphs used in expanded Lean.
+% Switch just those characters, including inside verbatim, without changing
+% the exact review text or the surrounding font.
+\newfontfamily{\reviewmathfont}{Noto Sans Math}
+\newXeTeXintercharclass\reviewmathclass
+\XeTeXcharclass"2A05=\reviewmathclass
+\XeTeXcharclass"2A06=\reviewmathclass
+\XeTeXinterchartoks 0 \reviewmathclass={\begingroup\reviewmathfont}
+\XeTeXinterchartoks \reviewmathclass 0={\endgroup}
+\XeTeXinterchartoks 4095 \reviewmathclass={\begingroup\reviewmathfont}
+\XeTeXinterchartoks \reviewmathclass 4095={\endgroup}
+\XeTeXinterchartokenstate=1
 \usepackage{hyperref}
 \usepackage{amssymb}
 \usepackage{fvextra}
@@ -32,6 +44,7 @@
   \noindent\emph{If left unchecked, explain the discrepancy or uncertainty below.}\par
 }
 
+\usepackage{graphicx}
 \begin{document}
 \fontsize{9}{10}\selectfont
 
@@ -45,8 +58,8 @@ specifications, and hash-bound raw-source-to-Spec screening records.
 \textbf{Paper id:} \texttt{PRPKG24AccuracyDiversity}\\
 \textbf{Source version:} \parbox[t]{0.76\linewidth}{\raggedright The ACM Web Conference, 2024, pp. 1318--1329; arXiv:2307.15142v1}\\
 \textbf{Source record:} \texttt{audit/paper\_statement\_map.json}\\
-\textbf{Rows:} 25\\
-\textbf{Generated:} 2026-09-08\\
+\textbf{Rows:} 26\\
+\textbf{Generated:} 2026-12-26\\
 \textbf{Source URL:} \href{https://arxiv.org/pdf/2307.15142}{official source}
 
 
@@ -75,7 +88,7 @@ reviewer-owned review record.
 
 \section*{Contents}
 \begin{itemize}[leftmargin=1.2em]
-\item \hyperlink{governing-declaration-section-5ef5ef0364b6939c}{Governing Lean declarations (154; supporting context)}
+\item \hyperlink{governing-declaration-section-5ef5ef0364b6939c}{Governing Lean declarations (156; supporting context)}
 \item \hyperlink{paper-prerequisite-section-5ef5ef0364b6939c}{Paper-specific semantic prerequisites (7; not paper claims)}
 \begin{itemize}[leftmargin=1.2em]
 \item \hyperlink{paper-prerequisite-29fb13a9ce74aef5}{PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}Count\allowbreak{}Allocation.\allowbreak{}representation}
@@ -86,8 +99,9 @@ reviewer-owned review record.
 \item \hyperlink{paper-prerequisite-150779389af71b90}{PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}gamma\allowbreak{}Likelihood\allowbreak{}Profile}
 \item \hyperlink{paper-prerequisite-bfb02fb80c6bf7e1}{PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}infinite\allowbreak{}Likelihood\allowbreak{}Profile}
 \end{itemize}
-\item \hyperlink{source-section-f10b5f68e4acf3dc}{Source claims (25)}
+\item \hyperlink{source-section-f10b5f68e4acf3dc}{Source claims (26)}
 \begin{itemize}[leftmargin=1.2em]
+\item \hyperlink{source-claim-ecd1602a79dac92d}{example1\_\allowbreak{}calibrated\_\allowbreak{}log\_\allowbreak{}relaxation\allowbreak{}Spec}
 \item \hyperlink{source-claim-f5a7e9fe26a022aa}{theorem1\_\allowbreak{}i\_\allowbreak{}formula\allowbreak{}Spec}
 \item \hyperlink{source-claim-8765a3b8d5c11957}{theorem1\_\allowbreak{}ii\_\allowbreak{}formula\allowbreak{}Spec}
 \item \hyperlink{source-claim-378eee8a78b6ada4}{theorem1\_\allowbreak{}iii\_\allowbreak{}formula\allowbreak{}Spec}
@@ -1969,6 +1983,35 @@ fun (D : MeasureTheory.Measure ℝ) (a : ℕ) => MeasureTheory.Measure.pi fun (x
 \end{ReviewVerbatim}
 
 
+\hypertarget{governing-declaration-61aaf828ada72514}{}
+\subsection*{\small\ttfamily\raggedright PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}example1\allowbreak{}Log\allowbreak{}Relaxed\allowbreak{}Objective}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+
+value:
+fun (p1 p2 lambda x y : ℝ) => p1 / lambda * Real.log x + p2 / lambda * Real.log y
+\end{ReviewVerbatim}
+
+
+\hypertarget{governing-declaration-72845a5828638cc3}{}
+\subsection*{\small\ttfamily\raggedright PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}Paper\allowbreak{}Interface.\allowbreak{}example1\allowbreak{}Top\allowbreak{}One\allowbreak{}Log\allowbreak{}Objective}
+\textbf{Declaration location:} paper-local
+\paragraph{Lean declaration body}
+\begin{ReviewVerbatim}
+type:
+ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+
+value:
+fun (p1 p2 lambda x y : ℝ) => PRPKG24AccuracyDiversity.example1LogRelaxedObjective p1 p2 lambda x y
+\end{ReviewVerbatim}
+
+\paragraph{Direct retained dependencies}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-61aaf828ada72514}{PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}example1\allowbreak{}Log\allowbreak{}Relaxed\allowbreak{}Objective}
+\end{itemize}
 \hypertarget{governing-declaration-9ae5c6cf4ac37116}{}
 \subsection*{\small\ttfamily\raggedright PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}expected\allowbreak{}Order\allowbreak{}Statistic\allowbreak{}Mean\allowbreak{}Seq}
 \textbf{Declaration location:} paper-local
@@ -2893,7 +2936,7 @@ fun {T : ℕ} (a : PRPKG24AccuracyDiversity.CountAllocation T) (t : PRPKG24Accur
 {\raggedright
 \textbf{Reason:} Equation (4) defines representation as the number of type-\allowbreak{}t items divided by total set size;\allowbreak{} the expanded dependencies compute total as the sum of counts and representation as count t divided by that total, with only a harmless totalization to zero for the empty allocation outside the source's positive-\allowbreak{}size uses.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
@@ -2961,7 +3004,7 @@ fun {T : ℕ} (G : PRPKG24AccuracyDiversity.GammaHomogeneityProfile T) (a : PRPK
 {\raggedright
 \textbf{Reason:} Definition 1 requires exact equality of every type share to its normalized gamma-\allowbreak{}profile weight;\allowbreak{} the expanded target is precisely the pointwise HasExactRepresentation predicate against targetWeight divided by its finite-\allowbreak{}type normalizer.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
@@ -3030,7 +3073,7 @@ fun {T : ℕ} (G : PRPKG24AccuracyDiversity.InfiniteGammaHomogeneityProfile T)
 {\raggedright
 \textbf{Reason:} The source's gamma=infinity case assigns share one to a highest-\allowbreak{}likelihood type and zero to every other type;\allowbreak{} the expanded profile records a proved maximizer, defines exactly that indicator target share, and Exact requires pointwise equality to it.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
@@ -3119,7 +3162,7 @@ fun {T : ℕ} (seq : PRPKG24AccuracyDiversity.RecommendationSetSequence T)
 {\raggedright
 \textbf{Reason:} Compared Definition 2 equation (6), which requires for every t in [m] that r\_\allowbreak{}t(S\_\allowbreak{}n) tends to p\_\allowbreak{}t\textasciicircum{}gamma divided by the sum over i in [m] of p\_\allowbreak{}i\textasciicircum{}gamma, with the expanded target.\allowbreak{} ItemType T is Fin T, representation is the displayed count-\allowbreak{}over-\allowbreak{}total share, and the target universally quantifies each type and states exactly the same atTop limit to likelihood t \textasciicircum{} gamma /\allowbreak{} sum\_\allowbreak{}i likelihood i \textasciicircum{} gamma.\allowbreak{} The source does not impose a cardinality-\allowbreak{}equals-\allowbreak{}index condition, and the displayed sequence carrier likewise leaves its natural-\allowbreak{}number index unrestricted;\allowbreak{} its zero-\allowbreak{}based indexing is immaterial to an atTop limit.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
@@ -3188,7 +3231,7 @@ fun (D : MeasureTheory.Measure ℝ) (a a_1 : ℕ) =>
 {\raggedright
 \textbf{Reason:} Definition 3 takes rank i and sample size a and returns the expected ascending i-\allowbreak{}th order statistic of a iid draws from D;\allowbreak{} the expanded target uses the iid product measure on Fin a, validates one-\allowbreak{}based ranks, sorts ascending, and integrates that statistic, matching the source's minimum-\allowbreak{}at-\allowbreak{}rank-\allowbreak{}1 convention.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
@@ -3254,7 +3297,7 @@ fun {T : ℕ} (likelihood : PRPKG24AccuracyDiversity.ItemType T → ℝ) (gamma 
 {\raggedright
 \textbf{Reason:} Equation (5) uses p\_\allowbreak{}t\textasciicircum{}gamma as the unnormalized weight;\allowbreak{} the expanded constructor stores likelihood t raised to the real exponent gamma as targetWeight, which the displayed profile normalizer and targetShare convert to the stated ratio.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
@@ -3325,15 +3368,107 @@ fun {T : ℕ} (likelihood : PRPKG24AccuracyDiversity.ItemType T → ℝ) (best :
 {\raggedright
 \textbf{Reason:} The source's gamma=infinity reading concentrates representation on an argmax of the likelihoods;\allowbreak{} the expanded constructor takes a type with a proof that it weakly maximizes likelihood and records exactly those data for the indicator target share.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 
 \clearpage
-\hypertarget{source-claim-f5a7e9fe26a022aa}{}
+\hypertarget{source-claim-ecd1602a79dac92d}{}
 \hypertarget{source-section-f10b5f68e4acf3dc}{}
 \section*{Source claims}
 \subsection*{Review row 1}
+\textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 183-\allowbreak{}209\par}
+\paragraph{Verbatim source input}
+\begin{ReviewVerbatim}
+Example 1 (Recovering calibration). Suppose there are two genres of movies, romance and action, indexed 1
+and 2 respectively. A user prefers romance with probability p1 and action with probability p2 , with p1 > p2 .
+Movies from the user’s preferred genre have values drawn i.i.d. from an exponential distribution Exp(λ),
+(t) iid
+
+while other movies have value 0. In the language of our model, Xi ∼ Exp(λ).
+Sn,n maximizes the expected total value of recommended items, so by linearity of expectation it contains
+the items of highest individual expected value. The expected value of each romance and action movie are
+p1 E[Exp(λ)] and p2 E[Exp(λ)] respectively, so Sn,n contains only romance movies.
+Sn,1 maximizes the expected value of the best recommended movie. The expected value of the best item
+among a1 romance movies and a2 action movies (where a1 + a2 = n) is
+p1 · E[max of a1 draws from Exp(λ)] + p2 · E[max of a2 draws from Exp(λ)]
+
+(1)
+
+p1
+p2
+log(a1 ) +
+log(a2 ),
+(2)
+λ
+λ
+which is maximized when a1 = p1 n and a2 = p2 n (as shown using Lagrange multipliers). Therefore, Sn,1 has
+proportional representation, recovering Steck’s standard of calibration.
+≈
+
+3
+\end{ReviewVerbatim}
+
+
+
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source marks this expression with an approximation sign.\allowbreak{} The selected interface formalizes that displayed continuous log-\allowbreak{}relaxation directly and does not claim an exact finite integer optimizer.\allowbreak{}
+\end{sloppypar}
+\paragraph{Expanded PaperInterface specification}
+\begin{ReviewVerbatim}
+∀ {p1 p2 lambda n x y : ℝ},
+  0 < p1 →
+    0 < p2 →
+      0 < lambda →
+        0 < n →
+          0 < x →
+            0 < y →
+              p1 + p2 = 1 →
+                x + y = n →
+                  PRPKG24AccuracyDiversity.PaperInterface.example1TopOneLogObjective p1 p2 lambda x y ≤
+                    PRPKG24AccuracyDiversity.PaperInterface.example1TopOneLogObjective p1 p2 lambda (p1 * n) (p2 * n)
+\end{ReviewVerbatim}
+
+\paragraph{Retained governing declarations}
+\begin{itemize}\raggedright
+\item \hyperlink{governing-declaration-72845a5828638cc3}{PRPKG24\allowbreak{}Accuracy\allowbreak{}Diversity.\allowbreak{}Paper\allowbreak{}Interface.\allowbreak{}example1\allowbreak{}Top\allowbreak{}One\allowbreak{}Log\allowbreak{}Objective}
+\end{itemize}
+\paragraph{Lean-elaborated claim roles}\begin{ReviewVerbatim}
+1. parameter: ℝ
+2. parameter: ℝ
+3. parameter: ℝ
+4. parameter: ℝ
+5. parameter: ℝ
+6. parameter: ℝ
+7. assumption: 0 < p1
+8. assumption: 0 < p2
+9. assumption: 0 < lambda
+10. assumption: 0 < n
+11. assumption: 0 < x
+12. assumption: 0 < y
+13. assumption: p1 + p2 = 1
+14. assumption: x + y = n
+15. conclusion: PRPKG24AccuracyDiversity.PaperInterface.example1TopOneLogObjective p1 p2 lambda x y ≤
+  PRPKG24AccuracyDiversity.PaperInterface.example1TopOneLogObjective p1 p2 lambda (p1 * n) (p2 * n)
+\end{ReviewVerbatim}
+
+\paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
+PRPKG24AccuracyDiversity.PaperInterface.example1_calibrated_log_relaxationSpec_proof
+\end{ReviewVerbatim}
+
+\paragraph{Recorded source-to-Spec screening}
+\textbf{Verdict:} \texttt{matches}
+\\
+{\raggedright
+\textbf{Reason:} The source’s Equation (2), explicitly marked as an approximation to the expected-\allowbreak{}maxima expression, is the continuous log objective (p1/\allowbreak{}lambda) log(a1) + (p2/\allowbreak{}lambda) log(a2), maximized subject to a1 + a2 = n at (p1*n, p2*n).\allowbreak{} The Spec expands to exactly that real-\allowbreak{}valued positive-\allowbreak{}domain constrained maximization and the supporting declarations expand the objective identically.\allowbreak{} The source’s contextual p1 > p2 ordering is not needed for this symmetric log-\allowbreak{}relaxation maximization, so its omission is a valid strengthening;\allowbreak{} the Spec does not assert anything about the finite integer/\allowbreak{}harmonic optimization.\allowbreak{}
+\par}
+\reviewmatch{Review whether the current declaration matches the source input}
+\noindent\textbf{Reviewer annotation}\par
+\reviewerbox
+\clearpage
+\hypertarget{source-claim-f5a7e9fe26a022aa}{}
+\section*{Review row 2}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 349-\allowbreak{}350\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -3381,13 +3516,17 @@ Theorem 1. Suppose Xi
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with a preferred-type PMF having every atom p_t > 0, a fixed positive k, and a shared iid finite discrete nonnegative conditional-value law having a positive top value, a strictly smaller nonnegative second bound, and positive law mass both at the top and below it, the source exact min(k,a) top-k objective is the stated two-stage PMF experiment and every fixed-total optimal allocation sequence has limiting uniform type shares.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 349-\allowbreak{}350\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The printed finite-\allowbreak{}discrete statement permits a point-\allowbreak{}mass law, for which the fixed-\allowbreak{}top-\allowbreak{}k objective is eventually flat and arbitrary optimal selections need not have uniform shares.\allowbreak{} The corrected target also makes the source-\allowbreak{}selected-\allowbreak{}type PMF and nonnegative conditional-\allowbreak{}value convention explicit so that the finite at-\allowbreak{}most-\allowbreak{}k optimizer value is proved equal to the source's exact min(k,a) top-\allowbreak{}k experiment;\allowbreak{} it is not credited as the archival statement.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] {Omega : Type u_1} [inst : Fintype Omega] [inst_1 : DecidableEq Omega]
@@ -3494,12 +3633,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem1_i_formulaSpec_proof
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean exposes the selected-\allowbreak{}type PMF and finite iid top-\allowbreak{}k experiment, positive support, and the approved nondegenerate finite top/\allowbreak{}support split before concluding uniform shares.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-8765a3b8d5c11957}{}
-\section*{Review row 2}
+\section*{Review row 3}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 351-\allowbreak{}365\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -3561,22 +3700,26 @@ Theorem 1. Suppose Xi
 ∼ D where D has finite mean. Then the following statements hold.
 \end{ReviewVerbatim}
 
-% report-context-presentation-sha256: aebd0e9d5d63b4e1457113a980d2c7f4ff6c518b7d06e1877705e00a0b456924
+% report-context-presentation-sha256: 5075d294e57a60a4f0a425d0dc78ecc221f1d9e25dd26ba35ce92cd62a253e5f
 \paragraph{Settled source reading}
 \begin{sloppypar}
-Theorem 1(ii):\allowbreak{} an upper-\allowbreak{}bounded conditional value law → an upper-\allowbreak{}bounded law with nonnegative values almost surely.\allowbreak{} The current allocation proof does not establish the translated negative-\allowbreak{}value domain.\allowbreak{}
+The density has its standard probability-\allowbreak{}measure meaning.\allowbreak{} Theorem 1(ii) separately uses nonnegative values almost surely.\allowbreak{} Finite lower support for Lemma 1 and Lemma D.\allowbreak{}2 is an additional condition, shown separately below.\allowbreak{}
 \end{sloppypar}
 \paragraph{Settled source reading}
 \begin{sloppypar}
 All-\allowbreak{}coordinate share limits:\allowbreak{} possibly zero type masses → strictly positive mass for every named type.\allowbreak{}
 \end{sloppypar}
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a finite nonempty preferred-type PMF whose every type mass is strictly positive, a fixed positive k, and an iid conditional-value probability law D with an a.e. nonnegative density on a bounded interval [L, M], with 0 < M and 0 < M-L, finite mean, and the displayed beta,c>0 bounded-upper-endpoint density tail, there exists a selected fixed-total optimal recommendation sequence whose type shares converge to p_t^(beta/(beta+1)) divided by the sum of those powers.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 351-\allowbreak{}365\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The approved target makes the direct all-\allowbreak{}coordinate PMF/\allowbreak{}PDF route's positive-\allowbreak{}support, positive-\allowbreak{}k, selected-\allowbreak{}optimizer, and nonnegative bounded-\allowbreak{}value regular domain explicit.\allowbreak{} It is a restricted corrected target, not archival equivalence or a claim about translated/\allowbreak{}lower-\allowbreak{}tail or zero-\allowbreak{}type-\allowbreak{}support cases.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] {beta c M L : ℝ} {k : ℕ} (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T)
@@ -3683,14 +3826,14 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem1_ii_formulaSpec_proof
 \textbf{Verdict:} \texttt{matches\_approved\_corrected\_target}
 \\
 {\raggedright
-\textbf{Reason:} The selected source span gives the bounded upper-\allowbreak{}endpoint pdf tail with beta,c > 0 and beta/\allowbreak{}(beta+1)-\allowbreak{}homogeneity, while its displayed surrounding theorem/\allowbreak{}model text fixes common iid conditional values and the top-\allowbreak{}k finite objective.\allowbreak{} The approval record explicitly binds the restricted positive-\allowbreak{}support, positive-\allowbreak{}k, selected-\allowbreak{}optimizer, nonnegative bounded-\allowbreak{}value target.\allowbreak{} The expanded target includes a probability density measure, finite mean, a.\allowbreak{}e.\allowbreak{} support in [L,M], a.\allowbreak{}e.\allowbreak{} nonnegative values, M > 0 and M-\allowbreak{}L > 0, the displayed left-\allowbreak{}limit density ratio, beta,c > 0, and strictly positive PMF masses;\allowbreak{} it concludes a selected fixed-\allowbreak{}total optimum sequence, its exact PMF-\allowbreak{}weighted iid expected-\allowbreak{}top-\allowbreak{}k objective, and the beta/\allowbreak{}(beta+1) share limit.\allowbreak{} Thus its quantified domain and conclusion are the complete approved corrected target.\allowbreak{}
+\textbf{Reason:} The queue displays the archival theorem, the complete non-\allowbreak{}equivalent corrected statement, both governing defect identifiers, the restricted-\allowbreak{}scope note, and the exact approval excerpt with archival\_\allowbreak{}equivalence\_\allowbreak{}claimed=false.\allowbreak{} The expanded target matches that corrected statement:\allowbreak{} T is finite and nonempty;\allowbreak{} every PMF coordinate and k are positive;\allowbreak{} D is a probability law of finite mean with a.\allowbreak{}e.\allowbreak{} support in [L,M], nonnegative values, M>0 and L<M;\allowbreak{} its nonnegative measurable density has the stated beta,c upper-\allowbreak{}endpoint ratio;\allowbreak{} and the conclusion existentially selects an optimum at every total N whose count shares converge coordinatewise to p\_\allowbreak{}t\textasciicircum{}(beta/\allowbreak{}(beta+1)) divided by the sum of those powers.\allowbreak{} The displayed objective and iid-\allowbreak{}sample prerequisites realize the source top-\allowbreak{}k expected-\allowbreak{}value objective on exactly this restricted domain.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-378eee8a78b6ada4}{}
-\section*{Review row 3}
+\section*{Review row 4}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 431-\allowbreak{}433\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -3743,13 +3886,17 @@ Theorem 1. Suppose Xi
 \begin{sloppypar}
 All-\allowbreak{}coordinate share limits:\allowbreak{} possibly zero type masses → strictly positive mass for every named type.\allowbreak{}
 \end{sloppypar}
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a finite nonempty preferred-type PMF whose every type mass is strictly positive, a fixed positive k, and iid conditional values with an exponential probability law of positive rate lambda, there exists a selected fixed-total optimal recommendation sequence whose type shares converge to p_t divided by the sum of all type masses.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 431-\allowbreak{}433\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The approved target makes the direct all-\allowbreak{}coordinate PMF route's positive-\allowbreak{}support, positive-\allowbreak{}k, and selected-\allowbreak{}optimizer regular domain explicit.\allowbreak{} It is a restricted corrected target, not archival equivalence or a claim about zero-\allowbreak{}type-\allowbreak{}support cases.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) (lambda : ℝ) (k : ℕ)
@@ -3828,12 +3975,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem1_iii_formulaSpec_proof
 {\raggedright
 \textbf{Reason:} The selected source span states the positive-\allowbreak{}rate exponential case and 1-\allowbreak{}homogeneity, with the displayed surrounding source context supplying common iid conditional values, fixed k, and selected finite top-\allowbreak{}k optima.\allowbreak{} The approved corrected target narrows this route to a nonempty finite PMF with every mass positive and positive k.\allowbreak{} The expanded target has precisely lambda > 0, 0 < k, and that all-\allowbreak{}coordinate PMF domain;\allowbreak{} it selects an optimum at every total for the concrete exponential iid top-\allowbreak{}k model, equates every finite allocation objective with the PMF-\allowbreak{}weighted expected top-\allowbreak{}k sum under the exponential product law, and makes every type share tend to p\_\allowbreak{}t\textasciicircum{}1 /\allowbreak{} sum\_\allowbreak{}i p\_\allowbreak{}i\textasciicircum{}1.\allowbreak{} This exactly implements the stated approved corrected target rather than asserting archival equivalence on zero-\allowbreak{}mass cases.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-cc5ff6e8390a6049}{}
-\section*{Review row 4}
+\section*{Review row 5}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 434-\allowbreak{}437\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -3887,13 +4034,17 @@ Theorem 1. Suppose Xi
 \begin{sloppypar}
 All-\allowbreak{}coordinate share limits:\allowbreak{} possibly zero type masses → strictly positive mass for every named type.\allowbreak{}
 \end{sloppypar}
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a finite nonempty preferred-type PMF whose every type mass is strictly positive, a fixed positive k, and iid conditional values with a Pareto probability law of parameter alpha>1, there exists a selected fixed-total optimal recommendation sequence whose type shares converge to p_t^(alpha/(alpha-1)) divided by the sum of those powers.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 434-\allowbreak{}437\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The approved target makes the direct all-\allowbreak{}coordinate PMF route's positive-\allowbreak{}support, positive-\allowbreak{}k, and selected-\allowbreak{}optimizer regular domain explicit.\allowbreak{} It is a restricted corrected target, not archival equivalence or a claim about zero-\allowbreak{}type-\allowbreak{}support cases.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) {k : ℕ} {alpha : ℝ},
@@ -3969,12 +4120,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem1_iv_formulaSpec_proof
 {\raggedright
 \textbf{Reason:} The selected source span gives the Pareto(alpha), alpha > 1 heavy-\allowbreak{}tail case and its alpha/\allowbreak{}(alpha-\allowbreak{}1)-\allowbreak{}homogeneity conclusion, in the displayed common-\allowbreak{}iid, selected-\allowbreak{}top-\allowbreak{}k model context.\allowbreak{} The approval record binds the regular all-\allowbreak{}coordinate route with positive k and strictly positive preferred-\allowbreak{}type masses.\allowbreak{} The expanded target imposes exactly alpha > 1, 0 < k, and the all-\allowbreak{}coordinate PMF condition;\allowbreak{} it selects fixed-\allowbreak{}total optima for the concrete scale-\allowbreak{}one Pareto iid model, identifies each finite objective with the PMF-\allowbreak{}weighted expected top-\allowbreak{}k sum under its iid product measure, and gives the p\_\allowbreak{}t\textasciicircum{}(alpha/\allowbreak{}(alpha-\allowbreak{}1)) normalized share limit for every type.\allowbreak{} It therefore matches the full approved corrected target.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-846cffa9077c1769}{}
-\section*{Review row 5}
+\section*{Review row 6}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 438-\allowbreak{}441\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4011,13 +4162,17 @@ Theorem 1. Suppose Xi
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a finite type space with a preferred-type PMF, one common iid conditional-value probability law D whose identity is integrable and whose mean is nonnegative, and a selected type maximizing the PMF atom mass, the source all-consumed objective is the stated selected-type and finite-iid-sample expectation and the all-on allocation at that type is an optimal selected allocation at every total.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 437-\allowbreak{}438\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The printed Theorem 1(v) inherits only finite mean from the header.\allowbreak{} A negative common mean reverses the likelihood argmax direction, so the checked selected-\allowbreak{}optimizer result requires a nonnegative common mean.\allowbreak{} The direct source-\allowbreak{}model endpoint also realizes the preferred type as a PMF and each selected-\allowbreak{}type slate as a finite iid sample.\allowbreak{} The selected-\allowbreak{}optimizer tie convention is visible but is not treated as a governing source-\allowbreak{}statement defect or a claim that every optimum has the stated support.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) (D : MeasureTheory.Measure ℝ)
@@ -4062,12 +4217,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem1_v_selected_maximizer_conclusion
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} under the approved nonnegative common-\allowbreak{}mean condition, Lean establishes an all-\allowbreak{}on allocation at a likelihood maximizer as optimal and does not make a false universal-\allowbreak{}optimizer claim.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-e7ae4618a91038ee}{}
-\section*{Review row 6}
+\section*{Review row 7}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 443-\allowbreak{}457\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4113,13 +4268,17 @@ Sn,n contains the n items with the highest individual expected values.
 \begin{sloppypar}
 All-\allowbreak{}coordinate share limits:\allowbreak{} possibly zero type masses → strictly positive mass for every named type.\allowbreak{}
 \end{sloppypar}
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For every gamma>=0, every fixed positive k, and every finite nonempty preferred-type PMF whose every type mass is strictly positive, there is a concrete probability law D and constructed iid top-k consumption model with a selected fixed-total optimal recommendation sequence whose type shares converge to p_t^gamma divided by the sum of those powers.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 443-\allowbreak{}457\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The approved target makes the direct source-\allowbreak{}iid construction's positive-\allowbreak{}support, positive-\allowbreak{}k, and selected-\allowbreak{}optimizer regular domain explicit.\allowbreak{} It is a restricted corrected target, not archival equivalence or a claim about zero-\allowbreak{}type-\allowbreak{}support cases or an unspecified zero-\allowbreak{}power convention.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] {k : ℕ} (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) (gamma : ℝ),
@@ -4178,12 +4337,12 @@ PRPKG24AccuracyDiversity.PaperInterface.corollary1Spec_proof
 {\raggedright
 \textbf{Reason:} The selected source bundle states the any-\allowbreak{}gamma, fixed-\allowbreak{}k homogeneous corollary and its model context defines a finite preferred-\allowbreak{}type PMF and selected finite optimum.\allowbreak{} The displayed approved corrected target expressly narrows that archival statement to positive k and strictly positive type masses, and requires a concrete iid law/\allowbreak{}model and selected fixed-\allowbreak{}total optima.\allowbreak{} The expanded target has exactly gamma >= 0, 0 < k, a nonempty finite PMF with every mass positive, an existential probability law and model linked by the displayed concrete-\allowbreak{}family predicate, and one optimum at every total whose each share tends to p\_\allowbreak{}t\textasciicircum{}gamma /\allowbreak{} sum\_\allowbreak{}i p\_\allowbreak{}i\textasciicircum{}gamma.\allowbreak{} The displayed family constructors tie each permitted gamma regime to an actual iid conditional-\allowbreak{}value law and generated top-\allowbreak{}k objective, so this is a match to the approved corrected target rather than archival equivalence.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-e58423f2214d3283}{}
-\section*{Review row 7}
+\section*{Review row 8}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 459-\allowbreak{}516\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4270,29 +4429,36 @@ Sn,n contains the n items with the highest individual expected values.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
-For the iid Uniform([0,1]) source model with positive type likelihoods and every displayed-admissible positive top-k sequence, every fixed-total optimal allocation has representation error at most (2*m+1)/n from the square-root likelihood profile, and every optimal allocation sequence converges to that profile.
+For positive type likelihoods in the iid Uniform([0,1]) model, every fixed-total optimum at each positive n and positive k satisfying the displayed admissibility bound has representation error at most (2*m+1)/n from the square-root likelihood profile. Every optimal allocation sequence for a k(n) schedule that is positive and satisfies that bound eventually converges to the square-root profile.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 459-\allowbreak{}485\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The printed (m+1)/\allowbreak{}n finite bound is refuted by a source-\allowbreak{}admissible iid uniform top-\allowbreak{}one instance.\allowbreak{} The corrected target proves (2m+1)/\allowbreak{}n separately for each eligible n,k and square-\allowbreak{}root-\allowbreak{}profile convergence when a positive k(n) schedule is eventually eligible.\allowbreak{} The current result comparison remains pending.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
-∀ {T : ℕ} [inst : NeZero T] (likelihood : PRPKG24AccuracyDiversity.ItemType T → ℝ) (kseq : ℕ → ℕ),
+∀ {T : ℕ} [inst : NeZero T] (likelihood : PRPKG24AccuracyDiversity.ItemType T → ℝ),
   (∀ (t : PRPKG24AccuracyDiversity.ItemType T), 0 < likelihood t) →
-    (∀ (N : ℕ), 0 < N → 0 < kseq N) →
-      (∀ (N : ℕ), 0 < N → ↑(kseq N) + 1 ≤ ↑N * PRPKG24AccuracyDiversity.uniformSqrtMinShare likelihood - ↑T) →
-        ∀
-          (seq :
-            PRPKG24AccuracyDiversity.OptimalAllocationSequence fun (N : ℕ) =>
-              PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood (kseq N)),
-          (∀ (N : ℕ),
-              0 < N →
-                ∀ (a : PRPKG24AccuracyDiversity.CountAllocation T),
-                  (PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood (kseq N)).IsOptimalAtTotal N a →
-                    (PRPKG24AccuracyDiversity.PaperInterface.proposition2SqrtProfile likelihood).Approx a
-                      ((2 * ↑(Fintype.card (PRPKG24AccuracyDiversity.ItemType T)) + 1) / ↑N)) ∧
+    (∀ (N k : ℕ),
+        0 < N →
+          0 < k →
+            ∀ (a : PRPKG24AccuracyDiversity.CountAllocation T),
+              ↑k + 1 ≤ ↑N * PRPKG24AccuracyDiversity.uniformSqrtMinShare likelihood - ↑T →
+                (PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood k).IsOptimalAtTotal N a →
+                  (PRPKG24AccuracyDiversity.PaperInterface.proposition2SqrtProfile likelihood).Approx a
+                    ((2 * ↑(Fintype.card (PRPKG24AccuracyDiversity.ItemType T)) + 1) / ↑N)) ∧
+      ∀ (kseq : ℕ → ℕ),
+        (∀ᶠ (N : ℕ) in Filter.atTop,
+            0 < kseq N ∧ ↑(kseq N) + 1 ≤ ↑N * PRPKG24AccuracyDiversity.uniformSqrtMinShare likelihood - ↑T) →
+          ∀
+            (seq :
+              PRPKG24AccuracyDiversity.OptimalAllocationSequence fun (N : ℕ) =>
+                PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood (kseq N)),
             seq.toAllocationSequence.ConvergesToProfile
               (PRPKG24AccuracyDiversity.PaperInterface.proposition2SqrtProfile likelihood)
 \end{ReviewVerbatim}
@@ -4314,20 +4480,24 @@ For the iid Uniform([0,1]) source model with positive type likelihoods and every
 1. parameter: ℕ
 2. assumption: NeZero T
 3. parameter: PRPKG24AccuracyDiversity.ItemType T → ℝ
-4. parameter: ℕ → ℕ
-5. assumption: ∀ (t : PRPKG24AccuracyDiversity.ItemType T), 0 < likelihood t
-6. assumption: ∀ (N : ℕ), 0 < N → 0 < kseq N
-7. assumption: ∀ (N : ℕ), 0 < N → ↑(kseq N) + 1 ≤ ↑N * PRPKG24AccuracyDiversity.uniformSqrtMinShare likelihood - ↑T
-8. parameter: PRPKG24AccuracyDiversity.OptimalAllocationSequence fun (N : ℕ) =>
-  PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood (kseq N)
-9. conclusion: (∀ (N : ℕ),
+4. assumption: ∀ (t : PRPKG24AccuracyDiversity.ItemType T), 0 < likelihood t
+5. conclusion: (∀ (N k : ℕ),
     0 < N →
-      ∀ (a : PRPKG24AccuracyDiversity.CountAllocation T),
-        (PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood (kseq N)).IsOptimalAtTotal N a →
-          (PRPKG24AccuracyDiversity.PaperInterface.proposition2SqrtProfile likelihood).Approx a
-            ((2 * ↑(Fintype.card (PRPKG24AccuracyDiversity.ItemType T)) + 1) / ↑N)) ∧
-  seq.toAllocationSequence.ConvergesToProfile
-    (PRPKG24AccuracyDiversity.PaperInterface.proposition2SqrtProfile likelihood)
+      0 < k →
+        ∀ (a : PRPKG24AccuracyDiversity.CountAllocation T),
+          ↑k + 1 ≤ ↑N * PRPKG24AccuracyDiversity.uniformSqrtMinShare likelihood - ↑T →
+            (PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood k).IsOptimalAtTotal N a →
+              (PRPKG24AccuracyDiversity.PaperInterface.proposition2SqrtProfile likelihood).Approx a
+                ((2 * ↑(Fintype.card (PRPKG24AccuracyDiversity.ItemType T)) + 1) / ↑N)) ∧
+  ∀ (kseq : ℕ → ℕ),
+    (∀ᶠ (N : ℕ) in Filter.atTop,
+        0 < kseq N ∧ ↑(kseq N) + 1 ≤ ↑N * PRPKG24AccuracyDiversity.uniformSqrtMinShare likelihood - ↑T) →
+      ∀
+        (seq :
+          PRPKG24AccuracyDiversity.OptimalAllocationSequence fun (N : ℕ) =>
+            PRPKG24AccuracyDiversity.uniformTopKConsumptionModel likelihood (kseq N)),
+        seq.toAllocationSequence.ConvergesToProfile
+          (PRPKG24AccuracyDiversity.PaperInterface.proposition2SqrtProfile likelihood)
 \end{ReviewVerbatim}
 
 \paragraph{Lean proof endpoint (built separately)}\begin{ReviewVerbatim}
@@ -4338,14 +4508,14 @@ PRPKG24AccuracyDiversity.PaperInterface.proposition2_corrected_finite_and_sequen
 \textbf{Verdict:} \texttt{matches\_approved\_corrected\_target}
 \\
 {\raggedright
-\textbf{Reason:} Approved corrected target:\allowbreak{} Lean has the finite (2*m+1)/\allowbreak{}n error bound and the same square-\allowbreak{}root profile for every fixed-\allowbreak{}total optimal sequence in the source's top-\allowbreak{}k regime.\allowbreak{}
+\textbf{Reason:} The finite clause is pointwise for each positive N and k, each feasible optimum, and every type, with error (2T+1)/\allowbreak{}N about sqrt(p\_\allowbreak{}t)/\allowbreak{}sum\_\allowbreak{}i sqrt(p\_\allowbreak{}i).\allowbreak{} Its eligibility condition is k ≤ N min\_\allowbreak{}t sqrt(p\_\allowbreak{}t)/\allowbreak{}sum\_\allowbreak{}i sqrt(p\_\allowbreak{}i) − T − 1, the displayed bound with p\_\allowbreak{}m the minimum likelihood.\allowbreak{} The sequence clause separately quantifies over every k(N) eventually positive and eligible and every optimal allocation sequence, requiring coordinatewise convergence to that profile.\allowbreak{} This matches the commissioned corrected target, not the archival (T+1)/\allowbreak{}N constant.\allowbreak{} Finite count allocations represent type counts;\allowbreak{} their weighted objective uses the iid uniform expected sum of the top k values:\allowbreak{} q/\allowbreak{}2 for q ≤ k and k−k(k+1)/\allowbreak{}(2(q+1)) otherwise.\allowbreak{} The Spec assumes a nonempty finite type set and strictly positive likelihoods as in the target, but does not require likelihoods to sum to one;\allowbreak{} this broadens the parameter domain without changing the probability case, since common positive rescaling leaves the optimizer and profile unchanged.\allowbreak{} The sequence requires optimality even in finitely many ineligible initial periods, which imposes no substantive restriction on eventual convergence because finite optima exist for each count problem.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-f61ea0b8a68fcc23}{}
-\section*{Review row 8}
+\section*{Review row 9}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 518-\allowbreak{}535\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4390,13 +4560,17 @@ Sn,n contains the n items with the highest individual expected values.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with a preferred-type PMF having every atom p_t > 0 and, conditional on each selected type, iid Bernoulli(q) values for one common q in (0,1), the source top-one objective is the stated selected-type and finite-iid-Bernoulli two-stage expectation and every fixed-total optimal allocation sequence has limiting uniform type shares.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 518-\allowbreak{}521\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The printed q>0 condition admits q=1.\allowbreak{} At q=1, an arbitrary top-\allowbreak{}one optimum need only assign at least one item to each positive-\allowbreak{}probability type and need not have uniform shares.\allowbreak{} The corrected target requires a common q in (0,1), strict preferred-\allowbreak{}type PMF support, and the literal two-\allowbreak{}stage source experiment;\allowbreak{} it is not credited as the archival statement.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (B : PRPKG24AccuracyDiversity.BernoulliSatisfactionModel T)
@@ -4443,12 +4617,12 @@ PRPKG24AccuracyDiversity.PaperInterface.corollary3_iid_bernoulli_conclusionSpec_
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} q in (0,1) and strictly positive preferred-\allowbreak{}type PMF support repair the source endpoint/\allowbreak{}all-\allowbreak{}type ambiguity;\allowbreak{} Lean uses the selected-\allowbreak{}type finite iid Bernoulli model and uniform limiting shares.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-04c6588920268e32}{}
-\section*{Review row 9}
+\section*{Review row 10}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 540-\allowbreak{}543\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4485,13 +4659,17 @@ variables such that qi = c(i + d)−α for all i ≥ 1 and some α, c, d ≥ 0. 
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with a preferred-type PMF having every atom p_t > 0 and, conditional on the selected type, independent rank-varying Bernoulli values satisfying P[X_i^(t)=1] = c*((i+1)+d)^(-alpha), 0 <= alpha < 1, c > 0, d >= 0, and c*(1+d)^(-alpha) < 1, the source top-one objective is the stated two-stage PMF experiment and every optimal top-one allocation sequence has limiting uniform type shares.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 537-\allowbreak{}541\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The archival header calls the rank-\allowbreak{}varying Bernoulli family iid, so it cannot be credited literally.\allowbreak{} The corrected endpoint realizes both source probability layers:\allowbreak{} a preferred-\allowbreak{}type PMF and, conditional on the selected type, an independent rank-\allowbreak{}varying Bernoulli finite law.\allowbreak{} It adds c>0 and q\_\allowbreak{}1<1 for the universal top-\allowbreak{}one conclusion.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) (alpha c d : ℝ)
@@ -4580,12 +4758,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem2_i_corrected_pmf_source_model_en
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean replaces the contradictory iid header by the specified selected-\allowbreak{}type PMF and independent rank-\allowbreak{}varying Bernoulli law q\_\allowbreak{}i=c*((i+1)+d)\textasciicircum{}(-\allowbreak{}alpha), with 0<=alpha<1, c>0, q\_\allowbreak{}1<1, and uniform shares.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-6ff5481408fce970}{}
-\section*{Review row 10}
+\section*{Review row 11}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 544-\allowbreak{}546\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4621,13 +4799,17 @@ variables such that qi = c(i + d)−α for all i ≥ 1 and some α, c, d ≥ 0. 
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with a preferred-type PMF having every atom p_t > 0 and, conditional on the selected type, independent rank-varying Bernoulli values satisfying P[X_i^(t)=1] = c*((i+1)+d)^(-1), c > 0, d >= 0, and c*(1+d)^(-1) < 1, the source top-one objective is the stated two-stage PMF experiment and every optimal top-one allocation sequence has shares converging to p_t^(1/(1+c)) / sum_i p_i^(1/(1+c)).
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 537-\allowbreak{}545\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The archival header calls the rank-\allowbreak{}varying Bernoulli family iid, so it cannot be credited literally.\allowbreak{} The corrected endpoint realizes both source probability layers:\allowbreak{} a preferred-\allowbreak{}type PMF and, conditional on the selected type, an independent rank-\allowbreak{}varying Bernoulli finite law.\allowbreak{} It adds c>0 and q\_\allowbreak{}1<1 for the universal top-\allowbreak{}one conclusion.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) (c d : ℝ) (hc_pos : 0 < c)
@@ -4718,12 +4900,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem2_ii_corrected_pmf_source_model_e
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} the same two-\allowbreak{}stage independent rank-\allowbreak{}varying Bernoulli bridge is explicit at alpha=1, with c>0, d>=0, q\_\allowbreak{}1<1, positive PMF support, and the approved p\textasciicircum{}(1/\allowbreak{}(1+c)) shares.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-3057a09badb30d45}{}
-\section*{Review row 11}
+\section*{Review row 12}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 547-\allowbreak{}551\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4761,13 +4943,17 @@ variables such that qi = c(i + d)−α for all i ≥ 1 and some α, c, d ≥ 0. 
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with a preferred-type PMF having every atom p_t > 0 and, conditional on the selected type, independent rank-varying Bernoulli values satisfying P[X_i^(t)=1] = c*((i+1)+d)^(-alpha), alpha > 1, c > 0, d >= 0, and c*(1+d)^(-alpha) < 1, the source top-one objective is the stated two-stage PMF experiment and every optimal top-one allocation sequence has shares converging to p_t^(1/alpha) / sum_i p_i^(1/alpha).
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 537-\allowbreak{}548\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The archival header calls the rank-\allowbreak{}varying Bernoulli family iid, so it cannot be credited literally.\allowbreak{} The corrected endpoint realizes both source probability layers:\allowbreak{} a preferred-\allowbreak{}type PMF and, conditional on the selected type, an independent rank-\allowbreak{}varying Bernoulli finite law.\allowbreak{} It adds c>0 and q\_\allowbreak{}1<1 for the universal top-\allowbreak{}one conclusion.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) (alpha c d : ℝ)
@@ -4863,12 +5049,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem2_iii_corrected_pmf_source_model_
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean realizes the source ranks as i+1 in the independent Bernoulli law and, for alpha>1 with c>0 and q\_\allowbreak{}1<1, states the approved p\textasciicircum{}(1/\allowbreak{}alpha) limit and objective bridge.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-49b00f2a87213781}{}
-\section*{Review row 12}
+\section*{Review row 13}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 552-\allowbreak{}564\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -4914,13 +5100,17 @@ variables such that qi = c(i + d)−α for all i ≥ 1 and some α, c, d ≥ 0. 
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with a preferred-type PMF having every atom p_t > 0 and, conditional on the selected type, independent rank-varying Bernoulli values satisfying P[X_i^(t)=1] = c*((i+1)+d)^(-alpha), alpha >= 0, c >= 0, d >= 0, and c*(1+d)^(-alpha) <= 1: the source all-consumed objective is the stated two-stage PMF experiment; if alpha > 0 and c > 0, every optimal all-consumed allocation sequence has shares converging to p_t^(1/alpha) / sum_i p_i^(1/alpha); if alpha = 0, the corrected selected-optimizer convention yields an all-on allocation at a likelihood-maximizing type.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 537-\allowbreak{}553\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The archival header calls the rank-\allowbreak{}varying Bernoulli family iid, so it cannot be credited literally.\allowbreak{} The corrected endpoint realizes both source probability layers:\allowbreak{} a preferred-\allowbreak{}type PMF and, conditional on the selected type, an independent rank-\allowbreak{}varying Bernoulli finite law with its sum expectation.\allowbreak{} For positive alpha it retains the power-\allowbreak{}share conclusion with c>0 and q\_\allowbreak{}1<=1;\allowbreak{} at alpha=0 the printed 1/\allowbreak{}alpha exponent is inapplicable, so the checked repair gives a selected likelihood-\allowbreak{}argmax all-\allowbreak{}on optimum rather than a universal-\allowbreak{}optimizer claim.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (preferenceLaw : PRPKG24AccuracyDiversity.SourcePreferenceLaw T) (alpha c d : ℝ)
@@ -5045,12 +5235,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem2_iv_corrected_pmf_source_model_e
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean gives the all-\allowbreak{}consumed two-\allowbreak{}stage PMF bridge, separates alpha>0/\allowbreak{}c>0 p\textasciicircum{}(1/\allowbreak{}alpha) shares from alpha=0, and uses the approved likelihood-\allowbreak{}argmax all-\allowbreak{}on selected optimizer without asserting 1/\allowbreak{}0.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-149ee4bef168eff6}{}
-\section*{Review row 13}
+\section*{Review row 14}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 605-\allowbreak{}662\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -5146,13 +5336,17 @@ i.i.d. Bernoulli random variables. Then
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with a preferred-type PMF having every atom p_t > 0 and, conditional on each selected type t, iid Bernoulli values with q_t in (0,1), the source top-one objective is the stated selected-type and finite-iid-Bernoulli two-stage expectation and every fixed-total optimal allocation sequence has limiting type share (1 / log(1 / (1 - q_t))) / sum_i (1 / log(1 / (1 - q_i))) for every t.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 605-\allowbreak{}619\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The printed logarithmic share display has no defined finite all-\allowbreak{}type interpretation at q\_\allowbreak{}t=0 or q\_\allowbreak{}t=1, and the model text does not exclude a zero-\allowbreak{}probability preferred type although the conclusion supplies a share for every type.\allowbreak{} The corrected target makes q\_\allowbreak{}t in (0,1), strict preferred-\allowbreak{}type PMF support, and the selected-\allowbreak{}type/\allowbreak{}finite-\allowbreak{}iid-\allowbreak{}Bernoulli source experiment explicit;\allowbreak{} it is not credited as the archival statement.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} [NeZero T] (B : PRPKG24AccuracyDiversity.BernoulliSatisfactionModel T)
@@ -5206,12 +5400,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem3_log_share_conclusionSpec_proof
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean retains the inverse-\allowbreak{}log share formula and makes the selected-\allowbreak{}type finite iid Bernoulli experiment, q\_\allowbreak{}t in (0,1), and strictly positive PMF support explicit for every type.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-a9a6608e74ff7dd3}{}
-\section*{Review row 14}
+\section*{Review row 15}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 619\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -5249,6 +5443,10 @@ i.i.d. Bernoulli random variables. Then
 
 
 
+\paragraph{Source scope note}
+\begin{sloppypar}
+PRPKG24-\allowbreak{}SELECTED-\allowbreak{}OPTIMIZER-\allowbreak{}TIE-\allowbreak{}01:\allowbreak{} the direct source-\allowbreak{}model endpoint first realizes the preferred type as a PMF and the conditional values as finite iid Bernoulli draws, then certifies a selected all-\allowbreak{}on argmax(p\_\allowbreak{}t*q\_\allowbreak{}t) optimum.\allowbreak{} It does not claim that every source optimum is concentrated on that type when maximizers tie.\allowbreak{} The selected-\allowbreak{}optimizer convention is approved in docs/\allowbreak{}CORRECTED\_\allowbreak{}TARGET\_\allowbreak{}APPROVAL\_\allowbreak{}ADDENDUM\_\allowbreak{}2026-\allowbreak{}07-\allowbreak{}27.\allowbreak{}md (sha256 bf67d3efce0ac0cd1721f01fa7744ca6bcce16b98f9f061db8faa8cdae53acb2).\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {T : ℕ} (B : PRPKG24AccuracyDiversity.BernoulliSatisfactionModel T)
@@ -5295,12 +5493,12 @@ PRPKG24AccuracyDiversity.PaperInterface.theorem3_all_consumed_argmax_conclusionS
 {\raggedright
 \textbf{Reason:} Matches:\allowbreak{} the source all-\allowbreak{}consumed clause selects a type maximizing p\_\allowbreak{}t*q\_\allowbreak{}t;\allowbreak{} Lean proves that the corresponding all-\allowbreak{}on allocation is optimal under the Bernoulli probability range, without an unwarranted every-\allowbreak{}optimizer claim.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-e8b459af037ff529}{}
-\section*{Review row 15}
+\section*{Review row 16}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 703-\allowbreak{}729\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -5333,12 +5531,20 @@ i=1 pi
 (11)
 \end{ReviewVerbatim}
 
-% report-context-presentation-sha256: ed669cc36cd97b8a45b2c48e17d558596b30926f0d8d5a964f838c95c3841d6c
+% report-context-presentation-sha256: f26f2a0e9f35a709294f8ddb10dd7c01dbc26e1baec83bdc609198d28650025a
 \paragraph{Settled source reading}
 \begin{sloppypar}
-Theorem 1(ii):\allowbreak{} an upper-\allowbreak{}bounded conditional value law → an upper-\allowbreak{}bounded law with nonnegative values almost surely.\allowbreak{} The current allocation proof does not establish the translated negative-\allowbreak{}value domain.\allowbreak{}
+The density has its standard probability-\allowbreak{}measure meaning.\allowbreak{} Theorem 1(ii) separately uses nonnegative values almost surely.\allowbreak{} Finite lower support for Lemma 1 and Lemma D.\allowbreak{}2 is an additional condition, shown separately below.\allowbreak{}
+\end{sloppypar}
+\paragraph{Additional assumptions}
+\begin{sloppypar}
+The probability law is almost surely supported on [L,M], with L,M real and L < M.
 \end{sloppypar}
 
+\paragraph{Source scope note}
+\begin{sloppypar}
+The checked Lean endpoint assumes almost-\allowbreak{}sure support on a finite nondegenerate interval [L,M], in addition to the archival statement's upper bound.\allowbreak{} The recorded standing approval permits this visible regularity restriction;\allowbreak{} it does not establish archival equivalence, necessity of the lower bound, or refutation of the unrestricted source lemma.\allowbreak{} Ordinary PDF measure semantics remain a separate source convention.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {beta c M L : ℝ} {k : ℕ} (baseMeasure : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure baseMeasure],
@@ -5416,14 +5622,14 @@ PRPKG24AccuracyDiversity.PaperInterface.lemma1_bounded_topk_loss_asymptotic_of_p
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
-\textbf{Reason:} Matches:\allowbreak{} Lean makes the bounded PDF/\allowbreak{}support, positive tail parameters, and fixed positive k explicit and states the source top-\allowbreak{}k loss equivalent with the displayed fixed-\allowbreak{}rank coefficient and a\textasciicircum{}(-\allowbreak{}1/\allowbreak{}beta) scale.\allowbreak{}
+\textbf{Reason:} The source's Lemma 1 normalizes the fixed-\allowbreak{}k top-\allowbreak{}k loss M k -\allowbreak{} h(a) by B a\textasciicircum{}(-\allowbreak{}1/\allowbreak{}beta).\allowbreak{} The expanded target uses the same iid top-\allowbreak{}k expectation:\allowbreak{} the displayed order-\allowbreak{}statistic prerequisites sum the largest min(k,a) one-\allowbreak{}based ranks, while B is made explicit as the sum over source indices i=1,.\allowbreak{}.\allowbreak{}.\allowbreak{},k and j=0,.\allowbreak{}.\allowbreak{}.\allowbreak{},i-\allowbreak{}1 of the displayed Lemma D.\allowbreak{}2 limit coefficients, multiplied by a\textasciicircum{}(-\allowbreak{}1/\allowbreak{}beta).\allowbreak{} The hypothesis f(M-\allowbreak{}u)/\allowbreak{}(c u\textasciicircum{}(beta-\allowbreak{}1)) -\allowbreak{}> 1 is the source endpoint-\allowbreak{}density limit after u=M-\allowbreak{}x.\allowbreak{} The a.\allowbreak{}s.\allowbreak{} finite interval [L,M], L<M, is the exact approved additional assumption in this source bundle, so the target does not claim the archival merely-\allowbreak{}upper-\allowbreak{}bounded domain.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-28a8fb49d83f5d5a}{}
-\section*{Review row 16}
+\section*{Review row 17}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 1122-\allowbreak{}1145\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -5454,13 +5660,17 @@ where π is the uniform probability measure over Sd .
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 On the source unit-sphere model, with preference measure sigma.withDensity density for normalized sphere volume sigma and an a.e.-measurable density positive sigma-almost everywhere, and a continuous nonconstant radial kernel p with 0 < p <= 1 on realized distances, the uniform probability profile pi satisfies Gamma(pi) <= Gamma(alpha) for every probability profile alpha.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 1122-\allowbreak{}1145\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source prints a membership symbol between real-\allowbreak{}valued expressions.\allowbreak{} The approved target is the intended minimization inequality, with the approved clarified regularity domain of a preference density positive almost everywhere with respect to normalized sphere volume and a continuous radial kernel;\allowbreak{} it is not credited as archival wording.\allowbreak{} Equation (20)'s finite-\allowbreak{}measure correction remains separately recorded.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : MeasurableSpace E]
@@ -5531,12 +5741,12 @@ PRPKG24AccuracyDiversity.PaperInterface.proposition4Spec_proof
 {\raggedright
 \textbf{Reason:} The approved corrected target's normalized-\allowbreak{}sphere-\allowbreak{}volume preference law is exactly `sphereUniformMeasure volume` with the stated a.\allowbreak{}e.\allowbreak{}-\allowbreak{}measurable, a.\allowbreak{}e.\allowbreak{}-\allowbreak{}positive density;\allowbreak{} its continuous nonconstant radial kernel with values in `(0,1]` on realized distances is exactly `p` on `[0,2]`.\allowbreak{} The Spec quantifies over every sphere probability profile and states the intended minimization inequality, with `sphereVolumeUniformProbabilityMeasure` as pi and `logRadialDistanceProfileSupValue` as the direct Eq.\allowbreak{} (17)/\allowbreak{}(20) Gamma endpoint.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-fa631b15a4a1176a}{}
-\section*{Review row 17}
+\section*{Review row 18}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 1298-\allowbreak{}1322\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -5607,13 +5817,17 @@ Then the following statements hold.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with every weight p_t > 0, let a^(n) be an exact fixed-total integer maximizer of sum_t p_t h(a_t). If h is monotone, B < 0, sigma > 0, A - h(a) is eventually positive, and log(A - h(a)) / (B * a^sigma) tends to 1 as a tends to infinity, then a_t^(n) / n tends to 1 / m for every t.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 1298-\allowbreak{}1322\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The archival signs are false and the nonnegative-\allowbreak{}weight wording cannot support the literal all-\allowbreak{}type conclusion.\allowbreak{} The approved target makes the intended signs, eventual positive gap, and all-\allowbreak{}positive finite support explicit;\allowbreak{} it is not credited as the archival statement.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {m : ℕ} [NeZero m] {A B sigma : ℝ} {h : ℕ → ℝ} (p : PRPKG24AccuracyDiversity.ItemType m → ℝ)
@@ -5671,12 +5885,12 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_i_corrected_uniform_optimizer_sh
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean has B<0, sigma>0, eventual positive saturation gap, and the corrected log-\allowbreak{}gap limit, yielding the retained uniform-\allowbreak{}share conclusion.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-f95d0c81ab1b47f3}{}
-\section*{Review row 18}
+\section*{Review row 19}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 1324-\allowbreak{}1350\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -5749,13 +5963,17 @@ Then the following statements hold.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with every weight p_t > 0, let a^(n) be an exact fixed-total integer maximizer of sum_t p_t h(a_t). If h is monotone, B > 0, sigma < 0, and (A - h(a)) / (B * a^sigma) tends to 1 as a tends to infinity, then a_t^(n) / n tends to p_t^(1 / (1 - sigma)) / sum_i p_i^(1 / (1 - sigma)) for every t.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 1324-\allowbreak{}1350\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source permits zero weights while its proof needs every coordinate to diverge, and its objective-\allowbreak{}ratio step is invalid.\allowbreak{} The approved target visibly restricts to all-\allowbreak{}positive finite support and uses the direct raw-\allowbreak{}deficit route;\allowbreak{} A is allowed to be any real because its positivity is unused.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {m : ℕ} [NeZero m] {A B sigma : ℝ} {h : ℕ → ℝ} (p : PRPKG24AccuracyDiversity.ItemType m → ℝ)
@@ -5810,12 +6028,12 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_ii_corrected_powerTail_optimizer
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} all-\allowbreak{}positive weights, monotonicity, B>0, sigma<0, and the saturation-\allowbreak{}gap power limit give exactly the normalized p\textasciicircum{}(1/\allowbreak{}(1-\allowbreak{}sigma)) profile.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-3f921e813126282a}{}
-\section*{Review row 19}
+\section*{Review row 20}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 1352-\allowbreak{}1369\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -5886,13 +6104,17 @@ for all a.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with every weight p_t > 0 and sum_t p_t = 1, let a^(n) be an exact fixed-total integer maximizer of sum_t p_t h(a_t). If h is monotone and strictly discretely concave, B > 0, and h(a) - B * log(a) - C tends to 0 as a tends to infinity, then a_t^(n) / n tends to p_t for every t.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 1352-\allowbreak{}1369\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source permits zero weights while its proof requires positive support, and it calls the entropy target a minimum although the direct argument uses its unique maximum.\allowbreak{} The approved probability target exposes all-\allowbreak{}positive normalization, strict discrete concavity, and the corrected direction.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {m : ℕ} [NeZero m] {B C : ℝ} {h : ℕ → ℝ} (p : PRPKG24AccuracyDiversity.ItemType m → ℝ)
@@ -5945,12 +6167,12 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_iii_corrected_probability_optimi
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean supplies positive probability weights summing to one, monotonicity and strict discrete concavity, B>0, and vanishing logarithmic remainder, with limiting profile p.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-30cff96f226dc581}{}
-\section*{Review row 20}
+\section*{Review row 21}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 1371-\allowbreak{}1399\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -6032,13 +6254,17 @@ for all a.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For a nonempty finite type space with every weight p_t > 0, let a^(n) be an exact fixed-total integer maximizer of sum_t p_t h(a_t). If h is strictly discretely concave, B > 0, 0 < sigma < 1, and h(a) / (B * a^sigma) tends to 1 as a tends to infinity, then a_t^(n) / n tends to p_t^(1 / (1 - sigma)) / sum_i p_i^(1 / (1 - sigma)) for every t.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 1371-\allowbreak{}1399\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source permits zero weights while its proof requires all coordinates to diverge.\allowbreak{} The approved target visibly takes the all-\allowbreak{}positive finite-\allowbreak{}support branch and routes to the direct raw-\allowbreak{}optimizer endpoint, not the legacy generic bridge.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {m : ℕ} [inst : NeZero m] {B sigma : ℝ} {h : ℕ → ℝ} (p : Fin m → ℝ)
@@ -6089,12 +6315,12 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD1_iv_corrected_powerTail_optimizer
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean records positive weights, monotonicity and strict discrete concavity, B>0 and 0<sigma<1, and the power quotient leading to the approved power-\allowbreak{}share profile.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-7237c50e8bcf2059}{}
-\section*{Review row 21}
+\section*{Review row 22}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 2264-\allowbreak{}2287\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -6124,11 +6350,16 @@ x→0+ cxβ−1
 (99)
 \end{ReviewVerbatim}
 
-% report-context-presentation-sha256: ed669cc36cd97b8a45b2c48e17d558596b30926f0d8d5a964f838c95c3841d6c
+% report-context-presentation-sha256: f26f2a0e9f35a709294f8ddb10dd7c01dbc26e1baec83bdc609198d28650025a
 \paragraph{Settled source reading}
 \begin{sloppypar}
-Theorem 1(ii):\allowbreak{} an upper-\allowbreak{}bounded conditional value law → an upper-\allowbreak{}bounded law with nonnegative values almost surely.\allowbreak{} The current allocation proof does not establish the translated negative-\allowbreak{}value domain.\allowbreak{}
+The density has its standard probability-\allowbreak{}measure meaning.\allowbreak{} Theorem 1(ii) separately uses nonnegative values almost surely.\allowbreak{} Finite lower support for Lemma 1 and Lemma D.\allowbreak{}2 is an additional condition, shown separately below.\allowbreak{}
 \end{sloppypar}
+\paragraph{Additional assumptions}
+\begin{sloppypar}
+The probability law is almost surely supported on [L,M], with L,M real and L < M.
+\end{sloppypar}
+
 
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
@@ -6193,14 +6424,14 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD2_bounded_fixed_rank_integral_asym
 \textbf{Verdict:} \texttt{matches}
 \\
 {\raggedright
-\textbf{Reason:} Matches:\allowbreak{} the target renders the source bounded-\allowbreak{}density and reflected-\allowbreak{}CDF fixed-\allowbreak{}rank integral under a literal PDF law, with its rank coefficient and a\textasciicircum{}(-\allowbreak{}1/\allowbreak{}beta) asymptotic scale.\allowbreak{}
+\textbf{Reason:} The source integrand choose(a,j) G\_\allowbreak{}X(x)\textasciicircum{}j (1-\allowbreak{}G\_\allowbreak{}X(x))\textasciicircum{}(a-\allowbreak{}j) over x>0 is exactly boundedLemmaD2IntegralTerm with G\_\allowbreak{}X(x)=P(M-\allowbreak{}X<=x).\allowbreak{} The target fixes j outside the a-\allowbreak{}>infinity limit and strengthens the source proportionality a\textasciicircum{}(-\allowbreak{}1/\allowbreak{}beta) by displaying the coefficient integral ((c/\allowbreak{}beta)\textasciicircum{}j/\allowbreak{}j!) y\textasciicircum{}(beta*j) exp(-\allowbreak{}(c/\allowbreak{}beta)y\textasciicircum{}beta).\allowbreak{} Its reflected density ratio is the source equation (98) under u=M-\allowbreak{}x.\allowbreak{} The only narrower source domain is the exact approved a.\allowbreak{}s.\allowbreak{} support [L,M], L<M, addition.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-dcffa0731fd7e8dc}{}
-\section*{Review row 22}
+\section*{Review row 23}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 2778-\allowbreak{}2785\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -6215,13 +6446,17 @@ for a constant B(j) > 0. Moreover, µD (a − i, a) is strictly concave.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For an iid exponential law with rate lambda > 0 and each fixed valid upper rank r, mu(q-r,q) = (H_q-H_r)/lambda for q>r; after subtracting (log q)/lambda it tends to (EulerMascheroniConstant-H_r)/lambda, and the fixed-rank forward marginal is eventually strictly diminishing on valid ranks.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 2778-\allowbreak{}2785\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source omits the 1/\allowbreak{}lambda scale, wrongly requires a positive additive constant, and states a global strict-\allowbreak{}concavity assertion outside its valid rank domain.\allowbreak{} The approved target retains the actual iid exponential law and makes the corrected formula, limit, and eventual valid-\allowbreak{}rank marginal property explicit.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ (lambda : ℝ) (hlambda_pos : 0 < lambda) (r : ℕ),
@@ -6314,12 +6549,12 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD3_corrected_exponential_fixed_rank
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean includes the exact 1/\allowbreak{}lambda harmonic identity, (EulerGamma-\allowbreak{}H\_\allowbreak{}r)/\allowbreak{}lambda logarithmic constant, valid fixed ranks, and eventual strict marginal decrease.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-49105a2b2538ba9d}{}
-\section*{Review row 23}
+\section*{Review row 24}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 2844-\allowbreak{}2858\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -6341,13 +6576,17 @@ for a constant C > 0. Moreover, µD (a − i, a) is strictly concave.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For the normalized iid Pareto law with density alpha*x^(-alpha-1) on its Pareto support, alpha > 1, and each fixed valid upper rank, the order-statistic mean has the source power asymptotic with its corrected rank-dependent coefficient and its forward marginal is eventually strictly diminishing on valid ranks.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 2844-\allowbreak{}2858\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The printed Pareto density omits its alpha normalizer and the global strict-\allowbreak{}concavity wording omits the valid-\allowbreak{}rank restriction.\allowbreak{} The approved target uses the normalized iid Pareto law, a corrected rank-\allowbreak{}dependent coefficient, and an eventual valid-\allowbreak{}rank marginal property.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {alpha : ℝ},
@@ -6406,12 +6645,12 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD4_corrected_pareto_fixed_rank_sour
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} Lean uses the normalized Pareto(alpha) law for alpha>1, the corrected rank coefficient and q\textasciicircum{}(1/\allowbreak{}alpha) asymptotic, and valid-\allowbreak{}rank eventual strict marginal decrease.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-477ea495052a0969}{}
-\section*{Review row 24}
+\section*{Review row 25}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 3819-\allowbreak{}3840\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -6440,13 +6679,17 @@ for all t.
 \end{ReviewVerbatim}
 
 
-\paragraph{Formalized review target}
-The archival source above is not asserted equivalent to this formalized target.
+\paragraph{Approved review target}
+The archival source above is not asserted equivalent to this approved review target.
 \begin{ReviewVerbatim}
 For separable strictly concave summands on the nonnegative reals, given fixed-sum real and integer maximizers, every coordinate lies in the strict floor window floor(x_t) < a_t + m and a_t < floor(x_t) + m. The proof basis is derivative-free strict concavity.
 \end{ReviewVerbatim}
 
 \textbf{Archival source anchor:} {\footnotesize\raggedright cited publication, lines 3819-\allowbreak{}3840\par}
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source prints strictly convex while maximizing, where the exchange argument needs strict concavity.\allowbreak{} The approved target uses strict concavity and a derivative-\allowbreak{}free proof basis, so no unstated differentiability condition is introduced.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ {κ : Type u_1} [inst : Fintype κ] (g : κ → ℝ → ℝ) (N : ℕ) (x : κ → ℝ) (a : κ → ℕ),
@@ -6503,12 +6746,12 @@ PRPKG24AccuracyDiversity.PaperInterface.lemmaD5Spec_proof
 {\raggedright
 \textbf{Reason:} Approved corrected target:\allowbreak{} strict concavity replaces the incompatible printed convex/\allowbreak{}maximization wording, and Lean states both fixed-\allowbreak{}sum real/\allowbreak{}integer maximizers and the approved strict floor window.\allowbreak{}
 \par}
-\reviewmatch{Matches formalized target}
+\reviewmatch{Review whether the current declaration matches the approved review target}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 \clearpage
 \hypertarget{source-claim-4a13a0b223d63917}{}
-\section*{Review row 25}
+\section*{Review row 26}
 \textbf{Source locator:} {\footnotesize\raggedright cited publication, lines 2071-\allowbreak{}2087\par}
 \paragraph{Verbatim source input}
 \begin{ReviewVerbatim}
@@ -6533,6 +6776,10 @@ from D.
 
 
 
+\paragraph{Source scope note}
+\begin{sloppypar}
+The source statement is distribution-\allowbreak{}generic, not Uniform.\allowbreak{} The direct endpoint fixes the literal iid product law for every sample size and takes finite mean of the identity under D, from which it derives the participating order-\allowbreak{}statistic integrability;\allowbreak{} it does not narrow D to Uniform or permit unrelated sample laws by cardinality.\allowbreak{}
+\end{sloppypar}
 \paragraph{Expanded PaperInterface specification}
 \begin{ReviewVerbatim}
 ∀ (D : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure D],
@@ -6572,7 +6819,7 @@ PRPKG24AccuracyDiversity.PaperInterface.proposition5_iid_topk_identitySpec_proof
 {\raggedright
 \textbf{Reason:} Matches:\allowbreak{} the target unfolds the source definition as the expected top-\allowbreak{}k sum from one common iid probability law;\allowbreak{} its probability and integrability premises make the source expectation well-\allowbreak{}defined.\allowbreak{}
 \par}
-\reviewmatch{Matches source input}
+\reviewmatch{Review whether the current declaration matches the source input}
 \noindent\textbf{Reviewer annotation}\par
 \reviewerbox
 

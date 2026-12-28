@@ -78,6 +78,41 @@ theorem pmfProd_apply_toReal {α β : Type*} [Fintype α] [Fintype β]
   rw [pmfProd_apply]
   exact ENNReal.toReal_mul
 
+/-- Sampling the left factor and then mapping an independent right factor to
+a pair is exactly the finite product PMF. -/
+theorem pmfProd_eq_bind_map {α β : Type*}
+    [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    (μ : PMF α) (ν : PMF β) :
+    pmfProd μ ν = μ.bind (fun first => ν.map (fun second => (first, second))) := by
+  apply PMF.ext
+  intro pair
+  have hmap (first : α) :
+      (ν.map (fun second => (first, second))) pair =
+        if first = pair.1 then ν pair.2 else 0 := by
+    rw [PMF.map_apply, tsum_fintype]
+    by_cases hfirst : first = pair.1
+    · subst first
+      rw [Finset.sum_eq_single pair.2]
+      · simp
+      · intro other _ hother
+        rw [if_neg]
+        intro heq
+        exact hother (Prod.ext_iff.mp heq).2.symm
+      · simp
+    · rw [if_neg hfirst]
+      apply Finset.sum_eq_zero
+      intro second _
+      rw [if_neg]
+      intro heq
+      exact hfirst (Prod.ext_iff.mp heq).1.symm
+  rw [pmfProd_apply, PMF.bind_apply, tsum_fintype]
+  simp_rw [hmap]
+  rw [Finset.sum_eq_single pair.1]
+  · simp
+  · intro other _ hother
+    simp [hother]
+  · simp
+
 @[simp]
 theorem pmfPi_apply_toReal {ι : Type*} [Fintype ι] [DecidableEq ι]
     {α : ι → Type*} [∀ i : ι, Fintype (α i)]
@@ -995,6 +1030,71 @@ theorem pmfPairExp_pmfProduct_update_eq_pmfExp
                   congr 1
                   funext j
                   simp [e]
+
+/--
+A finite private state sampled from an IID tape is independent of a designated
+tape coordinate when its conditional law is invariant under resampling that
+coordinate.  The result is an equality of PMFs, rather than merely an event
+bound, so a causal source model can subsequently choose any event involving
+both the private state and its freshly revealed coordinate.
+-/
+theorem pmfProduct_bind_map_eval_eq_pmfProd_of_updateInvariant
+    {ι α State : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype α] [DecidableEq α] [Fintype State] [DecidableEq State]
+    (μ : PMF α) (index : ι) (stateLaw : (ι → α) → PMF State)
+    (hinvariant : ∀ tape replacement,
+      stateLaw (Function.update tape index replacement) = stateLaw tape) :
+    (pmfProduct ι α μ).bind (fun tape =>
+      (stateLaw tape).map (fun state => (state, tape index))) =
+      pmfProd ((pmfProduct ι α μ).bind stateLaw) μ := by
+  classical
+  apply PMF.ext
+  intro output
+  apply (ENNReal.toReal_eq_toReal_iff'
+    (PMF.apply_ne_top _ _) (PMF.apply_ne_top _ _)).mp
+  let score : State × α → ℝ := fun result => if result = output then 1 else 0
+  let leftLaw : PMF (State × α) := (pmfProduct ι α μ).bind (fun tape =>
+    (stateLaw tape).map (fun state => (state, tape index)))
+  let rightLaw : PMF (State × α) :=
+    pmfProd ((pmfProduct ι α μ).bind stateLaw) μ
+  have hleft :
+      (leftLaw output).toReal = pmfExp leftLaw score := by
+    simp [score, pmfExp]
+  have hright :
+      (rightLaw output).toReal = pmfExp rightLaw score := by
+    simp [score, pmfExp]
+  change (leftLaw output).toReal = (rightLaw output).toReal
+  rw [hleft, hright]
+  dsimp [leftLaw, rightLaw]
+  rw [pmfExp_bind]
+  simp_rw [pmfExp_map]
+  let F : (ι → α) → ℝ := fun tape =>
+    pmfExp (stateLaw tape) (fun state => score (state, tape index))
+  have hresample := pmfPairExp_pmfProduct_update_eq_pmfExp μ F index
+  calc
+    pmfExp (pmfProduct ι α μ) (fun tape =>
+        pmfExp (stateLaw tape) (fun state => score (state, tape index))) =
+      pmfPairExp (pmfProduct ι α μ) μ
+        (fun tape replacement => F (Function.update tape index replacement)) := hresample.symm
+    _ = pmfPairExp (pmfProduct ι α μ) μ
+        (fun tape replacement =>
+          pmfExp (stateLaw tape) (fun state => score (state, replacement))) := by
+      unfold pmfPairExp
+      apply pmfExp_congr
+      intro tape
+      apply pmfExp_congr
+      intro replacement
+      dsimp [F]
+      rw [hinvariant tape replacement]
+      simp
+    _ = pmfExp (pmfProd ((pmfProduct ι α μ).bind stateLaw) μ) score := by
+      rw [pmfExp_pmfProd_eq_pairExp]
+      unfold pmfPairExp
+      rw [pmfExp_bind]
+      apply pmfExp_congr
+      intro tape
+      exact pmfPairExp_swap μ (stateLaw tape)
+        (fun replacement state => score (state, replacement))
 
 /-- The old and independently resampled values have twice the common expectation. -/
 theorem pmfPairExp_pmfProduct_add_resample_eq_two_pmfExp

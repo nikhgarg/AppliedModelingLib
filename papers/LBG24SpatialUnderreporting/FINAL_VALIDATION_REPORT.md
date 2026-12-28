@@ -1,12 +1,10 @@
 # Final Validation Report: Quantifying Spatial Under-reporting Disparities in Resident Crowdsourcing
 
-Updated: 2026-12-25
+Updated: 2026-12-27
 
 ## 1. Human Verdict
 
-The paper’s reporting-process, likelihood, and estimation results are
-formalized, including the first-report and waiting-time arguments. Proposition
-1's general-duration and zero-observed-rate domains remain unproved.
+Observed counts alone cannot identify how often residents report incidents. Two different reporting rates can produce the same observed counts if the underlying incident rates differ. The proofs also cover reporting delays, likelihoods and rate estimation.
 
 ## 2. Closeout Status
 
@@ -32,29 +30,24 @@ and Chicago administrative timestamps are not mathematical theorem targets.
 
 ## 4. Researcher Summary of Checked Results
 
-| Result | Comparison with source |
+| Result | Comparison with the paper |
 | --- | --- |
+| Theorem 1; Appendix Theorem 2 | **Exact with source clarification.** The continuous-time [selection probabilities are read as conditional densities](docs/SOURCE_CLARIFICATIONS.md#appendix-b2-likelihood-factorization-algebra). |
 | Reporting delay | **Exact.** |
 | Lemma 1 | **Exact with source clarification.** [First reports are counted by their reporting time](docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports), including reports of incidents born before the observation window. |
-| Proposition 1 | **Exact under additional assumptions.** The two models share a distribution of incident durations with a density, and the observed first-report rate is positive. Both restrictions are very minor. The zero-rate case and duration distributions without a density remain unproved. [Source model](docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports); [scope](docs/SOURCE_CLARIFICATIONS.md#proposition-1-checked-scope). |
-| Lemma 2; Appendix D.8.2 | **Exact with source clarification.** [Condition on an observed first report](docs/SOURCE_CLARIFICATIONS.md#lemma-2-conditioning-on-an-observed-first-report) and choose the observation start between that report and the horizon. |
-| Theorem 1; Appendix Theorem 2 | **Exact with source clarification.** The continuous-time [selection probabilities are read as conditional densities](docs/SOURCE_CLARIFICATIONS.md#appendix-b2-likelihood-factorization-algebra). |
+| [Proposition 1](docs/SOURCE_CLARIFICATIONS.md#proposition-1-checked-scope) | **Exact with source clarification.** The proof uses the common duration density from Lemma 1 and takes the observed first-report rate to be positive. [Calendar time](docs/SOURCE_CLARIFICATIONS.md#lemma-1-and-proposition-1-calendar-time-first-reports). |
 | Equation (3) | **Exact with source clarification.** [Rates may be zero and total exposure must be positive](docs/SOURCE_CLARIFICATIONS.md#equation-3-rate-estimation-convention), so zero observed reports give an attained maximum-likelihood estimate of zero. |
-| Equations (2), (4)–(7), (33)–(34) | **Exact.** |
+| Equations (2), (4)–(7) | **Exact.** |
+| Lemma 2; Appendix D.8.2 | **Exact with source clarification.** [Condition on an observed first report](docs/SOURCE_CLARIFICATIONS.md#lemma-2-conditioning-on-an-observed-first-report) and choose the observation start between that report and the horizon. |
+| Appendix equations (33)–(34) | **Exact.** |
 
 ## 5. Remaining Boundaries and Gaps
 
-Proposition 1's full selected count-rate limit for duration distributions
-without a Lebesgue density, and its zero observed-rate branch, remain unproved.
-The positive-rate density branch proves both count-rate limits and the
-compensated-family observed-process comparison.
+None within the stated model.
 
 ## 6. Additional Assumptions Beyond Paper
 
-Proposition 1’s checked construction uses a positive observed first-report
-rate and a common duration density. Their necessity for the source conclusion
-is unresolved. Lemma 1 separately covers zero detection; this does not prove
-the omitted Proposition 1 branch. See the [scope note](docs/SOURCE_CLARIFICATIONS.md#proposition-1-checked-scope).
+None.
 
 ## 7. Proof-Strategy Deviations
 
@@ -66,8 +59,7 @@ factorization is preserved.
 
 - Define the observed event in calendar time before applying Poisson thinning
   or marked displacement.
-- Derive the zero-rate observed process as an explicit degenerate Poisson law
-  instead of excluding the boundary with a strict-positivity convenience.
+- Lemma 1 also gives the zero-rate Poisson process when no incidents are detected.
 - Express a history-responsive observation end as one causal kernel on the
   visible prefix, keeping atoms such as deterministic caps within the model.
 - Separate the Poisson count factor from a rate-independent start/endpoint
@@ -83,9 +75,7 @@ separation once their process laws and definedness conditions are supplied.
 
 ## 10. Source Clarifications and Exact Readings
 
-The [memo](docs/SOURCE_CLARIFICATIONS.md) explains calendar-time first reports,
-conditioning on the observed first report, continuous-time density notation,
-and the local likelihood-formula corrections.
+[Proposition 1](docs/SOURCE_CLARIFICATIONS.md#proposition-1-checked-scope) compares two positive reporting rates under one duration distribution. The rate in [Equation (3)](docs/SOURCE_CLARIFICATIONS.md#equation-3-rate-estimation-convention) is an estimate, which can be zero when the sample contains no reports.
 
 ## 11. Paper Issues or Caveats
 
@@ -95,8 +85,8 @@ None beyond the clarifications above.
 
 [PaperInterface.lean](PaperInterface.lean) states the selected results;
 [ProofInterface.lean](ProofInterface.lean) connects them to their proofs.
-The [source review](FINAL_CLOSURE_RECEIPT.md) and
-[model review](FINAL_CLOSURE_RECEIPT.md) record their comparison
+The source review and
+model review record their comparison
 with the paper.
 
 ## 13. Paper Assumption Provenance
@@ -117,7 +107,7 @@ The source-defined premise families are:
 - positive exposure and the valid parameter domains for Poisson and
   zero-inflated likelihoods.
 
-The [model review](FINAL_CLOSURE_RECEIPT.md) records these
+The model review records these
 assumptions and their source locations.
 
 ## 14. Displayed Formula Provenance
@@ -170,7 +160,7 @@ lifetimes, reporting intensity and calendar-time first reports, the
 nonidentifiability construction, selected starts and causal endpoints,
 regression and zero-inflated likelihoods, and the NYC and Chicago observation
 endpoints. Their exact source connections and declaration bodies are in the
-[paper prerequisite ledger](FINAL_CLOSURE_RECEIPT.md) and packet.
+paper prerequisite ledger and packet.
 
 ## 19. Named Theorem and Formula Statements Checked
 

@@ -665,10 +665,7 @@ def status_visibility_issues(
             status_paths[paper_name] = path
 
     issues: list[str] = []
-    try:
-        from public_release_documentation import POLICY, check_projection
-    except ModuleNotFoundError:
-        from scripts.public_release_documentation import POLICY, check_projection
+    from scripts.public_release_documentation import POLICY, check_candidate
 
     scope_namespaces: set[str] = set()
     if POLICY in paths or any(path.endswith("/scope.json") for path in paths):
@@ -676,7 +673,8 @@ def status_visibility_issues(
             return _git_bytes(repo, ["show", f"{candidate_ref}:{path}"])
 
         try:
-            scope_namespaces.update(check_projection(paths, read_candidate, public_tree=True))
+            scopes, _, _ = check_candidate(paths, read_candidate)
+            scope_namespaces.update(scopes)
         except (ValueError, RuntimeError, OSError) as exc:
             issues.append(f"public documentation: {exc}")
     external_namespaces: set[str] = set()
@@ -2889,6 +2887,51 @@ def _candidate_receipt_review_ledgers(
     return current, issues
 
 
+def _checked_index_artifacts(
+    repo: Path,
+    candidate_ref: str,
+    paths: set[str],
+) -> tuple[set[str], list[str]]:
+    """Admit a checked index only with its reviewed source and selected report."""
+    from scripts import public_release_documentation as docs
+    from scripts.classification_rules import _object_from_bytes
+
+    selected = sorted(
+        name for name in paths
+        if name.startswith("papers/") and name.endswith("/" + docs.INDEX)
+    )
+    if not selected:
+        return set(), []
+
+    def read(path: str) -> bytes:
+        if path not in paths:
+            raise ValueError(f"missing candidate file {path}")
+        return _git_bytes(repo, ["show", f"{candidate_ref}:{path}"])
+
+    try:
+        policy = _object_from_bytes(read(docs.POLICY), Path(docs.POLICY))
+        if not isinstance(policy, dict):
+            raise ValueError("expected a paper-to-documentation-mode mapping")
+    except (OSError, ValueError, RuntimeError) as exc:
+        return set(), [f"checked result selection: {exc}"]
+
+    accepted: set[str] = set()
+    issues: list[str] = []
+    for name in selected:
+        paper = name.split("/")[1]
+        try:
+            if (not re.fullmatch(r"[A-Za-z0-9]+", paper)
+                    or name != f"papers/{paper}/{docs.INDEX}"
+                    or docs.mode(policy, paper) not in ("result_index", "checked_report")):
+                raise ValueError("not selected as a result index")
+            docs.validate_folder(paper, paths, read, docs.mode(policy, paper), trusted=True)
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+            issues.append(f"{name}: invalid checked result index: {exc}")
+        else:
+            accepted.add(name)
+    return accepted, issues
+
+
 def candidate_public_artifact_policy_issues(
     repo: Path,
     candidate_ref: str = "HEAD",
@@ -2903,9 +2946,19 @@ def candidate_public_artifact_policy_issues(
         candidate_ref,
         candidate_paths,
     )
+    # A result index has a reviewed scope, not a full paper status. Never
+    # accept an index solely because a status record names the file.
+    from scripts.public_release_documentation import INDEX
+
+    current_audit_artifacts = {
+        name for name in current_audit_artifacts if not name.endswith("/" + INDEX)
+    }
+    indexes, index_issues = _checked_index_artifacts(repo, candidate_ref, candidate_paths)
+    current_audit_artifacts.update(indexes)
+    issues.extend(index_issues)
     # This exact non-accepting envelope is validated independently against the
     # selected accepted graph, display manifest, public map, and pinned private
-    # projection. It is the only new audit filename admitted by this guard.
+    # projection. No other projection filename qualifies through this rule.
     current_audit_artifacts.update(
         path
         for path in candidate_paths

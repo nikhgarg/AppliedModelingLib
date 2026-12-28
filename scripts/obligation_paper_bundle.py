@@ -2,11 +2,13 @@
 """Complete persisted-paper bundle over graph, preflight index, and issuances.
 
 The semantic graph does not contain provenance, and an issuance does not prove
-the graph is the whole paper. A schema-1 bundle is therefore only an integrity
+the graph is the whole paper. A schema-1 or schema-3 bundle is only an integrity
 object: it selects one complete preflight-owned paper index and at least one
 issuance for every required leaf. A schema-2 bundle is the sole acceptance
 credential only after the terminal verifier has selected exactly one issuance
-per leaf under the common terminal graph/index assurance record.
+per leaf under the common terminal graph/index assurance record. Schema 3 also
+selects the serialized index. Its semantic key alone cannot identify the exact
+source inventory and navigation that were in use at issuance.
 """
 
 from __future__ import annotations
@@ -50,6 +52,7 @@ except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
 
 PAPER_OBLIGATION_BUNDLE_SCHEMA = 1
 ACCEPTING_PAPER_OBLIGATION_BUNDLE_SCHEMA = 2
+INDEX_DOCUMENT_BUNDLE_SCHEMA = 3
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -73,6 +76,7 @@ class PaperObligationBundle:
     issuance_sha256s_by_leaf: Mapping[str, tuple[str, ...]]
     terminal_verification_sha256: str | None
     bundle_sha256: str
+    paper_index_document_sha256: str | None = None
 
     def projection(self) -> dict[str, Any]:
         result = {
@@ -88,6 +92,8 @@ class PaperObligationBundle:
             },
             "bundle_sha256": self.bundle_sha256,
         }
+        if self.paper_index_document_sha256 is not None:
+            result["paper_index_document_sha256"] = self.paper_index_document_sha256
         if self.terminal_verification_sha256 is not None:
             result["terminal_verification_sha256"] = (
                 self.terminal_verification_sha256
@@ -239,6 +245,7 @@ def _construct_paper_obligation_bundle(
     *,
     preflight: ObligationStructuralPreflight | None,
     accepting: bool,
+    legacy_integrity: bool = False,
 ) -> PaperObligationBundle:
     try:
         index = validate_paper_obligation_index(
@@ -275,7 +282,7 @@ def _construct_paper_obligation_bundle(
         {leaf: tuple(sorted(values)) for leaf, values in sorted(grouped.items())}
     )
     terminal_verification_sha256 = None
-    schema = PAPER_OBLIGATION_BUNDLE_SCHEMA
+    schema = PAPER_OBLIGATION_BUNDLE_SCHEMA if legacy_integrity else INDEX_DOCUMENT_BUNDLE_SCHEMA
     if accepting:
         if not index.complete_paper_surface:
             raise PaperObligationBundleError(
@@ -308,8 +315,11 @@ def _construct_paper_obligation_bundle(
         issuance_sha256s_by_leaf=normalized,
         terminal_verification_sha256=terminal_verification_sha256,
     )
+    if schema == INDEX_DOCUMENT_BUNDLE_SCHEMA:
+        material["paper_index_document_sha256"] = portable_evidence_sha256(index.projection())
     return PaperObligationBundle(
         schema=schema,
+        paper_index_document_sha256=material.get("paper_index_document_sha256"),
         acceptance_credential=accepting,
         paper_index_sha256=material["paper_index_sha256"],
         graph_sha256=material["graph_sha256"],
@@ -378,9 +388,13 @@ def validate_paper_obligation_bundle(
     schema = value.get("schema")
     accepting = schema == ACCEPTING_PAPER_OBLIGATION_BUNDLE_SCHEMA
     required = base_required | ({"terminal_verification_sha256"} if accepting else set())
+    if schema == INDEX_DOCUMENT_BUNDLE_SCHEMA:
+        required.add("paper_index_document_sha256")
     if (
         set(value) != required
+        or type(schema) is not int
         or schema not in {
+            INDEX_DOCUMENT_BUNDLE_SCHEMA,
             PAPER_OBLIGATION_BUNDLE_SCHEMA,
             ACCEPTING_PAPER_OBLIGATION_BUNDLE_SCHEMA,
         }
@@ -413,6 +427,7 @@ def validate_paper_obligation_bundle(
         selected,
         preflight=preflight,
         accepting=accepting,
+        legacy_integrity=schema == PAPER_OBLIGATION_BUNDLE_SCHEMA,
     )
     if rebuilt.projection() != dict(value):
         raise PaperObligationBundleError(

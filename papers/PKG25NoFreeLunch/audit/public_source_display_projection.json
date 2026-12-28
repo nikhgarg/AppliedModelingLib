@@ -1,13 +1,14 @@
 {
   "generator": "python3 scripts/public_source_display_projection.py",
   "paper_id": "PKG25NoFreeLunch",
-  "private_source_map_sha256": "6c35fa35bc414614ea617eacd94a5020ad25b1beb98fc1b6dbec15ea34241107",
+  "private_source_map_sha256": "763e6e8ba85287cdcb51a5233b76273302f821f1adf58452fae945982ef3c2f3",
   "public_manifest_path": "papers/PKG25NoFreeLunch/audit/public_source_display_projection.json",
-  "public_source_map_sha256": "7f15ae36ae7cea591cddadd2f17f29bbeca0199865216bccc995cca71fb00fc8",
+  "public_source_map_sha256": "ad897d4ad0ebd09af70805d02b1648f3c829eadc08f8bccb8671821a09b4a85a",
   "raw_source_artifact_included": false,
   "raw_source_display_material": "selected_byte_pinned_source_anchor_quotes",
   "schema": 1,
   "selected_source_item_ids": [
+    "source_claim_correctness_strict_dominance",
     "source_definition_agree",
     "source_definition_collaboration_setting",
     "source_definition_collaboration_strategy",
@@ -19,6 +20,9 @@
     "source_definition_reliability",
     "source_definition_rounding_classifier",
     "source_definition_strategy_accuracy",
+    "source_formula_calibration",
+    "source_formula_opening_zero_one_loss",
+    "source_formula_partition_induced_predictor",
     "source_lemma8_bad_tuple",
     "source_proposition6_linear_combination",
     "source_proposition7_fixed_deferral",
@@ -27,6 +31,18 @@
     "source_unnumbered_iff_restatement"
   ],
   "selected_source_items": {
+    "source_claim_correctness_strict_dominance": {
+      "source_anchors": [
+        {
+          "line_end": 94,
+          "line_start": 94,
+          "publication_locator": "cited publication",
+          "quoted_text": "For example, if $\\Pr_{(X,Y)\\sim \\DD}[Y=1\\,|\\,X=x] = 0.75,$ then $i$ is correct on $x$ if and only if $\\Yhat_i(x) = 1.$ (This is the correct classification to maximize 0-1 accuracy.) Using the language established in \\Cref{def:correct}, we can make some simple observations about accuracies. For example, if $i$ is correct on $x$ whenever $j$ is correct on $x$, this implies that $\\acc_i(S)\\ge \\acc_j(S).$ If there furthermore is some $x$ for which $i$ is correct but $j$ is incorrect, and where $\\Pr_{(X,Y)\\sim \\DD}[X=x]\\neq 0$, this implies that $\\acc_i(S)>\\acc_j(S).$",
+          "quoted_text_sha256": "bf9c29bcd3bc88911f918e82807f09cb1a2f566f2d49a435787598c9d2814930"
+        }
+      ],
+      "source_kind": "claim"
+    },
     "source_definition_agree": {
       "source_anchors": [
         {
@@ -172,6 +188,42 @@
         }
       ],
       "source_kind": "definition"
+    },
+    "source_formula_calibration": {
+      "source_anchors": [
+        {
+          "line_end": 11,
+          "line_start": 7,
+          "publication_locator": "cited publication",
+          "quoted_text": "A \\vocab{predictor} is a function $P: \\XX\\rightarrow [0,1]$. A predictor $P$ is \\vocab{calibrated} on $\\DD$ if\n\\begin{equation}\n    \\Pr_{(X,Y)\\sim \\DD}[Y=1\\,|\\,P(X)=p] = p\n\\end{equation}\nfor all $p\\in [0,1]$ (more precisely, for all $p\\in \\text{Image}(P)$). ",
+          "quoted_text_sha256": "d5e1efbbeba7375dafb5d6f67b4b2360980958154c5fbab530926666a7101339"
+        }
+      ],
+      "source_kind": "formula"
+    },
+    "source_formula_opening_zero_one_loss": {
+      "source_anchors": [
+        {
+          "line_end": 6,
+          "line_start": 3,
+          "publication_locator": "cited publication",
+          "quoted_text": "A binary classification problem can be represented as a distribution $\\DD$ over $\\XX\\times \\{0,1\\}$ where $\\XX$ is the input space. A \\vocab{classifier} is a function $\\Yhat: \\XX\\rightarrow \\{0,1\\}$. The 0-1 \\vocab{accuracy} of a classifier is given by\n\\begin{equation}\n    \\EE_{(X,Y)\\sim \\DD} |\\Yhat(X) - Y|.\n\\end{equation}",
+          "quoted_text_sha256": "d7951a21ae54aa804e498b1bca30b193c445e763cdd1c3e862e348d1b95c9235"
+        }
+      ],
+      "source_kind": "formula"
+    },
+    "source_formula_partition_induced_predictor": {
+      "source_anchors": [
+        {
+          "line_end": 132,
+          "line_start": 127,
+          "publication_locator": "cited publication",
+          "quoted_text": "\\paragraph{Building Calibrated Predictors from Partitions.} \nFinally, given a distribution $\\DD$ over $\\XX\\times \\{0,1\\}$, we show how partitions of the input space $\\XX$ induce calibrated predictors. Indeed, let $\\AA_i$ be a partition of $\\XX$. Then $\\AA_i$ induces a calibrated predictor $P_i$, where for $x\\in A \\in \\AA_i$,\n\\begin{equation}\n    P_i(x) := \\Pr_{(X,Y)\\sim \\DD}[Y=1\\,|\\,X\\in A].\n\\end{equation}\nHere $P_i$ is the Bayes-optimal predictor given a ``coarsening'' of the input space into the partitions $\\XX.$ In this way, a collaboration setting may also be identified by an ordered tuple $(\\DD, \\AA_1, \\cdots, \\AA_n).$ This approach is central to the subsequent proofs.",
+          "quoted_text_sha256": "97bb55934b2f1993709c5a38e669173152eafec54c2724d1ac81b9574c077921"
+        }
+      ],
+      "source_kind": "formula"
     },
     "source_lemma8_bad_tuple": {
       "source_anchors": [

@@ -1,17 +1,17 @@
 {
   "schema": 2,
   "paper": "GKGMM19IterativeLocalVoting",
-  "report_sha256": "512de4ff425c64d2761373e4963faa25e74fc5c304945390a8d30c740c6e7171",
-  "source_items_sha256": "b8a0d6ff4e4e636534e444f36d7ce3fba9250e80ed5eb9ab35f307cfaa184d29",
+  "report_sha256": "829d52018dc1c58d11f084ce75b56da77c7cda6c44377b18688ca8a0b6bc7be0",
+  "source_items_sha256": "df90d9744ebf1b8d744c4e63924882540389724e7523ed550393fda71b54874a",
   "all_selected_semantic_review_sha256": "1a0211020255167d936d0b01038b5d0756280ae4d7672dc53691bb4843dbe15e",
   "report_inventory_complete": true,
   "items": {
     "defect/GKGMM19-PROPOSITION2-C1-AMBIENT-MEDIAN-01": {
       "disposition": "memo",
       "memo": "docs/PROPOSITION2_C1_CORRECTION.md",
-      "memo_sha256": "a55d9b5a8d07bf8fee31a1db8a96962a75026e9c897ff3ad79566cc4fbdf37a2",
-      "memo_heading": "C1 corrected target",
-      "memo_anchor": "c1-corrected-target",
+      "memo_sha256": "2e14c2eaa9e73e5866102fe09b3eb0c894ffc0ed97bbd9309c69ef2417cdb248",
+      "memo_heading": "Convergence under C1",
+      "memo_anchor": "convergence-under-c1",
       "source_reading": "Proposition 2 assumes C1--C3 and concludes convergence to the ambient vector of coordinatewise medians."
     },
     "convention/GKGMM19-RAW-UTILITY-QUERY-DOMAIN-01": {
@@ -25,7 +25,7 @@
     "convention/GKGMM19-PROPOSITION2-COORDINATEWISE-MODELB-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "fefb4e82e543716029c5a172f12cf419718c3d84c0201e54e9df986a7939c5fc",
+      "memo_sha256": "c25048d5e683c587ca6c2419e570c727abf8dff032c4347f23278d1f56b78dc1",
       "memo_heading": "Proposition 2's coordinatewise Model B",
       "memo_anchor": "proposition-2s-coordinatewise-model-b",
       "source_reading": "For Proposition 2 with a Linfinity neighborhood, Model B moves every non-tied decomposition coordinate by the full current radius toward that coordinate of the sampled voter's ideal; tied coordinates do not move. Relative derivative magnitudes do not scale those coordinate steps. The proof's coordinatewise-median target is represented transparently by the feasible minimizers of expected coordinatewise absolute deviation."
@@ -33,10 +33,10 @@
     "convention/GKGMM19-THEOREM3-FULL-SPACE-RESTRICTED-SPACE-01": {
       "disposition": "memo",
       "memo": "docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md",
-      "memo_sha256": "06089e222bb2a68575d5dc478ccc07f69b525333c94318482520341dbafdcfbf",
-      "memo_heading": "The two formal results",
-      "memo_anchor": "the-two-formal-results",
-      "source_reading": "Theorem 3 is reviewed as an approved two-part clarification and expansion. For an arbitrary standard-Borel population sampled iid from the paper's population measure, the literal full-space Model B trace has zero aggregate directional field at every almost-sure convergent limit. For the separately represented finite-coordinate projected decision space, the proved alternative is that the aggregate directional field is zero or that no aggregate feasible direction exists at that limit."
+      "memo_sha256": "f4a9469389177115485f6cce7787eb56272646a4c9906f421dc6cd760802d77d",
+      "memo_heading": "Original and revised statements",
+      "memo_anchor": "original-and-revised-statements",
+      "source_reading": "The paper says that if voting converges, the voters’ average direction at the limit is zero. Lean proves this in full space. On a bounded domain with finitely many voters, either the average is zero or the boundary blocks a step in that direction as voting approaches the limit."
     },
     "convention/GKGMM19-THEOREM3-IID-TRACE-WELLDEFINEDNESS-01": {
       "disposition": "not_material",
@@ -49,7 +49,7 @@
     "convention/GKGMM19-APPENDIX5-ADAPTED-BIAS-01": {
       "disposition": "memo",
       "memo": "docs/SOURCE_CLARIFICATIONS.md",
-      "memo_sha256": "fefb4e82e543716029c5a172f12cf419718c3d84c0201e54e9df986a7939c5fc",
+      "memo_sha256": "c25048d5e683c587ca6c2419e570c727abf8dff032c4347f23278d1f56b78dc1",
       "memo_heading": "Appendix Theorem 5: random bias",
       "memo_anchor": "appendix-theorem-5-random-bias",
       "source_reading": "Appendix Theorem 5's bias is a sample-path process: its uniform bound and the weighted summability condition are almost-sure statements, and its update is evaluated on those same paths. The finite-dimensional formalization supplies only the measurability and adaptedness needed to define the printed conditional-noise expressions and partial sums."
@@ -61,19 +61,19 @@
     "source/proposition2_decomposable_linf_medians/corrected_target": {
       "disposition": "memo",
       "memo": "docs/PROPOSITION2_C1_CORRECTION.md",
-      "memo_sha256": "a55d9b5a8d07bf8fee31a1db8a96962a75026e9c897ff3ad79566cc4fbdf37a2",
-      "memo_heading": "C1 corrected target",
-      "memo_anchor": "c1-corrected-target",
+      "memo_sha256": "2e14c2eaa9e73e5866102fe09b3eb0c894ffc0ed97bbd9309c69ef2417cdb248",
+      "memo_heading": "Convergence under C1",
+      "memo_anchor": "convergence-under-c1",
       "source_reading": "proposition2_decomposable_linf_medians"
     },
     "report/theorem3-constrained-alternative": {
       "disposition": "memo",
       "memo": "docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md",
-      "memo_sha256": "06089e222bb2a68575d5dc478ccc07f69b525333c94318482520341dbafdcfbf",
-      "memo_heading": "The two formal results",
-      "memo_anchor": "the-two-formal-results",
+      "memo_sha256": "f4a9469389177115485f6cce7787eb56272646a4c9906f421dc6cd760802d77d",
+      "memo_heading": "Checked cases",
+      "memo_anchor": "checked-cases",
       "report_home": 9,
-      "source_reading": "The combined Theorem 3 endpoint proves the conditional zero-field conclusion and a separate bounded-convex-domain alternative: zero limiting aggregate field or failure of the aggregate tail-feasibility condition. Sections 4 and 9 now report both; this does not establish a full boundary-equilibrium characterization."
+      "source_reading": "The paper says that if voting converges, the voters’ average direction at the limit is zero. Lean proves this in full space. On a bounded domain with finitely many voters, either the average is zero or the boundary blocks a step in that direction as voting approaches the limit."
     }
   },
   "result_table": {
@@ -353,7 +353,7 @@
         "row_mappings": [
           {
             "report_label": "Appendix Lemmas 1–4; Theorem 4",
-            "row_sha256": "6e40e4607fbae174a974c23e90bd2dbf525ac9ffece81a6a2117465330eaa60a"
+            "row_sha256": "3149762f949a821dfceebf83b94f9e35b0e60ee7e90b6499c87f3d15c69a4cfe"
           }
         ],
         "grouping_reason": "Section 4 groups the Appendix support lemmas and Theorem 4 in one exact-result row."
@@ -365,7 +365,7 @@
         "row_mappings": [
           {
             "report_label": "Proposition 1",
-            "row_sha256": "66def522362f2254cd9baa69f77efa3d3864196be8a751e9560dde81525fd7b6"
+            "row_sha256": "dae8b691ed7b50c5e1bdd6cb085c01438927b432df0ff70fb719ca3e73da419f"
           }
         ]
       },
@@ -375,12 +375,12 @@
         "printed_label_basis": "source_text_heading",
         "row_mappings": [
           {
-            "report_label": "Proposition 2, Model B",
-            "row_sha256": "db216db6d8d5eec98b85b5283dfadcff7a74e5fe304d48e5db78c66bbd501f94"
+            "report_label": "Proposition 2, Model B response rule",
+            "row_sha256": "7970932dcc31d70b6f36d0ad48d0c90762665dc53d28ecd62b8a6d784bfb04e7"
           },
           {
             "report_label": "Proposition 2, both models",
-            "row_sha256": "baeed771937cb8351c8f91c2f5df03a35d19e1fbee98b48276b0843bd1e2ffc7"
+            "row_sha256": "d24dbf7a48964c64c7f4c45b3ddaa0020033c6d07f433d265a5d8fb116c3e4fb"
           }
         ],
         "grouping_reason": "Section 4 separates the Proposition 2 Model B source convention from the C1 corrected endpoint shared by both executions.",
@@ -393,7 +393,7 @@
         "row_mappings": [
           {
             "report_label": "Appendix Lemmas 1–4; Theorem 4",
-            "row_sha256": "6e40e4607fbae174a974c23e90bd2dbf525ac9ffece81a6a2117465330eaa60a"
+            "row_sha256": "3149762f949a821dfceebf83b94f9e35b0e60ee7e90b6499c87f3d15c69a4cfe"
           }
         ],
         "grouping_reason": "Section 4 groups the Appendix support lemmas and Theorem 4 in one exact-result row."
@@ -405,7 +405,7 @@
         "row_mappings": [
           {
             "report_label": "Appendix Lemmas 1–4; Theorem 4",
-            "row_sha256": "6e40e4607fbae174a974c23e90bd2dbf525ac9ffece81a6a2117465330eaa60a"
+            "row_sha256": "3149762f949a821dfceebf83b94f9e35b0e60ee7e90b6499c87f3d15c69a4cfe"
           }
         ],
         "grouping_reason": "Section 4 groups the Appendix support lemmas and Theorem 4 in one exact-result row."
@@ -417,7 +417,7 @@
         "row_mappings": [
           {
             "report_label": "Appendix Lemmas 1–4; Theorem 4",
-            "row_sha256": "6e40e4607fbae174a974c23e90bd2dbf525ac9ffece81a6a2117465330eaa60a"
+            "row_sha256": "3149762f949a821dfceebf83b94f9e35b0e60ee7e90b6499c87f3d15c69a4cfe"
           }
         ],
         "grouping_reason": "Section 4 groups the Appendix support lemmas and Theorem 4 in one exact-result row."
@@ -429,7 +429,7 @@
         "row_mappings": [
           {
             "report_label": "Appendix Lemmas 1–4; Theorem 4",
-            "row_sha256": "6e40e4607fbae174a974c23e90bd2dbf525ac9ffece81a6a2117465330eaa60a"
+            "row_sha256": "3149762f949a821dfceebf83b94f9e35b0e60ee7e90b6499c87f3d15c69a4cfe"
           }
         ],
         "grouping_reason": "Section 4 groups the Appendix support lemmas and Theorem 4 in one exact-result row."
@@ -441,7 +441,7 @@
         "row_mappings": [
           {
             "report_label": "Appendix Theorem 5",
-            "row_sha256": "858571c7ba7675e60d47e15dfec88b180f291c74eee3ec91c37d6a205f7fdb83"
+            "row_sha256": "12a46ae8b2dae15ae1ed5055aca5f558089526018c51417848ecd7fb72c2511c"
           }
         ],
         "grouping_reason": "Section 4 prefixes the source label with ‘Appendix’ to distinguish the cited theorem from the paper’s main-text results."
@@ -453,7 +453,7 @@
         "row_mappings": [
           {
             "report_label": "Theorem 1",
-            "row_sha256": "ade971b1c04506c0dd973903109cff11c7ddcc45251a9f6ce5681843997dc98c"
+            "row_sha256": "5be8548c83305506d0aebadd57d38daf5bffed6ee1679df39daa78dd5c884d01"
           }
         ]
       },
@@ -475,14 +475,13 @@
         "row_mappings": [
           {
             "report_label": "Theorem 3",
-            "row_sha256": "de6f1d3f23180d2db568f70587b4635b78bfb05e647357152cb05c093e01ea99"
+            "row_sha256": "68bbd1c899b383d9b2f26b3e7c0daee6dd1453f9d76ec816784a3177b85f9bff"
           }
-        ],
-        "grouping_reason": "The row accounts for both conclusions of the combined checked endpoint: the zero-field statement under feasibility and the constrained-domain zero-field-or-feasibility-failure alternative, with the latter also explained in Section 9."
+        ]
       }
     },
     "rows": {
-      "ade971b1c04506c0dd973903109cff11c7ddcc45251a9f6ce5681843997dc98c": {
+      "5be8548c83305506d0aebadd57d38daf5bffed6ee1679df39daa78dd5c884d01": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
@@ -490,36 +489,36 @@
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "66def522362f2254cd9baa69f77efa3d3864196be8a751e9560dde81525fd7b6": {
+      "dae8b691ed7b50c5e1bdd6cb085c01438927b432df0ff70fb719ca3e73da419f": {
         "explanation_keys": [],
         "supplemental_reason": ""
       },
-      "db216db6d8d5eec98b85b5283dfadcff7a74e5fe304d48e5db78c66bbd501f94": {
+      "7970932dcc31d70b6f36d0ad48d0c90762665dc53d28ecd62b8a6d784bfb04e7": {
         "explanation_keys": [
           "convention/GKGMM19-PROPOSITION2-COORDINATEWISE-MODELB-01"
         ],
         "supplemental_reason": ""
       },
-      "baeed771937cb8351c8f91c2f5df03a35d19e1fbee98b48276b0843bd1e2ffc7": {
+      "d24dbf7a48964c64c7f4c45b3ddaa0020033c6d07f433d265a5d8fb116c3e4fb": {
         "explanation_keys": [
           "defect/GKGMM19-PROPOSITION2-C1-AMBIENT-MEDIAN-01",
           "source/proposition2_decomposable_linf_medians/corrected_target"
         ],
         "supplemental_reason": ""
       },
-      "de6f1d3f23180d2db568f70587b4635b78bfb05e647357152cb05c093e01ea99": {
+      "68bbd1c899b383d9b2f26b3e7c0daee6dd1453f9d76ec816784a3177b85f9bff": {
         "explanation_keys": [
           "convention/GKGMM19-THEOREM3-FULL-SPACE-RESTRICTED-SPACE-01"
         ],
         "supplemental_reason": ""
       },
-      "858571c7ba7675e60d47e15dfec88b180f291c74eee3ec91c37d6a205f7fdb83": {
+      "12a46ae8b2dae15ae1ed5055aca5f558089526018c51417848ecd7fb72c2511c": {
         "explanation_keys": [
           "convention/GKGMM19-APPENDIX5-ADAPTED-BIAS-01"
         ],
         "supplemental_reason": ""
       },
-      "6e40e4607fbae174a974c23e90bd2dbf525ac9ffece81a6a2117465330eaa60a": {
+      "3149762f949a821dfceebf83b94f9e35b0e60ee7e90b6499c87f3d15c69a4cfe": {
         "explanation_keys": [],
         "supplemental_reason": ""
       }

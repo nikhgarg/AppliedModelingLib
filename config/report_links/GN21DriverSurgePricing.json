@@ -1,0 +1,225 @@
+{
+  "schema": 2,
+  "paper": "GN21DriverSurgePricing",
+  "report_sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0",
+  "source_files": {
+    "audit/paper_statement_map.json": "e1c9f52e5f9db748e5f5096155a7b5679a601daf60ea29fa4d0c1f1c34e29e4e",
+    "audit/obligation_evidence/current_accepted_graph.json": "6b8dbd1bae5cde1759c2ccba9a9433ec03fb3368682fbbe7f664b11a8e0251e7",
+    "audit/obligation_evidence/accepted_graphs/sha256/94/94cc0dfbd1f171eae519eb6b6de86530d73efc04283a804a6b7e40eb62cbf139.json": "abcc210b0764e52fe7349065fd6ce3944dcd93881e3ab2156c54a4cff1fb5853",
+    "docs/REPORT_MEMO_COVERAGE.json": "472bc4bdcfb724edb79a0247d918b53df9e0e16794113d5f2f1c38d0eff25eab"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "1ffb35fcdf95b14a16d61d42553277f6255f155ca683557957f020b2a590bc64",
+    "docs/THEOREM3_SOURCE_CLARIFICATION.md": "d49c13b245fe13fb985c53a4143961f7696e1d03800a7c66270c832839d29f1f"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1",
+      "row_sha256": "4ffdf0fa5562d9e95a987f7120eb7e0fc8bf27321c981b2765f84f99a83a3659",
+      "links": [
+        {
+          "label": "Payout convention",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#single-state-payouts"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2, multiplicative prices",
+      "row_sha256": "a7b80053be2f3dbaf848ea74cc41d3e709e14c85600e1b19ffbaabc4a469eb8c",
+      "links": [
+        {
+          "label": "Cutoff example",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#two-optimal-cutoffs"
+        },
+        {
+          "label": "Affine prices (Theorem 4)",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#policies-in-the-two-states"
+        }
+      ],
+      "proof_item_ids": [
+        "review_theorem2_multiplicative_policy_shape_source_claim",
+        "review_theorem2_multiplicative_positive_finite_cutoff_not_ic_both_states"
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "7a92ecd814de61cef696d3801815a0e5f7e45a7765b30102af18e7858ca97668",
+      "links": [
+        {
+          "label": "Target rate",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-3-proof-route"
+        },
+        {
+          "label": "Proof correction",
+          "href": "docs/THEOREM3_SOURCE_CLARIFICATION.md#printed-proof-route"
+        },
+        {
+          "label": "Direct proof",
+          "href": "docs/THEOREM3_SOURCE_CLARIFICATION.md#direct-proof"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition in Section 3.1",
+      "row_sha256": "86838e0d880f3a879cb35830417616fb470328bd612ed7a23471309089df7330",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 1",
+      "row_sha256": "29e24c43c2a2d98fe0b78408eb4e8aeb379a53cad14c163ad2d6c53d55b787f3",
+      "links": [
+        {
+          "label": "Zero accepted trips",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#long-run-earnings-and-time-shares"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma 2",
+      "row_sha256": "d317f59a532b26557280b5ff7b344c3385075ca0a39bc5fe80d03991746a99c3",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 3",
+      "row_sha256": "ef5e4d4a98bbbd41e4919b8ba60f81e7a0a0970cdbbc4a246d210310e16e0da0",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 4",
+      "row_sha256": "03024f15a917f3fa9250e14b88da84714175179edb6a53b196409534050a3326",
+      "links": [
+        {
+          "label": "Both states and indices",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#policies-in-the-two-states"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "minor",
+        "typos": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma 4",
+      "row_sha256": "522a2a98d837a8b518d77b345e8cb9edf1e134486e217921e958cceddd87e867",
+      "links": [
+        {
+          "label": "Payout convention",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#single-state-payouts"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma 5",
+      "row_sha256": "f0e4283ce4ddd0841dbaefcd91af98d983aa4cc1c8a911cbb1144d4ae90c52f3",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#policy-domain-and-endpoint-regularity",
+          "label": "Source clarifications"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Lemma 6",
+      "row_sha256": "b7f4e238f33ddab12fcd280df0c0478037858213b3300c90f2f9b7634d64fc5d",
+      "links": [
+        {
+          "label": "Endpoint derivative",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#endpoint-derivatives"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "minor",
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Lemma 7",
+      "row_sha256": "208406306de3ff40b92ff670be9fe3da3023c2f7e1605a9b38f3060a661830cd",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 8",
+      "row_sha256": "0fa9f03b84f8275dd5f31c5b524be82235c6af42c86c43bb92b0e735f66efb8f",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Lemma 9",
+      "row_sha256": "a6699d7a9febf95a6bfd4a7028fdc4baac9ff721bc090cb44ab4ecff71581e04",
+      "links": [
+        {
+          "label": "Surge price range",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#surge-price-interval"
+        },
+        {
+          "label": "Use in Theorem 3",
+          "href": "docs/THEOREM3_SOURCE_CLARIFICATION.md#printed-proof-route"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "minor",
+        "additional_assumptions": "minor"
+      }
+    },
+    {
+      "result": "Lemma 10",
+      "row_sha256": "3baf1d57c82590cf96438d087c03d5acaaaf55143e082e0e4a53eead62ecd0bd",
+      "links": [
+        {
+          "label": "Non-surge derivative",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#non-surge-derivative"
+        }
+      ],
+      "categories": {
+        "formalization_gap": "minor",
+        "additional_assumptions": "minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Surge and incentive compatibility",
+      "row_sha256": "fe4bfb9a39d6a44021a9990dda297f9c5066cb900cde8ed4894832b7ef0714f7",
+      "links": [],
+      "source_item_ids": [
+        "source_definition_surge_state",
+        "source_definition_incentive_compatible"
+      ],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

@@ -118,11 +118,11 @@ abbrev assumption_theorem4_estimated_model_reduction {m n : ℕ}
   E.estimatedModel = Sest.model
 
 /--
-Theorem 4 fixes the true two-type model and the three-type estimated model
-through the displayed reduced matrices.
+Theorem 4's displayed opposing true rows and averaged estimated row for a
+value vector, with realized true share `alpha` and known-group shares `beta`.
 -/
--- audit-premise: hredTrue : (Strue.canonicalReduction repsTrue).reduced = OpposingTypes.twoTypeReducedModel (1 / 2 : ℝ) (OpposingTypes.theorem4SmallValueVector (n := n) eps)
--- audit-premise: hredEst : (Sest.canonicalReduction repsEst).reduced = OpposingTypes.theorem4EstimatedReducedModel beta (OpposingTypes.theorem4SmallValueVector (n := n) eps)
+-- audit-premise: hredTrue : (Strue.canonicalReduction repsTrue).reduced = OpposingTypes.twoTypeReducedModel alpha v
+-- audit-premise: hredEst : (Sest.canonicalReduction repsEst).reduced = OpposingTypes.theorem4EstimatedReducedModel beta v
 -- audit-premise: hTypesTrue : Function.Surjective Strue.types.toType
 -- audit-premise: hTypesEst : Function.Surjective Sest.types.toType
 abbrev assumption_theorem4_displayed_reduced_models {m n : ℕ}
@@ -130,13 +130,11 @@ abbrev assumption_theorem4_displayed_reduced_models {m n : ℕ}
     (Sest : RecommendationModel.SymmetricData m n 3)
     (hTypesTrue : Function.Surjective Strue.types.toType)
     (hTypesEst : Function.Surjective Sest.types.toType)
-    (beta eps : ℝ) : Prop :=
+    (alpha beta : ℝ) (v : Item n → ℝ) : Prop :=
   (Strue.canonicalReductionOfSurjective hTypesTrue).reduced =
-      OpposingTypes.twoTypeReducedModel (1 / 2 : ℝ)
-        (OpposingTypes.theorem4SmallValueVector (n := n) eps) ∧
+      OpposingTypes.twoTypeReducedModel alpha v ∧
     (Sest.canonicalReductionOfSurjective hTypesEst).reduced =
-      OpposingTypes.theorem4EstimatedReducedModel beta
-        (OpposingTypes.theorem4SmallValueVector (n := n) eps)
+      OpposingTypes.theorem4EstimatedReducedModel beta v
 
 /--
 Theorem 4's cold-start row is the estimated third type, whose true type is one

@@ -1,0 +1,407 @@
+{
+  "schema": 2,
+  "paper": "PRPKG24AccuracyDiversity",
+  "report_sha256": "076925436e8c3515e03dfc2c40fffabf3a37e1113c9f7f306cb2108158a52634",
+  "source_files": {
+    "audit/obligation_evidence/current_accepted_graph.json": "7c197f1fc94b791de5c3a9807541ffbd8ff8764dc467d90b37b32fcbb78ed83a",
+    "audit/obligation_evidence/accepted_graphs/sha256/83/833559563d8a1bf7bb47b0ce436e8bbfe46c9d9ec1cdeb791cd979bb1f3e08b4.json": "69da5d40fa782e565d165e3104aa86d94fb4fd35e2f44bf4bcb539c89dcdd478",
+    "audit/result_classification.json": "54885b4808aa23f671b106a9d8be912f9eac4dcf98404c7763b3fd8e1c7f9493"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "03793e7ec4c17df56778ad53bc44907d22b20f98f53464b10a24d832a66299c2"
+  },
+  "rows": [
+    {
+      "result": "Corollary 1",
+      "row_sha256": "b88565f104f5b83c043f768984220b4bc227cd268355d71bdb46ca6d3aa9eab2",
+      "links": [
+        {
+          "label": "Positive type weights",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#clarified-regularity-conditions",
+          "paragraph_sha256": "b8054f12ce3b447ee8092c00095cc4497cac7710a9afad83f48e8efcea2b812a"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Corollary 3",
+      "row_sha256": "b85b034b68b6edf718ba2d7bcc1851439b8081826895f219733f0b0179935a9c",
+      "links": [
+        {
+          "label": "Success probabilities",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#all-consumed-and-bernoulli-endpoints",
+          "paragraph_sha256": "bcab73274288403f2e40c97e85206f826d6317954f479a4f8ca912f5ac80398b"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 4, Equation (18)",
+      "row_sha256": "f12b247453d898e525a3e0b844f281afe39a2c438c1bd6d9e47dc5d7945c6a06",
+      "links": [
+        {
+          "label": "Formula corrections",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-4",
+          "paragraph_sha256": "028923d1cf159a217d56cc884b6ad4367346cde50fe824b2792e5806f5044ff6"
+        },
+        {
+          "label": "Density and continuity",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#clarified-regularity-conditions",
+          "paragraph_sha256": "79eb6e7e7b8a1b6c9669a73e310d5ad918b37b98850838b4a4bc1bb4e4e58666"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "minor",
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 2",
+      "row_sha256": "3ea0f381a39abff57d53ca19b87e41bdc04588fe07f9340547b3097c9943b89d",
+      "links": [
+        {
+          "label": "Finite bound",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-2-and-the-finite-uniform-model"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3 — logarithmic shares",
+      "row_sha256": "79ebbc43613361f89e01b9c3845e189e24cb5c99e2b6c54f9d289504b9c28599",
+      "links": [
+        {
+          "label": "Logarithmic shares",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#all-consumed-and-bernoulli-endpoints",
+          "paragraph_sha256": "eaeb6f5346574f696661c552efe6fa2823b5b7bef28159f89f3a09178f2e0f35"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor"
+      }
+    },
+    {
+      "result": "Example 1 (top-one calibration)",
+      "row_sha256": "7e1b0cc2797232a7a839c01d2ee629f8cb331dccb79b58408326e8d229a2b19e",
+      "links": [],
+      "categories": {
+        "formalization_gap": null
+      }
+    },
+    {
+      "result": "Lemma 1",
+      "row_sha256": "f8477e5af911e6ac5ed38032c8ab06fba96f8a1402f911123ebf6870cdc57f85",
+      "links": [
+        {
+          "label": "Support condition",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#clarified-regularity-conditions",
+          "paragraph_sha256": "3f950110701d4b2c10bb9be701e490d915640c0fadafdb582b823d834b92e37f"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": null
+      }
+    },
+    {
+      "result": "Lemma D.1(i)",
+      "row_sha256": "d2dbd184e4f4dd793bc866b2ec1eff56b80a85029a9c388d03d69bf86c97505c",
+      "links": [
+        {
+          "label": "Sign correction",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1-and-appendix-lemma-d1-share-asymptotics",
+          "paragraph_sha256": "2401d6adf5516c6f06ba8465a1099186a3f3eca8f865625f59ded55de404fdc5"
+        }
+      ],
+      "categories": {
+        "corrected_result": "minor"
+      }
+    },
+    {
+      "result": "Lemma D.1(ii)",
+      "row_sha256": "85b57b85352b1aa9174a29111adc8496d0dcf653901c6c074516e80d6b39474b",
+      "links": [
+        {
+          "label": "Limit arguments",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1-and-appendix-lemma-d1-share-asymptotics",
+          "paragraph_sha256": "950cdd1ac0252f1ca05ad35d7178641f2b221c80b0d9c7e7742c3c6cf9ccc1a7"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma D.1(iii)",
+      "row_sha256": "68e308ecab8ce08088705f722343e18a562983ab6e8fc840c1ffb88f6fc51ed7",
+      "links": [
+        {
+          "label": "Limit arguments",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1-and-appendix-lemma-d1-share-asymptotics",
+          "paragraph_sha256": "950cdd1ac0252f1ca05ad35d7178641f2b221c80b0d9c7e7742c3c6cf9ccc1a7"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma D.1(iv)",
+      "row_sha256": "9af980b6655b5e6971e4ae90e5187231f88047f14a377689a9072271d2ae2935",
+      "links": [
+        {
+          "label": "Limit arguments",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1-and-appendix-lemma-d1-share-asymptotics",
+          "paragraph_sha256": "950cdd1ac0252f1ca05ad35d7178641f2b221c80b0d9c7e7742c3c6cf9ccc1a7"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma D.2",
+      "row_sha256": "a23d59f1c09067860592b8aace454976f545ebbe6bd71692aa4adaa767feb858",
+      "links": [
+        {
+          "label": "Support condition",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#clarified-regularity-conditions",
+          "paragraph_sha256": "5177e801d38bd0d4e9ffe093bae2bfc0af2a2f326aa322aa64aae9c48443860a"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": null
+      }
+    },
+    {
+      "result": "Lemma D.3",
+      "row_sha256": "ffb83fc3adb229e2c6e2300ec2aa3d18fa794c004a78b36b125aab09b0ecfec4",
+      "links": [
+        {
+          "label": "Exponential centering",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#order-statistics-and-integer-rounding",
+          "paragraph_sha256": "25afcfc09011faefcf8136e8bf3a31819c7bb13a13664af110925ab2bdc02018"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma D.4",
+      "row_sha256": "3b34c856912a1d27701fb9a4d5a679965dc9bea060b12b7791764d0f22930a8d",
+      "links": [
+        {
+          "label": "Pareto density",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#order-statistics-and-integer-rounding",
+          "paragraph_sha256": "25afcfc09011faefcf8136e8bf3a31819c7bb13a13664af110925ab2bdc02018"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor"
+      }
+    },
+    {
+      "result": "Lemma D.5",
+      "row_sha256": "9abde80c52312e36e20b6bfaa9e30911f1c8124abb7866e9cf89a059ee652549",
+      "links": [
+        {
+          "label": "Concavity and rounding",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#order-statistics-and-integer-rounding",
+          "paragraph_sha256": "ab84cd2aa403ce5842999169c85865e8ecb35d7144ffb2ed7a833fb45a924bed"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor"
+      }
+    },
+    {
+      "result": "Proposition 5",
+      "row_sha256": "1462f3336f08ef73f3e282932001d74eb904e8526ffa8ad72296925e5d086cae",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 1(i)",
+      "row_sha256": "c2b438e0b5c4dbf46e7e35e066b817ce65d788aceb674a0c7f2714c8d1a9bacf",
+      "links": [
+        {
+          "label": "Value restrictions",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#value-and-type-support-restrictions",
+          "paragraph_sha256": "699e2c407ac7b3ba855860c7ee7ac154045f80b0774b4078afd470aa322320f8"
+        },
+        {
+          "label": "Type weights",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-1-and-appendix-lemma-d1-share-asymptotics",
+          "paragraph_sha256": "434e9f7aba6d68e12c372dc8ea634077a26ea38e80ecdae1bf39d4430d1e7f27"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 1(ii)",
+      "row_sha256": "fcb3602e826dda982a4c137c354c366efbe3a8e6a9342e2d7f96ef5c8ffe3203",
+      "links": [
+        {
+          "label": "Positive type weights",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#clarified-regularity-conditions",
+          "paragraph_sha256": "b8054f12ce3b447ee8092c00095cc4497cac7710a9afad83f48e8efcea2b812a"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 1(iii)",
+      "row_sha256": "fc612bde0e50d0552dc15cebd9489582561a414e5edfe421a15d87ec3ed24bb0",
+      "links": [
+        {
+          "label": "Positive type weights",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#clarified-regularity-conditions",
+          "paragraph_sha256": "b8054f12ce3b447ee8092c00095cc4497cac7710a9afad83f48e8efcea2b812a"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 1(iv)",
+      "row_sha256": "fcdaa4cc44dc918d92697882ebd4f933b988b510691d5f67e92032b1b846d4ba",
+      "links": [
+        {
+          "label": "Positive type weights",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#clarified-regularity-conditions",
+          "paragraph_sha256": "b8054f12ce3b447ee8092c00095cc4497cac7710a9afad83f48e8efcea2b812a"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 1(v)",
+      "row_sha256": "69611f4ebe7f228eb2d7fbbc40693118d887b86b86d779fe6f6d2e9567c37754",
+      "links": [
+        {
+          "label": "Mean value convention",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#all-consumed-and-bernoulli-endpoints",
+          "paragraph_sha256": "3245c59287d21bd7ee4ad5b5cbc05ed62f180802f2cfa8e57ed645ed3f1c442f"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2(i)",
+      "row_sha256": "2a6dd1b307648319da2735ce8f194e888f02ca87149144a0c87d5fc1bae533ab",
+      "links": [
+        {
+          "label": "Independent ranks",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-independent-rank-varying-bernoulli-values",
+          "paragraph_sha256": "a4ce380adc797a908b9aa1f9f9b0eb7f4b56e683ad244e7a787f0500a9bd8527"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2(ii)",
+      "row_sha256": "7436938c73ab46cea6e42681d06c38737c7c29100c2b4a182d4427f4258603e6",
+      "links": [
+        {
+          "label": "Independent ranks",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-independent-rank-varying-bernoulli-values",
+          "paragraph_sha256": "a4ce380adc797a908b9aa1f9f9b0eb7f4b56e683ad244e7a787f0500a9bd8527"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2(iii)",
+      "row_sha256": "810ee67d44bfb90658cbfb32e1b72c2620b0aa2702705cd3d1258406a46855b9",
+      "links": [
+        {
+          "label": "Independent ranks",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-independent-rank-varying-bernoulli-values",
+          "paragraph_sha256": "a4ce380adc797a908b9aa1f9f9b0eb7f4b56e683ad244e7a787f0500a9bd8527"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 2(iv)",
+      "row_sha256": "e5e0b3bb5814bd20179a04835b616ed7afb2ff2fc4c0a0de1ec92f104ad0b562",
+      "links": [
+        {
+          "label": "Zero decay",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-2-independent-rank-varying-bernoulli-values",
+          "paragraph_sha256": "574a1d75a6952e1153fd8b3ae370923f806ccc0f4a4f9d09c35627b43af2b9f1"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor",
+        "additional_assumptions": "very_minor"
+      }
+    },
+    {
+      "result": "Theorem 3 — all-consumed allocation",
+      "row_sha256": "b7cff1365abc3be533bdc84c2bc99fc702b37c807a400275df6b740529dd0ec2",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    }
+  ],
+  "display_order": [
+    "c2b438e0b5c4dbf46e7e35e066b817ce65d788aceb674a0c7f2714c8d1a9bacf",
+    "fcb3602e826dda982a4c137c354c366efbe3a8e6a9342e2d7f96ef5c8ffe3203",
+    "fc612bde0e50d0552dc15cebd9489582561a414e5edfe421a15d87ec3ed24bb0",
+    "fcdaa4cc44dc918d92697882ebd4f933b988b510691d5f67e92032b1b846d4ba",
+    "69611f4ebe7f228eb2d7fbbc40693118d887b86b86d779fe6f6d2e9567c37754",
+    "2a6dd1b307648319da2735ce8f194e888f02ca87149144a0c87d5fc1bae533ab",
+    "7436938c73ab46cea6e42681d06c38737c7c29100c2b4a182d4427f4258603e6",
+    "810ee67d44bfb90658cbfb32e1b72c2620b0aa2702705cd3d1258406a46855b9",
+    "e5e0b3bb5814bd20179a04835b616ed7afb2ff2fc4c0a0de1ec92f104ad0b562",
+    "79ebbc43613361f89e01b9c3845e189e24cb5c99e2b6c54f9d289504b9c28599",
+    "b7cff1365abc3be533bdc84c2bc99fc702b37c807a400275df6b740529dd0ec2",
+    "b88565f104f5b83c043f768984220b4bc227cd268355d71bdb46ca6d3aa9eab2",
+    "3ea0f381a39abff57d53ca19b87e41bdc04588fe07f9340547b3097c9943b89d",
+    "b85b034b68b6edf718ba2d7bcc1851439b8081826895f219733f0b0179935a9c",
+    "f8477e5af911e6ac5ed38032c8ab06fba96f8a1402f911123ebf6870cdc57f85",
+    "7e1b0cc2797232a7a839c01d2ee629f8cb331dccb79b58408326e8d229a2b19e",
+    "f12b247453d898e525a3e0b844f281afe39a2c438c1bd6d9e47dc5d7945c6a06",
+    "1462f3336f08ef73f3e282932001d74eb904e8526ffa8ad72296925e5d086cae",
+    "d2dbd184e4f4dd793bc866b2ec1eff56b80a85029a9c388d03d69bf86c97505c",
+    "85b57b85352b1aa9174a29111adc8496d0dcf653901c6c074516e80d6b39474b",
+    "68e308ecab8ce08088705f722343e18a562983ab6e8fc840c1ffb88f6fc51ed7",
+    "9af980b6655b5e6971e4ae90e5187231f88047f14a377689a9072271d2ae2935",
+    "a23d59f1c09067860592b8aace454976f545ebbe6bd71692aa4adaa767feb858",
+    "ffb83fc3adb229e2c6e2300ec2aa3d18fa794c004a78b36b125aab09b0ecfec4",
+    "3b34c856912a1d27701fb9a4d5a679965dc9bea060b12b7791764d0f22930a8d",
+    "9abde80c52312e36e20b6bfaa9e30911f1c8124abb7866e9cf89a059ee652549"
+  ]
+}

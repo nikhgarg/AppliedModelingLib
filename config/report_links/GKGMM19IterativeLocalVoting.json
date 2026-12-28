@@ -1,0 +1,157 @@
+{
+  "schema": 2,
+  "paper": "GKGMM19IterativeLocalVoting",
+  "report_sha256": "1940950c0c3cd4632fc3ebda0e17fc798911cf944cd30b1243fa7fa7e5977922",
+  "source_files": {
+    "audit/paper_statement_map.json": "7aa078430563137f70b40d7494c490a0eda03cdfeabb49caf4da81e5fe7402ce",
+    "audit/obligation_evidence/current_accepted_graph.json": "996944f9c673ed1d88521ec69b7abd05b153f47c169ae16ebd8b582b6f10c107",
+    "audit/obligation_evidence/accepted_graphs/sha256/99/99e4baab2dc895fbefb0333ecdb204bbce0fd94bafb01c2ab39bb0cb8eb3a853.json": "200b9d3c92692633ef7f9d394b082ab8b990dcbf850eee0e7e782ef6baeb4564",
+    "docs/REPORT_MEMO_COVERAGE.json": "b632e39f003a2da1be0235d222f929da2c1c4dd6851943bc04893e0aaddedf08"
+  },
+  "documents": {
+    "docs/APPENDIX_LEMMA2_LINF_L1_SOURCE_NOTE.md": "8596c804a4a78ebd8a55e11f81e24bb0e6645ec1624e94ecb883e874aba53151",
+    "docs/APPENDIX_THEOREM5_MINIMIZER_SET_SOURCE_NOTE.md": "7ea80e2a6fd31fcd8c38e7f80207a760e8b6d6eb1afdccce648963f80b16206d",
+    "docs/PROPOSITION1_WEIGHTED_EUCLIDEAN_SOURCE_NOTE.md": "e7547b256b51daacce4bf74631ee98a8f1fd0e67ffba233d6a34fb66ed01149d",
+    "docs/PROPOSITION2_C1_CORRECTION.md": "5aa67c7e140105ccf7ba8772184de3613407053b1044c1332ee6329288c2d951",
+    "docs/PROPOSITION2_MODEL_B_SOURCE_NOTE.md": "48b1bd20053faf381a69fbf775b1f8a1ac4eab3bb081772161bed9c0d27aae03",
+    "docs/SOURCE_CLARIFICATIONS.md": "e570d40475ccf7e803a3f797db5a898d4535d6e4d7035135820da9be61a53b9d",
+    "docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md": "c8e289483aab038e9ecf16566f9b6d6bb24db6cafd74aa0f3a047a50315743b4"
+  },
+  "rows": [
+    {
+      "result": "Theorem 1",
+      "row_sha256": "5be8548c83305506d0aebadd57d38daf5bffed6ee1679df39daa78dd5c884d01",
+      "links": [
+        {
+          "label": "Lemma 2 summary",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-c4-lemma-2-the-infinity-one-case"
+        },
+        {
+          "label": "Lemma 2 proof",
+          "href": "docs/APPENDIX_LEMMA2_LINF_L1_SOURCE_NOTE.md"
+        },
+        {
+          "label": "Theorem 5 extension",
+          "href": "docs/APPENDIX_THEOREM5_MINIMIZER_SET_SOURCE_NOTE.md"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Theorem 2",
+      "row_sha256": "996056617597900df82b7d432d1d3010d32a491d9e8672952f79bdb487f04c35",
+      "links": [],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 1",
+      "row_sha256": "dae8b691ed7b50c5e1bdd6cb085c01438927b432df0ff70fb719ca3e73da419f",
+      "links": [
+        {
+          "label": "Proposition 1 model",
+          "href": "docs/PROPOSITION1_WEIGHTED_EUCLIDEAN_SOURCE_NOTE.md#effect-on-proposition-1"
+        },
+        {
+          "label": "Lemma 4 summary",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-1-and-appendix-c6-lemma-4"
+        },
+        {
+          "label": "Lemma 4 proof",
+          "href": "docs/PROPOSITION1_WEIGHTED_EUCLIDEAN_SOURCE_NOTE.md#appendix-c6-lemma-4"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    },
+    {
+      "result": "Proposition 2, Model B response rule",
+      "row_sha256": "7970932dcc31d70b6f36d0ad48d0c90762665dc53d28ecd62b8a6d784bfb04e7",
+      "links": [
+        {
+          "label": "Source clarifications",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#proposition-2s-coordinatewise-model-b"
+        },
+        {
+          "label": "Model B memo",
+          "href": "docs/PROPOSITION2_MODEL_B_SOURCE_NOTE.md"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Proposition 2, both models",
+      "row_sha256": "d24dbf7a48964c64c7f4c45b3ddaa0020033c6d07f433d265a5d8fb116c3e4fb",
+      "links": [
+        {
+          "label": "Statement correction",
+          "href": "docs/PROPOSITION2_C1_CORRECTION.md#convergence-under-c1"
+        },
+        {
+          "label": "Theorem 5 extension",
+          "href": "docs/APPENDIX_THEOREM5_MINIMIZER_SET_SOURCE_NOTE.md"
+        }
+      ],
+      "categories": {
+        "additional_assumptions": "substantive"
+      }
+    },
+    {
+      "result": "Theorem 3",
+      "row_sha256": "68bbd1c899b383d9b2f26b3e7c0daee6dd1453f9d76ec816784a3177b85f9bff",
+      "links": [
+        {
+          "label": "Original and revised statements",
+          "href": "docs/THEOREM3_CONSTRAINED_SPACE_SOURCE_NOTE.md#original-and-revised-statements"
+        },
+        {
+          "label": "Feasibility condition",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-3s-full-space-and-projected-readings"
+        }
+      ],
+      "categories": {
+        "corrected_result": "substantive"
+      }
+    },
+    {
+      "result": "Appendix Theorem 5",
+      "row_sha256": "12a46ae8b2dae15ae1ed5055aca5f558089526018c51417848ecd7fb72c2511c",
+      "links": [
+        {
+          "label": "Source clarifications",
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-theorem-5-random-bias"
+        },
+        {
+          "label": "Theorem 5 extension",
+          "href": "docs/APPENDIX_THEOREM5_MINIMIZER_SET_SOURCE_NOTE.md"
+        }
+      ],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix Lemmas 1–4; Theorem 4",
+      "row_sha256": "3149762f949a821dfceebf83b94f9e35b0e60ee7e90b6499c87f3d15c69a4cfe",
+      "links": [
+        {
+          "label": "Lemma 2 proof",
+          "href": "docs/APPENDIX_LEMMA2_LINF_L1_SOURCE_NOTE.md"
+        },
+        {
+          "label": "Lemma 4 proof",
+          "href": "docs/PROPOSITION1_WEIGHTED_EUCLIDEAN_SOURCE_NOTE.md#appendix-c6-lemma-4"
+        }
+      ],
+      "categories": {
+        "exact": null
+      }
+    }
+  ]
+}

@@ -119,7 +119,7 @@ class CurrentRoutePreflightTests(unittest.TestCase):
             mock.patch.object(gate, "current_v11_semantic_review_result", return_value=semantic),
             mock.patch.object(gate, "builder_issued_v11_lean_review_surface",
                               return_value=surface, side_effect=retained_error),
-            mock.patch.object(gate, "graph_context_input_sha256", return_value="d" * 64),
+            mock.patch.object(gate, "realization_context_sha256", return_value="d" * 64) as identity,
             mock.patch.object(gate, "graph_native_realization_receipts_from_inventory",
                               return_value=(receipts or {}, list(errors))) as realization,
         ):
@@ -128,7 +128,10 @@ class CurrentRoutePreflightTests(unittest.TestCase):
             )
         if retained_error is not None:
             realization.assert_not_called()
+            identity.assert_not_called()
         else:
+            identity.assert_called_once_with(self.context, surface, repository_root=self.root)
+            self.assertEqual(realization.call_args.kwargs["context_input_sha256"], "d" * 64)
             self.assertEqual(realization.call_args.kwargs["inventory"], surface.declaration_inventory)
         return findings, quotes
 

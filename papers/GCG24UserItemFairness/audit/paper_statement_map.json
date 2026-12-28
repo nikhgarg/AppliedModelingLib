@@ -1,5 +1,15 @@
 {
   "approved_review_context_schema": 1,
+  "closeout_review_policy": {
+    "repeat_final_scope": "all_selected",
+    "required_final_adversary_count": 1,
+    "scheduling": {
+      "final_adversarial_review": [],
+      "initial_semantic_review": []
+    },
+    "schema": 1,
+    "source_scope": "all_named_theory"
+  },
   "generated_at": "2026-07-27T00:00:00Z",
   "generated_from": "source-verification protocol",
   "items": {
@@ -249,8 +259,9 @@
           "formal_meaning": "The two known opposing types have masses beta and beta, and the cold-start type has mass 1 - 2 beta. The source's printed 1 - beta cold-start mass is replaced only for this normalized three-type construction; beta < 1/2 keeps that mass positive.",
           "id": "GCG24-T4-POPULATION-MASS-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
+          "record_sha256": "a7eb2375e7585f1e8fd11377dd47682623dd39b25e5d3b204de3c76deb1e27da",
           "report_summary": "User-approved correction preserved from the recovered closeout authority: this is the recorded GCG24-T4-POPULATION-MASS-01 source defect, not a new assumption or a new correction.",
           "source_locator": "cited publication:444-452 and :3884-3924, Theorem 4 population setup and Appendix E Problem 11 item equation",
           "why_needed": "The main-text display does not normalize, whereas the adjacent Appendix E equation and Lean construction use the coherent normalized weights. Review therefore needs the settled correction when comparing the Theorem 4 model and its beta domain."
@@ -339,8 +350,9 @@
           "formal_meaning": "The two known opposing types have masses beta and beta, and the cold-start type has mass 1 - 2 beta. The source's printed 1 - beta cold-start mass is replaced only for this normalized three-type construction; beta < 1/2 keeps that mass positive.",
           "id": "GCG24-T4-POPULATION-MASS-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
+          "record_sha256": "a7eb2375e7585f1e8fd11377dd47682623dd39b25e5d3b204de3c76deb1e27da",
           "report_summary": "User-approved correction preserved from the recovered closeout authority: this is the recorded GCG24-T4-POPULATION-MASS-01 source defect, not a new assumption or a new correction.",
           "source_locator": "cited publication:444-452 and :3884-3924, Theorem 4 population setup and Appendix E Problem 11 item equation",
           "why_needed": "The main-text display does not normalize, whereas the adjacent Appendix E equation and Lean construction use the coherent normalized weights. Review therefore needs the settled correction when comparing the Theorem 4 model and its beta domain."
@@ -351,8 +363,9 @@
           "formal_meaning": "Theorem 4’s “arbitrarily large” high-item-fairness conclusion ranges over positive tolerances eps. The source construction requires v2 < (v1 / n) * eps while v1 > v2 > ... > vn > 0 and n is positive; that displayed construction is possible only when 0 < eps.",
           "id": "GCG24-T4-POSITIVE-TOLERANCE-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e6eaadd5d4ff1be18937d182d58b464e04919d3138d3f613207abd6c6f16c4f4",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e6eaadd5d4ff1be18937d182d58b464e04919d3138d3f613207abd6c6f16c4f4",
+          "record_sha256": "9f4f271f0a66b83a4fe832a2a6cacad1d82432ee9afcf974aa570d24003eeb6d",
           "report_summary": "For Theorem 4, “arbitrarily large” uses positive tolerances: the Appendix E construction requires v2 < (v1 / n) * eps with positive value entries, so 0 < eps.",
           "source_locator": "cited publication:367-370, :470-476, and :3529-3556, Section 4 positive utility-vector model, Theorem 4 high-fairness statement, and Appendix E construction",
           "why_needed": "The theorem display writes forall eps without printing its positivity domain. The cited Appendix E construction and the positive source value-vector model make the ordinary arbitrary-positive-tolerance reading explicit, matching Lean’s 0 < eps premise without adding an economic assumption."
@@ -567,8 +580,9 @@
           "formal_meaning": "A declared type has one complete utility row, and equal complete utility rows have the same declared type. Lean's deterministic handling only totalizes the identifier of an equality class; the visible row-to-type premise retains the source convention.",
           "id": "GCG24-P2-EQUALITY-DEFINED-TYPE-PARTITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "31626dcef0d8b6e0bcdebc41344d8ed1600a76faf871fabdb177b4bd9f46467d",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "31626dcef0d8b6e0bcdebc41344d8ed1600a76faf871fabdb177b4bd9f46467d",
+          "record_sha256": "67f1774ac2d6b22e0678c42b148ae2d3cc747c2d58ebe9d737c20c1b1ebcc734",
           "report_summary": "Settled source clarification: the deterministic tie rule is a totalization device, while the equality-defined partition remains explicit and source-faithful.",
           "source_locator": "cited publication:312-316 and :1889-1890, Proposition 2 symmetric-policy setup and Appendix C type notation",
           "why_needed": "The Proposition 2 source result is about symmetry under equality of utility rows. Review must not mistake deterministic type-label totalization for an additional economic assumption or replace the equality-defined partition by arbitrary label symmetry."
@@ -949,8 +963,9 @@
           "formal_meaning": "A declared type has one complete utility row, and equal complete utility rows have the same declared type. Lean's deterministic handling only totalizes the identifier of an equality class; the visible row-to-type premise retains the source convention.",
           "id": "GCG24-P2-EQUALITY-DEFINED-TYPE-PARTITION-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "31626dcef0d8b6e0bcdebc41344d8ed1600a76faf871fabdb177b4bd9f46467d",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "31626dcef0d8b6e0bcdebc41344d8ed1600a76faf871fabdb177b4bd9f46467d",
+          "record_sha256": "67f1774ac2d6b22e0678c42b148ae2d3cc747c2d58ebe9d737c20c1b1ebcc734",
           "report_summary": "Settled source clarification: the deterministic tie rule is a totalization device, while the equality-defined partition remains explicit and source-faithful.",
           "source_locator": "cited publication:312-316 and :1889-1890, Proposition 2 symmetric-policy setup and Appendix C type notation",
           "why_needed": "The Proposition 2 source result is about symmetry under equality of utility rows. Review must not mistake deterministic type-label totalization for an additional economic assumption or replace the equality-defined partition by arbitrary label symmetry."
@@ -2527,8 +2542,9 @@
           "formal_meaning": "The two known opposing types have masses beta and beta, and the cold-start type has mass 1 - 2 beta. The source's printed 1 - beta cold-start mass is replaced only for this normalized three-type construction; beta < 1/2 keeps that mass positive.",
           "id": "GCG24-T4-POPULATION-MASS-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
+          "record_sha256": "a7eb2375e7585f1e8fd11377dd47682623dd39b25e5d3b204de3c76deb1e27da",
           "report_summary": "User-approved correction preserved from the recovered closeout authority: this is the recorded GCG24-T4-POPULATION-MASS-01 source defect, not a new assumption or a new correction.",
           "source_locator": "cited publication:444-452 and :3884-3924, Theorem 4 population setup and Appendix E Problem 11 item equation",
           "why_needed": "The main-text display does not normalize, whereas the adjacent Appendix E equation and Lean construction use the coherent normalized weights. Review therefore needs the settled correction when comparing the Theorem 4 model and its beta domain."
@@ -2539,8 +2555,9 @@
           "formal_meaning": "Theorem 4’s “arbitrarily large” high-item-fairness conclusion ranges over positive tolerances eps. The source construction requires v2 < (v1 / n) * eps while v1 > v2 > ... > vn > 0 and n is positive; that displayed construction is possible only when 0 < eps.",
           "id": "GCG24-T4-POSITIVE-TOLERANCE-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e6eaadd5d4ff1be18937d182d58b464e04919d3138d3f613207abd6c6f16c4f4",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e6eaadd5d4ff1be18937d182d58b464e04919d3138d3f613207abd6c6f16c4f4",
+          "record_sha256": "9f4f271f0a66b83a4fe832a2a6cacad1d82432ee9afcf974aa570d24003eeb6d",
           "report_summary": "For Theorem 4, “arbitrarily large” uses positive tolerances: the Appendix E construction requires v2 < (v1 / n) * eps with positive value entries, so 0 < eps.",
           "source_locator": "cited publication:367-370, :470-476, and :3529-3556, Section 4 positive utility-vector model, Theorem 4 high-fairness statement, and Appendix E construction",
           "why_needed": "The theorem display writes forall eps without printing its positivity domain. The cited Appendix E construction and the positive source value-vector model make the ordinary arbitrary-positive-tolerance reading explicit, matching Lean’s 0 < eps premise without adding an economic assumption."
@@ -2634,7 +2651,7 @@
       ],
       "source_kind": "theorem",
       "source_location": "cited publication:456-476",
-      "source_note": "This row realizes the second, existential Theorem 4 bullet at the population level. The proof obtains a cold-start user from the existing surjectivity premise and eliminates its two possible true types internally; neither is an extra source premise. The universal no-fairness bullet is separately mapped to theorem4_misestimation_without_fairness_universal.",
+      "source_note": "This row realizes the second, existential Theorem 4 bullet at the population level for arbitrary realized true-type share alpha. The correctly estimated groups have weights beta each, and their finite type-fiber inclusions derive beta <= alpha and beta <= 1 - alpha. A geometric value vector chosen using min(eps/2, beta/2) gives a true maximal-fairness benchmark at least 1/(2n); the existing estimated Problem 11 policy gives a represented cold-start user true normalized utility below eps/(2n). This proves the high-fairness endpoint without assuming exact balance in the realized cold-start sample. The represented three-class and beta < 1/2 source-domain question remains separate from this mathematical generalization. The universal no-fairness bullet is separately mapped to theorem4_misestimation_without_fairness_universal.",
       "source_url": "https://openreview.net/pdf?id=ZOZjMs3JTs; https://arxiv.org/pdf/2412.04466",
       "statement": "-\nTheorem 4 second bullet: for every positive `eps`, there exists the displayed value vector and an estimated-optimal item-fair policy whose misestimation price is above `1 - eps`.",
       "support_lean_declarations": [
@@ -2679,8 +2696,9 @@
           "formal_meaning": "The two known opposing types have masses beta and beta, and the cold-start type has mass 1 - 2 beta. The source's printed 1 - beta cold-start mass is replaced only for this normalized three-type construction; beta < 1/2 keeps that mass positive.",
           "id": "GCG24-T4-POPULATION-MASS-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "5145661476ec5f7518cad3d0976cc3288ccc43bfba0efdb1e54c6791ed8a9217",
+          "record_sha256": "a7eb2375e7585f1e8fd11377dd47682623dd39b25e5d3b204de3c76deb1e27da",
           "report_summary": "User-approved correction preserved from the recovered closeout authority: this is the recorded GCG24-T4-POPULATION-MASS-01 source defect, not a new assumption or a new correction.",
           "source_locator": "cited publication:444-452 and :3884-3924, Theorem 4 population setup and Appendix E Problem 11 item equation",
           "why_needed": "The main-text display does not normalize, whereas the adjacent Appendix E equation and Lean construction use the coherent normalized weights. Review therefore needs the settled correction when comparing the Theorem 4 model and its beta domain."
@@ -2993,6 +3011,363 @@
     ],
     "schema": 1,
     "source_artifact_sha256": "7a0981ed1c26b7e69886e093b37d24b7778a645fe205c301ee14928ddd9c81ea",
+    "source_region_partition": {
+      "candidate_presentation_regions": {
+        "candidate_001": "main"
+      },
+      "canonical_source_path": "cited publication",
+      "complete": true,
+      "method": "Physical canonical-source placement at the explicit appendix heading. Preserve every retained presentation; use an existing main-text presentation as physical primary when present, otherwise appendix. Preserve mathematical records and the legacy review scope.",
+      "promoted_source_items": [],
+      "prose_definition_presentation_regions": {
+        "16ca6997217a242c564f92e7783183425dcd9e887a2c3622a68086c8af8145ae": "main",
+        "9388de0796a90a4b576afd73477a555b830095f42800eb91186e5801a3b60ce1": "main",
+        "c58bfb7a76abc8bd4dac2f9164cce8e21b162cdf9e26dd6534d176c3d6983d7e": "main",
+        "c598045a191eb538cc6d2c073014dc4170904c5b0c5a8986b6f2c65c79d8c8b5": "main",
+        "c7978a458115bdfb89fb39bae965c49db2122169d1b1097408e4d582ad1342b4": "main",
+        "c9b7cc63122e207079548b4a53090beb8c8c738b86997cd317bb6b3ae3576874": "appendix"
+      },
+      "regions": [
+        {
+          "id": "main",
+          "kind": "main_text",
+          "source_anchor": {
+            "line_end": 920,
+            "line_start": 1,
+            "publication_locator": "cited publication",
+            "quoted_text_sha256": "8db7bd8e243a5c23aa64d5c9c223937f71cf35fbfbb6aaf3897d0c2f447b75f7"
+          }
+        },
+        {
+          "id": "appendix",
+          "kind": "appendix",
+          "source_anchor": {
+            "line_end": 4736,
+            "line_start": 921,
+            "publication_locator": "cited publication",
+            "quoted_text_sha256": "03f9c76d87c6c6f90a3b8f4a017e7c8cbb478bdf53f1edeb17fd772e35d598a8"
+          }
+        }
+      ],
+      "schema": 3,
+      "source_artifact_sha256": "7a0981ed1c26b7e69886e093b37d24b7778a645fe205c301ee14928ddd9c81ea",
+      "source_item_presentation_regions": {
+        "appendix_c_lemma2_item_fairness_equality_lp_solution_set": {
+          "0": "appendix"
+        },
+        "appendix_c_lemma2_item_fairness_equality_lp_solution_set_proof_presentation": {
+          "0": "appendix"
+        },
+        "assumption_positive_recommendation_utilities": {
+          "0": "main",
+          "1": "main"
+        },
+        "assumption_theorem3_first_half_alpha_domain": {
+          "0": "main"
+        },
+        "assumption_theorem3_opposing_type_model": {
+          "0": "main",
+          "1": "appendix"
+        },
+        "assumption_theorem3_second_half_alpha_domain": {
+          "0": "main"
+        },
+        "assumption_theorem4_at_least_three_items": {
+          "0": "main",
+          "1": "appendix"
+        },
+        "assumption_theorem4_cold_start_type_wiring": {
+          "0": "main",
+          "1": "main"
+        },
+        "assumption_theorem4_displayed_reduced_models": {
+          "0": "main",
+          "1": "appendix",
+          "2": "appendix"
+        },
+        "assumption_theorem4_estimated_model_reduction": {
+          "0": "main",
+          "1": "appendix"
+        },
+        "assumption_theorem4_parameter_domain": {
+          "0": "main",
+          "1": "appendix"
+        },
+        "assumption_theorem4_true_model_reduction": {
+          "0": "main",
+          "1": "appendix"
+        },
+        "assumption_theorem4_universal_value_vector": {
+          "0": "main",
+          "1": "main"
+        },
+        "audit_appendix_e_lemma15_printed_center_counterexample": {
+          "0": "appendix",
+          "1": "appendix"
+        },
+        "itemFairness": {
+          "0": "main"
+        },
+        "itemNormalizer": {
+          "0": "main"
+        },
+        "model_proposition2_equality_defined_type_partition": {
+          "0": "main",
+          "1": "appendix"
+        },
+        "normalizedItemUtility": {
+          "0": "main"
+        },
+        "normalizedUserUtility": {
+          "0": "main"
+        },
+        "priceOfFairness": {
+          "0": "main"
+        },
+        "priceOfFairnessAt": {
+          "0": "main"
+        },
+        "priceOfMisestimation": {
+          "0": "main"
+        },
+        "problem11BasicFeasible": {
+          "0": "appendix"
+        },
+        "problem11EqualityFeasibleSet": {
+          "0": "appendix"
+        },
+        "proposition1_symmetric_lp_reduction": {
+          "0": "main"
+        },
+        "proposition1_symmetric_lp_reduction_proof_presentation": {
+          "0": "appendix"
+        },
+        "proposition2_symmetric_optimum_exists": {
+          "0": "main",
+          "1": "appendix"
+        },
+        "proposition2_symmetric_optimum_exists_proof_presentation": {
+          "0": "appendix"
+        },
+        "rawItemUtility": {
+          "0": "main"
+        },
+        "rawUserUtility": {
+          "0": "main"
+        },
+        "recommendationUtility": {
+          "0": "main"
+        },
+        "solvesProblemOne": {
+          "0": "main"
+        },
+        "source_appendix_c_lemma1_item_fairness_positive": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma10_midpoint_candidate": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma10_midpoint_candidate_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma11_denominator_monotonicity": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma11_denominator_monotonicity_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma3_unconstrained_baseline": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma3_unconstrained_baseline_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma4_problem6_structure": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma4_problem6_structure_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma5_problem6_closed_form": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma5_problem6_closed_form_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma6_mirror_inverse_gap": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma6_mirror_inverse_gap_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma7_pivot_monotonicity": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma7_pivot_monotonicity_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma8_selected_pivot_stitching": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma8_selected_pivot_stitching_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma9_pair_share_algebra": {
+          "0": "appendix"
+        },
+        "source_appendix_d_lemma9_pair_share_algebra_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma12_symmetrized_policy": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma12_symmetrized_policy_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma13_pivot_support": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma13_pivot_support_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma14_uniqueness": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma14_uniqueness_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma15_closed_formula": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma15_closed_formula_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma15_printed_center_formula": {
+          "0": "appendix",
+          "1": "appendix"
+        },
+        "source_appendix_e_lemma16_midpoint_order_algebra": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma17_no_right_half_support": {
+          "0": "appendix"
+        },
+        "source_appendix_e_lemma17_no_right_half_support_proof_presentation": {
+          "0": "appendix"
+        },
+        "source_example1_diverse_item_fairness": {
+          "0": "main"
+        },
+        "source_example1_diverse_user_fairness": {
+          "0": "main"
+        },
+        "source_example1_homogeneous_tradeoff": {
+          "0": "main"
+        },
+        "theorem3_price_decreases_first_half": {
+          "0": "main"
+        },
+        "theorem3_price_decreases_first_half_proof_presentation": {
+          "0": "appendix"
+        },
+        "theorem3_price_increases_second_half": {
+          "0": "main"
+        },
+        "theorem3_price_increases_second_half_proof_presentation": {
+          "0": "appendix"
+        },
+        "theorem4_misestimation_tradeoff": {
+          "0": "main"
+        },
+        "theorem4_misestimation_tradeoff_proof_presentation": {
+          "0": "appendix"
+        },
+        "theorem4_misestimation_without_fairness_universal": {
+          "0": "main"
+        },
+        "userFairness": {
+          "0": "main"
+        }
+      },
+      "source_item_regions": {
+        "appendix_c_lemma2_item_fairness_equality_lp_solution_set": "appendix",
+        "appendix_c_lemma2_item_fairness_equality_lp_solution_set_proof_presentation": "appendix",
+        "assumption_positive_recommendation_utilities": "main",
+        "assumption_theorem3_first_half_alpha_domain": "main",
+        "assumption_theorem3_opposing_type_model": "main",
+        "assumption_theorem3_second_half_alpha_domain": "main",
+        "assumption_theorem4_at_least_three_items": "main",
+        "assumption_theorem4_cold_start_type_wiring": "main",
+        "assumption_theorem4_displayed_reduced_models": "main",
+        "assumption_theorem4_estimated_model_reduction": "main",
+        "assumption_theorem4_parameter_domain": "main",
+        "assumption_theorem4_true_model_reduction": "main",
+        "assumption_theorem4_universal_value_vector": "main",
+        "audit_appendix_e_lemma15_printed_center_counterexample": "appendix",
+        "itemFairness": "main",
+        "itemNormalizer": "main",
+        "model_proposition2_equality_defined_type_partition": "main",
+        "normalizedItemUtility": "main",
+        "normalizedUserUtility": "main",
+        "priceOfFairness": "main",
+        "priceOfFairnessAt": "main",
+        "priceOfMisestimation": "main",
+        "problem11BasicFeasible": "appendix",
+        "problem11EqualityFeasibleSet": "appendix",
+        "proposition1_symmetric_lp_reduction": "main",
+        "proposition1_symmetric_lp_reduction_proof_presentation": "appendix",
+        "proposition2_symmetric_optimum_exists": "main",
+        "proposition2_symmetric_optimum_exists_proof_presentation": "appendix",
+        "rawItemUtility": "main",
+        "rawUserUtility": "main",
+        "recommendationUtility": "main",
+        "solvesProblemOne": "main",
+        "source_appendix_c_lemma1_item_fairness_positive": "appendix",
+        "source_appendix_d_lemma10_midpoint_candidate": "appendix",
+        "source_appendix_d_lemma10_midpoint_candidate_proof_presentation": "appendix",
+        "source_appendix_d_lemma11_denominator_monotonicity": "appendix",
+        "source_appendix_d_lemma11_denominator_monotonicity_proof_presentation": "appendix",
+        "source_appendix_d_lemma3_unconstrained_baseline": "appendix",
+        "source_appendix_d_lemma3_unconstrained_baseline_proof_presentation": "appendix",
+        "source_appendix_d_lemma4_problem6_structure": "appendix",
+        "source_appendix_d_lemma4_problem6_structure_proof_presentation": "appendix",
+        "source_appendix_d_lemma5_problem6_closed_form": "appendix",
+        "source_appendix_d_lemma5_problem6_closed_form_proof_presentation": "appendix",
+        "source_appendix_d_lemma6_mirror_inverse_gap": "appendix",
+        "source_appendix_d_lemma6_mirror_inverse_gap_proof_presentation": "appendix",
+        "source_appendix_d_lemma7_pivot_monotonicity": "appendix",
+        "source_appendix_d_lemma7_pivot_monotonicity_proof_presentation": "appendix",
+        "source_appendix_d_lemma8_selected_pivot_stitching": "appendix",
+        "source_appendix_d_lemma8_selected_pivot_stitching_proof_presentation": "appendix",
+        "source_appendix_d_lemma9_pair_share_algebra": "appendix",
+        "source_appendix_d_lemma9_pair_share_algebra_proof_presentation": "appendix",
+        "source_appendix_e_lemma12_symmetrized_policy": "appendix",
+        "source_appendix_e_lemma12_symmetrized_policy_proof_presentation": "appendix",
+        "source_appendix_e_lemma13_pivot_support": "appendix",
+        "source_appendix_e_lemma13_pivot_support_proof_presentation": "appendix",
+        "source_appendix_e_lemma14_uniqueness": "appendix",
+        "source_appendix_e_lemma14_uniqueness_proof_presentation": "appendix",
+        "source_appendix_e_lemma15_closed_formula": "appendix",
+        "source_appendix_e_lemma15_closed_formula_proof_presentation": "appendix",
+        "source_appendix_e_lemma15_printed_center_formula": "appendix",
+        "source_appendix_e_lemma16_midpoint_order_algebra": "appendix",
+        "source_appendix_e_lemma17_no_right_half_support": "appendix",
+        "source_appendix_e_lemma17_no_right_half_support_proof_presentation": "appendix",
+        "source_example1_diverse_item_fairness": "main",
+        "source_example1_diverse_user_fairness": "main",
+        "source_example1_homogeneous_tradeoff": "main",
+        "theorem3_price_decreases_first_half": "main",
+        "theorem3_price_decreases_first_half_proof_presentation": "appendix",
+        "theorem3_price_increases_second_half": "main",
+        "theorem3_price_increases_second_half_proof_presentation": "appendix",
+        "theorem4_misestimation_tradeoff": "main",
+        "theorem4_misestimation_tradeoff_proof_presentation": "appendix",
+        "theorem4_misestimation_without_fairness_universal": "main",
+        "userFairness": "main"
+      },
+      "validated_at": "2026-10-05T23:26:28Z",
+      "validator": "structured-audit-b73"
+    },
     "validated_at": "2026-09-04T03:56:51Z",
     "validator": "Codex Agent 1 source-only candidate reissue"
   },

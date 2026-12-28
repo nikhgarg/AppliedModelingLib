@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "a69eb928e7a7eefa03c7f5e526f3674b2083d058ebdb9d624b923966ba4c98ab",
+    "FINAL_VALIDATION_REPORT.md": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121",
     "audit/paper_statement_map.json": "abe5b4eac10e85cb022610fc6c88bb2e747067f0814fe39dc3736fc32de7b3b9",
     "PaperInterface.lean": "0a95955845c900330d77c7ce81101eeea05e763ec251629cfe32a757b63eeb60",
     "ProofInterface.lean": "717baf1349295fe3dfa6c4f87771a16ecd2dfea10c0f51aeaa3cbf47b64538e6"
@@ -41,12 +41,12 @@
     "review_theorem3_differentialApplicationAccess"
   ],
   "transport_state": "historical_only",
-  "reason": "Historical coverage does not establish the shared-noise application-game branch against the current public graph.",
+  "reason": "The paper compares independent and shared noise. The selected equilibrium proof uses independent college successes. The newer source comparison uses a different endpoint for Theorem 3.",
   "blocker_codes": [
-    "retained_basis_unavailable"
+    "legacy_protocol_not_migrated"
   ],
   "resolution_needed": [
-    "Review the source application-game scope and public graph; no acceptance is issued."
+    "Compare the revised endpoint for Theorem 3 with the selected proof, and keep the shared-noise case of Proposition 6 separate."
   ],
   "assessment": null,
   "findings": [
@@ -76,9 +76,9 @@
         {
           "artifact_ref": {
             "path": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",
-            "sha256": "a69eb928e7a7eefa03c7f5e526f3674b2083d058ebdb9d624b923966ba4c98ab"
+            "sha256": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121"
           },
-          "selector": "Sections 4\u20136",
+          "selector": "Section 4, Proposition 6",
           "kind": "report"
         },
         {
@@ -98,24 +98,24 @@
       "capture_mode": "contemporaneous"
     },
     {
-      "id": "PG23MonocultureMatching:application-game-broader-deviations",
+      "id": "PG23MonocultureMatching:weak-comparison-one-college",
       "kind": "unproved_obligation",
       "stage": "proof",
       "affected_scopes": [
         {
           "paper": "PG23MonocultureMatching",
           "source_item_ids": [
-            "review_proposition_nash_differentialApplicationAccess"
+            "review_theorem2_topChoice"
           ],
           "clause_ids": [
-            "review.proposition.nash.differentialApplicationAccess"
+            "review.theorem2.topChoice"
           ]
         }
       ],
       "clause_scope": "selected_clauses",
       "lean_targets": [
         {
-          "declaration": "PG23MonocultureMatching.PaperInterface.review_proposition_nash_differentialApplicationAccessSpec",
+          "declaration": "PG23MonocultureMatching.PaperInterface.review_theorem2_topChoiceSpec",
           "target_sha256": null
         }
       ],
@@ -123,9 +123,9 @@
         {
           "artifact_ref": {
             "path": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",
-            "sha256": "a69eb928e7a7eefa03c7f5e526f3674b2083d058ebdb9d624b923966ba4c98ab"
+            "sha256": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121"
           },
-          "selector": "Sections 4\u20136",
+          "selector": "Section 4, Theorem 2",
           "kind": "report"
         },
         {
@@ -133,16 +133,16 @@
             "path": "papers/PG23MonocultureMatching/PaperInterface.lean",
             "sha256": "0a95955845c900330d77c7ce81101eeea05e763ec251629cfe32a757b63eeb60"
           },
-          "selector": "review_proposition_nash_differentialApplicationAccessSpec",
+          "selector": "review_theorem2_topChoiceSpec",
           "kind": "lean"
         }
       ],
       "consequence": "possible_formalization_mismatch",
       "uncertainty": {
         "state": "missing_evidence",
-        "reason": "The checked application-game endpoint covers ex-ante, same-cardinality deviations; broader deviations remain unproved. No source error is asserted."
+        "reason": "Prove weak top-choice dominance with a single college. Strict dominance requires at least two."
       },
-      "capture_mode": "retrospective_backfill"
+      "capture_mode": "contemporaneous"
     }
   ],
   "context_requests": [

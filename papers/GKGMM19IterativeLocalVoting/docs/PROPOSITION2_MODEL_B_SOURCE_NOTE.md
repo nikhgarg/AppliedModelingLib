@@ -1,6 +1,8 @@
 # Proposition 2: coordinatewise-boundary reading of Model B
 
-Proposition 2 uses the following reading of its Model B response rule:
+**Source clarification.** The proof of Proposition 2 takes a full step in
+each active coordinate. The earlier normalized-gradient formula can give a
+shorter step in some coordinates. The proof uses the following rule.
 
 > Move every coordinate toward its ideal, up to its coordinatewise boundary.
 
@@ -9,7 +11,7 @@ moves by exactly `r_t` toward the corresponding coordinate of the sampled
 voter's ideal. A tied coordinate does not move. This is the coordinatewise
 rule used by the paper's proof of Proposition 2, which says to treat each
 dimension separately and describes the coordinate as increasing or decreasing
-by `r_t` according to the side of the voter's ideal (Appendix C.7).
+by `r_t` according to the side of the voter's ideal (Appendix C.5).
 
 ## Relation to the general Model B formula
 

@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "paper": "MBJG25ProducerFairness",
+  "report_sha256": "a4bc1d7635dcbe34d9b18292b458e9e770d1eebaf8e5cc6991332b65effc771e",
+  "source_files": {
+    "audit/paper_statement_map.json": "42aff698fceb40d5163bcd6d5bb39733a3418dfb95d4f120b8296ddbf658bc8f",
+    "audit/obligation_evidence/current_accepted_graph.json": "cbdde48049c152e1d75b29dc6d874f59f74c5f94c69fd9b21663a7be7bfe3ff8",
+    "audit/obligation_evidence/accepted_graphs/sha256/66/668354ed4fcffffb6c3810c94fc5216547ca2ce7edc4f5b49917b04ab0bd34f0.json": "b811a6a0ac66e475c74f298a69e8da4e75eff4ac11dbe6ab2d28cdc8136fbf3b",
+    "docs/REPORT_MEMO_COVERAGE.json": "ce83806d1717fef98c79d30f85dde687e5b143fef348085b097d9f21ad8d7448"
+  },
+  "documents": {
+    "docs/SOURCE_CLARIFICATIONS.md": "d2d5bfab350543df04d5ffc063ab3925ecea4457de4944f44db2a626c8504474"
+  },
+  "rows": [
+    {
+      "result": "Theorem 3.1",
+      "row_sha256": "feae3e41882f1c3045a0b57bedbae3232954bad27eb59464d5166114db36e3b5",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#theorem-31-variance-at-bernoulli-endpoints",
+          "label": "Variance at endpoints"
+        }
+      ],
+      "categories": {
+        "corrected_result": "very_minor",
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Theorem 3.2",
+      "row_sha256": "b13a659726f87ca1d753786cce26b5fdda2842eeb6077572598af5e76f25fcbb",
+      "links": [],
+      "categories": {
+        "source_clarification": null
+      }
+    },
+    {
+      "result": "Appendix D, Equation (20)",
+      "row_sha256": "c147cc10f439b2fb78c77b4e0467b28ea0dd11ddae254ad5e338cde7ed2326cb",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-d-equation-20-beta-prior-shape",
+          "label": "Prior parameters"
+        }
+      ],
+      "source_item_ids": [
+        "mbjg25_appendix_d_beta_shape"
+      ],
+      "categories": {
+        "typos": "very_minor"
+      }
+    },
+    {
+      "result": "Appendix E, Equation (21)",
+      "row_sha256": "87c9465d2a91d98d4b9ab743448092893900fdf4eb1f917aa35be7157a627adb",
+      "links": [
+        {
+          "href": "docs/SOURCE_CLARIFICATIONS.md#appendix-e-equation-21-dirichlet-posterior-average",
+          "label": "Posterior formula"
+        }
+      ],
+      "source_item_ids": [
+        "mbjg25_appendix_e_ordinal_prior"
+      ],
+      "categories": {
+        "corrected_result": "very_minor"
+      }
+    }
+  ]
+}

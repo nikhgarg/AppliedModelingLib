@@ -1,6 +1,13 @@
-# Proposition 1 and Appendix C.6 Lemma 4: source clarification
+# Proposition 1 and the proof of Appendix Lemma 4
+
+**Proof correction.** Lemma 4 bounds the probability that at least one block
+is close to its ideal. The bound still holds, so Proposition 1 is unchanged.
 
 ## Effect on Proposition 1
+
+**Exact statement.** The proof needs the same linear probability bound.
+The [correction to Lemma 4](#appendix-c6-lemma-4) shows why it holds.
+The rest of this section explains how to implement each voter's response.
 
 The convergence argument required for the weighted-Euclidean Proposition 1
 has been checked for a concrete iid joint model of voter weights and ideal
@@ -33,12 +40,17 @@ requires the displayed C1/C2 geometry and ideal-support facts for that
 instance; this is ordinary source-model instantiation, not a tie-breaking or
 stochastic-convergence gap.
 
-The Appendix C.6 event estimate used by Proposition 1 follows directly from
+The Appendix Lemma 4 event estimate used by Proposition 1 follows directly from
 C3, as explained below.
 
-## Appendix C.6, Lemma 4
+<a id="appendix-c6-lemma-4"></a>
 
-In the first part of Appendix C.6 Lemma 4, the exceptional event is
+## Appendix Lemma 4
+
+**Proof correction.** Two points can agree on one block and be far apart
+on another. Bounding each block separately gives the required probability bound.
+
+In the first part of Appendix Lemma 4, the exceptional event is
 
 \[
 B(x,r)=\{(w,z): \exists k,\ \lVert x^k-z^k\rVert_2<r\},
@@ -53,9 +65,9 @@ The bound actually used in the subsequent convergence argument nevertheless
 holds. Every nonempty block has a coordinate, and
 
 \[
-\lVert x^k-z^k\rVert_2<r
+\lVert x^k-z^k\rVert_2 < r
 \quad\Longrightarrow\quad
-|x_i-z_i|<r
+|x_i-z_i| < r
 \quad\text{for some coordinate }i\text{ in block }k.
 \]
 

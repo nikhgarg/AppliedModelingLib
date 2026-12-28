@@ -47,7 +47,7 @@ in an older record is unknown, not evidence of equivalence.
   almost everywhere may call for an essential infimum; do not presume this
   reading when context does not support it. When context supports an ordinary
   small-error regime, a literal counterexample outside that regime can be
-  disclosed as evidence for a very minor source clarification. It does not by
+  disclosed as evidence for an ungraded source clarification. It does not by
   itself require a correction label or a paper-status downgrade.
 - **Typo:** a local expression or notation repair restores the intended claim.
   A missing denominator term can be a minor typo even if a literal reading
@@ -149,6 +149,20 @@ accepted a judgment. Keep routine retries and formatting fixes out of these
 paper records.
 
 ## Reports and analysis
+
+For an existence claim, distinguish what the source requires from other
+properties of the witness. When the proof gives a single example with extra
+guarantees, check that dropping those guarantees still gives the source
+conclusion in the original domain. Record the implication as a strengthening
+and keep the extra guarantees in the extensions section. A restriction on all
+inputs to a universal claim needs a separate assessment. When the scope is
+ambiguous, record the author's interpretation and its reach. Keep any earlier
+review tied to the version it actually assessed.
+
+Use the [report and memo checklist](human-facing-artifacts.md) for the
+printed comparison. Exact and source clarifications never have a severity.
+Report a proof repair after the statement verdict, with its own grade when
+assessed.
 
 Generate the human report from current structured records. For each result,
 show the relationship and the mathematical qualification; keep statement

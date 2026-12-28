@@ -1,5 +1,15 @@
 {
   "approved_review_context_schema": 1,
+  "closeout_review_policy": {
+    "repeat_final_scope": "all_selected",
+    "required_final_adversary_count": 1,
+    "scheduling": {
+      "final_adversarial_review": [],
+      "initial_semantic_review": []
+    },
+    "schema": 1,
+    "source_scope": "all_named_theory"
+  },
   "generated_at": "2026-07-18T00:00:00Z",
   "generated_from": "source-verification protocol",
   "items": {
@@ -432,8 +442,9 @@
           "formal_meaning": "For the checked fixed-k gamma-share endpoints that assert a limiting representation for every named type, the source-selected preferred-type PMF has strictly positive mass at every type. This is an additional regularity condition on the all-coordinate route, not a claim that the archival model text excluded zero-probability types.",
           "id": "PRPKG24-POSITIVE-PREFERENCE-SUPPORT-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
+          "record_sha256": "9f61d0117270fdf0083a4e182a165f8c94ba56d3e0fb3f182f34a5e967bd1dab",
           "source_locator": "cited publication:55-63; cited publication:351-457",
           "why_needed": "The source says only that one type is selected with probabilities p_t, which permits zero masses. The direct all-coordinate optimizer-share arguments use positive weights and finite normalized powers for every coordinate; a zero-probability type instead requires a separate supportwise formulation and optimizer-selection analysis. Recording the restriction prevents that zero-support boundary from being smuggled into a source theorem match."
         }
@@ -1349,13 +1360,13 @@
         "archival_equivalence_claimed": false,
         "archival_source_locator": "cited publication:459-485",
         "archival_source_quote_sha256": "52b88564c7f4da066572416e46142f05d720ce9f53ea166d6ca7c70bec7f59e0",
-        "corrected_target_review_sha256": "a554a19c724e2c7485908f92c1807143ce5b0bd6632817caa4458524c2a2cf47",
-        "corrected_target_sha256": "8273fecd0552ee87bad5b7c59bcc7c47f0dea821915f9a45fb0043d675ce50bf",
+        "corrected_target_review_sha256": "defafdb6c28f7aeee9c40b698329b47b3449c5a2ff970386a6dc897ba186c65a",
+        "corrected_target_sha256": "0ebc0dd79c46de4d83ada34cf0e73d93baff1315ba002ea4d80a53f394c65048",
         "governing_defect_ids": [
           "PRPKG24-PROP2-FINITE-CONSTANT-01"
         ],
         "schema": 1,
-        "statement": "For the iid Uniform([0,1]) source model with positive type likelihoods and every displayed-admissible positive top-k sequence, every fixed-total optimal allocation has representation error at most (2*m+1)/n from the square-root likelihood profile, and every optimal allocation sequence converges to that profile."
+        "statement": "For positive type likelihoods in the iid Uniform([0,1]) model, every fixed-total optimum at each positive n and positive k satisfying the displayed admissibility bound has representation error at most (2*m+1)/n from the square-root likelihood profile. Every optimal allocation sequence for a k(n) schedule that is positive and satisfies that bound eventually converges to the square-root profile."
       },
       "coverage_status": "corrected_source_statement",
       "lean_declarations": [
@@ -1407,7 +1418,7 @@
       ],
       "source_kind": "proposition",
       "source_location": "cited publication:459-516",
-      "source_note": "The printed (m+1)/n constant misses a factor from the normalization/rounding argument. The approved target replaces it with (2m+1)/n and retains the unchanged one-half-homogeneity consequence.",
+      "source_note": "The printed (m+1)/n finite bound is refuted by a source-admissible iid uniform top-one instance. The corrected target proves (2m+1)/n separately for each eligible n,k and square-root-profile convergence when a positive k(n) schedule is eventually eligible. The current result comparison remains pending.",
       "source_status": "corrected",
       "source_url": "https://arxiv.org/pdf/2307.15142",
       "statement": "Proposition 2: for iid Uniform([0,1]) values and the displayed admissible k range, the representation of S_(n,k) differs from the square-root likelihood profile by at most (m+1)/n.",
@@ -1538,10 +1549,16 @@
         "example1_calibrated_log_relaxationSpec"
       ],
       "audit_note": "Supplemental continuous log-relaxation inequality only; this retained Lean result receives no whole-Example-1 or selected named-result credit.",
-      "claim_bearing": false,
-      "inventory_role": "deep_audit_material",
-      "scope_disposition": "not_a_paper_theorem_target",
-      "scope_disposition_note": "Example 1 is explicitly introduced as an illustrative instantiation and thought experiment (lines 173-209), not a standalone theorem or governing definition of a selected named result. It remains deep-audit material under normal scope; the continuous relaxation is supplemental and does not establish the whole example.",
+      "claim_bearing": true,
+      "lean_declarations": [
+        "PRPKG24AccuracyDiversity.PaperInterface.example1_calibrated_log_relaxationSpec_proof"
+      ],
+      "semantic_contract": {
+        "evidence_declaration": "PRPKG24AccuracyDiversity.PaperInterface.example1_calibrated_log_relaxationSpec_proof",
+        "evidence_mode": "proves",
+        "semantic_shape": "plain",
+        "spec_declaration": "PRPKG24AccuracyDiversity.PaperInterface.example1_calibrated_log_relaxationSpec"
+      },
       "source_anchor_evidence": [
         {
           "line_end": 209,
@@ -1566,21 +1583,44 @@
       "source_note": "The source marks this expression with an approximation sign. The selected interface formalizes that displayed continuous log-relaxation directly and does not claim an exact finite integer optimizer.",
       "source_status": "direct source statement",
       "source_url": "https://arxiv.org/pdf/2307.15142",
-      "statement": "In Example 1, the displayed continuous log-relaxation of the top-one objective is maximized at the calibrated split a1=p1*n and a2=p2*n."
+      "statement": "In Example 1, the displayed continuous log-relaxation of the top-one objective is maximized at the calibrated split a1=p1*n and a2=p2*n.",
+      "support_lean_declarations": [
+        "PRPKG24AccuracyDiversity.PaperInterface.example1_calibrated_log_relaxationSpec"
+      ]
     },
     "prpkg_lemma1_bounded_tail": {
+      "accepted_additional_assumptions": {
+        "approval_reference": "The underlying approval record is withheld from this public projection.",
+        "approved_at": "2026-07-27",
+        "conditions": [
+          "The probability law is almost surely supported on [L,M], with L,M real and L < M."
+        ]
+      },
       "approved_review_context_schema": 1,
       "approved_review_contexts": [
         {
-          "checked_scope": "AppendixD2DensitySource.lean derives a.e. density zero above M from the literal PDF law, the reflected tail-mass integral identity by interval substitution, local integrability, the CDF-power sandwich, and then the D.2, Lemma 1, and Theorem 1(ii) endpoints. No tail, split, or optimizer certificate is accepted from callers. It does not claim a translated/lower-tail extension outside the recorded nonnegative convention.",
+          "checked_scope": "AppendixD2DensitySource.lean derives a.e. density zero above M from the literal PDF law, the reflected tail-mass integral identity by interval substitution, local integrability, the CDF-power sandwich, and then the D.2, Lemma 1, and Theorem 1(ii) endpoints. No tail, split, or optimizer certificate is accepted from callers. It does not claim a translated/lower-tail extension outside the recorded nonnegative convention. The Lemma 1 and Lemma D.2 endpoints are proved only under their explicit finite-interval additional assumptions. The Theorem 1(ii) nonnegative-value convention supplies no source-equivalence authority for the archival Lemma 1 domain.",
           "classification": "standard_pdf_measure_semantics",
-          "formal_meaning": "The phrase 'D has pdf f_D' is represented by a probability measure equal to Lebesgue volume with density ofReal(f_D), with f_D nonnegative, measurable, and integrable. The Theorem 1(ii) allocation endpoint additionally adopts an a.e. nonnegative conditional-value convention. Given that convention, its lower endpoint L, positive width, and positive M are support normalizations rather than separate claims about every merely upper-bounded translated law.",
+          "formal_meaning": "The phrase 'D has pdf f_D' is represented by a probability measure equal to Lebesgue volume with density ofReal(f_D), with f_D nonnegative, measurable, and integrable. The Theorem 1(ii) allocation endpoint additionally adopts an a.e. nonnegative conditional-value convention. Given that convention, its lower endpoint L, positive width, and positive M are support normalizations rather than separate claims about every merely upper-bounded translated law. For Lemma 1 and Lemma D.2, finite lower support is a separate additional assumption recorded on each source-map item; nonnegativity of the density does not imply nonnegative random values or a lower support bound.",
           "id": "PRPKG24-BOUNDED-PDF-MEASURE-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "003a937bb53efabe5d91d10cf7087f7e1de2fc4da59e47f6544930c50fa32a02",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "17dfc83bf87fe9588c698105938550dec1fcf126df4fbe8e4e294b723ffc17bf",
+          "record_sha256": "ae3e8f76dd95f9b88e121537dc023a42b56419685fcbb67506cda5fa77d2f154",
           "source_locator": "cited publication:701-713; cited publication:2264-2317",
           "why_needed": "The source proof silently changes from a reflected density to an integral representation of upper-tail mass and then to CDF-power bounds. These are not theorem-name consequences of a function called pdf: they require an actual density measure and enough boundedness/integrability for the expected top-k loss to be well defined. The source says only bounded above, so the nonnegative value-domain convention must remain visible rather than being inferred from the tail formula."
+        },
+        {
+          "approval_reference": "The underlying approval record is withheld from this public projection.",
+          "approved_at": "2026-07-27",
+          "conditions": [
+            "The probability law is almost surely supported on [L,M], with L,M real and L < M."
+          ],
+          "id": "accepted_additional_assumptions",
+          "kind": "maintainer_approved_additional_assumptions",
+          "projection_parent_record_sha256": "3a78f33f4263b4749cbba88d68ec2c8dfab15607169a67cf7a673fcf8493402e",
+          "protocol": "approved-source-review-context-v1",
+          "record_sha256": "b8a12d441566592bc05c0c1f70815d1f80ddcded65180773d218c97dd85b4883"
         }
       ],
       "claim_bearing": true,
@@ -1616,7 +1656,7 @@
       ],
       "source_kind": "lemma",
       "source_location": "cited publication:703-729",
-      "source_note": "",
+      "source_note": "The checked Lean endpoint assumes almost-sure support on a finite nondegenerate interval [L,M], in addition to the archival statement's upper bound. The recorded standing approval permits this visible regularity restriction; it does not establish archival equivalence, necessity of the lower bound, or refutation of the unrestricted source lemma. Ordinary PDF measure semantics remain a separate source convention.",
       "source_status": "direct source statement",
       "source_url": "https://arxiv.org/pdf/2307.15142",
       "statement": "Lemma 1 identifies the bounded-support top-k loss asymptotic needed for Theorem 1(ii).",
@@ -1951,18 +1991,38 @@
       ]
     },
     "prpkg_lemmaD2_bounded_integral": {
+      "accepted_additional_assumptions": {
+        "approval_reference": "The underlying approval record is withheld from this public projection.",
+        "approved_at": "2026-07-27",
+        "conditions": [
+          "The probability law is almost surely supported on [L,M], with L,M real and L < M."
+        ]
+      },
       "approved_review_context_schema": 1,
       "approved_review_contexts": [
         {
-          "checked_scope": "AppendixD2DensitySource.lean derives a.e. density zero above M from the literal PDF law, the reflected tail-mass integral identity by interval substitution, local integrability, the CDF-power sandwich, and then the D.2, Lemma 1, and Theorem 1(ii) endpoints. No tail, split, or optimizer certificate is accepted from callers. It does not claim a translated/lower-tail extension outside the recorded nonnegative convention.",
+          "checked_scope": "AppendixD2DensitySource.lean derives a.e. density zero above M from the literal PDF law, the reflected tail-mass integral identity by interval substitution, local integrability, the CDF-power sandwich, and then the D.2, Lemma 1, and Theorem 1(ii) endpoints. No tail, split, or optimizer certificate is accepted from callers. It does not claim a translated/lower-tail extension outside the recorded nonnegative convention. The Lemma 1 and Lemma D.2 endpoints are proved only under their explicit finite-interval additional assumptions. The Theorem 1(ii) nonnegative-value convention supplies no source-equivalence authority for the archival Lemma 1 domain.",
           "classification": "standard_pdf_measure_semantics",
-          "formal_meaning": "The phrase 'D has pdf f_D' is represented by a probability measure equal to Lebesgue volume with density ofReal(f_D), with f_D nonnegative, measurable, and integrable. The Theorem 1(ii) allocation endpoint additionally adopts an a.e. nonnegative conditional-value convention. Given that convention, its lower endpoint L, positive width, and positive M are support normalizations rather than separate claims about every merely upper-bounded translated law.",
+          "formal_meaning": "The phrase 'D has pdf f_D' is represented by a probability measure equal to Lebesgue volume with density ofReal(f_D), with f_D nonnegative, measurable, and integrable. The Theorem 1(ii) allocation endpoint additionally adopts an a.e. nonnegative conditional-value convention. Given that convention, its lower endpoint L, positive width, and positive M are support normalizations rather than separate claims about every merely upper-bounded translated law. For Lemma 1 and Lemma D.2, finite lower support is a separate additional assumption recorded on each source-map item; nonnegativity of the density does not imply nonnegative random values or a lower support bound.",
           "id": "PRPKG24-BOUNDED-PDF-MEASURE-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "003a937bb53efabe5d91d10cf7087f7e1de2fc4da59e47f6544930c50fa32a02",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "17dfc83bf87fe9588c698105938550dec1fcf126df4fbe8e4e294b723ffc17bf",
+          "record_sha256": "ae3e8f76dd95f9b88e121537dc023a42b56419685fcbb67506cda5fa77d2f154",
           "source_locator": "cited publication:701-713; cited publication:2264-2317",
           "why_needed": "The source proof silently changes from a reflected density to an integral representation of upper-tail mass and then to CDF-power bounds. These are not theorem-name consequences of a function called pdf: they require an actual density measure and enough boundedness/integrability for the expected top-k loss to be well defined. The source says only bounded above, so the nonnegative value-domain convention must remain visible rather than being inferred from the tail formula."
+        },
+        {
+          "approval_reference": "The underlying approval record is withheld from this public projection.",
+          "approved_at": "2026-07-27",
+          "conditions": [
+            "The probability law is almost surely supported on [L,M], with L,M real and L < M."
+          ],
+          "id": "accepted_additional_assumptions",
+          "kind": "maintainer_approved_additional_assumptions",
+          "projection_parent_record_sha256": "3a78f33f4263b4749cbba88d68ec2c8dfab15607169a67cf7a673fcf8493402e",
+          "protocol": "approved-source-review-context-v1",
+          "record_sha256": "b8a12d441566592bc05c0c1f70815d1f80ddcded65180773d218c97dd85b4883"
         }
       ],
       "claim_bearing": true,
@@ -2387,13 +2447,14 @@
       "approved_review_context_schema": 1,
       "approved_review_contexts": [
         {
-          "checked_scope": "AppendixD2DensitySource.lean derives a.e. density zero above M from the literal PDF law, the reflected tail-mass integral identity by interval substitution, local integrability, the CDF-power sandwich, and then the D.2, Lemma 1, and Theorem 1(ii) endpoints. No tail, split, or optimizer certificate is accepted from callers. It does not claim a translated/lower-tail extension outside the recorded nonnegative convention.",
+          "checked_scope": "AppendixD2DensitySource.lean derives a.e. density zero above M from the literal PDF law, the reflected tail-mass integral identity by interval substitution, local integrability, the CDF-power sandwich, and then the D.2, Lemma 1, and Theorem 1(ii) endpoints. No tail, split, or optimizer certificate is accepted from callers. It does not claim a translated/lower-tail extension outside the recorded nonnegative convention. The Lemma 1 and Lemma D.2 endpoints are proved only under their explicit finite-interval additional assumptions. The Theorem 1(ii) nonnegative-value convention supplies no source-equivalence authority for the archival Lemma 1 domain.",
           "classification": "standard_pdf_measure_semantics",
-          "formal_meaning": "The phrase 'D has pdf f_D' is represented by a probability measure equal to Lebesgue volume with density ofReal(f_D), with f_D nonnegative, measurable, and integrable. The Theorem 1(ii) allocation endpoint additionally adopts an a.e. nonnegative conditional-value convention. Given that convention, its lower endpoint L, positive width, and positive M are support normalizations rather than separate claims about every merely upper-bounded translated law.",
+          "formal_meaning": "The phrase 'D has pdf f_D' is represented by a probability measure equal to Lebesgue volume with density ofReal(f_D), with f_D nonnegative, measurable, and integrable. The Theorem 1(ii) allocation endpoint additionally adopts an a.e. nonnegative conditional-value convention. Given that convention, its lower endpoint L, positive width, and positive M are support normalizations rather than separate claims about every merely upper-bounded translated law. For Lemma 1 and Lemma D.2, finite lower support is a separate additional assumption recorded on each source-map item; nonnegativity of the density does not imply nonnegative random values or a lower support bound.",
           "id": "PRPKG24-BOUNDED-PDF-MEASURE-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "003a937bb53efabe5d91d10cf7087f7e1de2fc4da59e47f6544930c50fa32a02",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "17dfc83bf87fe9588c698105938550dec1fcf126df4fbe8e4e294b723ffc17bf",
+          "record_sha256": "ae3e8f76dd95f9b88e121537dc023a42b56419685fcbb67506cda5fa77d2f154",
           "source_locator": "cited publication:701-713; cited publication:2264-2317",
           "why_needed": "The source proof silently changes from a reflected density to an integral representation of upper-tail mass and then to CDF-power bounds. These are not theorem-name consequences of a function called pdf: they require an actual density measure and enough boundedness/integrability for the expected top-k loss to be well defined. The source says only bounded above, so the nonnegative value-domain convention must remain visible rather than being inferred from the tail formula."
         },
@@ -2403,8 +2464,9 @@
           "formal_meaning": "For the checked fixed-k gamma-share endpoints that assert a limiting representation for every named type, the source-selected preferred-type PMF has strictly positive mass at every type. This is an additional regularity condition on the all-coordinate route, not a claim that the archival model text excluded zero-probability types.",
           "id": "PRPKG24-POSITIVE-PREFERENCE-SUPPORT-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
+          "record_sha256": "9f61d0117270fdf0083a4e182a165f8c94ba56d3e0fb3f182f34a5e967bd1dab",
           "source_locator": "cited publication:55-63; cited publication:351-457",
           "why_needed": "The source says only that one type is selected with probabilities p_t, which permits zero masses. The direct all-coordinate optimizer-share arguments use positive weights and finite normalized powers for every coordinate; a zero-probability type instead requires a separate supportwise formulation and optimizer-selection analysis. Recording the restriction prevents that zero-support boundary from being smuggled into a source theorem match."
         }
@@ -2525,8 +2587,9 @@
           "formal_meaning": "For the checked fixed-k gamma-share endpoints that assert a limiting representation for every named type, the source-selected preferred-type PMF has strictly positive mass at every type. This is an additional regularity condition on the all-coordinate route, not a claim that the archival model text excluded zero-probability types.",
           "id": "PRPKG24-POSITIVE-PREFERENCE-SUPPORT-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
+          "record_sha256": "9f61d0117270fdf0083a4e182a165f8c94ba56d3e0fb3f182f34a5e967bd1dab",
           "source_locator": "cited publication:55-63; cited publication:351-457",
           "why_needed": "The source says only that one type is selected with probabilities p_t, which permits zero masses. The direct all-coordinate optimizer-share arguments use positive weights and finite normalized powers for every coordinate; a zero-probability type instead requires a separate supportwise formulation and optimizer-selection analysis. Recording the restriction prevents that zero-support boundary from being smuggled into a source theorem match."
         }
@@ -2644,8 +2707,9 @@
           "formal_meaning": "For the checked fixed-k gamma-share endpoints that assert a limiting representation for every named type, the source-selected preferred-type PMF has strictly positive mass at every type. This is an additional regularity condition on the all-coordinate route, not a claim that the archival model text excluded zero-probability types.",
           "id": "PRPKG24-POSITIVE-PREFERENCE-SUPPORT-01",
           "kind": "source_model_convention",
+          "projection_parent_record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
           "protocol": "approved-source-review-context-v1",
-          "record_sha256": "e3c4173e28107c8d9a402b22c458dbbb21ab824496bc692a9acb43cf5648462e",
+          "record_sha256": "9f61d0117270fdf0083a4e182a165f8c94ba56d3e0fb3f182f34a5e967bd1dab",
           "source_locator": "cited publication:55-63; cited publication:351-457",
           "why_needed": "The source says only that one type is selected with probabilities p_t, which permits zero masses. The direct all-coordinate optimizer-share arguments use positive weights and finite normalized powers for every coordinate; a zero-probability type instead requires a separate supportwise formulation and optimizer-selection analysis. Recording the restriction prevents that zero-support boundary from being smuggled into a source theorem match."
         }
@@ -3360,6 +3424,329 @@
     ],
     "schema": 1,
     "source_artifact_sha256": "4dd55b1445de448e81d5494fbf9bafe4aac3f8c59f0ee62dac00aa1345dc4830",
+    "source_region_partition": {
+      "candidate_presentation_regions": {
+        "candidate_001": "main",
+        "candidate_002": "main"
+      },
+      "canonical_source_path": "cited publication",
+      "complete": true,
+      "method": "Physical canonical-source placement at the explicit appendix heading. Preserve every retained presentation and mathematical record.",
+      "promoted_source_items": [],
+      "prose_definition_presentation_regions": {
+        "30ad164703d80aaec9d6683cbe0be7b7e77f43d2940d4acc66784bd8a734c259": "main"
+      },
+      "regions": [
+        {
+          "id": "main",
+          "kind": "main_text",
+          "source_anchor": {
+            "line_end": 897,
+            "line_start": 1,
+            "publication_locator": "cited publication",
+            "quoted_text_sha256": "835ec06f091d4e661cff7f0665564d4f236f136b6cf23a51bad9b1f465c8f506"
+          }
+        },
+        {
+          "id": "appendix",
+          "kind": "appendix",
+          "source_anchor": {
+            "line_end": 4191,
+            "line_start": 898,
+            "publication_locator": "cited publication",
+            "quoted_text_sha256": "8fe381aabb0f6d81b714ba2ab6ea889eeb7416ec9c64cd6ee1d8c4c0efd890db"
+          }
+        }
+      ],
+      "schema": 3,
+      "source_artifact_sha256": "4dd55b1445de448e81d5494fbf9bafe4aac3f8c59f0ee62dac00aa1345dc4830",
+      "source_item_presentation_regions": {
+        "prpkg_assumption_bernoulli_success_probability_range": {
+          "0": "main"
+        },
+        "prpkg_assumption_bounded_density_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_common_mean_argmax": {
+          "0": "main"
+        },
+        "prpkg_assumption_corollary3_iid_bernoulli_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_decaying_bernoulli_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_example1_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_exponential_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_finite_discrete_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_lemmaD2_domain": {
+          "0": "appendix"
+        },
+        "prpkg_assumption_nonnegative_gamma": {
+          "0": "main"
+        },
+        "prpkg_assumption_pareto_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_positive_rounding_size": {
+          "0": "appendix"
+        },
+        "prpkg_assumption_positive_source_preference_law": {
+          "0": "main"
+        },
+        "prpkg_assumption_positive_type_likelihoods": {
+          "0": "main"
+        },
+        "prpkg_assumption_proposition4_radial_kernel": {
+          "0": "appendix"
+        },
+        "prpkg_assumption_theorem3_varying_bernoulli_domain": {
+          "0": "main"
+        },
+        "prpkg_assumption_uniform_topk_domain": {
+          "0": "main"
+        },
+        "prpkg_corollary1_any_gamma": {
+          "0": "main"
+        },
+        "prpkg_corollary3_iid_bernoulli": {
+          "0": "main"
+        },
+        "prpkg_definition1_eq5_gamma_homogeneity": {
+          "0": "main"
+        },
+        "prpkg_definition2_eq6_sequence_homogeneity": {
+          "0": "main"
+        },
+        "prpkg_definition3_order_statistic_mean": {
+          "0": "main"
+        },
+        "prpkg_definition3_topk_sum_formula": {
+          "0": "main"
+        },
+        "prpkg_eq10_representation_limit": {
+          "0": "main"
+        },
+        "prpkg_eq11_bounded_share_limit": {
+          "0": "main"
+        },
+        "prpkg_eq12_computational_objective": {
+          "0": "appendix"
+        },
+        "prpkg_eq13_multiple_preference_failure": {
+          "0": "appendix"
+        },
+        "prpkg_eq14_reduced_multiple_preference": {
+          "0": "appendix"
+        },
+        "prpkg_eq15_finite_failure_product_log": {
+          "0": "appendix"
+        },
+        "prpkg_eq16_relaxed_failure_integral": {
+          "0": "appendix"
+        },
+        "prpkg_eq17_gamma_limit": {
+          "0": "appendix"
+        },
+        "prpkg_eq18_uniform_minimizes_gamma": {
+          "0": "appendix"
+        },
+        "prpkg_eq19_profile_payoff": {
+          "0": "appendix"
+        },
+        "prpkg_eq1_example1_expected_best": {
+          "0": "main"
+        },
+        "prpkg_eq20_laplace_supremum": {
+          "0": "appendix"
+        },
+        "prpkg_eq21_average_rho_unfold": {
+          "0": "appendix"
+        },
+        "prpkg_eq22_fubini_swap": {
+          "0": "appendix"
+        },
+        "prpkg_eq23_integral_constant": {
+          "0": "appendix"
+        },
+        "prpkg_eq24_probability_integrates_constant": {
+          "0": "appendix"
+        },
+        "prpkg_eq25_radial_integral_constant": {
+          "0": "appendix"
+        },
+        "prpkg_eq26_uniform_profile_constant_payoff": {
+          "0": "appendix"
+        },
+        "prpkg_eq2_example1_log_relaxation": {
+          "0": "main"
+        },
+        "prpkg_eq3_weighted_objective": {
+          "0": "main"
+        },
+        "prpkg_eq4_representation": {
+          "0": "main"
+        },
+        "prpkg_eq7_theorem1_ii_density_tail": {
+          "0": "main"
+        },
+        "prpkg_eq8_proposition2_uniform_finite": {
+          "0": "main"
+        },
+        "prpkg_eq9_theorem3_log_share": {
+          "0": "main"
+        },
+        "prpkg_example1_all_consumed": {
+          "0": "main"
+        },
+        "prpkg_example1_top_one_calibration": {
+          "0": "main"
+        },
+        "prpkg_lemma1_bounded_tail": {
+          "0": "main"
+        },
+        "prpkg_lemmaD1_i_exponential_limit": {
+          "0": "appendix"
+        },
+        "prpkg_lemmaD1_ii_power_limit": {
+          "0": "appendix"
+        },
+        "prpkg_lemmaD1_iii_log_limit": {
+          "0": "appendix"
+        },
+        "prpkg_lemmaD1_iv_sublinear_power_limit": {
+          "0": "appendix"
+        },
+        "prpkg_lemmaD2_bounded_integral": {
+          "0": "appendix"
+        },
+        "prpkg_lemmaD3_exponential_order_stats": {
+          "0": "appendix"
+        },
+        "prpkg_lemmaD4_pareto_order_stats": {
+          "0": "appendix"
+        },
+        "prpkg_lemmaD5_rounding": {
+          "0": "appendix"
+        },
+        "prpkg_main_text_lemmaD1_ii_bounded_tail": {
+          "0": "main"
+        },
+        "prpkg_proposition5_uniform_order_statistic": {
+          "0": "appendix"
+        },
+        "prpkg_theorem1_i_finite_discrete": {
+          "0": "main"
+        },
+        "prpkg_theorem1_ii_bounded": {
+          "0": "main"
+        },
+        "prpkg_theorem1_iii_exponential": {
+          "0": "main"
+        },
+        "prpkg_theorem1_iv_pareto": {
+          "0": "main"
+        },
+        "prpkg_theorem1_v_all_consumed": {
+          "0": "main"
+        },
+        "prpkg_theorem2_i_subunit_decay": {
+          "0": "main"
+        },
+        "prpkg_theorem2_ii_unit_decay": {
+          "0": "main"
+        },
+        "prpkg_theorem2_iii_superunit_decay": {
+          "0": "main"
+        },
+        "prpkg_theorem2_iv_all_consumed_decay": {
+          "0": "main"
+        },
+        "prpkg_theorem3_all_consumed_argmax": {
+          "0": "main"
+        }
+      },
+      "source_item_regions": {
+        "prpkg_assumption_bernoulli_success_probability_range": "main",
+        "prpkg_assumption_bounded_density_domain": "main",
+        "prpkg_assumption_common_mean_argmax": "main",
+        "prpkg_assumption_corollary3_iid_bernoulli_domain": "main",
+        "prpkg_assumption_decaying_bernoulli_domain": "main",
+        "prpkg_assumption_example1_domain": "main",
+        "prpkg_assumption_exponential_domain": "main",
+        "prpkg_assumption_finite_discrete_domain": "main",
+        "prpkg_assumption_lemmaD2_domain": "appendix",
+        "prpkg_assumption_nonnegative_gamma": "main",
+        "prpkg_assumption_pareto_domain": "main",
+        "prpkg_assumption_positive_rounding_size": "appendix",
+        "prpkg_assumption_positive_source_preference_law": "main",
+        "prpkg_assumption_positive_type_likelihoods": "main",
+        "prpkg_assumption_proposition4_radial_kernel": "appendix",
+        "prpkg_assumption_theorem3_varying_bernoulli_domain": "main",
+        "prpkg_assumption_uniform_topk_domain": "main",
+        "prpkg_corollary1_any_gamma": "main",
+        "prpkg_corollary3_iid_bernoulli": "main",
+        "prpkg_definition1_eq5_gamma_homogeneity": "main",
+        "prpkg_definition2_eq6_sequence_homogeneity": "main",
+        "prpkg_definition3_order_statistic_mean": "main",
+        "prpkg_definition3_topk_sum_formula": "main",
+        "prpkg_eq10_representation_limit": "main",
+        "prpkg_eq11_bounded_share_limit": "main",
+        "prpkg_eq12_computational_objective": "appendix",
+        "prpkg_eq13_multiple_preference_failure": "appendix",
+        "prpkg_eq14_reduced_multiple_preference": "appendix",
+        "prpkg_eq15_finite_failure_product_log": "appendix",
+        "prpkg_eq16_relaxed_failure_integral": "appendix",
+        "prpkg_eq17_gamma_limit": "appendix",
+        "prpkg_eq18_uniform_minimizes_gamma": "appendix",
+        "prpkg_eq19_profile_payoff": "appendix",
+        "prpkg_eq1_example1_expected_best": "main",
+        "prpkg_eq20_laplace_supremum": "appendix",
+        "prpkg_eq21_average_rho_unfold": "appendix",
+        "prpkg_eq22_fubini_swap": "appendix",
+        "prpkg_eq23_integral_constant": "appendix",
+        "prpkg_eq24_probability_integrates_constant": "appendix",
+        "prpkg_eq25_radial_integral_constant": "appendix",
+        "prpkg_eq26_uniform_profile_constant_payoff": "appendix",
+        "prpkg_eq2_example1_log_relaxation": "main",
+        "prpkg_eq3_weighted_objective": "main",
+        "prpkg_eq4_representation": "main",
+        "prpkg_eq7_theorem1_ii_density_tail": "main",
+        "prpkg_eq8_proposition2_uniform_finite": "main",
+        "prpkg_eq9_theorem3_log_share": "main",
+        "prpkg_example1_all_consumed": "main",
+        "prpkg_example1_top_one_calibration": "main",
+        "prpkg_lemma1_bounded_tail": "main",
+        "prpkg_lemmaD1_i_exponential_limit": "appendix",
+        "prpkg_lemmaD1_ii_power_limit": "appendix",
+        "prpkg_lemmaD1_iii_log_limit": "appendix",
+        "prpkg_lemmaD1_iv_sublinear_power_limit": "appendix",
+        "prpkg_lemmaD2_bounded_integral": "appendix",
+        "prpkg_lemmaD3_exponential_order_stats": "appendix",
+        "prpkg_lemmaD4_pareto_order_stats": "appendix",
+        "prpkg_lemmaD5_rounding": "appendix",
+        "prpkg_main_text_lemmaD1_ii_bounded_tail": "main",
+        "prpkg_proposition5_uniform_order_statistic": "appendix",
+        "prpkg_theorem1_i_finite_discrete": "main",
+        "prpkg_theorem1_ii_bounded": "main",
+        "prpkg_theorem1_iii_exponential": "main",
+        "prpkg_theorem1_iv_pareto": "main",
+        "prpkg_theorem1_v_all_consumed": "main",
+        "prpkg_theorem2_i_subunit_decay": "main",
+        "prpkg_theorem2_ii_unit_decay": "main",
+        "prpkg_theorem2_iii_superunit_decay": "main",
+        "prpkg_theorem2_iv_all_consumed_decay": "main",
+        "prpkg_theorem3_all_consumed_argmax": "main"
+      },
+      "validated_at": "2026-10-05T23:35:06Z",
+      "validator": "structured-audit-b74"
+    },
     "validated_at": "2026-09-03T13:28:26Z",
     "validator": "prpkg-source-inventory-reviewer-20260903"
   },

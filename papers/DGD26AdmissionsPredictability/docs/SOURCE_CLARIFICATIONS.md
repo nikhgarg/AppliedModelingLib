@@ -1,7 +1,6 @@
-# Source Clarifications
+# Admissions capacity, tie rules and proof corrections
 
-Source locations refer to `cited publication` and `cited publication`
-for *Capacity Constraints Make Admissions Processes Less Predictable*.
+**Theorem 1 needs a capacity condition.** The proof of Lemma A.1 separately asks for two disjoint pools of applicants. The same argument works with overlapping pools, so the lemma’s statement stays the same.
 
 ## Capacity, variability, and queue representation
 
@@ -56,3 +55,7 @@ for *Capacity Constraints Make Admissions Processes Less Predictable*.
   $C(X')$ with $C(X)$, as required for the capacity contradiction.
 - **Theorem A.11 proof, lines 656–666:** repeated applicant index → the distinct
   selected applicants $x_{s_i}$ and $x_{s_j}$ under their shared slot order.
+
+### Theorem A.11 exchange proof
+
+Adding one applicant can displace other applicants from their slots. The [exchange proof](LAP_VARIABILITY_CLEAN_PROOF.pdf) follows that chain and counts distinct priority orders. This version assumes integer weights and a unique global optimum. The checked result also covers real weights with a fixed rule for ties.

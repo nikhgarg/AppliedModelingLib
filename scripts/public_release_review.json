@@ -5,10 +5,30 @@
       "files": "dde0490654cd69a186458b0cbbde585582ef1aa4c42dded750f59ff308b16ec4",
       "scope": "d49a6e2d259cafdae53912ea0ddf50429bcbc4709c226267d5ca233e16b04292"
     },
+    "GHW01DigitalGoods": {
+      "content": "9976a6a325cace646f3698ddce9a53b600b0189e5c76cb232fd3372e98579fdd",
+      "files": "789e78090a8f2ccfe3d7c94997d47904d08138c92aa1b9b6ad40563aff230f05",
+      "scope": "d3d7a194f52e9622b85541f922f0b4859a708ec559d7a694cc2d8e76f16b4faf"
+    },
     "GS62CollegeAdmissions": {
       "content": "b38dc0bd908653dcacf55e507f4166f7bb8d8ecccc811662667cf8cdea004393",
       "files": "e24a88665f287ca58e2c75eb4b54ab0f07591c05eeafee65926c068d3da9a931",
       "scope": "d502662dda0d10c7711d378faa8eaea6f61808b7ac850def7a2a0604650b12cc"
+    },
+    "GeEtAl2024AlignmentAxioms": {
+      "content": "811408321479ec4170b65f3c0642912fd3c3d66965b1001e676b058abf8bfbb8",
+      "files": "b284648f5751dbe9d95083c960f2f5344a14d7fc219423fd13312975933d24a1",
+      "scope": "80fe500e6a3b16e252a0ab4aa3f04001b4e0c0e1bed936f03cccde355106de9e"
+    },
+    "HT26EFXChores": {
+      "content": "fc4d4ebfd96789b636865b14932fb72eba38077f06d209e6ec96c8d8d5464b4a",
+      "files": "99e6f3a008c54ec8f359b673d93d5171f79792a520504af5285d2f6cc04fbedf",
+      "scope": "c7bd308210c86caa36db172a352f3f03239c11e943c91247612fbaf72b83a0d0"
+    },
+    "KR21Monoculture": {
+      "content": "fc25dfbc4e2bd21a406462d4a0641f628fd5a46a93a6d841acc84c198779a0eb",
+      "files": "69aee7aee91776590629c913fd917a2af77a1cd7d6fc205080bdf7c2490b839a",
+      "scope": "a1843caca56f72708ec01d99fee16f91b7e8cd065f11347a3927b4057a0241a3"
     },
     "MendelsonWhang1990PriorityPricing": {
       "content": "7e054b4a7eca0a63ba3a18d4132bb5f9ac078ba35883b925667f87880b59d1d6",

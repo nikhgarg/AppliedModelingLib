@@ -42,56 +42,55 @@
 };
 
 \node[dag_result] (ClassicalCS) at (8,0) {
-  \textbf{Theorem: compressed sensing} \\
+  \textbf{Theorem 1: compressed sensing} \\
   finite Rademacher/RIP proof of $O(k\log(m/k))$ basis pursuit
 };
 
 \node[dag_lemma] (Rademacher) at (0,-3.6) {
-  \textbf{Proposition: incoherent matrices} \\
+  \textbf{Lemma 5: incoherent matrices} \\
   finite Rademacher union-bound construction
 };
 
 \node[dag_result] (Upper) at (8,-3.6) {
-  \textbf{Theorem: upper bound} \\
-  source $O_\epsilon(k^2\log m)$ wrapper from finite Rademacher envelope
+  \textbf{Theorem 2: upper bound} \\
+  a linear representation uses $O_\epsilon(k^2\log m)$ dimensions
 };
 
 \node[dag_result] (GeometryOne) at (16,-3.6) {
-  \textbf{Geometry Proposition 1} \\
+  \textbf{Proposition 9: geometry} \\
   finite construction and $o(1)$ correlation envelopes
 };
 
 \node[dag_partial] (RankTuran) at (0,-7.2) {
-  \textbf{Alon rank theorem} \\
-  cited theorem not natively proved; row normalization and counting proved
+  \textbf{Lemma 7 and Corollary 8} \\
+  Corollary 8 follows by row scaling from the cited rank bound in Lemma 7
 };
 
-\node[dag_partial] (Lower) at (8,-7.2) {
-  \textbf{Theorem: lower bound} \\
-  source-scale bound via symmetric powers; source scope pending
+\node[dag_result] (Lower) at (8,-7.2) {
+  \textbf{Theorem 3: lower bound} \\
+  the lower bound holds for $k\ge 2$ and $5k^3<\epsilon^2m$ with $0<\epsilon<1$
 };
 
 \node[dag_result] (GeometryTwo) at (16,-7.2) {
-  \textbf{Geometry Prop. 2} \\
-  printed denominator on checked range; source review pending
+  \textbf{Proposition 11: geometry} \\
+  both correlations satisfy the printed bound for $0<\epsilon<1$
 };
 
-\node[dag_partial] (Threshold) at (0,-10.8) {
-  \textbf{Theorem: threshold} \\
-  original-regime filter; source scope pending
+\node[dag_result] (Threshold) at (0,-10.8) {
+  \textbf{Theorem 12: threshold} \\
+  the lower bound holds for every $2\le k<\sqrt m$
 };
 
-\node[dag_partial] (Activation) at (8,-10.8) {
-  \textbf{Corollary: activation/bias} \\
-  original-regime filter via threshold reduction; source scope pending
+\node[dag_result] (Activation) at (8,-10.8) {
+  \textbf{Corollary 13: activation and bias} \\
+  monotone activation implies threshold separation
 };
 
 \draw[dag_arrow] (Defs.east) -- (ClassicalCS.west);
 \draw[dag_arrow] (Defs.south) -- (Rademacher.north);
 \draw[dag_arrow] (Rademacher.east) -- (Upper.west);
 \draw[dag_arrow] (Upper.east) -- (GeometryOne.west);
-% The cited rank theorem is a separate boundary; none of the three
-% lower-bound endpoints depends on it or on another endpoint.
+\draw[dag_arrow] (Threshold.east) -- (Activation.west);
 
 \end{dagPaperBody}
 \end{tikzpicture}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "external_reference",
+  "id": "ChiangEtAl26SchoolRecommendationsExternal",
+  "repository_visibility": "public",
+  "title": "Personalized Recommendations without Inducing Congestion: Mitigating Disparities in the NYC High School Match",
+  "authors": "Erica Chiang, Kenny Peng, Rebecca Lichtenstein, Brielle McDaniel, Kristen O'Neil, Dejaunique Thomas, Lianna Wright, Jon Kleinberg, Eva Tardos, and Nikhil Garg",
+  "publication": "EC, 2026",
+  "status": "formalized",
+  "code": {
+    "revision": "2e242d67e88b7420fe5261a19bf98a444ec58c1e",
+    "lean_files": 25,
+    "lean_lines": 2000,
+    "counting_method": "tracked_lean_physical_lines"
+  },
+  "links": {
+    "repository": "https://github.com/nikhgarg/school-recommendations-lean",
+    "report": "https://github.com/nikhgarg/school-recommendations-lean/blob/main/FINAL_VALIDATION_REPORT.md",
+    "lean_statements": "https://github.com/nikhgarg/school-recommendations-lean/blob/main/SchoolRecommendations/PaperInterface.lean",
+    "theorem_index": "https://github.com/nikhgarg/school-recommendations-lean/blob/main/THEOREMS.md"
+  },
+  "public_documentation": "full"
+}

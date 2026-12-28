@@ -246,16 +246,17 @@ def extension_theorem8_2_continuous_measure_revenueSpec : Prop :=
         μ values offerPrice ≤
       finiteCandidateFixedPriceBenchmark values 1
 
-/-- Source-facing semantic target migrated from `theorem9_1_bid_independent_lower_boundSpec`. -/
+/-- Theorem 9.1: a normalized binary bad input with a uniform `2/H` revenue bound. -/
 def result_theorem9_1_bid_independent_lower_boundSpec : Prop :=
   ∀ (rule : PaperBidIndependentBoundaryRule) {highValue : ℕ} {alpha : ℝ}
       (_hhigh_ge_two : 2 ≤ highValue) (_halpha_pos : 0 < alpha),
       ∃ highCount lowCount : ℕ,
         0 < highCount ∧
+        0 < lowCount ∧
         twoValueBidIndependentBoundaryRevenue rule
             highValue highCount lowCount /
             twoValueFixedPriceBenchmark highValue highCount lowCount ≤
-          1 / (highValue : ℝ) ∧
+          2 / (highValue : ℝ) ∧
         (highValue : ℝ) * alpha ≤
           twoValueFixedPriceBenchmark highValue highCount lowCount
 
@@ -272,17 +273,18 @@ def result_lemma9_2_bid_independenceSpec : Prop :=
       (bids : Agent → ℝ) (i : Agent),
       DeterministicOfferBidIndependent (deterministicAuctionOffer M bids i)
 
-/-- Source-facing semantic target migrated from `theorem9_3_deterministic_truthful_lower_boundSpec`. -/
+/-- Theorem 9.3: a normalized binary bad input for the deterministic source model. -/
 def result_theorem9_3_deterministic_lower_boundSpec : Prop :=
   ∀ {highValue : ℕ} {alpha : ℝ}
       (model : assumption_theorem9_3_primitive_set_of_bids_deterministic_source_model highValue)
       (_hhigh_ge_two : 2 ≤ highValue) (_halpha_pos : 0 < alpha),
       ∃ highCount lowCount : ℕ,
         0 < highCount ∧
+        0 < lowCount ∧
         revenue (model.auctionFamily highCount lowCount)
             (twoValueBidProfile highValue highCount lowCount) /
             twoValueFixedPriceBenchmark highValue highCount lowCount ≤
-          1 / (highValue : ℝ) ∧
+          2 / (highValue : ℝ) ∧
         (highValue : ℝ) * alpha ≤
           twoValueFixedPriceBenchmark highValue highCount lowCount
 
@@ -556,6 +558,16 @@ def definition_scarce_supplySpec : Prop :=
   (∀ {Agent : Type*}
     [Fintype Agent] [Nonempty Agent]
     (bids : Agent → ℝ) (capacity : ℕ), GHW01DigitalGoods.ProofBridge.source_scarceSupply (Agent := Agent) (bids := bids) (capacity := capacity) = SourceDefinitions.scarceSupply bids capacity)
+
+/-- The winning-probability comparison of SODA Lemma 8.1 under the monotonicity
+condition of journal Definition 8.1. The offer prices may have arbitrary laws. -/
+def extension_lemma8_1_winning_probabilitySpec : Prop :=
+  ∀ {Agent : Type*} (bid : Agent → ℝ) (offer : Agent → Measure ℝ)
+    [∀ i, IsProbabilityMeasure (offer i)]
+    (_h : ∀ i j, bid i ≤ bid j → ∀ x, x ≤ bid i →
+      ProbabilityTheory.cdf (offer i) x ≤ ProbabilityTheory.cdf (offer j) x)
+    (i j : Agent) (_hij : bid i < bid j),
+    ProbabilityTheory.cdf (offer i) (bid i) ≤ ProbabilityTheory.cdf (offer j) (bid j)
 
 end
 

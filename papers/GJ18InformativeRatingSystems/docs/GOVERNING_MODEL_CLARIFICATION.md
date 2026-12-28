@@ -1,5 +1,7 @@
 # Rating histories and ranking accuracy: model clarifications
 
+**Source clarification.** Each seller’s ratings are independent draws given quality. Theorem 1 also has two very minor indexing typos, and the appendix uses a discrete probability calculation.
+
 ## Model readings
 
 - **Ratings keep accumulating:** use a positive rating-arrival rate

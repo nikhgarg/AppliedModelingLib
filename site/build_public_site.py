@@ -23,6 +23,8 @@ from private_preview_server import render_markdown_artifact
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.public_release_external_references import load_references, render_index
 from scripts.public_release_documentation import check_checkout
+from scripts.public_release_result_index import INDEX
+from scripts import public_release_report_links as result_links
 
 REPOSITORY = "https://github.com/nikhgarg/AppliedModelingLib"
 OLD_REPOSITORY = "https://github.com/nikhgarg/EconCSLib"
@@ -80,7 +82,7 @@ def rewrite_html(content, rewrite, *, landing=False):
     return "".join(parser.parts)
 
 
-def build(repo: Path, output: Path, base_path: str = "/AppliedModelingLib") -> dict:
+def build(repo: Path, output: Path, base_path: str = "/AppliedModelingLib", *, preview=False) -> dict:
     repo, output = repo.resolve(), output.resolve()
     if output.exists() and any(output.iterdir()):
         raise ValueError("Output directory must be empty; use a fresh build directory")
@@ -92,7 +94,11 @@ def build(repo: Path, output: Path, base_path: str = "/AppliedModelingLib") -> d
     ).split("\0")) - {""}
     references = load_references(repo, tracked)
     reference_folders = {reference["id"] for reference in references}
-    scopes = check_checkout(repo, tracked)
+    # A production build may only use approved row data. Keep the existing
+    # visibility filter for private checkouts and never render unselected files.
+    row_projection = {}
+    scopes = check_checkout(repo, tracked, row_projection=row_projection, trusted_rows=not preview)
+    records, projections = row_projection["records"], row_projection["projections"]
     public = set(scopes)
     for name in sorted(tracked):
         path = PurePosixPath(name)
@@ -140,13 +146,21 @@ def build(repo: Path, output: Path, base_path: str = "/AppliedModelingLib") -> d
         else:
             name = posixpath.normpath(str(PurePosixPath(current).parent / path))
         parts = PurePosixPath(name).parts
-        if (len(parts) >= 3 and parts[0] == "papers" and parts[1] in scopes
-                and (name not in tracked or not (name in artifacts or name.endswith(".lean")))):
-            raise ValueError(f"Link to an unpublished artifact: {name}")
+        if len(parts) >= 3 and parts[0] == "papers" and parts[1] in scopes:
+            scope = scopes[parts[1]]
+            checked_index = (
+                scope["public_documentation"] == "checked_report"
+                and name == f"papers/{parts[1]}/{INDEX}" and INDEX in scope["report_files"])
+            if name not in tracked or not (name in artifacts or name.endswith(".lean") or checked_index):
+                raise ValueError(f"Link to an unpublished artifact: {name}")
         destination = url_for(name) if name in artifacts else source_url(name)
         result = urlsplit(destination)
         return urlunsplit((result.scheme, result.netloc, result.path, parsed.query, parsed.fragment))
 
+    for paper, record in records.items():
+        for name in (result_links.REPORT, *record["documents"]):
+            if f"papers/{paper}/{name}" not in artifacts:
+                raise ValueError(f"{paper}: link data references an unpublished document {name}")
     output.mkdir(parents=True, exist_ok=True)
     for name in sorted(tracked):
         path = PurePosixPath(name)
@@ -183,13 +197,26 @@ def build(repo: Path, output: Path, base_path: str = "/AppliedModelingLib") -> d
         navigation = '<nav class="artifact-links" aria-label="Paper artifacts">' + " ".join(
             f'<a href="{html.escape(url, quote=True)}">{label}</a>' for label, url in links
         ) + "</nav>"
+        paper = Path(folder).name
+        markdown = None
+        if paper in records:
+            if name == folder + "/" + result_links.REPORT:
+                markdown = projections[paper]
+            else:
+                markdown = result_links.memo_markdown(
+                    name[len(folder)+1:], (repo / name).read_text(), records[paper]
+                )
         rendered = render_markdown_artifact(
-            repo / name, css_url=base_path + "/styles/site.css", navigation=""
+            repo / name, css_url=base_path + "/styles/site.css", navigation="", markdown=markdown
         ).decode()
         rendered = rewrite_html(rendered, lambda url: rewrite(url, name))
         rendered = rendered.replace('<body class="artifact-document">',
                                     '<body class="artifact-document">' + navigation, 1)
         target.write_text(rendered)
+    for paper, record in records.items():
+        def read_html(name):
+            return (output / artifacts[f"papers/{paper}/{name}"]).read_text()
+        result_links.check_anchors(paper, record, read_html)
     result = {"public_papers": len(public), "documents": sum(n.endswith(".md") for n in artifacts),
               "assets": sum(not n.endswith(".md") for n in artifacts)}
     if references:
@@ -203,8 +230,10 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--base-path", default="/AppliedModelingLib")
+    parser.add_argument("--preview", action="store_true",
+                        help="Render a local preview of draft row links after validation")
     args = parser.parse_args()
-    print(json.dumps(build(args.repo, args.output, args.base_path), indent=2))
+    print(json.dumps(build(args.repo, args.output, args.base_path, preview=args.preview), indent=2))
 
 
 if __name__ == "__main__":

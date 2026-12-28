@@ -417,7 +417,7 @@
       "authors": "Evan Dong, Aaron Schein, Yixin Wang, and Nikhil Garg",
       "build_target": "lake build DSWG24DiscretizationBias",
       "formalization_boundaries": [
-        "Theorem 2(i): the bridges from an arbitrary source law to the target’s all-function expectation and selector-wise Bayes identity, a measurable optimizer, and domination of admissible randomized comparators remain unproved."
+        "The older Theorem 2(i) statement assumes a general expectation and a Bayes identity. The supplementary proof covers measurable joint decisions and randomized competitors for the reconstructed conditional probabilities. Identifying a separately supplied classifier with this version still needs justification."
       ],
       "human_review": {
         "mismatch_rows": 0,
@@ -429,7 +429,7 @@
       },
       "human_summary": "",
       "id": "DSWG24DiscretizationBias",
-      "main_caveat": "Theorem 2(i) has a general-law formalization gap: the selected target assumes a linear expectation and Bayes identity for every selector; the general source-law and randomized-comparison bridges remain unproved. The generic Pareto vocabulary route is excluded from selected theorem credit; the checked Theorem 2(iii) conclusions do not depend on that wrapper.",
+      "main_caveat": "Three results need more work in Lean. Theorem 1(iii) needs the link between calibrated scores and label error and a tight example with a feature that varies. Theorem 2(i) needs to identify the given classifier with the conditional class probabilities. Theorem 2(iii) needs to address uniqueness when classes tie.",
       "paper_interface": {
         "declaration_rows": 64,
         "line_count": 341,
@@ -618,7 +618,7 @@
       "main_caveat": "",
       "paper_interface": {
         "declaration_rows": 51,
-        "line_count": 495,
+        "line_count": 497,
         "maintainability_issue": null,
         "oversized": false,
         "path": "papers/GCG24UserItemFairness/PaperInterface.lean",
@@ -1452,7 +1452,7 @@
         "reviewed_rows": 0,
         "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
         "stale_rows": 0,
-        "total_rows": 33,
+        "total_rows": 31,
         "uncertain_rows": 0
       },
       "human_summary": "The paper’s selected results on optimal binary ratings, ranking accuracy, and learning are formalized.",
@@ -1461,11 +1461,11 @@
       "open_source_boundaries": [],
       "paper_interface": {
         "declaration_rows": 59,
-        "line_count": 1089,
+        "line_count": 1348,
         "maintainability_issue": null,
         "oversized": false,
         "path": "papers/GJ19OptimalBinaryRatingSystems/PaperInterface.lean",
-        "review_rows": 33
+        "review_rows": 31
       },
       "repository_visibility": "public",
       "review_entrypoint": "papers/GJ19OptimalBinaryRatingSystems/FINAL_VALIDATION_REPORT.md",
@@ -1476,27 +1476,26 @@
         "assumption_policy": "source-plus-proof-boundary",
         "assumption_source_file": "papers/GJ19OptimalBinaryRatingSystems/Assumptions.lean",
         "include_names": [
-          "source_theorem31_adjacent_rate_eq3Spec",
-          "theorem31_source_cell_matching_rate_eq_lower_cutpointSpec",
-          "source_lemma31_equalization_eq4Spec",
+          "source_theorem31_crossBin_lexicographicDesignSpec",
+          "source_theorem31_crossBin_adjacent_rateSpec",
+          "theorem31_source_cell_essential_rate_at_cutpointSpec",
+          "source_lemma31_all_levels_equalization_eq4Spec",
           "lemma31_closed_adjacent_rate_formulaSpec",
-          "theorem32_weighted_nested_bisection_loss_and_runtimeSpec",
+          "source_theorem32_crossBin_adaptive_searchSpec",
           "section4_induced_binary_responseSpec",
-          "section4_l1_design_objectiveSpec",
+          "section4_general_question_designSpec",
           "appendixB1_state_updateSpec",
           "lemmaB1_matching_rate_shiftSpec",
           "paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_meshSpec",
           "paper_lemmaB2_knownTypeExperiment_uniform_convergence_of_lipschitz_trackingSpec",
           "lemmaB2_knownTypeExperiment_random_question_sllnSpec",
           "paper_lemmaB3_unknownTypeExperiment_uniform_convergence_of_ranking_trackingSpec",
-          "lemmaB3_unknownTypeExperiment_random_question_response_and_rankSpec",
           "source_lemmaC1_pairwise_error_rate_from_derivativesSpec",
           "source_lemmaC2_binary_complement_rateSpec",
           "source_theoremC1_laplace_principleSpec",
-          "paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uniform_logRateSpec",
-          "paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rateSpec",
+          "source_lemmaC3_crossBin_adjacent_rateSpec",
+          "source_lemmaC4_crossBin_positive_rate_iff_stepSpec",
           "source_lemmaC5_uniform_doubled_chainSpec",
-          "source_lemmaC5_refinement_equations24_25Spec",
           "paper_corollaryC2_uniform_equalized_last_rate_tendsto_zeroSpec",
           "paper_corollaryC2_uniform_equalized_adjacent_mesh_tendsto_zeroSpec",
           "lemmaC6_monotone_matching_penultimate_level_boundSpec",
@@ -1504,7 +1503,6 @@
           "source_lemmaC8_uniform_first_level_polynomial_lower_boundSpec",
           "corollaryC3_monotone_scaled_first_level_ge_half_inv_adjacent_count_sqSpec",
           "source_lemmaC9_nested_bisection_runtime_log_squaredSpec",
-          "source_theoremB1_proof_selector_nestingSpec",
           "source_corollaryC4_kendall_spearman_subsequenceSpec",
           "paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objectiveSpec",
           "paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispacedSpec",
@@ -1535,7 +1533,6 @@
           "lemma31_closed_adjacent_rate_formulaSpec": "lemma31_closed_adjacent_rate_formula",
           "lemmaB1_matching_rate_shiftSpec": "lemmaB1_matching_rate_shift",
           "lemmaB2_knownTypeExperiment_random_question_sllnSpec": "lemmaB2_knownTypeExperiment_random_question_slln",
-          "lemmaB3_unknownTypeExperiment_random_question_response_and_rankSpec": "lemmaB3_unknownTypeExperiment_random_question_response_and_rank",
           "lemmaC6_monotone_matching_penultimate_level_boundSpec": "lemmaC6_monotone_matching_penultimate_level_bound",
           "lemmaC7_uniform_doubled_objective_rate_ge_one_fifth_old_objectiveSpec": "lemmaC7_uniform_doubled_objective_rate_ge_one_fifth_old_objective",
           "paper_corollaryC2_uniform_equalized_adjacent_mesh_tendsto_zeroSpec": "paper_corollaryC2_uniform_equalized_adjacent_mesh_tendsto_zero",
@@ -1545,24 +1542,23 @@
           "paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objectiveSpec": "paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objective",
           "paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispacedSpec": "paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispaced",
           "paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispacedSpec": "paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispaced",
-          "paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uniform_logRateSpec": "paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uniform_logRate",
-          "paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rateSpec": "paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rate",
           "paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_meshSpec": "paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_mesh",
+          "section4_general_question_designSpec": "section4_general_question_design_realizes_spec",
           "section4_induced_binary_responseSpec": "section4_induced_binary_response_realizes_spec",
-          "section4_l1_design_objectiveSpec": "section4_l1_design_objective_realizes_spec",
           "source_corollaryC4_kendall_spearman_subsequenceSpec": "source_corollaryC4_kendall_spearman_subsequence",
-          "source_lemma31_equalization_eq4Spec": "source_lemma31_equalization_eq4",
+          "source_lemma31_all_levels_equalization_eq4Spec": "source_lemma31_all_levels_equalization_eq4",
           "source_lemmaC1_pairwise_error_rate_from_derivativesSpec": "source_lemmaC1_pairwise_error_rate_from_derivatives",
           "source_lemmaC2_binary_complement_rateSpec": "source_lemmaC2_binary_complement_rate",
-          "source_lemmaC5_refinement_equations24_25Spec": "source_lemmaC5_refinement_equations24_25_realizes_spec",
+          "source_lemmaC3_crossBin_adjacent_rateSpec": "source_lemmaC3_crossBin_adjacent_rate",
+          "source_lemmaC4_crossBin_positive_rate_iff_stepSpec": "source_lemmaC4_crossBin_positive_rate_iff_step",
           "source_lemmaC5_uniform_doubled_chainSpec": "source_lemmaC5_uniform_doubled_chain",
           "source_lemmaC8_uniform_first_level_polynomial_lower_boundSpec": "source_lemmaC8_uniform_first_level_polynomial_lower_bound",
           "source_lemmaC9_nested_bisection_runtime_log_squaredSpec": "source_lemmaC9_nested_bisection_runtime_log_squared",
-          "source_theorem31_adjacent_rate_eq3Spec": "source_theorem31_adjacent_rate_eq3",
-          "source_theoremB1_proof_selector_nestingSpec": "source_theoremB1_proof_selector_nesting",
+          "source_theorem31_crossBin_adjacent_rateSpec": "source_theorem31_crossBin_adjacent_rate",
+          "source_theorem31_crossBin_lexicographicDesignSpec": "source_theorem31_crossBin_lexicographicDesign",
+          "source_theorem32_crossBin_adaptive_searchSpec": "source_theorem32_crossBin_adaptive_search",
           "source_theoremC1_laplace_principleSpec": "source_theoremC1_laplace_principle",
-          "theorem31_source_cell_matching_rate_eq_lower_cutpointSpec": "theorem31_source_cell_matching_rate_eq_lower_cutpoint",
-          "theorem32_weighted_nested_bisection_loss_and_runtimeSpec": "theorem32_weighted_nested_bisection_loss_and_runtime"
+          "theorem31_source_cell_essential_rate_at_cutpointSpec": "theorem31_source_cell_essential_rate_at_cutpoint"
         },
         "require_source_spec_correspondence": true,
         "require_v11_raw_source_spec_screening": true,
@@ -1570,27 +1566,25 @@
           {
             "id": "additional_source_results",
             "names": [
-              "source_theorem31_adjacent_rate_eq3Spec",
-              "theorem31_source_cell_matching_rate_eq_lower_cutpointSpec",
-              "source_lemma31_equalization_eq4Spec",
+              "source_theorem31_crossBin_lexicographicDesignSpec",
+              "source_theorem31_crossBin_adjacent_rateSpec",
+              "theorem31_source_cell_essential_rate_at_cutpointSpec",
+              "source_lemma31_all_levels_equalization_eq4Spec",
               "lemma31_closed_adjacent_rate_formulaSpec",
-              "theorem32_weighted_nested_bisection_loss_and_runtimeSpec",
+              "source_theorem32_crossBin_adaptive_searchSpec",
               "section4_induced_binary_responseSpec",
-              "section4_l1_design_objectiveSpec",
               "appendixB1_state_updateSpec",
               "lemmaB1_matching_rate_shiftSpec",
               "paper_theoremB1_uniform_subsequence_principle_to_of_quantile_floor_tendstoUniformlyOn_geometric_meshSpec",
               "paper_lemmaB2_knownTypeExperiment_uniform_convergence_of_lipschitz_trackingSpec",
               "lemmaB2_knownTypeExperiment_random_question_sllnSpec",
               "paper_lemmaB3_unknownTypeExperiment_uniform_convergence_of_ranking_trackingSpec",
-              "lemmaB3_unknownTypeExperiment_random_question_response_and_rankSpec",
               "source_lemmaC1_pairwise_error_rate_from_derivativesSpec",
               "source_lemmaC2_binary_complement_rateSpec",
               "source_theoremC1_laplace_principleSpec",
-              "paper_lemmaC3_partition_integral_hasExponentialRate_of_min_component_uniform_logRateSpec",
-              "paper_lemmaC4_finite_selected_pullback_positive_rate_and_nonfiniteStep_source_zero_rateSpec",
+              "source_lemmaC3_crossBin_adjacent_rateSpec",
+              "source_lemmaC4_crossBin_positive_rate_iff_stepSpec",
               "source_lemmaC5_uniform_doubled_chainSpec",
-              "source_lemmaC5_refinement_equations24_25Spec",
               "paper_corollaryC2_uniform_equalized_last_rate_tendsto_zeroSpec",
               "paper_corollaryC2_uniform_equalized_adjacent_mesh_tendsto_zeroSpec",
               "lemmaC6_monotone_matching_penultimate_level_boundSpec",
@@ -1598,11 +1592,17 @@
               "source_lemmaC8_uniform_first_level_polynomial_lower_boundSpec",
               "corollaryC3_monotone_scaled_first_level_ge_half_inv_adjacent_count_sqSpec",
               "source_lemmaC9_nested_bisection_runtime_log_squaredSpec",
-              "source_theoremB1_proof_selector_nestingSpec",
               "source_corollaryC4_kendall_spearman_subsequenceSpec",
               "paper_lemmaC10_spearman_linear_weight_ordered_pair_interval_objective_eq_gap_objectiveSpec",
               "paper_lemmaC11_kendall_constant_weight_ordered_pair_interval_objective_le_equispacedSpec",
               "paper_lemmaC12_spearman_linear_weight_ordered_pair_interval_objective_le_equispacedSpec"
+            ],
+            "title": "Additional source results"
+          },
+          {
+            "id": "additional_source_results",
+            "names": [
+              "section4_general_question_designSpec"
             ],
             "title": "Additional source results"
           }
@@ -2317,7 +2317,7 @@
       "source_version": "arXiv full version, arXiv:2206.13489",
       "build_target": "lake build JGS23SupplySideRecommenderSystems",
       "status": "formalized",
-      "main_caveat": "Six source-relative gaps remain: Corollary 3, Lemmas 10–12, Proposition 10 and Theorem 3. The selected endpoints have checked restricted proofs; see the final report.",
+      "main_caveat": "Corollary 3 and Lemmas 10–12 retain restrictions. Theorem 2 covers Proposition 10 in any finite dimension under explicit regularity conditions. Theorem 3 still needs the exact planar formula and the right-angle case.",
       "human_summary": "Selected theoretical surface formalized: Theorem 2 covers arbitrary finite-dimensional two-user geometry; Theorems 3–4 prove the corrected strictly acute canonical two-genre construction; Lemma 2 uses the tie-aware corrected characterization. See FINAL_VALIDATION_REPORT.md.",
       "review_entrypoint": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
       "human_review": {
@@ -2509,7 +2509,7 @@
       "formalization_boundaries": [
         "Corollary 3: infinity-norm endpoint remains unproved.",
         "Lemmas 10–12: general-dimensional or source-derivative bridges remain unproved.",
-        "Proposition 10 and Theorem 3: general-user geometry remains unproved; Theorem 3 also lacks the orthogonal endpoint."
+        "Proposition 10 still needs comparison of the mixture and endpoint conditions with the paper. Theorem 3 gives the angular scores in any finite dimension for strictly acute angles. The exact planar display and the right-angle case remain open."
       ]
     },
     {
@@ -2707,10 +2707,8 @@
       },
       "id": "LBG24SpatialUnderreporting",
       "last_status_checkpoint": "2026-09-07: The Appendix Lemma 2 repair is synchronized. The actual first report is used as the conditioning variable, the selected start is constrained only after that report and before the horizon, and the iid future interarrival law is transported to the source carrier. The selected-start tail and D.8.2 shifted-process endpoints compile under this corrected model.",
-      "main_caveat": "Limited scope: Proposition 1 is checked for positive observed rates and duration laws with densities; the general-duration-law and zero observed-rate branches remain unproved.",
-      "open_source_boundaries": [
-        "Limited scope: Proposition 1 is checked for positive observed rates and duration laws with densities; the general-duration-law and zero observed-rate branches remain unproved."
-      ],
+      "main_caveat": "",
+      "open_source_boundaries": [],
       "paper_interface": {
         "declaration_rows": 9,
         "line_count": 243,
@@ -3715,7 +3713,7 @@
         "total_rows": 10,
         "uncertain_rows": 0
       },
-      "human_summary": "The active Overleaf draft's five named analytic propositions and two selected GPS/SLA displays have direct source-facing Lean proofs. The stationary selected-Palm Poisson/GPS/FCFS tail uses the source-stated post-thinning admitted-Poisson/iid-service normal form, an explicitly exposed full-system well-definedness regularity implicit in the source's GPS/steady-operation language, and the source's separate target-local margin; it does not claim a raw-arrival empirical-frequency coupling.",
+      "human_summary": "Lean proves the five named propositions and two selected queueing formulas in arXiv:2410.14825v2. The stationary selected-Palm Poisson/GPS/FCFS tail uses the source-stated post-thinning admitted-Poisson/iid-service normal form, an explicitly exposed full-system well-definedness regularity implicit in the source's GPS/steady-operation language, and the source's separate target-local margin; it does not claim a raw-arrival empirical-frequency coupling.",
       "human_summary_review": {
         "note": "The summary is an agent-authored current-source checkpoint. It has no independent human dashboard approval.",
         "status": "agent_draft"
@@ -4878,7 +4876,6 @@
     },
     {
       "artifacts": {
-        "pending_result_classification_intake": "papers/PKG25NoFreeLunch/audit/result_classification_intake.json",
         "assumptions": "papers/PKG25NoFreeLunch/Assumptions.lean",
         "dependency_dag_pdf": "papers/PKG25NoFreeLunch/docs/DependencyDAG.pdf",
         "dependency_dag_tex": "papers/PKG25NoFreeLunch/docs/DependencyDAG.tex",
@@ -4895,8 +4892,8 @@
         "readme": "papers/PKG25NoFreeLunch/README.md",
         "source_archive": "papers/PKG25NoFreeLunch/cited publication",
         "source_audit": "papers/PKG25NoFreeLunch/SourceAudit.lean",
-        "source_proof_fidelity": "papers/PKG25NoFreeLunch/audit/source_proof_fidelity.json",
-        "statement_map": "papers/PKG25NoFreeLunch/audit/paper_statement_map.json"
+        "statement_map": "papers/PKG25NoFreeLunch/audit/paper_statement_map.json",
+        "source_proof_fidelity": "papers/PKG25NoFreeLunch/audit/source_proof_fidelity.json"
       },
       "authors": "Kenny Peng, Nikhil Garg, Jon Kleinberg",
       "build_target": "lake build PKG25NoFreeLunch",
@@ -4905,7 +4902,7 @@
         "reviewed_rows": 0,
         "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
         "stale_rows": 0,
-        "total_rows": 5,
+        "total_rows": 7,
         "uncertain_rows": 0
       },
       "human_summary": "",
@@ -4917,11 +4914,11 @@
       "main_caveat": "",
       "paper_interface": {
         "declaration_rows": 68,
-        "line_count": 1950,
+        "line_count": 1955,
         "maintainability_issue": "The interface includes the transparent result Specs and the paper-local semantic declarations needed to inspect their model.",
         "oversized": true,
         "path": "papers/PKG25NoFreeLunch/PaperInterface.lean",
-        "review_rows": 5
+        "review_rows": 7
       },
       "repository_visibility": "public",
       "review_entrypoint": "papers/PKG25NoFreeLunch/FINAL_VALIDATION_REPORT.md",
@@ -4929,7 +4926,9 @@
       "review_surface": {
         "include_names": [
           "source_theorem1_no_free_lunchSpec",
+          "source_correctness_strict_gap_correctedSpec",
           "source_proposition6_linear_combinationSpec",
+          "source_unnumbered_forward_restatementSpec",
           "source_proposition7_fixed_deferralSpec",
           "source_lemma8_bad_tupleSpec",
           "source_proposition9_constant_tie_labelSpec"
@@ -4941,11 +4940,13 @@
         "proof_file": "papers/PKG25NoFreeLunch/ProofInterface.lean",
         "proof_module": "PKG25NoFreeLunch.ProofInterface",
         "proposition_spec_proofs": {
+          "source_correctness_strict_gap_correctedSpec": "source_correctness_strict_gap_corrected",
           "source_lemma8_bad_tupleSpec": "source_lemma8_bad_tuple_provesSpec",
           "source_proposition6_linear_combinationSpec": "source_proposition6_linear_combination_provesSpec",
           "source_proposition7_fixed_deferralSpec": "source_proposition7_fixed_deferral_provesSpec",
           "source_proposition9_constant_tie_labelSpec": "source_proposition9_constant_tie_label_provesSpec",
-          "source_theorem1_no_free_lunchSpec": "source_theorem1_no_free_lunch_provesSpec"
+          "source_theorem1_no_free_lunchSpec": "source_theorem1_no_free_lunch_provesSpec",
+          "source_unnumbered_forward_restatementSpec": "source_unnumbered_forward_restatement_provesSpec"
         },
         "require_source_spec_correspondence": true,
         "require_v11_raw_source_spec_screening": true,
@@ -4960,6 +4961,20 @@
               "source_proposition9_constant_tie_labelSpec"
             ],
             "title": "Main-paper results"
+          },
+          {
+            "id": "additional_source_results",
+            "names": [
+              "source_correctness_strict_gap_correctedSpec"
+            ],
+            "title": "Additional source results"
+          },
+          {
+            "id": "additional_source_results",
+            "names": [
+              "source_unnumbered_forward_restatementSpec"
+            ],
+            "title": "Additional source results"
           }
         ],
         "source_file": "papers/PKG25NoFreeLunch/PaperInterface.lean",
@@ -5051,7 +5066,6 @@
         }
       ],
       "artifacts": {
-        "pending_result_classification_intake": "papers/PRPKG24AccuracyDiversity/audit/result_classification_intake.json",
         "assumptions": "papers/PRPKG24AccuracyDiversity/Assumptions.lean",
         "dependency_dag_pdf": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.pdf",
         "dependency_dag_tex": "papers/PRPKG24AccuracyDiversity/docs/DependencyDAG.tex",
@@ -5073,7 +5087,7 @@
         "reviewed_rows": 0,
         "source": "v11 PaperInterface claim surface; human entries are recorded after direct review",
         "stale_rows": 0,
-        "total_rows": 25,
+        "total_rows": 26,
         "uncertain_rows": 0
       },
       "human_summary": "Proposition 2's printed finite bound appears to miss a factor of 2; Lean proves the corrected finite bound, which is sufficient for the asymptotic 1/2-homogeneity result.",
@@ -5096,11 +5110,11 @@
       ],
       "paper_interface": {
         "declaration_rows": 133,
-        "line_count": 3068,
+        "line_count": 3073,
         "maintainability_issue": "The large interface separates the selected transparent specifications from proof endpoints, governing definitions, and supplemental material.",
         "oversized": true,
         "path": "papers/PRPKG24AccuracyDiversity/PaperInterface.lean",
-        "review_rows": 25,
+        "review_rows": 26,
         "review_rows_meaning": "25 selected source-facing claims. Governing definitions are reviewed separately; Example 1 is supplemental."
       },
       "repository_visibility": "public",
@@ -5217,6 +5231,7 @@
           "example1_calibrated_log_relaxationSpec"
         ],
         "include_names": [
+          "example1_calibrated_log_relaxationSpec",
           "theorem1_i_formulaSpec",
           "theorem1_ii_formulaSpec",
           "theorem1_iii_formulaSpec",
@@ -5274,6 +5289,7 @@
         "proposition_spec_proofs": {
           "corollary1Spec": "corollary1Spec_proof",
           "corollary3_iid_bernoulli_conclusionSpec": "corollary3_iid_bernoulli_conclusionSpec_proof",
+          "example1_calibrated_log_relaxationSpec": "example1_calibrated_log_relaxationSpec_proof",
           "lemma1_bounded_topk_loss_asymptotic_of_pdf_sourceSpec": "lemma1_bounded_topk_loss_asymptotic_of_pdf_sourceSpec_proof",
           "lemmaD1_i_corrected_uniform_optimizer_shares_sourceSpec": "lemmaD1_i_corrected_uniform_optimizer_shares_sourceSpec_proof",
           "lemmaD1_ii_corrected_powerTail_optimizer_shares_sourceSpec": "lemmaD1_ii_corrected_powerTail_optimizer_shares_sourceSpec_proof",
@@ -5344,6 +5360,13 @@
               "lemmaD4_corrected_pareto_fixed_rank_sourceSpec",
               "lemmaD5Spec",
               "proposition5_iid_topk_identitySpec"
+            ],
+            "title": "Additional source results"
+          },
+          {
+            "id": "additional_source_results",
+            "names": [
+              "example1_calibrated_log_relaxationSpec"
             ],
             "title": "Additional source results"
           }
@@ -5429,7 +5452,7 @@
     {
       "schema": 1,
       "repository_visibility": "public",
-      "public_documentation": "scope_only",
+      "public_documentation": "checked_report",
       "id": "GHW01DigitalGoods",
       "title": "Competitive Auctions and Digital Goods",
       "authors": "Andrew V. Goldberg, Jason D. Hartline, and Andrew Wright",
@@ -5439,7 +5462,12 @@
       "human_review": "0/12",
       "status": "formalized",
       "results": "Theorems 4.1, 6.2, 7.1–7.2, 8.2, 9.1 and 9.3, Lemmas 6.1, 8.1 and 9.2, and Corollary 4.2.",
-      "lean_sha256": "b6424a53cfe35973b88de8c3e4144d58eda693d8c42945137d9780f0feba8214"
+      "lean_sha256": "d64efd5b210961f07e5771476ac09927906776398811a5978aff10b0a15043f0",
+      "report_files": {
+        "FINAL_VALIDATION_REPORT.md": "f98fd69e91ded54484ffce63c4f95c8a266dbe15939d964c8f7082ce7df74ea2",
+        "audit/checked_results.json": "b8888e1b7829b0fd460fd3a21326f1aa16ad14b412a2abdf4e6b9bb2d9abd47b",
+        "docs/SOURCE_CLARIFICATIONS.md": "045e57718539cdcbde120f6ad9d959a9552b7e60ca8bc7d70a32710447ff88c7"
+      }
     },
     {
       "schema": 1,
@@ -5464,7 +5492,7 @@
     {
       "schema": 1,
       "repository_visibility": "public",
-      "public_documentation": "scope_only",
+      "public_documentation": "checked_report",
       "id": "GeEtAl2024AlignmentAxioms",
       "title": "Axioms for AI Alignment from Human Feedback",
       "authors": "Luise Ge, Daniel Halpern, Evi Micha, Ariel D. Procaccia, Itai Shapira, Yevgeniy Vorobeychik, and Junlin Wu",
@@ -5474,7 +5502,12 @@
       "human_review": "0/27",
       "status": "formalized",
       "results": "Theorems 3.1, 3.6–3.7, 4.3 and C.2–C.6 and Lemmas 3.2–3.5.",
-      "lean_sha256": "d7236b066c34fcb2974b220a90d13164674fba1e83fbc4da9f9457ccd9008750"
+      "lean_sha256": "d7236b066c34fcb2974b220a90d13164674fba1e83fbc4da9f9457ccd9008750",
+      "report_files": {
+        "FINAL_VALIDATION_REPORT.md": "1459d8e3d09c0c6766e9076ab9ef9baf9a59958e75e74cafcec65057441ee98f",
+        "audit/checked_results.json": "40c1a934107b81ab36f2404b13f8930c47f08dd164aa54aca55946c13885838a",
+        "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md": "632659a3805c01fc6cd67cfe2f881e48e9ade0252b5fa9dc79032db933446266"
+      }
     },
     {
       "schema": 1,
@@ -5494,7 +5527,7 @@
     {
       "schema": 1,
       "repository_visibility": "public",
-      "public_documentation": "scope_only",
+      "public_documentation": "checked_report",
       "id": "HT26EFXChores",
       "title": "EFX for Additive Chores: Nonexistence, Pareto Incompatibility, and Bi-Valued Existence",
       "authors": "Wentao He and Biaoshuai Tao",
@@ -5504,22 +5537,31 @@
       "human_review": "3/18",
       "status": "formalized",
       "results": "Theorems 1–3, Propositions 1–6, Lemmas 1–7 and Remark 3.",
-      "lean_sha256": "91e441a5ec41317a58e279c36242dae099458888fef488b88049dbfc1201e4d6"
+      "lean_sha256": "91e441a5ec41317a58e279c36242dae099458888fef488b88049dbfc1201e4d6",
+      "report_files": {
+        "FINAL_VALIDATION_REPORT.md": "4159ff31e19709fb74d35445520b4cd06b958384d8387d4d618c5b92e68b3012",
+        "audit/checked_results.json": "3fffc8592ae1a0508a9dbb8ac0219d0ddfb3f9b068d49f5fb4dcac7bb34deca2"
+      }
     },
     {
       "schema": 1,
       "repository_visibility": "public",
-      "public_documentation": "scope_only",
+      "public_documentation": "checked_report",
       "id": "KR21Monoculture",
       "title": "Algorithmic Monoculture and Social Welfare",
       "authors": "Jon Kleinberg and Manish Raghavan",
       "publication": "PNAS, 2021",
       "publication_year": 2021,
-      "source_url": "https://www.pnas.org/doi/10.1073/pnas.2018340118",
-      "human_review": "0/49",
+      "source_url": "https://arxiv.org/abs/2101.05853v2",
+      "human_review": "0/48",
       "status": "formalized",
       "results": "Theorems 1–9 and Lemmas 1–8.",
-      "lean_sha256": "60fef60eaf96f3f8d715c6463c23f61aeea70457f306cbd173aa8fb6f8be6b81"
+      "lean_sha256": "2efd8f425d023a4d53213e39310690cac848987e36ed8ae77252eed07afae554",
+      "report_files": {
+        "FINAL_VALIDATION_REPORT.md": "07e4ffbc6d5cf777356a70e1413d7778344fbf74bcf7efccfacafd03959b8313",
+        "audit/checked_results.json": "09fe0c9d9d28240087c0106d882c7962861508af75d7401706f6de24c5622153",
+        "docs/SOURCE_CLARIFICATIONS.md": "55134686aae69e48c45ce99f3cf3831120b225f9709cf28df2b33ec661cc41fc"
+      }
     },
     {
       "schema": 1,

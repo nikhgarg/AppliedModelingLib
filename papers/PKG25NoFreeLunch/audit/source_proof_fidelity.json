@@ -65,7 +65,7 @@
       "status_impact_rationale": "The source wording is under-specified on null prediction fibers, but the user approved the event-calibration reading as the formal source model. Lean proves calibration and the advertised accuracy formula in that explicit model."
     },
     {
-      "acceptance_condition": "Lean checks equal point accuracies for the paper's correct and incorrect labels at eta=1/2, and separately derives a strict gap from correctness, incorrectness, and eta not equal to 1/2.",
+      "acceptance_condition": "The current selected endpoint proves pointwise strict dominance for eta != 1/2. The memo supplies the written full-source-domain counterexample to global strict dominance. The retained Lean half-tie fact proves pointwise equality only and is not a current Lean refutation credential for that global archival sentence.",
       "affected_source_locators": [
         "audit/cited publication:83-94"
       ],
@@ -73,12 +73,12 @@
       "id": "PKG25-CORRECTNESS-TIE-01",
       "repair_obligation": "Exhibit the half-tie counterexample and prove strict accuracy dominance after adding eta not equal to one half.",
       "resolution": "corrected_source_statement",
-      "resolution_evidence": "The checked interface contains both the half-tie counterexample and the repaired strict-gap statement; the Lemma 8 witness proves its strict comparisons directly rather than using the defective unrestricted sentence.",
+      "resolution_evidence": "The current selected source_correctness_strict_gap_corrected endpoint proves the off-half pointwise replacement. The retained source_correctness_strict_gap_half_tie_counterexample theorem proves equality of pointAccuracy at eta=1/2. The separate full-source-domain calibrated counterexample is the written argument in docs/SOURCE_CLARIFICATIONS.md; it is not inferred from replacement approval or from the pointwise equality theorem.",
       "source_claim": "The proof preliminaries claim that one positive-mass point where classifier i is correct and classifier j is incorrect always makes i strictly more accurate than j.",
       "source_locator": "audit/cited publication:83-94",
       "statement_impact": "source_statement",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "At conditional label probability one half, the tie convention names one label correct and the other incorrect although both have accuracy one half. Adding the omitted non-tie condition repairs the observation, and later witness cells that use strict correctness have conditional label probability zero or one."
+      "status_impact_rationale": "At a conditional half-tie, the two binary labels have equal point accuracy. The memo gives a calibrated two-input counterexample to the archival global strict-dominance sentence. The selected current replacement is the pointwise strict comparison for eta != 1/2; the unrestricted global sentence is not credited. Lemma 8 remains unchanged."
     },
     {
       "acceptance_condition": "The checked mixture uses one nonnegative weight per component, proves that the weights sum to one, and derives both displayed accuracy equations with the same component index.",
@@ -115,7 +115,7 @@
       "status_impact_rationale": "The source does not spell out measurability or a null-cell value, but the user approved the finite measurable, zero-cell totalization used by every source witness as the formal source reading."
     },
     {
-      "acceptance_condition": "Lean proves the forward theorem under the explicit raw joint-law event-calibration convention and constructs a finite calibrated one-agent setting on which an interior-non-collaborative boundary-flipping strategy has agent accuracy one and strategy accuracy zero.",
+      "acceptance_condition": "The selected current source-domain endpoint proves only reliability implies non-collaboration. The archival converse is refuted by the memo's written cube-domain one-agent example. The retained all-real-profile strategy theorem and old refutesSpec are preserved separately; they are not a current full-source-domain Lean-refutation credential.",
       "affected_source_locators": [
         "audit/cited publication:42-54",
         "audit/cited publication:135-148"
@@ -124,12 +124,12 @@
       "id": "PKG25-IFF-BOUNDARY-01",
       "repair_obligation": "Keep the source's forward reliability-to-non-collaboration theorem and refute the converse using a non-collaborative strategy whose boundary behavior fails reliability on a calibrated setting.",
       "resolution": "corrected_source_statement",
-      "resolution_evidence": "The checked interface proves the forward implication and an explicit raw joint-law refutation of the converse by embedding the calibrated finite boundary setting.",
+      "resolution_evidence": "The current selected source_unnumbered_forward_restatement_provesSpec proves the forward replacement for SourceCollaborationStrategy and SourceReliableJointLaw. The retained source_iff_converse_boundary_counterexample theorem proves NonCollaborative boundaryFlipStrategy and not ReliableJointLaw boundaryFlipStrategy for the older all-real-profile CollaborationStrategy interface; source_unnumbered_iff_restatement_refutesSpec refutes that older target. These proved artifacts remain intact. They are not reused as a current refutation of the exact selected cube-domain archival contract. Full-source-domain falsity is supplied separately by the written calibrated boundary example in docs/SOURCE_CLARIFICATIONS.md.",
       "source_claim": "The proof section restates Theorem 1 as an if-and-only-if between reliability and the interior fixed-agent/fixed-tie condition, although Definition 4 constrains no boundary profile.",
       "source_locator": "audit/cited publication:135-148",
       "statement_impact": "source_statement",
       "status_impact": "formalized_note",
-      "status_impact_rationale": "The advertised Theorem 1 is only the forward implication and the source proof establishes that direction. Removing the accidental converse leaves the main theorem and proof route unchanged; the failure is confined to unconstrained boundary behavior already acknowledged by Definition 4."
+      "status_impact_rationale": "The archival converse fails because interior non-collaboration leaves boundary behavior unconstrained. The selected current replacement retains the forward implication, matching the numbered Theorem 1. The memo gives a full-source-domain written boundary counterexample; the retained theorem on the older real-profile strategy interface has a distinct scope."
     },
     {
       "acceptance_condition": "Lean formalizes the entire S1 family for 0 < epsilon < 1/2, proves the displayed masses, predictors, calibration, and strict gap for every other agent.",

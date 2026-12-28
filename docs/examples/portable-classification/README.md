@@ -83,44 +83,49 @@ if not findings.empty:
 
 ## Join accepted public classifications
 
-Use this last example in a checkout that contains accepted classification
-files. It returns an empty table when only pending records are available.
-
-The accepted public files have `components` and `evidence_items`, rather than
-the portable format's `target_bindings` and `comparisons`. The same clause key
-works for these files. This example reads every paper that currently has an
-accepted public classification, preserving source items with no classified
-clause. Install `pandas` separately and run from the repository root:
+Run this example from the repository root with pandas installed. It keeps
+every accepted comparison and every clause in the corresponding public source
+maps. Some papers publish comparisons without a separate source map.
+An outer join keeps those comparisons available for analysis.
 
 ```python
 import hashlib
 import json
 from pathlib import Path
 import pandas as pd
+from scripts.result_classification import public_record_errors
 
 source_rows, comparison_rows = [], []
 for path in sorted(Path("papers").glob("*/audit/result_classification.json")):
     classification = json.loads(path.read_text())
-    source_bytes = (path.parent / "paper_statement_map.json").read_bytes()
-    source = json.loads(source_bytes)
-    source_map_sha256 = hashlib.sha256(source_bytes).hexdigest()
-    assert classification["paper"] == source["paper"]
-    for item_id, item in source["items"].items():
-        for atom in item.get("source_claim_atoms", []) or [{}]:
-            source_rows.append({
-                "paper": source["paper"], "source_map_sha256": source_map_sha256,
-                "source_item_id": item_id,
-                "source_claim_atom_id": atom.get("id"), "statement": item.get("statement"),
-                "source_kind": item.get("source_kind"),
-                "statement_placement": item.get("statement_placement"),
-                "mapped_lean_route": atom.get("reviewed_lean_route"),
-            })
+    errors = public_record_errors(classification)
+    paper = classification["paper"]
+    if errors or paper != path.parents[1].name:
+        raise ValueError((path, errors))
+    version = {"paper": paper, "record_version": classification["public_content_sha256"]}
+    map_path = path.with_name("paper_statement_map.json")
+    if map_path.is_file():
+        source_bytes = map_path.read_bytes()
+        source = json.loads(source_bytes)
+        source_map_sha256 = hashlib.sha256(source_bytes).hexdigest()
+        assert source["paper"] == path.parents[1].name
+        for item_id, item in source["items"].items():
+            for atom in item.get("source_claim_atoms", []) or [{}]:
+                source_rows.append({
+                    **version, "source_map_sha256": source_map_sha256,
+                    "source_item_id": item_id,
+                    "source_claim_atom_id": atom.get("id"), "statement": item.get("statement"),
+                    "source_kind": item.get("source_kind"),
+                    "statement_placement": item.get("statement_placement"),
+                    "mapped_lean_route": atom.get("reviewed_lean_route"),
+                })
     for component_id, component in classification["components"].items():
         evidence = classification["evidence_items"][component["source_item_id"]]
         target = evidence["target_projections"][component["scope"]["target_selector"]]
         for clause_id in component["source_claim_atom_ids"]:
             comparison_rows.append({
-                "paper": classification["paper"], "source_item_id": component["source_item_id"],
+                **version, "map_available": map_path.is_file(),
+                "source_item_id": component["source_item_id"],
                 "source_claim_atom_id": clause_id, "comparison_id": component_id,
                 "label": component["label"], "labels": component["labels"],
                 "relationship": component.get("relationship"),
@@ -130,32 +135,34 @@ for path in sorted(Path("papers").glob("*/audit/result_classification.json")):
                 "target_selector": component["scope"]["target_selector"],
                 "expanded_target_sha256": target["expanded_target_sha256"],
             })
-key = ["paper", "source_item_id", "source_claim_atom_id"]
+key = ["paper", "record_version", "source_item_id", "source_claim_atom_id"]
 sources = pd.DataFrame(source_rows, columns=key + [
     "source_map_sha256", "statement", "source_kind", "statement_placement", "mapped_lean_route"])
 comparisons = pd.DataFrame(comparison_rows, columns=key + [
-    "comparison_id", "label", "labels", "relationship", "target_id", "lean_declaration",
+    "map_available", "comparison_id", "label", "labels", "relationship", "target_id", "lean_declaration",
     "proof_relation", "target_selector", "expanded_target_sha256"])
-master = sources.merge(comparisons, on=key, how="left")
-unmatched = comparisons.merge(sources[key].drop_duplicates(), on=key, how="left", indicator=True)
-unmatched = unmatched[unmatched["_merge"] == "left_only"].drop(columns="_merge")
-print(master[[*key, "comparison_id", "target_id", "label"]].to_string(index=False))
-print("Classifications with no matching source clause:", len(unmatched))
+master = sources.merge(comparisons, on=key, how="outer", validate="one_to_many",
+                       indicator=True)
+missing_map = master["_merge"].eq("right_only") & master["map_available"].eq(False)
+master["join_status"] = master["_merge"].map({
+    "both": "matched", "left_only": "unclassified", "right_only": "unmatched_clause"
+}).astype(object)
+master.loc[missing_map, "join_status"] = "map_unavailable"
+print(master.groupby(["paper", "join_status"]).size())
 ```
 
-A missing label means no accepted component was joined; it is not an Exact
-judgment. `unmatched` retains accepted components without a matching source
-clause for inspection. Several components can match one clause. `mapped_lean_route` comes
-from the source map, while the expanded-target digest comes from the accepted
-component's selected target projection. `target_id` identifies the native Lean
-specification; `lean_declaration` names its evidence endpoint, and
-`proof_relation` distinguishes proof from refutation. The target ID is scoped
-by paper and may use a different host's identifier in a portable package. These
-IDs are join coordinates, not
-proof that the source map is the exact version reviewed. `source_map_sha256`
-identifies the map used for this table; it is not an asserted review binding.
-Check retained source and target identities before combining different snapshots. The source maps
-currently do not all provide structured statement placement.
+`map_unavailable` means there is no separate map in this checkout.
+`unmatched_clause` means the map exists but lacks the comparison's clause.
+An `unclassified` clause has no accepted comparison in this join. Leave its
+label blank.
 
-The optional public component `relationship` is absent in older projections; its
-absence does not mean `equivalent`.
+Each comparison can span several clauses. To count comparisons, drop rows
+without `comparison_id` and count distinct combinations of `paper`,
+`record_version` and `comparison_id`. An empty table is expected when the
+checkout contains only pending records.
+
+`target_id` identifies the formal specification in that paper.
+`lean_declaration` and `proof_relation` identify the evidence endpoint and
+its role. A missing `relationship` in an older record leaves equivalence open.
+`source_map_sha256` identifies the map read here. Verify the source and
+target versions before combining snapshots.

@@ -72,13 +72,19 @@ import pandas as pd
 tables = json.loads(Path(".scratch/report-tables.json").read_text())
 rows, sources, links = (pd.DataFrame(tables[k]) for k in ("rows", "sources", "links"))
 key = ["paper", "report_sha256", "row_sha256"]
+sources["source_id"] = sources["source_item_id"]
+if "source_presentation_id" in sources:
+    sources["source_id"] = sources["source_id"].fillna(sources["source_presentation_id"])
 claims = rows.merge(sources, how="left", on=key, validate="one_to_many")
 notes = rows.merge(links, how="left", on=key, validate="one_to_many")
+assert len(claims.drop_duplicates(key)) == len(rows)
 assert len(notes.drop_duplicates(key)) == len(rows)
-print(claims[["paper", "result", "source_item_id", "proof_relation", "proof_status"]].head())
+print(claims[["paper", "result", "origin", "source_id", "proof_relation", "proof_status"]].head())
 print(notes[["paper", "result", "label", "destination"]].head())
 ```
 
+`source_id` is for display. When `origin` is `presentation`, the ID identifies
+a passage in the paper. Keep it separate from source item IDs in your joins.
 `destination` is relative to the paper folder. Some paragraph anchors
 exist only in the rendered HTML. Use the lookup above for offline navigation.
 
@@ -99,8 +105,10 @@ Check the export against the reviewed records before updating a release registry
 
 ## Join the reviewed public reports
 
-Install pandas for this example. This example selects the `report` mode in
-`config/public_documentation.json`, where each paper has a public comparison record. Section 4 may group several results in one row.
+This example selects papers with the `report` setting in
+`config/public_documentation.json`. To include accepted classifications from
+papers with the `full` setting too, use the
+[clause-level join](examples/portable-classification/README.md#join-accepted-public-classifications).
 The following builds one row per comparison component and keeps proof notes
 in a separate table. Its primary key includes the version of the comparison record.
 

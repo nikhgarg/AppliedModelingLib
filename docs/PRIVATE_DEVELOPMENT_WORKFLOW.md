@@ -1,24 +1,21 @@
 # Private Development Workflow
 
 This repository is the private development counterpart to the public
-`nikhgarg/EconCSLib` repository.
+`nikhgarg/AppliedModelingLib` repository.
 
 ## Repository Layout
 
-- `nikhgarg/EconCSLib`: public repository and public PR target.
-- `nikhgarg/EconCSLib-private`: private development repository, with history
-  based on public `main`.
-- `nikhgarg/EconCSLib-private-archive-20260601`: archived copy of the old
-  standalone private repository history.
-
-Local remotes should use these names:
+Use `origin` for the private development repository, `public` for
+`nikhgarg/AppliedModelingLib` and `archive` for the earlier private history.
+Verify that `origin` points to the private repository. Set `ARCHIVE_CLONE_URL`
+to the private archive URL and `PRIVATE_CHECKOUT` to the absolute path of the
+private checkout before using the commands below.
 
 ```bash
-git remote add public https://github.com/nikhgarg/EconCSLib.git
-git remote add archive https://github.com/nikhgarg/EconCSLib-private-archive-20260601.git
+git remote add public https://github.com/nikhgarg/AppliedModelingLib.git
+git remote add archive "$ARCHIVE_CLONE_URL"
 ```
 
-`origin` should point at `https://github.com/nikhgarg/EconCSLib-private.git`.
 Disable pushes to the public remote from the private worktree so a private
 `HEAD` cannot be published accidentally:
 
@@ -91,8 +88,8 @@ clean clone whose `origin` is the public repository, and branch from the exact
 fetched public base:
 
 ```bash
-git clone https://github.com/nikhgarg/EconCSLib.git ../EconCSLib-public-release
-cd ../EconCSLib-public-release
+git clone https://github.com/nikhgarg/AppliedModelingLib.git ../AppliedModelingLib-public-release
+cd ../AppliedModelingLib-public-release
 git fetch origin
 git switch -c release/<ReleaseName> origin/main
 ```
@@ -140,7 +137,7 @@ visibility, source-leakage, generated-status, and Lean dependency checks
 without reading or requiring human approval:
 
 ```bash
-python3 /absolute/path/to/EconCSLib-private/scripts/public_release_candidate_guard.py \
+python3 "$PRIVATE_CHECKOUT/scripts/public_release_candidate_guard.py" \
   --repo "$PWD" \
   --allowlist /absolute/path/to/reviewed-public-export-allowlist.json
 ```
@@ -172,7 +169,7 @@ passing the public clone through `--repo`. Do not execute the candidate's copy
 of the guard. This command performs no fetch, push, or PR operation:
 
 ```bash
-python3 /absolute/path/to/EconCSLib-private/scripts/public_release_candidate_guard.py \
+python3 "$PRIVATE_CHECKOUT/scripts/public_release_candidate_guard.py" \
   --repo "$PWD" \
   --allowlist /absolute/path/to/reviewed-public-export-allowlist.json \
   --authoritative

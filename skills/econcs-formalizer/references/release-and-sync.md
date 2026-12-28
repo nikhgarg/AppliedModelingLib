@@ -8,7 +8,7 @@ private materials. See [public and private synchronization](public-private-sync.
 
 ## Maintainer repository rules
 
-- Work in `EconCSLib-private` on `main` unless the user explicitly requests a
+- Work on `main` in the private AppliedModelingLib checkout unless the user explicitly requests a
   branch. Do not edit, commit, push, or serve the public repository unless the
   user explicitly asks.
 - For every private Git operation in the shared worktree, use

@@ -41,7 +41,7 @@ class HostedRunnerDiskBudgetTests(unittest.TestCase):
             return result, calls.read_text() if calls.exists() else ""
 
     def test_cleanup_is_before_dependencies_and_excludes_documentation_jobs(self) -> None:
-        self.assertIn("steps.change-scope.outputs.mode != 'docs'", self.step)
+        self.assertIn("steps.preflight.outputs.mode != 'docs'", self.step)
         self.assertIn("runner.environment == 'github-hosted'", self.step)
         self.assertLess(self.workflow.index("- name: Make room for Lean build artifacts"),
                         self.workflow.index("- name: Set up Lean dependencies"))

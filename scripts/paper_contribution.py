@@ -28,10 +28,10 @@ from typing import Callable, Iterable, Iterator, Mapping, Sequence
 
 try:
     from scripts.tomllib_compat import tomllib, tomllib_dependency_problem
-    from scripts.ci_change_scope import paper_check_commands
+    from scripts.ci_change_scope import checked_lake_build, paper_check_commands
 except ModuleNotFoundError:  # Direct ``python scripts/...`` execution.
     from tomllib_compat import tomllib, tomllib_dependency_problem
-    from ci_change_scope import paper_check_commands
+    from ci_change_scope import checked_lake_build, paper_check_commands
 
 try:
     from scripts.check_formalization_engine_revision import (
@@ -186,6 +186,8 @@ def _run(
     check: bool = True,
 ) -> subprocess.CompletedProcess[str]:
     print("+ " + " ".join(shlex.quote(part) for part in argv), flush=True)
+    if check and not capture_output and list(argv[:2]) == ["lake", "build"]:
+        return checked_lake_build(ROOT, list(argv))
     return subprocess.run(
         list(argv),
         cwd=ROOT,

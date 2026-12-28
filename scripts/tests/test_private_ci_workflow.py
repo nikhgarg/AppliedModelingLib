@@ -25,7 +25,7 @@ class PrivateCIWorkflowTests(unittest.TestCase):
 
     def test_lean_setup_is_bounded_and_skipped_for_docs_only_prs(self) -> None:
         body = self.step("Set up Lean dependencies")
-        self.assertRegex(body, r"steps\.change-scope\.outputs\.mode != 'docs'")
+        self.assertRegex(body, r"steps\.preflight\.outputs\.mode != 'docs'")
         self.assertRegex(body, r"uses: leanprover/lean-action@[0-9a-f]{40}")
         for field in ("auto-config", "build", "test", "lint", "use-github-cache"):
             self.assertRegex(body, rf'{field}:\s*["\']?false["\']?')
@@ -136,7 +136,7 @@ class PrivateCIWorkflowTests(unittest.TestCase):
 
     def test_aggregate_only_pr_skips_lean_and_runs_only_projection_check(self) -> None:
         setup = self.step("Set up Lean dependencies")
-        self.assertIn("steps.change-scope.outputs.mode != 'docs'", setup)
+        self.assertIn("steps.preflight.outputs.mode != 'docs'", setup)
 
         aggregate = self.step("Check aggregate-only contribution")
         self.assertIn("outputs.mode == 'aggregate'", aggregate)
@@ -185,6 +185,46 @@ class PrivateCIWorkflowTests(unittest.TestCase):
         self.assertIn('status=success', body)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", self.text)
 
+    def test_narrowing_requires_native_selection_after_dependency_setup(self):
+        early = self.step("Select changed-work validation")
+        self.assertIn("plan --preflight", early)
+        self.assertIn('HISTORY_FLAG+=(--pull-request)', early)
+        self.assertIn('"${HISTORY_FLAG[@]}"', early)
+        self.assertIn("ci_module_routes.lean", early)
+        late = self.step("Resolve affected Lake targets")
+        self.assertIn("id: change-scope", late)
+        self.assertIn("steps.preflight.outputs.mode", late)
+        self.assertIn('python3 -I "$CI_SCOPE_TOOL" plan', late)
+        self.assertNotIn("--preflight", late)
+        self.assertIn('docs|integration)', late)
+        self.assertIn('*) exit 1', late)
+        self.assertIn('--plan-file "$RUNNER_TEMP/aml-plan.json"', late)
+        self.assertLess(self.text.index("Set up Lean dependencies"),
+                        self.text.index("Resolve affected Lake targets"))
+        self.assertLess(self.text.index("Resolve affected Lake targets"),
+                        self.text.index("Check isolated paper contribution"))
+        self.assertIn("outputs.mode != 'docs'", self.step("Check pending comparison records"))
+
+    def test_warning_history_is_advisory_and_never_controls_scope(self):
+        for name in ("Check isolated paper contribution", "Build changed papers and their dependents",
+                     "Validate selected paper evidence", "Compile the contributor examples",
+                     "Audit paper evidence, conclusions, statements and coverage",
+                     "Audit reusable library provenance", "Full repository closeout audit"):
+            body = self.step(name)
+            self.assertIn("set -o pipefail", body)
+            self.assertIn('tee "$CI_LOG_DIR/', body)
+            self.assertNotIn("continue-on-error", body)
+        self.assertIn('--diagnostics "$CI_LOG_DIR/build.log"', self.step("Build Lean targets"))
+        summary = self.step("Compare warnings with main")
+        self.assertIn('>> "$GITHUB_STEP_SUMMARY"', summary)
+        self.assertIn("continue-on-error: true", summary)
+        self.assertNotIn("steps.warnings", self.step("Resolve affected Lake targets"))
+        save = self.step("Save successful main warning history")
+        self.assertIn("success() && github.event_name == 'push'", save)
+        self.assertIn("github.ref == 'refs/heads/main'", save)
+        self.assertIn("steps.warnings.outcome == 'success'", save)
+        self.assertIn("aml-warnings-v1-${{ github.sha }}", save)
+
     def test_batch_paper_validation_keeps_build_and_evidence_checks(self) -> None:
         build = self.step("Build changed papers and their dependents")
         checks = self.step("Validate selected paper evidence")
@@ -194,6 +234,10 @@ class PrivateCIWorkflowTests(unittest.TestCase):
             self.assertIn('!steps.change-scope.outputs.single_paper', body)
             self.assertIn('steps.change-scope.outputs.single_paper != steps.contribution-scope.outputs.paper', body)
             self.assertIn('--base "$CI_BASE_SHA" --head HEAD', body)
+            self.assertIn('steps.change-scope.outputs.plan_digest', body)
+            self.assertIn('--plan-digest "$PLAN_DIGEST"', body)
+        self.assertIn("steps.isolated.outcome == 'success'", checks)
+        self.assertIn("steps.change-scope.outputs.custom_targets == 'true'", build)
         self.assertIn(' build ', build)
         self.assertIn(' check ', checks)
 

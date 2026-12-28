@@ -104,5 +104,5 @@ To publish:
 5. Set the repository homepage URL after the first deployment succeeds.
 
 For the full publishing checklist, see
-[`docs/PAGES_PUBLISHING.md`](../docs/PAGES_PUBLISHING.md), including the planned
-post-push rename to `AppliedModelingLib` and legacy `/EconCSLib/` redirect.
+[`docs/PAGES_PUBLISHING.md`](../docs/PAGES_PUBLISHING.md), including the checks for
+AppliedModelingLib links and redirects.

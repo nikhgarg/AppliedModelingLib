@@ -6,8 +6,8 @@ authors:
   - family-names: Garg
     given-names: Nikhil
     email: ngarg@cornell.edu
-repository-code: "https://github.com/nikhgarg/EconCSLib"
-url: "https://gargnikhil.com/EconCSLib/"
+repository-code: "https://github.com/nikhgarg/AppliedModelingLib"
+url: "https://gargnikhil.com/AppliedModelingLib/"
 date-released: "2026-06-02"
 keywords:
   - Lean

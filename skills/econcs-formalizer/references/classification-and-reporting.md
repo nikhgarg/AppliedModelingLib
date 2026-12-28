@@ -12,7 +12,7 @@ For accepted native records, retain the specification target ID, evidence
 declaration and proof relation together when they are available. Use the
 paper-scoped target ID and component selector for joins; do not infer an ID from
 a source map whose reviewed target binding is unavailable.
-Before an EconCSLib public release, run the pending-intake check in
+Before an AppliedModelingLib public release, run the pending-intake check in
 `docs/CLASSIFICATION_RECORDS.md`; whole-item reported proof notes must list
 the source map's declared clauses.
 
@@ -29,7 +29,7 @@ pending; an existing public projection retains its recorded scope. Do not
 assemble a file from displayed excerpts and present it as the original source.
 In a portable package, an atom's optional `source_locator` is documentary
 unless the host checks it. Use the checked anchor itself for a verified excerpt
-location, and do not assume a platform uses EconCSLib's locator convention.
+location, and do not assume a platform uses AppliedModelingLib's locator convention.
 Compare each named source claim with the actual Lean statement and proof scope.
 Record affected source items and clauses, the target, evidence, consequence and
 uncertainty. Separate a paper statement, its proof, and the formalization.

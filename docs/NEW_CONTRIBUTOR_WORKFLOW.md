@@ -232,9 +232,25 @@ A new paper also needs the exact additive `[[lean_lib]]` registration in
 together with `python3 scripts/sync_paper_status.py --aggregate-only`
 when required.
 
-CI checks the committed diff, dependencies and independent report registry.
-Shared module patterns can trigger a full build even for one paper. It can validate published evidence without the licensed source.
-A new source review requires the full inputs and a fresh audit.
+To see which papers CI will check, run this on your committed branch with the
+pinned Lean toolchain and an up-to-date upstream ref.
+
+```bash
+python3 scripts/ci_change_scope.py plan --public --pull-request --base origin/main
+```
+
+`papers` lists the papers to check. `targets` lists the libraries to build.
+CI follows imports in both revisions, so removing an import still checks
+the former consumer. Shared tooling, library changes, merge commits, reverted
+files and uncertain dependencies trigger full integration. CI also checks
+the independent report registry.
+Checking published evidence cannot replace a fresh review of the source.
+
+Open the **Lean Action CI** summary for new warnings and their locations.
+It compares matching checks against successful main runs, ignoring line shifts.
+**Not compared** means the earlier run lacked a matching check or baseline.
+The full logs and the checks that decide whether CI passes remain separate
+from this summary.
 
 ## Contribution license
 

@@ -3,8 +3,7 @@
 This note records the literature and project-paper sources behind
 `../SKILL.md`. It is a provenance map, not an operational checklist.
 
-Primary project source: Nikhil Garg, *EconCSLib: AI-Assisted Lean
-Formalization for Economics & Computation research*, arXiv:2606.13306. The
+Primary project source: Nikhil Garg, [AppliedModelingLib project paper](https://arxiv.org/abs/2606.13306). The
 relevant manuscript sections are "Autoformalization and theorem proving
 methods", "Agent skill and automation scripts to autoformalize papers", and
 Appendix C, "Human Feedback Workflows".

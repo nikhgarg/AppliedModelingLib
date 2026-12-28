@@ -118,8 +118,8 @@ PAPER_README_BEGIN = "<!-- BEGIN GENERATED PAPER FOLDER README -->"
 PAPER_README_END = "<!-- END GENERATED PAPER FOLDER README -->"
 LEGACY_README_NOTES = "docs/FORMALIZATION_NOTES.md"
 TEMPLATE_README_PLAN = "docs/FORMALIZATION_PLAN.md"
-GITHUB_MAIN = "https://github.com/nikhgarg/EconCSLib/blob/main/"
-GITHUB_MAIN_TREE = "https://github.com/nikhgarg/EconCSLib/tree/main/"
+GITHUB_MAIN = "https://github.com/nikhgarg/AppliedModelingLib/blob/main/"
+GITHUB_MAIN_TREE = "https://github.com/nikhgarg/AppliedModelingLib/tree/main/"
 # The public site links its generated artifacts to the published repository.
 # The localhost preview server exposes the same repo-relative files under this
 # neutral route, and the small static rewrite below selects it only when the

@@ -158,7 +158,7 @@ def registered_target_names(lakefile: Path | str) -> tuple[str, ...]:
     return tuple(str(library["name"]) for library in _validated_libraries(payload))
 
 
-def build_registered_targets(lakefile: Path | str) -> int:
+def build_registered_targets(lakefile: Path | str, *, diagnostics: Path | None = None) -> int:
     """Build every registered Lean library with bounded, fail-closed output.
 
     This is the occasional integration backstop for shared-library or routing
@@ -184,6 +184,11 @@ def build_registered_targets(lakefile: Path | str) -> int:
     stdout = str(result.stdout or "")
     stderr = str(result.stderr or "")
     diagnostic = lean_diagnostic_failure_reason(stdout, stderr)
+    if diagnostics is not None:
+        # Keep the console bounded while letting CI compare even the warnings
+        # that the integration build normally captures without printing.
+        with diagnostics.open("x", encoding="utf-8") as log:
+            log.write(stdout + "\n" + stderr)
     if result.returncode != 0 or diagnostic:
         reason = diagnostic or f"Lake exited with code {result.returncode}"
         print(f"registered-target integration build failed: {reason}", file=sys.stderr)
@@ -451,6 +456,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default=DEFAULT_LAKEFILE,
         help=f"Lake TOML file (default: {DEFAULT_LAKEFILE})",
     )
+    build.add_argument("--diagnostics", type=Path, help="save the complete Lake output in a new file")
     return parser.parse_args(argv)
 
 
@@ -458,7 +464,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         if args.command == "build-all":
-            return build_registered_targets(args.lakefile)
+            return build_registered_targets(args.lakefile, diagnostics=args.diagnostics)
         if args.command == "register":
             plan = register_paper_target(args.lakefile, args.paper)
             written = True

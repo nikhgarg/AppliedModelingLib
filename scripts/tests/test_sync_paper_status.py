@@ -2964,14 +2964,14 @@ class AggregateSidecarFreshnessTests(unittest.TestCase):
             "artifacts": {"paper_interface": "papers/Fixture/PaperInterface.lean"},
         })
         self.assertIn(
-            'href="https://github.com/nikhgarg/EconCSLib/blob/main/papers/Fixture/PaperInterface.lean"',
+            'href="https://github.com/nikhgarg/AppliedModelingLib/blob/main/papers/Fixture/PaperInterface.lean"',
             rendered,
         )
         self.assertIn('data-local-artifact-href="/artifacts/papers/Fixture/PaperInterface.lean"', rendered)
         self.assertIn(">Lean statements</a>", rendered)
         self.assertIn(">Report</a>", rendered)
         self.assertIn(
-            '<a href="https://github.com/nikhgarg/EconCSLib/tree/main/papers/Fixture">Repo</a>',
+            '<a href="https://github.com/nikhgarg/AppliedModelingLib/tree/main/papers/Fixture">Repo</a>',
             rendered,
         )
         self.assertNotIn(">Formalized</a>", rendered)

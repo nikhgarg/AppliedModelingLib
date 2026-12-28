@@ -28,7 +28,7 @@ useful; it is not the final validation report.
 ## Initial Proof Strategy
 
 - Main theorem chain:
-- Likely reusable `EconCSLib` seams:
+- Likely reusable `AppliedModelingLib` seams:
 - Paper steps that look underspecified or analytically hard:
 - Planned fallback route if the source proof is too informal:
 

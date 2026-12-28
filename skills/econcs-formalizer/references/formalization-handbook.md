@@ -41,12 +41,12 @@ broken Lean proof, use `skills/econcs-prover/SKILL.md` as the proof-production
 companion. This skill owns paper workflow, source provenance, audit surfaces,
 and closeout; the prover skill owns the local Lean error/search/repair loop.
 
-When syncing `EconCSLib-private` and `EconCSLib-public`, preparing public PRs
+When syncing private and public AppliedModelingLib checkouts, preparing public PRs
 from private work, copying generated DAG/report PDFs, or reconciling audit
 sidecars across sibling checkouts, read
 `skills/econcs-formalizer/references/public-private-sync.md` first. Use that
 semantic sync workflow instead of raw repository merges or broad folder copies.
-Inside `EconCSLib-private`, work on `main` by default unless the user explicitly
+In the private AppliedModelingLib checkout, work on `main` by default unless the user explicitly
 asks for a branch or a PR-style branch workflow. Do not create a private working
 branch merely because the local branch is dirty or behind; first fetch/integrate
 `main` or ask before taking a history-shaping action.
@@ -2338,19 +2338,13 @@ Think of the repository as having two distinct roles: **`AppliedModelingLib` is 
   Report any long-running Lean Action as still pending if relevant, but do not
   chase it in that turn.
 - Before editing a paper lane, identify which repository you are in and which
-  paper set it exposes. Typical local sibling names are `EconCSLib-private`
-  for the public-based private incubator and `EconCSLib-public` or
-  `EconCSLib` for the public release repository. Older standalone private
-  history belongs in the archive repository. Confirm with `pwd`,
-  `git remote -v`, and `find papers -maxdepth 1 -type d | sort`; do not infer
-  privacy from the repository title alone.
-- Treat any older `EconCSLean` checkout as a legacy private working copy unless
-  the user explicitly says otherwise. If it points at the same
-  `EconCSLib-private` remote, do not start new work there by default; inspect it
-  only to recover or migrate old dirty changes, then continue in the canonical
-  `EconCSLib-private` or `EconCSLib-public` sibling. If `EconCSLean` is dirty,
-  consider it a migration queue, not a backup and not an automatically synced
-  source of truth.
+  paper set it exposes. The public repository is `nikhgarg/AppliedModelingLib`.
+  The private development checkout and the archive have separate remotes.
+  Confirm with `pwd`, `git remote -v` and `find papers -maxdepth 1 -type d | sort`.
+  Directory names alone do not establish privacy.
+- Treat older `EconCSLean` checkouts as legacy private working copies unless
+  the user explicitly says otherwise. Recover unique work before continuing
+  in the current private or public AppliedModelingLib checkout.
 - Route paper work by public status. If the requested paper exists only in the
   private incubator, do the work in the private repo unless the user explicitly
   asks to publish it. Do not add private paper rows, DAGs, reports, titles, or

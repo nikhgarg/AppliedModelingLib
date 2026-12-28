@@ -1,6 +1,6 @@
 # Compare paper claims with formal statements
 
-The portable workflow links each source clause to one or more formal statements. It keeps the proposed comparison, the evidence about the proof and the review decision separate. A missing comparison means the clause is unassessed.
+AppliedModelingLib’s portable workflow links each source clause to one or more formal statements. It keeps the proposed comparison, the evidence about the proof and the review decision separate. A missing comparison means the clause is unassessed.
 
 ## Try a synthetic example
 

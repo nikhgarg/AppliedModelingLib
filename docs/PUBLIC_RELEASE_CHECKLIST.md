@@ -80,7 +80,7 @@ new release must rerun every applicable item against its exact candidate.
 - [x] A repository license has been chosen and added as `LICENSE` before
       soliciting broad external code contributions.
 - [x] The GitHub repository description is set. The homepage field points to
-      `https://gargnikhil.com/EconCSLib/`.
+      `https://gargnikhil.com/AppliedModelingLib/`.
 
 ## Paper Folder Readiness
 
@@ -189,21 +189,12 @@ Each local paper approved for full documentation should have:
 - [x] Confirm the Pages workflow completes and the Pages URL serves the site.
 - [x] Enable HTTPS enforcement for GitHub Pages.
 
-## After The Public Update: Repository And Site Rename
+## Repository and site links
 
-The selected destination is `nikhgarg/AppliedModelingLib` and
-`https://gargnikhil.com/AppliedModelingLib/`. Follow the
-[name and URL migration plan](PAGES_PUBLISHING.md#planned-name-and-url-migration).
-
-- [ ] Rename the existing public repository, retaining its history and forks.
-- [ ] Update the Pages repository gate, release-guard public identity and tests,
-      generated links, homepage metadata, and current documentation.
-- [ ] Verify the native site under `/AppliedModelingLib/`.
-- [ ] Publish `/EconCSLib/` redirects from the personal website, preserving
-      fragments, queries, and applicable old deep links. Do not create a new
-      `nikhgarg/EconCSLib` repository, which would break Git redirects.
-- [ ] Verify the old Git URL still fetches and give fork owners the upstream
-      remote-update instructions. Existing forks require no recreation.
+- [ ] Use `nikhgarg/AppliedModelingLib` for the repository and
+      `https://gargnikhil.com/AppliedModelingLib/` for the site.
+- [ ] Check [older links and fork remotes](PAGES_PUBLISHING.md#repository-links-and-redirects).
+      Keep the former repository name free for GitHub redirects.
 
 ## Reader-facing release record and deployed links
 

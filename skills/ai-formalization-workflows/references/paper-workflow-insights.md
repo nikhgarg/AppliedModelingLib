@@ -3,15 +3,13 @@
 Last reviewed through: 2026-06-27.
 
 This ledger records the AI-formalization workflow papers reviewed from the
-related-work discussion in Garg, *EconCSLib: AI-Assisted Lean Formalization for
-Economics & Computation research*, arXiv:2606.13306. It is a credit and source
+related-work discussion in Garg, [AppliedModelingLib project paper](https://arxiv.org/abs/2606.13306). It is a credit and source
 map for `../SKILL.md`, not a replacement for the operational AppliedModelingLib
 formalizer skill.
 
 ## Core Source
 
-- Garg, *EconCSLib: AI-Assisted Lean Formalization for Economics & Computation
-  research*, arXiv:2606.13306.
+- Garg, [AppliedModelingLib project paper](https://arxiv.org/abs/2606.13306).
   Contribution: paper-oriented human-AI-Lean loop; compact paper-facing Lean
   interfaces; DAGs; post-formalization validation reports; review dashboard;
   LLM-as-judge back-translation; reusable library elevation from papers.

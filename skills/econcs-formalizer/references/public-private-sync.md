@@ -1,7 +1,7 @@
 # Public/Private Repository Sync
 
-Use this reference whenever work has to move between `EconCSLib-private` and
-`EconCSLib-public`, or when the user asks to keep both repositories in sync.
+Use this reference whenever work has to move between the private and public
+AppliedModelingLib checkouts, or when the user asks to keep both repositories in sync.
 
 ## Core Rule
 

@@ -1,65 +1,21 @@
-# GitHub Pages Publishing Plan
+# Publishing the AppliedModelingLib site
 
-This document records how to publish the project site when the paper and public
-repository are ready.
+The public repository is [nikhgarg/AppliedModelingLib](https://github.com/nikhgarg/AppliedModelingLib).
+GitHub Pages serves [the project site](https://gargnikhil.com/AppliedModelingLib/).
+The Pages workflow deploys changes to `site/`, `papers/` or the workflow itself
+on `main`. Reviewed formalization PDFs live in the paper folders. Keep source
+papers out of the release unless redistribution has been approved.
 
-## Current State
+## Repository links and redirects
 
-- The public GitHub repository `nikhgarg/EconCSLib` exists and is public.
-- The workflow file is tracked as `.github/workflows/pages.yml` and deploys
-  from `site/` on pushes to `main` that touch the site or workflow.
-- The workflow uses `actions/configure-pages` with `enablement: true` and
-  publishes the existing Pages site through GitHub Actions.
-- GitHub Pages is deployed at `https://gargnikhil.com/EconCSLib/`.
-- Reviewed formalization PDFs are checked into the public paper folders;
-  source-paper PDFs remain excluded unless redistribution is reviewed separately.
-- The default branch is `main`; broad announcement should wait until final
-  paper/status review.
+Use the canonical repository and site URLs above for all new links. Keep the
+former repository name free so GitHub can redirect older clones and links.
+The personal website handles redirects for old Pages URLs, preserving queries,
+fragments and deep links. Check both redirects with `site/check_deployed_site.py`.
+The project uses the site's domain with the path `/AppliedModelingLib/`.
+Keep assets relative and leave the project CNAME unset.
 
-## Planned Name And URL Migration
-
-The maintainer selected this destination on 2026-09-06:
-
-- Repository: `nikhgarg/AppliedModelingLib`.
-- Native project site: `https://gargnikhil.com/AppliedModelingLib/`.
-- Legacy site: `/EconCSLib/` redirects to `/AppliedModelingLib/`.
-
-Prepare and validate an editable public release candidate first. Perform the
-rename after the reviewed public update is pushed; repository renaming and
-deployment are separate publication steps.
-
-1. Rename the existing public repository through GitHub Settings. Keep its
-   history and fork network; do not replace it with a new repository. GitHub
-   redirects old repository URLs and Git operations, but project Pages URLs
-   need their own redirect. Never reuse `nikhgarg/EconCSLib` for a redirect
-   repository, because that disables the repository redirects.
-2. Coordinate the rename with the Pages workflow: the transition gate allows
-   exactly `nikhgarg/EconCSLib` and `nikhgarg/AppliedModelingLib`; use only the
-   new name after migration. Update the exact public
-   repository identity in the release guard and its tests, generated GitHub
-   link owners, repository metadata, and maintained documentation. Keep the
-   development repository identity unchanged. Preserve historical evidence and the
-   separate `gametheoryinlean/EconCSLib` links.
-3. Deploy `site/` from the renamed repository. The personal user site already
-   uses `gargnikhil.com`; project sites inherit that domain and use their
-   repository name as the path. Do not set a project CNAME to
-   `gargnikhil.com/AppliedModelingLib`: a custom domain is a hostname, not a path.
-   Current CSS and icon links are relative; test them under the new path.
-4. Add the legacy redirect to the personal website source repository
-   (`_nikhgarg.github.io_source`), so its normal build owns it. Use an
-   `EconCSLib/index.html` redirect to the new canonical URL, preserving the
-   query and fragment. Handle any previously served deeper paths with explicit
-   redirect pages or a narrowly scoped `/EconCSLib/` branch in the existing
-   `404.html`. Leave unrelated 404 behavior intact. GitHub Pages static redirect
-   pages are browser redirects; a true HTTP 301/308 would require a redirect
-   service or proxy, which is not part of the selected migration.
-5. Verify the new homepage, CSS/icon, paper links, old root and fragment links,
-   and any old deep links. Verify Git fetch through the old repository URL and
-   the same fork parent after the rename. Update the repository homepage to
-   `https://gargnikhil.com/AppliedModelingLib/` and publish the short contributor
-   instructions below.
-
-Existing fork owners keep their fork and update its local upstream remote:
+Existing fork owners can update their upstream remote.
 
 ```bash
 git remote set-url upstream https://github.com/nikhgarg/AppliedModelingLib.git

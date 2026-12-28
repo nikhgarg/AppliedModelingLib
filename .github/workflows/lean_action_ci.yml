@@ -87,7 +87,7 @@ jobs:
           elif [[ -f "$TRUSTED_CHECKER" ]]; then
             # Compatibility for the rollout base: the older trusted checker
             # discovers its repository from cwd and still reads exact trees.
-            cd "$GITHUB_WORKSPACE"
+            cd "$GITHUB_WORKSPACE" || exit 1
             python3 "$TRUSTED_CHECKER" \
               --tree HEAD \
               --base-tree "$BASE_SHA"
@@ -148,7 +148,7 @@ jobs:
           if git rev-parse --verify -q HEAD^ >/dev/null; then args+=(--base-tree HEAD^); fi
           python3 scripts/check_formalization_engine_revision.py --tree HEAD "${args[@]}"
       - name: Select changed-work validation
-        id: change-scope
+        id: preflight
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
@@ -172,15 +172,17 @@ jobs:
           fi
           echo "CI_SCOPE_TOOL=$SCOPE_TOOL" >> "$GITHUB_ENV"
           echo "CI_BASE_SHA=$EVENT_BASE" >> "$GITHUB_ENV"
-          if [[ "$EVENT_NAME" == "workflow_dispatch" || -z "$EVENT_BASE" || "$EVENT_BASE" =~ ^0+$ || ! -f "$SCOPE_TOOL" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || -z "$EVENT_BASE" || "$EVENT_BASE" =~ ^0+$ || ! -f "$SCOPE_TOOL" || ! -f "$(dirname "$SCOPE_TOOL")/ci_module_routes.lean" ]]; then
             echo "mode=integration" >> "$GITHUB_OUTPUT"
             echo "build_lean=true" >> "$GITHUB_OUTPUT"
           else
-            python3 "$SCOPE_TOOL" plan --repo "$GITHUB_WORKSPACE" \
-              --base "$EVENT_BASE" --head HEAD --github-output "$GITHUB_OUTPUT"
+            HISTORY_FLAG=()
+            if [[ "$EVENT_NAME" == "pull_request" ]]; then HISTORY_FLAG+=(--pull-request); fi
+            python3 -I "$SCOPE_TOOL" plan --preflight --repo "$GITHUB_WORKSPACE" \
+              --base "$EVENT_BASE" --head HEAD "${HISTORY_FLAG[@]}" --github-output "$GITHUB_OUTPUT"
           fi
       - name: Make room for Lean build artifacts
-        if: steps.change-scope.outputs.mode != 'docs' && runner.environment == 'github-hosted'
+        if: steps.preflight.outputs.mode != 'docs' && runner.environment == 'github-hosted'
         # Lean and its caches need more disk than the default image leaves free.
         # These fixed SDK directories are unused by this Linux Lean workflow.
         run: |
@@ -192,7 +194,7 @@ jobs:
           sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/ghc
           df -h .
       - name: Set up Lean dependencies
-        if: steps.change-scope.outputs.mode != 'docs'
+        if: steps.preflight.outputs.mode != 'docs'
         uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1
         with:
           # The private workspace expands beyond the hosted runner's free disk
@@ -204,6 +206,37 @@ jobs:
           lint: "false"
           use-github-cache: "false"
           use-mathlib-cache: "true"
+      - name: Resolve affected Lake targets
+        id: change-scope
+        env:
+          INITIAL: ${{ steps.preflight.outputs.mode }}
+        run: |
+          case "$INITIAL" in
+            docs|integration) echo "mode=$INITIAL" >> "$GITHUB_OUTPUT" ;;
+            pending)
+              SOURCE_FLAG=()
+              if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--public); fi
+              python3 -I "$CI_SCOPE_TOOL" plan --repo "$GITHUB_WORKSPACE" \
+                --base "$CI_BASE_SHA" --head HEAD "${SOURCE_FLAG[@]}" \
+                --plan-file "$RUNNER_TEMP/aml-plan.json" --github-output "$GITHUB_OUTPUT"
+              ;;
+            *) exit 1 ;;
+          esac
+      - name: Prepare warning logs
+        if: steps.change-scope.outputs.mode != 'docs'
+        run: |
+          mkdir "$RUNNER_TEMP/aml-diagnostics"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/aml-diagnostics" >> "$GITHUB_ENV"
+          echo "WARNING_HISTORY=$RUNNER_TEMP/aml-warnings.json" >> "$GITHUB_ENV"
+      - name: Restore warning history
+        if: steps.change-scope.outputs.mode != 'docs' && env.CI_BASE_SHA != ''
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ env.WARNING_HISTORY }}
+          key: aml-warnings-v1-${{ env.CI_BASE_SHA }}
+          restore-keys: |
+            aml-warnings-v1-
       - name: Restore project build cache
         if: steps.change-scope.outputs.mode != 'docs'
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -225,45 +258,60 @@ jobs:
           "$RUNNER_TEMP/aml-audit/bin/python" -m pip install -r requirements.txt
           echo "$RUNNER_TEMP/aml-audit/bin" >> "$GITHUB_PATH"
       - name: Check isolated paper contribution
+        id: isolated
         if: >-
           github.event_name == 'pull_request' &&
           steps.contribution-scope.outputs.mode == 'paper'
         env:
           PAPER: ${{ steps.contribution-scope.outputs.paper }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: >-
-          python3 "$TRUSTED_CI_ROOT/scripts/paper_contribution.py" check "$PAPER"
-          --repo "$GITHUB_WORKSPACE"
-          --base "$BASE_SHA"
-          --allow-missing-source-bytes
+        run: |
+          set -o pipefail
+          python3 "$TRUSTED_CI_ROOT/scripts/paper_contribution.py" check "$PAPER" \
+            --repo "$GITHUB_WORKSPACE" --base "$BASE_SHA" --allow-missing-source-bytes \
+            2>&1 | tee "$CI_LOG_DIR/isolated.log"
       - name: Build changed papers and their dependents
         if: >-
           steps.change-scope.outputs.mode == 'papers' &&
           (github.event_name != 'pull_request' || steps.contribution-scope.outputs.mode != 'paper' ||
+          steps.change-scope.outputs.custom_targets == 'true' ||
           !steps.change-scope.outputs.single_paper ||
           steps.change-scope.outputs.single_paper != steps.contribution-scope.outputs.paper)
-        run: >-
-          python3 "$CI_SCOPE_TOOL" build --repo "$GITHUB_WORKSPACE"
-          --base "$CI_BASE_SHA" --head HEAD
+        env:
+          PLAN_DIGEST: ${{ steps.change-scope.outputs.plan_digest }}
+        run: |
+          set -o pipefail
+          python3 -I "$CI_SCOPE_TOOL" build --repo "$GITHUB_WORKSPACE" \
+            --base "$CI_BASE_SHA" --head HEAD \
+            --plan-file "$RUNNER_TEMP/aml-plan.json" --plan-digest "$PLAN_DIGEST" \
+            2>&1 | tee "$CI_LOG_DIR/papers-build.log"
       - name: Validate selected paper evidence
         if: >-
           steps.change-scope.outputs.mode == 'papers' &&
           (github.event_name != 'pull_request' || steps.contribution-scope.outputs.mode != 'paper' ||
           !steps.change-scope.outputs.single_paper ||
           steps.change-scope.outputs.single_paper != steps.contribution-scope.outputs.paper)
+        env:
+          PLAN_DIGEST: ${{ steps.change-scope.outputs.plan_digest }}
+          CHECKED_PAPER: ${{ steps.isolated.outcome == 'success' && steps.contribution-scope.outputs.paper || '' }}
         run: |
+          set -o pipefail
           SOURCE_FLAG=()
           if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--public); fi
-          python3 "$CI_SCOPE_TOOL" check --repo "$GITHUB_WORKSPACE" \
-            --base "$CI_BASE_SHA" --head HEAD "${SOURCE_FLAG[@]}"
+          python3 -I "$CI_SCOPE_TOOL" check --repo "$GITHUB_WORKSPACE" \
+            --base "$CI_BASE_SHA" --head HEAD "${SOURCE_FLAG[@]}" --already-checked "$CHECKED_PAPER" \
+            --plan-file "$RUNNER_TEMP/aml-plan.json" --plan-digest "$PLAN_DIGEST" \
+            2>&1 | tee "$CI_LOG_DIR/papers-audit.log"
       - name: Build Lean targets
         if: steps.change-scope.outputs.mode == 'integration'
         # defaultTargets intentionally excludes some private/new paper targets.
         # Integration must still compile every registered lean_lib.
-        run: python3 scripts/paper_target_registration.py build-all
+        run: python3 scripts/paper_target_registration.py build-all --diagnostics "$CI_LOG_DIR/build.log"
       - name: Compile the contributor examples
         if: steps.change-scope.outputs.mode == 'integration'
-        run: python3 scripts/check_smoke.py
+        run: |
+          set -o pipefail
+          python3 scripts/check_smoke.py 2>&1 | tee "$CI_LOG_DIR/examples.log"
       - name: Save trusted main project build cache
         # Persist successful compilation independently of later audit results.
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.change-scope.outputs.mode != 'docs'
@@ -272,7 +320,7 @@ jobs:
           path: .lake/build
           key: ${{ runner.os }}-aml-project-v1-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
       - name: Check pending comparison records
-        if: steps.change-scope.outputs.mode == 'integration' && github.event.repository.private != true
+        if: steps.change-scope.outputs.mode != 'docs' && github.event.repository.private != true
         run: |
           python3 -m scripts.result_classification_intake
           python3 -m scripts.public_release_report_rows --check
@@ -284,7 +332,8 @@ jobs:
         run: |
           SOURCE_FLAG=()
           if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--allow-missing-source-bytes); fi
-          python3 scripts/audit_paper_evidence.py "${SOURCE_FLAG[@]}"
+          set -o pipefail
+          python3 scripts/audit_paper_evidence.py "${SOURCE_FLAG[@]}" 2>&1 | tee "$CI_LOG_DIR/evidence.log"
       - name: Check paper status aggregate
         if: >-
           github.event_name == 'workflow_dispatch' ||
@@ -293,7 +342,10 @@ jobs:
         run: python3 scripts/sync_paper_status.py --check
       - name: Audit reusable library provenance
         if: steps.change-scope.outputs.mode == 'integration'
-        run: python3 scripts/audit_repository.py --library-only --library-premise-audit --info-limit 0
+        run: |
+          set -o pipefail
+          python3 scripts/audit_repository.py --library-only --library-premise-audit --info-limit 0 \
+            2>&1 | tee "$CI_LOG_DIR/library.log"
       - name: Full repository closeout audit
         if: >-
           github.event_name == 'workflow_dispatch' ||
@@ -302,4 +354,27 @@ jobs:
         run: |
           SOURCE_FLAG=()
           if [[ "$PUBLIC_SOURCE_MODE" == "true" ]]; then SOURCE_FLAG+=(--allow-missing-source-bytes); fi
-          python3 scripts/audit_repository.py --include-active --library-premise-audit --info-limit 0 "${SOURCE_FLAG[@]}"
+          set -o pipefail
+          python3 scripts/audit_repository.py --include-active --library-premise-audit --info-limit 0 "${SOURCE_FLAG[@]}" \
+            2>&1 | tee "$CI_LOG_DIR/closeout.log"
+      - name: Compare warnings with main
+        id: warnings
+        if: ${{ !cancelled() && env.CI_LOG_DIR != '' }}
+        continue-on-error: true
+        env:
+          MODE: ${{ steps.change-scope.outputs.mode }}
+          PLAN_DIGEST: ${{ steps.change-scope.outputs.plan_digest }}
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then args+=(--save); fi
+          python3 -I "$(dirname "$CI_SCOPE_TOOL")/ci_warnings.py" \
+            --logs "$CI_LOG_DIR" --snapshot "$WARNING_HISTORY" \
+            --base "$CI_BASE_SHA" --mode "$MODE" --plan-file "$RUNNER_TEMP/aml-plan.json" \
+            --plan-digest "$PLAN_DIGEST" "${args[@]}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save successful main warning history
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.warnings.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ env.WARNING_HISTORY }}
+          key: aml-warnings-v1-${{ github.sha }}

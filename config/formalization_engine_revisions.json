@@ -1224,6 +1224,17 @@
         "Verified lookups for 399 rows and 345 memo links. The release table export is byte-identical. The four full reports bound to result indexes pass the pinned checks.",
         "Checked both library examples and exercised a generated draft and compact public papers with the pinned toolchain. CI also builds the examples."
       ]
+    },
+    {
+      "engine_tree_sha256": "8be190089a84dbdce62368fbc0eba8bb5e92bad54ee9cb0184e9f17d556b27c3",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Use Lean and Lake to select affected paper builds and separate new warnings from recurring diagnostics. Update canonical links without changing paper evidence, classifications or approval rules.",
+      "sequence": 108,
+      "verification": [
+        "Ran 543 targeted tests and checked all 28 CI shell scripts. Verified isolated, shared and compact target selection with the pinned toolchain, including former consumers and broad fallback.",
+        "Tested focused Lean builds and audits, advisory warning comparison against archived runs, and fatal diagnostics despite zero process exit.",
+        "Verified paper status aggregates, 31 reports with 399 rows and 345 links, and a byte-for-byte comparison of 196 rendered site files."
+      ]
     }
   ],
   "schema": 2

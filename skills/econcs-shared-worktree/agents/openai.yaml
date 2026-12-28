@@ -1,4 +1,4 @@
 interface:
-  display_name: "EconCS Shared Worktree"
+  display_name: "AppliedModelingLib Shared Worktree"
   short_description: "Safe shared-main coordination without lost work."
-  default_prompt: "Use $econcs-shared-worktree to coordinate shared EconCSLib work safely."
+  default_prompt: "Use $econcs-shared-worktree to coordinate shared AppliedModelingLib work safely."

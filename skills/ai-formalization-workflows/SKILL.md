@@ -9,8 +9,7 @@ Use this skill when improving an AppliedModelingLib paper-formalization workflow
 planning automation around statement extraction, dependency ordering,
 proof repair, semantic validation, or multi-agent formalization.
 
-Primary survey source: Garg, *EconCSLib: AI-Assisted Lean Formalization for
-Economics & Computation research*, arXiv:2606.13306, especially the related-work
+Primary survey source: Garg, [AppliedModelingLib project paper](https://arxiv.org/abs/2606.13306), especially the related-work
 discussion of recent LLM-based formalization systems.
 
 For the detailed source ledger and paper-by-paper credits, load

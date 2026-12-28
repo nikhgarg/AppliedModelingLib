@@ -333,6 +333,18 @@ class PaperTargetRegistrationTests(unittest.TestCase):
         self.assertIn("PANIC at Lean.Expr.appArg!", rendered)
         self.assertNotIn("ordinary linter", rendered)
 
+    def test_captured_warning_log_includes_both_streams_without_waiving_failures(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            lakefile = self.fixture(root)
+            log = root / "lake.log"
+            with mock.patch.object(registration.subprocess, "run", return_value=mock.Mock(
+                returncode=0, stdout="warning: first\n", stderr="warning: second\nPANIC at fixture\n"
+            )), mock.patch("sys.stderr"):
+                self.assertEqual(registration.build_registered_targets(lakefile, diagnostics=log), 1)
+            self.assertIn("warning: first", log.read_text())
+            self.assertIn("warning: second", log.read_text())
+
     def test_integration_build_does_not_trust_default_targets(self) -> None:
         content = BASE_LAKEFILE.replace(
             'defaultTargets = ["AppliedModelingLib", "Existing24Paper"]',

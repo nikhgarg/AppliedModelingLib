@@ -1,9 +1,9 @@
 ---
 name: econcs-shared-worktree
-description: Coordinate shared work in EconCSLib-private without lost changes, routine stashes, or stranded branches. Use for every private-repository branch, worktree, stash, checkpoint commit, pull, merge, push, recovery, or concurrent-agent handoff.
+description: Coordinate shared work in the private AppliedModelingLib repository without lost changes, routine stashes, or stranded branches. Use for every private-repository branch, worktree, stash, checkpoint commit, pull, merge, push, recovery, or concurrent-agent handoff.
 ---
 
-# EconCS Shared Worktree
+# AppliedModelingLib Shared Worktree
 
 Keep `main` usable by making ownership, checkpoints, and integration explicit.
 This skill governs shared-worktree operations; it does not replace the

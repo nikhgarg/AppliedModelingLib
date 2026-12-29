@@ -180,8 +180,8 @@ schedule is optimal and incentive-compatible in the source's Equations
 the proof identifies its expected charge with the Theorem 1 externality price
 and establishes a strict penalty for every distinct reported priority.  The
 separate PTD definition remains the source's weak-best-response definition.
-Positive equilibrium flows are explicit in this theorem's author-approved
-interior target because they are needed for its strict conclusion.
+For the strict comparison, the formalization assumes a positive
+equilibrium flow in every class.
 -/
 def theoremThreePriorityTimeDependentPricingSpec : Prop :=
   ∀ {n : ℕ} (value : Fin n → ℝ → ℝ)

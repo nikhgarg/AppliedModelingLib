@@ -11,7 +11,7 @@
   "human_review": "0/5",
   "status": "formalized",
   "results": "Theorems 1–4 and Equation (A-1).",
-  "lean_sha256": "5cb95593f3c2c481a263354455e25c8fffd22786cac1aa4696e4f80bb55df68e",
+  "lean_sha256": "93982bb14c0d00ef2c89fcdefff99651ab70ab4bec43c622916df6e3880a8612",
   "report_files": {
     "FINAL_VALIDATION_REPORT.md": "297138a363e3822426b6e024e103b98fb033dd607ed12ebaec0d7219fc108219",
     "audit/result_classification.json": "c4b23d5f90e27ba1cc85760c91f9eda37bf9b321544da31fef5f41d000125738",

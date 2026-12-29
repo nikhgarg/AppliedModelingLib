@@ -404,7 +404,7 @@ theorem corrected_lemma6_ranked_more_bidders_constructs_tiebreak_equilibrium_bri
       hnm (M bids) bids (by rfl) hstrict
       (fun s => (hclick_pos s).le) hstable_M
 
-/-- Under the owner-approved strict-surplus domain, the Appendix Lemma 6 bid
+/-- When every assigned bidder has positive surplus, the Appendix Lemma 6 bid
 construction is strictly decreasing in the source's finite one-extra-bidder
 rank order. -/
 theorem corrected_lemma6_constructed_bids_adjacent_strict
@@ -465,7 +465,7 @@ theorem corrected_lemma6_constructed_bids_adjacent_strict
           k (hclick_pos lower) (hclick_strict k hk_next) hpositive hno_rematch
       simpa [lemma6ConstructedBids] using hstrict
 
-/-- The finite one-extra-bidder version of the owner-approved amended Lemma 6:
+/-- The finite one-extra-bidder version of Lemma 6 with positive surplus:
 the Appendix bid construction strictly orders bids, realizes the given ranked
 stable assignment (with the standard zero payment for the unassigned bidder),
 and is a locally envy-free equilibrium of tie-broken GSP. -/

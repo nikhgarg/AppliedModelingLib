@@ -43,7 +43,7 @@ theorem lemma6_zero_surplus_outcome_stable :
         norm_num [PositionOutcome.utility, lemma6ZeroSurplusStableOutcome,
           lemma6ZeroSurplusEnvironment, lemma6ZeroSurplusValues])
 
-/-- The owner-approved strict-surplus Lemma 6 domain excludes this witness:
+/-- The positive-surplus condition used for Lemma 6 excludes this witness:
 bidder 2 is assigned but has exactly zero utility. -/
 theorem lemma6_zero_surplus_outcome_not_corrected_lemma6_stable :
     ¬ PaperInterface.correctedLemma6StableAssignment

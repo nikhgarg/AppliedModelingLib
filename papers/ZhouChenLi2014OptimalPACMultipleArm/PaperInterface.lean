@@ -22,9 +22,9 @@ Bernoulli batches and, with an explicit finite accuracy-budget convention,
 composes with the uniform final batch on one PMF. The literal combined
 sequential policy's returned-arm PMF is identified with that experiment. Its
 source-form resource rate is proved for the exact unpadded execution. The
-source's implicit quartile tie convention is formalized with the
-author-approved deterministic tie-breaking clarification recorded in the
-paper-local source record.
+paper leaves ties at the lower quartile unspecified. The formalization
+breaks ties deterministically so that a round with `m` arms removes
+exactly `floor (m / 4)` arms.
 -/
 
 namespace ZhouChenLi2014OptimalPACMultipleArm

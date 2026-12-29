@@ -131,7 +131,7 @@ theorem corrected_definition4_locally_envy_free
   rfl
 
 /--
-Project-approved Lemma 6 domain clarification.  The strengthened domain keeps
+Positive surplus in Lemma 6. The strengthened domain keeps
 the source stable-assignment condition but rules out zero-surplus assigned
 bidders, which are precisely the boundary at which the Appendix construction
 can produce an equilibrium bid tie.
@@ -146,7 +146,7 @@ theorem corrected_lemma6_stable_assignment
           0 < O.utility E values bidder := by
   rfl
 
-/-- Direct finite amended Lemma 6 endpoint.  The owner-approved strict-surplus
+/-- Direct finite amended Lemma 6 endpoint. The strict-surplus
 domain is sufficient to make the Appendix construction strict, and the
 constructed profile then realizes the ranked assignment as a locally envy-free
 tie-broken GSP equilibrium. -/
@@ -175,7 +175,7 @@ theorem corrected_lemma6_ranked_one_extra_constructs_tiebreak_equilibrium
       O hcorrected hslots hunassigned hpayment hunassigned_payment hclick_pos
       hclick_strict
 
-/-- Direct full-`K>N` endpoint for the owner-approved strict-surplus Lemma 6
+/-- Direct full-`K>N` endpoint for the strict-surplus Lemma 6
 amendment.  It makes the source's outcome convention explicit by comparing
 only payments of bidders who actually receive a position. -/
 theorem corrected_lemma6_ranked_more_bidders_constructs_tiebreak_equilibrium

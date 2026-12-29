@@ -800,9 +800,10 @@ report language:
 | Lean currently assumes a solver theorem, convergence theorem, process law, runtime bound, certificate, source-record field, or bridge predicate that should be proved from paper primitives. | Proof/library boundary: `partial_boundary`, `conditional`, or `partially formalized` until proved; record `status_impact: partially_formalized` when tied to a source-proof defect. | "Full formalization requires proving <single boundary>." Do not call it a caveat. |
 | A converse, bridge lemma, or source derivation is missing but looks provable from the current source assumptions. | Missing proof debt. | Either prove it, or mark a proof boundary. Do not call it a caveat merely because it is not proved yet. |
 
-An explicit exception exists only when the user/author states that a corrected
-model is the governing formalization target, rather than merely approving an
-extra assumption. In that case, use an
+Use the corrected-model exception only when an identified author of the
+source paper explicitly designates the corrected model as the governing
+target. A maintainer’s choice of scope or agreement to an extra assumption
+does not establish this. Record the author, evidence and exact decision in the
 `author_approved_corrected_model` formalization scope: pin the approval memo
 and original archive, enumerate every correction and source anchor, set
 `archival_equivalence_claimed: false`, map every expanded model field and
@@ -4692,14 +4693,12 @@ Never enter a cycle of modifying a single line in a shell command just to test s
   `=` versus `<=`/`>=`, strict versus weak inequalities, whether a rate is
   strictly positive or merely nonnegative, whether a support endpoint is
   included, and whether a finite carrier is nonempty. Ask
-  the user/author for the intended correction when they are available. When
-  they are not available, record the exact condition as a visible additional
-  assumption in the corrected-model theorem and post-formalization report,
-  continue with the actionable proof work, and raise it at the next user
-  interaction. Do not silently attribute the condition to the source or change
-  the literal-source status until the user confirms it; once confirmed, record
-  it as an author-approved governing correction with its source anchor and
-  Lean field/premise.
+  what the source establishes about the boundary. If the formalization
+  needs an extra condition, state it in the theorem and report, link the
+  source passage and Lean premise, and continue the proof work. Distinguish
+  an open proof obligation from a necessary restriction. Record a maintainer’s
+  choice as a project decision. Only an explicit decision by a paper author
+  about the governing model can support the corrected-model exception above.
 - If a result uses a documented additional assumption, ensure its premise and
   source/caveat rationale are explicit in both the theorem statement and
   `status.json`, with exact declaration names and no vague wording.

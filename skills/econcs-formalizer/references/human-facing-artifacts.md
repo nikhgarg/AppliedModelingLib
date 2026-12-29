@@ -325,11 +325,13 @@ ledgers are maintenance records rather than human-facing release artifacts.
   the rendered memo and report together. An
   independent fresh reader may help when delegation is authorized, but the target
   is a human reader. Mechanical coverage/link checks do not replace this pass.
-- Hard rule: do not label mathematical targets or assumptions author-approved,
-  formalizer-approved, owner-approved, or equivalent in reader-facing reports
-  or memos. State what was formalized and under which conditions. Repository
-  decisions do not establish paper-author endorsement. Internal authorization
-  records and mathematical uses such as approval voting are separate.
+- In reports, memos and public Lean comments, describe the mathematical choice
+  and the conditions it requires. Omit approval labels such as “author-approved”
+  and “owner-approved.” A maintainer can select a target for the library.
+  Only attribute an interpretation to a paper author in the internal record
+  when the evidence identifies that author and the specific decision.
+  A coauthor speaks for themselves unless the evidence says otherwise.
+  Mathematical terms such as approval voting are unaffected.
 - Write these formalization memos as clean, finished explanations. Do not add
   “Codex draft for review,” “Codex addition,” or similar agent labels unless
   the user specifically requests a marked proposal. This convention concerns

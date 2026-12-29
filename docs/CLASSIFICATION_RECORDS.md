@@ -55,8 +55,6 @@ Each local public report has a JSON file in `config/report_links/`. It connects 
 
 ```sh
 python3 -m scripts.public_release_report_rows --check
-mkdir -p .scratch
-python3 -m scripts.public_release_report_rows --export > .scratch/report-tables.json
 ```
 
 The export has three linked tables and a separate `excluded_sources` list.
@@ -66,10 +64,13 @@ each source claim once for every memo. A left join preserves rows with no memo.
 
 ```python
 import json
-from pathlib import Path
+import subprocess
+import sys
 import pandas as pd
 
-tables = json.loads(Path(".scratch/report-tables.json").read_text())
+tables = json.loads(subprocess.check_output(
+    [sys.executable, "-m", "scripts.public_release_report_rows", "--export"]
+))
 rows, sources, links = (pd.DataFrame(tables[k]) for k in ("rows", "sources", "links"))
 key = ["paper", "report_sha256", "row_sha256"]
 sources["source_id"] = sources["source_item_id"]

@@ -26,7 +26,7 @@ theorem corrected_definition4_locally_envy_free
     (bidderAtRank : ℕ → Bidder) (slotAtRank : ℕ → Slot) : corrected_definition4_locally_envy_freeSpec (Bidder := Bidder) (Slot := Slot) (E := E) (M := M) (values := values) (bids := bids) (allocatedPositions := allocatedPositions) (bidderAtRank := bidderAtRank) (slotAtRank := slotAtRank) := by
   exact EOS07GSP.ProofBridge.corrected_definition4_locally_envy_free (Bidder := Bidder) (Slot := Slot) (E := E) (M := M) (values := values) (bids := bids) (allocatedPositions := allocatedPositions) (bidderAtRank := bidderAtRank) (slotAtRank := slotAtRank)
 
-/-- Project-approved strict-surplus domain clarification for amended Lemma 6. -/
+/-- The version of Lemma 6 used here requires positive surplus for assigned bidders. -/
 theorem corrected_lemma6_stable_assignment
     {Bidder Slot : Type*}
     (E : PositionEnvironment Slot) (O : PositionOutcome Bidder Slot)
@@ -36,7 +36,7 @@ theorem corrected_lemma6_stable_assignment
   exact EOS07GSP.ProofBridge.corrected_lemma6_stable_assignment
     (Bidder := Bidder) (Slot := Slot) (E := E) (O := O) (values := values)
 
-/-- Direct finite endpoint for the owner-approved strict-surplus Lemma 6
+/-- Direct finite endpoint for the strict-surplus Lemma 6
 amendment. -/
 theorem corrected_lemma6_ranked_one_extra_constructs_tiebreak_equilibrium
     {n : ℕ} {value payment clickThroughRate : ℕ → ℝ}
@@ -60,7 +60,7 @@ theorem corrected_lemma6_ranked_one_extra_constructs_tiebreak_equilibrium
     O hcorrected hslots hunassigned hpayment hunassigned_payment hclick_pos
     hclick_strict
 
-/-- Direct full-`K>N` endpoint for the owner-approved strict-surplus Lemma 6
+/-- Direct full-`K>N` endpoint for the strict-surplus Lemma 6
 amendment. -/
 theorem corrected_lemma6_ranked_more_bidders_constructs_tiebreak_equilibrium
     {m n : ℕ} (hn : 0 < n) (hnm : n < m)

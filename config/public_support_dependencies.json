@@ -6,7 +6,7 @@
     "papers/ZhouChenLi2014OptimalPACMultipleArm/CoreDefinitions.lean": "78dfc83151d5f538e8bc9b3acbf6042b9f17ea77e8172e207a6e8aa0f611a25d",
     "papers/ZhouChenLi2014OptimalPACMultipleArm/FixedBernoulliPolicy.lean": "60da1bf87823df293de5cd2e0149593d978822ee7c8236d7eb4db87372e6b591",
     "papers/ZhouChenLi2014OptimalPACMultipleArm/FreshQuartileRounds.lean": "718193112092cc99a36ff543256500f62a3c0a46c6f24f0471800c9706f855ca",
-    "papers/ZhouChenLi2014OptimalPACMultipleArm/PaperInterface.lean": "57e4de39ed8a1270f074e9949101ddc2770c96c535a11e40091479691471f1ec",
+    "papers/ZhouChenLi2014OptimalPACMultipleArm/PaperInterface.lean": "95bac0648f5b58722a153fba6b61cadbf60069beb646c47e3d96867f99932f2c",
     "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileAccuracyBudget.lean": "a3947d055b8869ab8016281a34b92514e3eddfdfb70d33fafe6e72f137c84b1f",
     "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileAllocation.lean": "21ac34fd42fc3d1a415000231ebbd756ebfb9e6001969c9f20858699af1da0c2",
     "papers/ZhouChenLi2014OptimalPACMultipleArm/QuartileBatch.lean": "db966615b88b6f8b63d5e4c4d24d0bcb196f95a1e449ef01a1f5ac4f17a91502",

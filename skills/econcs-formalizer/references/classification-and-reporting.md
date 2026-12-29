@@ -151,6 +151,12 @@ explicit human-approved Formalized label. Link the scoped gap findings and
 include the recorded disclosure in the report; keep the strict proof status
 unchanged. A recorded reference alone does not verify the human's decision.
 
+Distinguish who chose the formalization from who wrote the paper. A maintainer
+may choose a tie rule or restrict a proof to positive flows. That choice alone
+does not establish the authors’ intent. When an author clarifies a point, record
+which author answered, what they saw and which claim their answer covers.
+Keep that judgment separate from a human comparison of the statement to Lean.
+
 For every substantive human classification decision, record the source claim
 and Lean statement or coverage shown, the exact judgment, its scope, evidence,
 conditions and uncertainty. Preserve cases with incomplete context as pending;

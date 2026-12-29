@@ -21,6 +21,17 @@ REPORT_MODES = ("report", "result_index", "checked_report")
 SCOPE_MODES = ("scope_only", *REPORT_MODES)
 POLICY = "config/public_documentation.json"
 SUPPORT = "config/public_support_dependencies.json"
+# Scope projections and support modules carry no decision record. A full
+# paper can carry one, but maintainer permission alone never identifies an author.
+_AUTHOR_LABEL = re.compile(
+    rb"\bauthors?(?:-|\s+(?:(?:has|have)\s+)?(?:explicitly\s+)?)(?:approved|endorsed)\b"
+    rb"|\b(?:approved|endorsed)\s+by\s+(?:(?:a|an|the)\s+)?(?:paper\s+|source\s+)?authors?\b",
+    re.IGNORECASE,
+)
+_PROJECT_LABEL = re.compile(
+    rb"\b(?:owners?|maintainers?|formalizers?|project|user)[ -](?:approved|endorsed)\b",
+    re.IGNORECASE,
+)
 FIELDS = {
     "schema", "id", "repository_visibility", "public_documentation", "title", "authors",
     "publication", "publication_year", "source_url", "status", "human_review",
@@ -119,6 +130,18 @@ def validate_report(paper: str, pins: dict, read: Callable[[str], bytes]) -> set
     return {prefix + name for name in pins}
 
 
+def _check_approval_label(name: str, raw: bytes, *, author_only=False) -> None:
+    lowered = raw.lower()
+    if b"approv" not in lowered and b"endors" not in lowered:
+        return
+    match = _AUTHOR_LABEL.search(raw)
+    if not match and not author_only:
+        match = _PROJECT_LABEL.search(raw)
+    if match:
+        line = raw.count(b"\n", 0, match.start()) + 1
+        raise ValueError(f"{name}:{line}: state the formalization choice without an approval label")
+
+
 def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
                     selected: str = "scope_only", *, trusted=True) -> dict:
     prefix = f"papers/{paper}/"
@@ -159,7 +182,9 @@ def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
         if not name.endswith(".lean"):
             raise ValueError(f"{paper}: unexpected scope-only file {name}")
     for name in members & allowed:
-        read(name)  # Reject symlinks even in citation metadata.
+        data = read(name)  # Reject symlinks even in citation metadata.
+        if name.endswith(".md"):
+            _check_approval_label(name, data)
     for key in FIELDS - {"schema", "publication_year"}:
         value = row[key]
         if not isinstance(value, str) or not value.strip() or not value.isprintable():
@@ -174,7 +199,13 @@ def validate_folder(paper: str, paths: set[str], read: Callable[[str], bytes],
     validate_results(row["results"])
     if read(prefix + "README.md") != render_readme(row).encode():
         raise ValueError(f"{paper}: README differs from the result list")
-    if row["lean_sha256"] != lean_digest(members, read):
+
+    def read_lean(name):
+        data = read(name)
+        _check_approval_label(name, data)
+        return data
+
+    if row["lean_sha256"] != lean_digest(members, read_lean):
         raise ValueError(f"{paper}: recheck the result list against the changed Lean sources")
     return row
 
@@ -192,11 +223,27 @@ def support_sources(paths: set[str], read: Callable[[str], bytes]) -> dict:
             raise ValueError(f"{parent}: expected a results-only parent")
         result[parent] = set()
         for name, digest in sources.items():
-            if (name not in paths or not re.fullmatch(r"papers/[A-Za-z0-9]+/[A-Za-z0-9_/]+\.lean", name)
-                    or hashlib.sha256(read(name)).hexdigest() != digest):
+            if name not in paths or not re.fullmatch(r"papers/[A-Za-z0-9]+/[A-Za-z0-9_/]+\.lean", name):
                 raise ValueError(f"{parent}: unverified support dependency {name}")
+            data = read(name)
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"{parent}: unverified support dependency {name}")
+            _check_approval_label(name, data)
             result[parent].add((name, digest))
     return result
+
+
+def _has_author_record(payload, prefix, paths):
+    """Check presence and stated role only. Actual attribution requires source review."""
+    scope = payload.get("formalization_scope")
+    if not isinstance(scope, dict) or scope.get("kind") != "author_approved_corrected_model":
+        return False
+    approval = scope.get("approval")
+    if not isinstance(approval, dict) or approval.get("kind") != "repository-user-author-approval":
+        return False
+    memo = approval.get("artifact_path")
+    return (isinstance(memo, str) and re.fullmatch(r"docs/[A-Za-z0-9_.-]+\.md", memo)
+            and prefix + memo in paths and bool(approval.get("statement")))
 
 
 def validated_scopes(paths: set[str], read: Callable[[str], bytes], *, public_tree=False,
@@ -208,6 +255,7 @@ def validated_scopes(paths: set[str], read: Callable[[str], bytes], *, public_tr
         raise ValueError("Expected a paper-to-documentation-mode mapping")
     support_sources(paths, read)
     scopes = {}
+    full_without_author_record = set()
     for name in sorted(paths):
         path = PurePosixPath(name)
         if len(path.parts) != 3 or path.parts[0] != "papers" or path.parts[1] == "TEMPLATE":
@@ -228,6 +276,10 @@ def validated_scopes(paths: set[str], read: Callable[[str], bytes], *, public_tr
                 raise ValueError(f"{paper}: missing public visibility")
             if path.name == "status.json" and selected != "full":
                 raise ValueError(f"{paper}: detailed reports require explicit full documentation")
+            if public_tree and path.name == "status.json":
+                prefix = f"papers/{paper}/"
+                if not _has_author_record(payload, prefix, paths):
+                    full_without_author_record.add(prefix)
             if path.name == "external.json" and (selected in REPORT_MODES or
                     selected != payload.get("public_documentation", "scope_only")):
                 raise ValueError(f"{paper}: inconsistent external documentation policy")
@@ -236,6 +288,8 @@ def validated_scopes(paths: set[str], read: Callable[[str], bytes], *, public_tr
         if len(path.parts) < 3 or path.parts[0] != "papers" or path.parts[1] == "TEMPLATE":
             continue
         prefix = "/".join(path.parts[:2]) + "/"
+        if prefix in full_without_author_record and path.suffix in {".lean", ".md"}:
+            _check_approval_label(name, read(name), author_only=True)
         if public_tree and not any(prefix + key in paths for key in ("scope.json", "status.json", "external.json")):
             if path.suffix != ".lean":
                 raise ValueError(f"Unregistered paper document {name}")

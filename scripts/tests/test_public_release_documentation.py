@@ -63,6 +63,32 @@ class ResultListTests(unittest.TestCase):
                 self.check()
             self.files[key] = self.files[key][:-1]
 
+    def test_scope_prose_describes_conditions_without_implying_endorsement(self):
+        name = "papers/Example/PaperInterface.lean"
+        for label in ("author-approved", "owner-approved", "project-approved",
+                      "the authors have explicitly approved", "endorsed by the paper authors"):
+            with self.subTest(label=label):
+                self.files[name] = f"/-- {label} tie rule -/\n".encode()
+                self.row["lean_sha256"] = docs.lean_digest(set(self.files), self.files.__getitem__)
+                self.files["papers/Example/scope.json"] = json.dumps(self.row).encode()
+                with self.assertRaisesRegex(ValueError, r"PaperInterface\.lean:1: .*approval label"):
+                    self.check()
+        self.files[name] = (b"/-- Approval voting. Each voter approved a candidate. -/\n"
+                            b"def author_approved_corrected_model := True\n")
+        self.row["lean_sha256"] = docs.lean_digest(set(self.files), self.files.__getitem__)
+        self.files["papers/Example/scope.json"] = json.dumps(self.row).encode()
+        self.check()
+
+    def test_pinned_support_also_checks_approval_language(self):
+        import hashlib
+        name = "papers/Support/PaperInterface.lean"
+        self.files[name] = b"/-!\nThe author-approved tie rule.\n-/\n"
+        self.files[docs.SUPPORT] = json.dumps({
+            "Example": {name: hashlib.sha256(self.files[name]).hexdigest()}
+        }).encode()
+        with self.assertRaisesRegex(ValueError, r"Support/PaperInterface\.lean:2: .*approval label"):
+            self.check()
+
     def test_missing_and_forged_review_registry_are_rejected(self):
         self.check()
         self.files.pop(docs.review.BINDINGS)
@@ -98,6 +124,26 @@ class ResultListTests(unittest.TestCase):
             self.check()
         self.files[docs.POLICY] = b'{"Test":"full"}'
         self.assertEqual(self.check(), {})
+
+    def test_full_paper_maintainer_choice_is_not_author_evidence(self):
+        name = "papers/Test/status.json"
+        memo = "docs/Scope.md"
+        self.files = {**self.pins, docs.POLICY: b'{"Test":"full"}',
+                      "papers/Test/PaperInterface.lean": b"/-- The authors approved the change. -/",
+                      "papers/Test/" + memo: b"Scope decision"}
+        record = {"kind": "repository-user-approved-clarified-model",
+                  "statement": "Adopt this domain.", "artifact_path": memo}
+        scope = {"kind": "author_approved_corrected_model", "approval": record}
+        status = {"repository_visibility": "public", "formalization_scope": scope}
+        self.files[name] = json.dumps(status).encode()
+        with self.assertRaisesRegex(ValueError, "approval label"):
+            self.check()
+        record["kind"] = "repository-user-author-approval"
+        self.files[name] = json.dumps(status).encode()
+        self.check()
+        del self.files["papers/Test/" + memo]
+        with self.assertRaisesRegex(ValueError, "approval label"):
+            self.check()
 
     def test_external_results_exclude_detail_links(self):
         row = fixture_reference()

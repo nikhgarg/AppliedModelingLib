@@ -1621,6 +1621,20 @@ PUBLIC_ARTIFACT_CONTENT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
     ("remediation-handoff wording", re.compile(r"\bremediation\s+handoff\b", re.IGNORECASE)),
     (
+        "internal handoff path",
+        # Packet TeX inserts discretionary breaks after slashes. The same
+        # breaks can become newlines in text extracted from the PDF.
+        re.compile(r"\bcoordination/(?:\\allowbreak\{\})?\s*handoffs/", re.IGNORECASE),
+    ),
+    (
+        "internal review instructions",
+        re.compile(
+            r"\bnative\s+graph\s+[a-f0-9]{24}|"
+            r"\b(?:downstream\s+reporting\s+can\s+separate|separate\s+downstream\s+components)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
         "unresolved-handoff wording",
         re.compile(r"\bunresolved\s+mathematical\s+handoff\b", re.IGNORECASE),
     ),

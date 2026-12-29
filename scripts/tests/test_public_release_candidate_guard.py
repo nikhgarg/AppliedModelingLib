@@ -1331,7 +1331,9 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
             (docs / "HUMAN_REVIEW_PACKET.pdf").write_bytes(b"not a real PDF")
             (docs / "unrelated.pdf").write_bytes(b"not a real PDF")
             (docs / "HUMAN_REVIEW_PACKET.tex").write_text(
-                r"\texttt{.audit\_source/Fixture.txt}" + "\n",
+                r"\texttt{.audit\_source/Fixture.txt}" + "\n"
+                r"\textbf{Reason:} coordination/\allowbreak{}handoffs/\allowbreak{}example" + "\n"
+                "Native graph " + "a" * 64 + "\n",
                 encoding="utf-8",
             )
             candidate_commit = self.commit(repo, "packet fixture")
@@ -1347,7 +1349,9 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
                 if command and command[0] == "pdftotext":
                     Path(command[-1]).write_text(
                         "byte-pinned private source extraction\n"
-                        "Source locator: .audit_source/Fixture.txt:1\n",
+                        "Source locator: .audit_source/Fixture.txt:1\n"
+                        "Evidence: coordination/\nhandoffs/example\n"
+                        "Use separate downstream\ncomponents for these two parts.\n",
                         encoding="utf-8",
                     )
                     return subprocess.CompletedProcess(command, 0, "", "")
@@ -1368,6 +1372,15 @@ class PublicReleaseCandidateGuardTests(unittest.TestCase):
         self.assertTrue(any("private workflow reference" in issue for issue in pdf_issues), pdf_issues)
         self.assertGreaterEqual(len(pdf_issues), 3, pdf_issues)
         self.assertTrue(any("private TeX audit-source" in issue for issue in tex_issues), tex_issues)
+        for issues in (tex_issues, pdf_issues):
+            for label in ("internal handoff path", "internal review instructions"):
+                self.assertTrue(any("HUMAN_REVIEW_PACKET." in item and label in item for item in issues), issues)
+
+    def test_mathematical_handoffs_and_public_citations_are_allowed(self) -> None:
+        text = "A handoff between agents changes the native graph structure. See supplement, page 8."
+        self.assertEqual(guard._public_artifact_string_issues(
+            text, relative_path="papers/Fixture/docs/HUMAN_REVIEW_PACKET.tex"
+        ), [])
 
     def test_public_pdf_scan_covers_non_packet_documents(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

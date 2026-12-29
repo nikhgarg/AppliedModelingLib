@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The four main theorem statements are proved. In the basic model, matching becomes almost deterministic under one noise condition. Under the other, a student’s probability of matching tends to the share of available seats. The main theorems do not depend on the finer rates in the appendix. In Propositions 10, 14 and 15, the link between the ordered cutoffs and the groups in the paper remains open.
 

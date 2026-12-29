@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "DGD26AdmissionsPredictability",
-  "report_sha256": "ef8c629e44beac55f1ed47baba35788a8e61c25db7388a177eedb02f6d72cf18",
+  "report_sha256": "da61a7742a86ee11e96a2105aedc1ca26cfa8ae8d978d870e89f7bc60a82e7a1",
   "source_items_sha256": "941d3bbec77ef976bddb6645ce206dd3391932c891c96abfa74170e149a49bc1",
   "all_selected_semantic_review_sha256": "d2a4d05e77eac45049310310dead17ae519af9e6f414db85a2073bff42a80322",
   "report_inventory_complete": true,

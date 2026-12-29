@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "GGSG19TopThree",
-  "report_sha256": "e588d36394a3825e91027778ed2fc7983220b7091f3b7ec2af83abd06d5f5bba",
+  "report_sha256": "d6e6ee8f76897797b0692bc2968e6d0e0562e38bbabf8ae9c96936458df08b86",
   "source_items_sha256": "c7dab662bff5c05088cb1a4908eb55a6ef09b20297782da74ca5a1ced57b915a",
   "all_selected_semantic_review_sha256": "47f6389353e56856c2a11dc3ec37260efdde5196dbfbfe743dbebbc85349ef5f",
   "report_inventory_complete": true,

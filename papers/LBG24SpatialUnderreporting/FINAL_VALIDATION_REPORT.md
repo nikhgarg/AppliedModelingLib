@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 Observed counts alone cannot identify how often residents report incidents. Two different reporting rates can produce the same observed counts if the underlying incident rates differ. The proofs also cover reporting delays, likelihoods and rate estimation.
 

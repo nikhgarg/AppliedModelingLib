@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 Squared bias is nondecreasing as prior strength increases. A stronger prior reduces variance strictly when true quality lies between zero and one. At either endpoint the variance is already zero.
 

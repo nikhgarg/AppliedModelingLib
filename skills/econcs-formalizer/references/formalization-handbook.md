@@ -910,7 +910,7 @@ When the paper itself defines a convention that selects, erases, normalizes, or
 packages terms, do not re-label that convention as a caveat merely because an
 alternative raw mathematical object would differ. Close the source-shaped
 statement, record the convention in an agent-facing audit note if future agents
-are likely to confuse it, and keep the public status and human verdict focused
+are likely to confuse it, and keep the public status and summary focused
 on whether the paper-facing theorem is closed.
 For generated status files, keep `main_caveat` blank on clean `formalized`
 papers. Do not put provenance summaries such as "axiom audit clean",
@@ -5074,7 +5074,7 @@ Never enter a cycle of modifying a single line in a shell command just to test s
   stop and replace that section by a short paper-definition/theorem interface
   plus one main declaration name for each paper-facing theorem or definition.
 - The report should read top-down for a researcher who cares about the paper,
-  not Lean. Put the human verdict, closeout status, source/scope, a short
+  not Lean. Put the summary, closeout status, source/scope, a short
   researcher summary of checked results, remaining mathematical boundaries,
   extra assumptions, proof-strategy deviations, reusable proof ideas, easy
   generalizations/conjectures/extensions, and paper issues/caveats before any
@@ -5094,14 +5094,11 @@ Never enter a cycle of modifying a single line in a shell command just to test s
   `Detailed Formalization Evidence` later for Lean/provenance detail.
 - Put `Updated: YYYY-MM-DD` directly below the report title, using the date of
   the report's latest substantive refresh.
-- Avoid repetition. Do not include both a long top verdict and a long final
-  verdict saying the same thing. Put a short `Completion status: ...` line in
-  `Closeout Status` immediately after `Human Verdict`, and keep the explanation
-  in `Human Verdict`.
-- The `Human Verdict` section must be a two-to-four sentence executive summary
-  for a non-Lean reader. It should state the formalization status, the main
-  remaining mathematical/library boundary if any, whether a paper-correctness
-  issue is being claimed, and whether human dashboard sign-off exists. Do not
+- Start every validation report with `## 1. Summary` regardless of human review.
+  In two to four sentences, tell a non-Lean reader what was proved, which
+  questions remain open and whether a claim in the paper needs correction.
+  Put the completion status and actual human review record in Section 2.
+  A summary heading conveys no evidence of human review. Do not
   put Lean declaration names, validator row counts, audit digests, source-record
   inventories, command outputs, proof adapter names, or Lean footprint numbers
   in this section; put those details in the later source, assumption, DAG,

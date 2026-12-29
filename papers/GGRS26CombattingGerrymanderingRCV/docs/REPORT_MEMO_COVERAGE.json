@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "GGRS26CombattingGerrymanderingRCV",
-  "report_sha256": "e4dfe09fb9d14bf4a42164919c95f8ca3c76c1e460261f566353ee567c180dce",
+  "report_sha256": "1389f649952d44526278c0d3fe4210c1c4dfab498b2dce8d60407c2e764c17d4",
   "source_items_sha256": "06e2c7b242cf2c3ce93c1074ae86ebe4b09230d79592143fad11eec4b305f207",
   "all_selected_semantic_review_sha256": "76735d9cc52b610cd063cbcbf28b3db530153b9754e553a4a59aa5673e517bd5",
   "report_inventory_complete": true,

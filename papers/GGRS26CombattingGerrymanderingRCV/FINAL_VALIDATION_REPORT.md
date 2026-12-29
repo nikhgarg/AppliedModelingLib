@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The formalization proves Lemma C.1 and Proposition 1: in the stated two-party
 solid-coalition model, STV and PAV give each party proportional floor-or-ceiling

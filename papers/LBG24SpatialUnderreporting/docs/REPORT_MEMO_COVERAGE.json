@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "LBG24SpatialUnderreporting",
-  "report_sha256": "a93fa60183cd9a55e3141ccbb42bfbd0cb380665413eb52490d2ec27156d3860",
+  "report_sha256": "e7f6acc835fcf6ec5c3e5e762cb3c52b50946c41b0bf52c2c2b98f611ee2b575",
   "source_items_sha256": "de2d8565489149f0f09d412bf1edc748048c0eb739325818eaa8c3aafb70c218",
   "all_selected_semantic_review_sha256": "99702ddfe96b490b8eb2a332536be353b718aff6226be19fef444eca20029107",
   "report_inventory_complete": true,

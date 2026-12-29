@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "LG24ServiceLevelAgreements",
-  "report_sha256": "fd84e6ad15329581e76d754f2c4fcbe277a4f648ebc4cd0cc849becb4dcc61b8",
+  "report_sha256": "b52634e6089d0f4bd9f21ba30538a534dd3d2480a1684dfda4c50a6619d17759",
   "source_files": {
     "audit/paper_statement_map.json": "838e6f4ab58838f815e8a8d406bb92df0298e16cb644cf8f7127ca32b1df634e",
     "audit/obligation_evidence/current_accepted_graph.json": "8d5b08f579094554cfb83557dc51066c2ffb32f033b12eb64a38f31e00da0432",
     "audit/obligation_evidence/accepted_graphs/sha256/58/58d8317cf8ef69bf4bb4461e1427ede9dfc61e605ba5082c1aff8a8cd51e788d.json": "f9864b4537346ba2979ef6662fcd39fe60da0dfc0895ad2f060f24cf06e97ef9",
-    "docs/REPORT_MEMO_COVERAGE.json": "2817abcd5a9fa68d9b63f72fb8ecdd1298320e27c6b7d15ccd8aa67d228746be"
+    "docs/REPORT_MEMO_COVERAGE.json": "a5c92be44b2d3425f09d88e24b3cbb0e23acd2c42a3e814ec3d38ba12062a0e9"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "a3e588b25d827a38da1bd26acac8a9e03dcbd1862d15f8301830773c27ec6b7f"

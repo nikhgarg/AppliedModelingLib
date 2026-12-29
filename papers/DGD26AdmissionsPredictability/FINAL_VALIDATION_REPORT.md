@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The paper asks how much an admissions decision can change when one new applicant enters the pool. Lean proves the bounds for priority queues, score thresholds and linear assignments. The New York City results concern the admission rules as modeled in the paper.
 

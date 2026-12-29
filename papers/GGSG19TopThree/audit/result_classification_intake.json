@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "198ac2da37fea81d65c4d11f7b70f32702fb73ecf7833555e20f3d0743fc2892",
+    "FINAL_VALIDATION_REPORT.md": "f1edcfaf2d2abd8aa7f3bbdabc87dccd1a8979cab3b022563d6e47f0f224b28a",
     "audit/paper_statement_map.json": "dd603b13942186c41e168c2f6b62f8ddc78fd56a0eb75dd2e221ad2f72dcd3dd",
     "PaperInterface.lean": "79fc249aa66e7eb50a794944bc54a03693b02af99b6438844ab70d011a5894d3",
     "ProofInterface.lean": "5c3e9f564bd91029ab7011356c0a64575a2d309ef161668278c200718dcd1b60"
@@ -172,7 +172,7 @@
         {
           "artifact_ref": {
             "path": "papers/GGSG19TopThree/FINAL_VALIDATION_REPORT.md",
-            "sha256": "198ac2da37fea81d65c4d11f7b70f32702fb73ecf7833555e20f3d0743fc2892"
+            "sha256": "f1edcfaf2d2abd8aa7f3bbdabc87dccd1a8979cab3b022563d6e47f0f224b28a"
           },
           "selector": "whole artifact",
           "kind": "transport"

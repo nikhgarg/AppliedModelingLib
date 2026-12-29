@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "1940950c0c3cd4632fc3ebda0e17fc798911cf944cd30b1243fa7fa7e5977922",
+    "FINAL_VALIDATION_REPORT.md": "91524bbf51e36d8d31a522328f6b33462e7a0bf9f8d3ac548975e9ccc901da51",
     "audit/paper_statement_map.json": "7aa078430563137f70b40d7494c490a0eda03cdfeabb49caf4da81e5fe7402ce",
     "PaperInterface.lean": "053daa0c20412be405b1743574ea48bfd974544c12349ea9aafc4e8aca6c762a",
     "ProofInterface.lean": "5d87e69cee3f45518f3e719d39c6c69931239015f5bd990c7a8c870eb07d9d3d"
@@ -78,7 +78,7 @@
         {
           "artifact_ref": {
             "path": "papers/GKGMM19IterativeLocalVoting/FINAL_VALIDATION_REPORT.md",
-            "sha256": "1940950c0c3cd4632fc3ebda0e17fc798911cf944cd30b1243fa7fa7e5977922"
+            "sha256": "91524bbf51e36d8d31a522328f6b33462e7a0bf9f8d3ac548975e9ccc901da51"
           },
           "selector": "Section 4, Theorem 3",
           "kind": "report"

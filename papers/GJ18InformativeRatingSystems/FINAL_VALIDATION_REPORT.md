@@ -1,7 +1,7 @@
 # Final Validation Report: Designing Informative Rating Systems: Evidence from an Online Labor Market
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The finite-rating model's convergence and exponential ranking-error rate are
 formalized.

@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "40d0cc678644e2acd12a4005547674f448fe778ad1502461ebaf2092e37c7797",
+    "FINAL_VALIDATION_REPORT.md": "af6d93e965634231750cc24b965f90b3539c6ecd7d128eb84672ed5397fe8e63",
     "audit/paper_statement_map.json": "086ef880804db944dbe8c8543f06053a0c1e445aef5fb5fa463e31a68a74c8e6",
     "PaperInterface.lean": "27881dd5d23b602d5a6cfaceffa059a3a426b5baf30a27db20f3b70512007baa",
     "ProofInterface.lean": "f825156f618a27537b366a6f74ed2593ee8c83e1721ab3d1ea0103767fccdaac"
@@ -170,7 +170,7 @@
         {
           "artifact_ref": {
             "path": "papers/DGD26AdmissionsPredictability/FINAL_VALIDATION_REPORT.md",
-            "sha256": "40d0cc678644e2acd12a4005547674f448fe778ad1502461ebaf2092e37c7797"
+            "sha256": "af6d93e965634231750cc24b965f90b3539c6ecd7d128eb84672ed5397fe8e63"
           },
           "selector": "whole artifact",
           "kind": "transport"

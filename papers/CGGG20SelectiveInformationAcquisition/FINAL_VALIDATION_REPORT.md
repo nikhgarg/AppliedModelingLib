@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The paper’s threshold-sufficiency results are formalized: after screening,
 threshold allocation policies achieve the required utility, cost, and fairness

@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The equilibrium, welfare, utility, and fairness results are formalized.
 Proposition 3.1’s cutoff-monotonicity claim and Proposition B.2’s weighted

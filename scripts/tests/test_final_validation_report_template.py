@@ -28,7 +28,7 @@ from scripts import refresh_validation_report_audit_summaries as report_refresh 
 COMPACT_FRONT_SECTIONS = ["Summary", "Status", "Source and scope", "Checked results"]
 
 EXPECTED_FRONT_SECTIONS = [
-    "Human Verdict",
+    "Summary",
     "Closeout Status",
     "Source and Scope",
     "Researcher Summary of Checked Results",
@@ -65,6 +65,20 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
             self.assertEqual(text.count(heading), 1, heading)
             positions.append(text.index(heading))
         self.assertEqual(positions, sorted(positions))
+
+    def test_first_heading_does_not_depend_on_review_status(self) -> None:
+        text = new_paper.final_validation_report_text("Example", "EX24Example")
+        self.assertEqual(re.findall(r"(?m)^## 1\. (.+)$", text), ["Summary"])
+        for wrong in ("Human Verdict", "Summary of reviews"):
+            with self.subTest(heading=wrong), tempfile.TemporaryDirectory() as temp_dir:
+                folder = Path(temp_dir)
+                report = folder / "FINAL_VALIDATION_REPORT.md"
+                report.write_text(text.replace("## 1. Summary", "## 1. " + wrong), encoding="utf-8")
+                with mock.patch.object(audit_repository, "paper_dirs", return_value=[folder]):
+                    findings = audit_repository.check_final_report_human_facing_front_matter(
+                        include_active=True, paper_filter=folder.name
+                    )
+                self.assertTrue(any("## 1. Summary" in item.message for item in findings))
 
     def test_authoritative_template_placeholder_is_not_a_report_warning(self) -> None:
         findings = audit_repository.check_final_report_human_facing_front_matter(
@@ -176,7 +190,7 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
             )
             (folder / "FINAL_VALIDATION_REPORT.md").write_text(
                 "# Final Validation Report: Example\n\n"
-                "## 1. Human Verdict\n"
+                "## 1. Summary\n"
                 "The old route was checked.\n\n"
                 "## 2. Closeout Status\n"
                 "- Completion status: `formalized`; historical claim.\n",
@@ -235,7 +249,7 @@ class FinalValidationReportTemplateTests(unittest.TestCase):
             )
             (folder / "FINAL_VALIDATION_REPORT.md").write_text(
                 "# Final Validation Report: Example\n\n"
-                "## 1. Human Verdict\nCurrent boundary remains open.\n\n"
+                "## 1. Summary\nCurrent boundary remains open.\n\n"
                 "## 2. Closeout Status\n"
                 "- **Completion status**: `partially formalized`.\n\n"
                 "## 12. Detailed Formalization Evidence\n"

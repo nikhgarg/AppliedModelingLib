@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "PG24NoisyMatchingMarkets",
-  "report_sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef",
+  "report_sha256": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6",
   "source_files": {
     "audit/paper_statement_map.json": "ed80fd9bfede3c1ec7dd2a04a6a26fb8f191c55d9d184d8e9c504b626a26c255",
     "audit/obligation_evidence/current_accepted_graph.json": "83f0ad4a56cf2b12d72d946bfbd03f202155c83c452f4f71b8977a2c66bd65b4",
     "audit/obligation_evidence/accepted_graphs/sha256/f4/f49d758c57eadd1a21be7f22d3e68bbb65b1e6a244bb5183d13d9e4bd9c103d1.json": "d2305943852f74f6945e94996fcba3b1d0bbf3efe6fa99b9685c965e080ea56e",
-    "docs/REPORT_MEMO_COVERAGE.json": "6b194a37b06e45cb6f86bb833cd6bd8b0be876d897525cc97ec124e13e55dcac"
+    "docs/REPORT_MEMO_COVERAGE.json": "7c32cb6dc6d9b5bb0130fa090b932a9d5123e237caaf74d148556ac40e2b08c6"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "f570cfa0bff80a7439604664dda96c94dd5657d3f54f8b1239afd8c10f7599c0"

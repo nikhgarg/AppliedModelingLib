@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 Formalized. The checked proof establishes Theorem 1's advertised forward
 no-free-lunch result, Proposition 6's mixture construction, Proposition 7,

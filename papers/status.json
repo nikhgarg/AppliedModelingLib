@@ -5464,7 +5464,7 @@
       "results": "Theorems 4.1, 6.2, 7.1–7.2, 8.2, 9.1 and 9.3, Lemmas 6.1, 8.1 and 9.2, and Corollary 4.2.",
       "lean_sha256": "d64efd5b210961f07e5771476ac09927906776398811a5978aff10b0a15043f0",
       "report_files": {
-        "FINAL_VALIDATION_REPORT.md": "f98fd69e91ded54484ffce63c4f95c8a266dbe15939d964c8f7082ce7df74ea2",
+        "FINAL_VALIDATION_REPORT.md": "6069689f493cb1c44d8e4cc6173abc1ee4fe0a6756251b707639b681ff22945a",
         "audit/checked_results.json": "b8888e1b7829b0fd460fd3a21326f1aa16ad14b412a2abdf4e6b9bb2d9abd47b",
         "docs/SOURCE_CLARIFICATIONS.md": "045e57718539cdcbde120f6ad9d959a9552b7e60ca8bc7d70a32710447ff88c7"
       }
@@ -5504,7 +5504,7 @@
       "results": "Theorems 3.1, 3.6–3.7, 4.3 and C.2–C.6 and Lemmas 3.2–3.5.",
       "lean_sha256": "d7236b066c34fcb2974b220a90d13164674fba1e83fbc4da9f9457ccd9008750",
       "report_files": {
-        "FINAL_VALIDATION_REPORT.md": "1459d8e3d09c0c6766e9076ab9ef9baf9a59958e75e74cafcec65057441ee98f",
+        "FINAL_VALIDATION_REPORT.md": "b222ecf7b58c4b67e85215a9a89332676326291a03aabf11ea5cf3e631c247b0",
         "audit/checked_results.json": "40c1a934107b81ab36f2404b13f8930c47f08dd164aa54aca55946c13885838a",
         "docs/SOURCE_CLARIFICATIONS_AND_CORRECTIONS.md": "632659a3805c01fc6cd67cfe2f881e48e9ade0252b5fa9dc79032db933446266"
       }
@@ -5539,7 +5539,7 @@
       "results": "Theorems 1–3, Propositions 1–6, Lemmas 1–7 and Remark 3.",
       "lean_sha256": "91e441a5ec41317a58e279c36242dae099458888fef488b88049dbfc1201e4d6",
       "report_files": {
-        "FINAL_VALIDATION_REPORT.md": "4159ff31e19709fb74d35445520b4cd06b958384d8387d4d618c5b92e68b3012",
+        "FINAL_VALIDATION_REPORT.md": "e0bcd4dd9ce982beb73f3ef1489d185cbbec2000bebd8edcc879a180261d9284",
         "audit/checked_results.json": "3fffc8592ae1a0508a9dbb8ac0219d0ddfb3f9b068d49f5fb4dcac7bb34deca2"
       }
     },
@@ -5558,7 +5558,7 @@
       "results": "Theorems 1–9 and Lemmas 1–8.",
       "lean_sha256": "2efd8f425d023a4d53213e39310690cac848987e36ed8ae77252eed07afae554",
       "report_files": {
-        "FINAL_VALIDATION_REPORT.md": "07e4ffbc6d5cf777356a70e1413d7778344fbf74bcf7efccfacafd03959b8313",
+        "FINAL_VALIDATION_REPORT.md": "ad2ecc8b04235d5a9d17e0ce5f5edb837f4c05d2ea54a65ce0647920fe2569f3",
         "audit/checked_results.json": "09fe0c9d9d28240087c0106d882c7962861508af75d7401706f6de24c5622153",
         "docs/SOURCE_CLARIFICATIONS.md": "55134686aae69e48c45ce99f3cf3831120b225f9709cf28df2b33ec661cc41fc"
       }

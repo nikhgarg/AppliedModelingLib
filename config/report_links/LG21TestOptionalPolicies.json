@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "LG21TestOptionalPolicies",
-  "report_sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06",
+  "report_sha256": "888435d595c9886500b8bf6633ac090e26edf939bfd9befc5224a2aa05f9b1be",
   "source_files": {
     "audit/paper_statement_map.json": "fa02972f5708ddff672b96c9cd78bbf51c1eafab69a5c3d1bb6ef22a233fa0a1",
     "audit/obligation_evidence/current_accepted_graph.json": "2a23298cadaca83cb8f2fe6cf5478f3b792c375ea6deb3c7a7c16f0b93e14167",
     "audit/obligation_evidence/accepted_graphs/sha256/6c/6c6e61cdb0d135642e433337bb2eb6e3902aaa0da97eaa4cf5f1f1c2aaea1ee6.json": "26e9ce22eb0b5485d13be6ca8fe6d3932676729316e93939b011a12d2efa0441",
-    "docs/REPORT_MEMO_COVERAGE.json": "dcebfe95f5ad5d859ac5ddca087ea0ec47289a9d063c9f851e0d4d931aa6f0b2"
+    "docs/REPORT_MEMO_COVERAGE.json": "61146d8763b79e47fe522d0c41b11c3ce029f74f47b48566bfccd9181c8ef765"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "6ab1437b4aab301860e6b8c6b9b3079f3494bd33a8b5a54406ccb2953944bf4b"

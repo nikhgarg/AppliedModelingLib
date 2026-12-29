@@ -1,7 +1,7 @@
 # Final Validation Report: Monoculture in Matching Markets
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 Lean proves the matching and welfare comparisons under the conditions below. The weak top-choice comparison still needs the one-college case. The application-game proof covers independent admissions and leaves the common-score case open.
 

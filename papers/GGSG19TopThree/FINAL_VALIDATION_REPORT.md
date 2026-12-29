@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 A fixed scoring rule can match or improve on randomization for the whole election. For a single pair of candidates, one fixed approval cutoff can do at least as well as a random choice of cutoffs. The best cutoff can depend on the pair. When several pairs matter, randomizing over cutoffs can help. An average scoring rule need not be an approval cutoff.
 

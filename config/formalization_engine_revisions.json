@@ -1246,6 +1246,15 @@
         "Compared compiled declarations in all 43 changed modules with the prior release. Both contributor examples passed. Five existing dependency warnings remain in three unchanged modules.",
         "Ran the library audit with premise checks. The 12 targeted findings cleared and 683 style warnings remain."
       ]
+    },
+    {
+      "engine_tree_sha256": "b793fe3b3c6cd228f63793bda48152ec5b6f62e7e988e072245d83027ce692a2",
+      "formalization_review_protocol_sha256": "ca5ffddd01335d26b9b44d361eeaea34261ea281d4fed0eb4f8d38d85a6c4e70",
+      "rationale": "Use Summary as the first validation report heading. Preserve source comparisons, review state, and exact replay of historical inputs.",
+      "sequence": 110,
+      "verification": [
+        "The report template, section parser, closeout and row-link tests passed. The release comparison preserved all 399 result rows, 495 source joins and 345 links."
+      ]
     }
   ],
   "schema": 2

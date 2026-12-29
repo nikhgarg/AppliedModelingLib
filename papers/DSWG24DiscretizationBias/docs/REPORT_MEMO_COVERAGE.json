@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "DSWG24DiscretizationBias",
-  "report_sha256": "31843bdf294e5c84d0a591fa150b5e907f1178b21c5dcf611ae4a1cd6503ec51",
+  "report_sha256": "1103f2775a776b5b91a454e2673d40f918fdcdb824ae98007b19db4503b12394",
   "source_items_sha256": "015dafe9e8b43a0bb8e9315f22477778f6f518321015eae426f5d12171b6dcd9",
   "all_selected_semantic_review_sha256": "309056b2081d412aa1a77b58837137e5a23827eedada13a1a0744af6fbf994e7",
   "report_inventory_complete": true,

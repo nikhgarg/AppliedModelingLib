@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "MBJG25ProducerFairness",
-  "report_sha256": "a4bc1d7635dcbe34d9b18292b458e9e770d1eebaf8e5cc6991332b65effc771e",
+  "report_sha256": "b09fbf54cf798595a4edaaef3a88465f632d42f81930f71979d0c4b0d0a8017c",
   "source_files": {
     "audit/paper_statement_map.json": "42aff698fceb40d5163bcd6d5bb39733a3418dfb95d4f120b8296ddbf658bc8f",
     "audit/obligation_evidence/current_accepted_graph.json": "cbdde48049c152e1d75b29dc6d874f59f74c5f94c69fd9b21663a7be7bfe3ff8",
     "audit/obligation_evidence/accepted_graphs/sha256/66/668354ed4fcffffb6c3810c94fc5216547ca2ce7edc4f5b49917b04ab0bd34f0.json": "b811a6a0ac66e475c74f298a69e8da4e75eff4ac11dbe6ab2d28cdc8136fbf3b",
-    "docs/REPORT_MEMO_COVERAGE.json": "ce83806d1717fef98c79d30f85dde687e5b143fef348085b097d9f21ad8d7448"
+    "docs/REPORT_MEMO_COVERAGE.json": "ef4b4cbca57e542c0990821b0a17cc92a7f85f8504863a58407168cb837669fc"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "d2d5bfab350543df04d5ffc063ab3925ecea4457de4944f44db2a626c8504474"

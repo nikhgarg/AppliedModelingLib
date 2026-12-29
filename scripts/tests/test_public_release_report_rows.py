@@ -197,6 +197,21 @@ See the first condition.
         self.assertEqual(links.comparison_cell(text + " [Proof correction](docs/Proof.md)."), text)
         self.assertEqual(links.comparison_cell("Use [lower values](docs/Proof.md)."), "Use lower values.")
 
+    def test_summary_heading_on_older_reader_copy_keeps_original_binding(self):
+        preamble = "<!--\n## 1. Human Verdict\n-->\n\n~~~md\n## 1. Human Verdict\n~~~\n"
+        for count in ("0/2", "2/2"):
+            with self.subTest(count=count):
+                original = self.text.replace("## 4. Results", preamble +
+                    "## 1. Human Verdict\n\nHuman review covers " + count + ".\n\n## 4. Results")
+                record = dict(self.record, report_sha256=rows.digest(original.encode()))
+                docs = {self.memo: self.prose.encode()}
+                rendered = links.reader_markdown(self.paper, original, record, docs)
+                self.assertIn(preamble + "## 1. Summary\n\nHuman review covers " + count, rendered)
+                self.assertIn("More information", rendered)
+                with self.assertRaisesRegex(ValueError, "changed since link review"):
+                    changed = original.replace("Human Verdict\n\nHuman review", "Summary\n\nHuman review")
+                    links.reader_markdown(self.paper, changed, record, docs)
+
     def test_render_copy_and_joined_export_preserve_reviewed_text(self):
         records, rendered = self.check()
         text = rendered[self.paper]

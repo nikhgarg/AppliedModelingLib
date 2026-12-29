@@ -1,6 +1,6 @@
 # Final Validation Report: Axioms for AI Alignment from Human Feedback
 
-## 1. Human Verdict
+## 1. Summary
 
 A rule that minimizes the paper’s standard comparison loss can violate both unanimity and pairwise majority consistency. The paper’s alternative, Leximax Copeland subject to Pareto optimality (LCPO), meets both requirements and preserves the winner when a voter raises that candidate. The checked rule uses the same priority order to break ties across profiles.
 

@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "JGS23SupplySideRecommenderSystems",
-  "report_sha256": "8c8127192f64abaa92c242bbe70680ab38ca53f5193ecbe4b49f7b0ae72961dc",
+  "report_sha256": "cec7c5fcd75cd0d4f23e68f14ca08e283f5132633a80b4e9a12881199488e508",
   "source_items_sha256": "30dc0c56ea6215cc58c4d1e29a008ad72769f66dbf842844d65ccac4f1801a4b",
   "all_selected_semantic_review_sha256": "971e83d2f3209ce4b16b008689948b4e68affa95d4ff5bfb4c3747d92b90e3d6",
   "report_inventory_complete": true,

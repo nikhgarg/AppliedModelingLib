@@ -125,11 +125,11 @@ ledgers are maintenance records rather than human-facing release artifacts.
   formalization evidence, claim/assumption/formula provenance, library lift,
   DAG audit, validation, and source-coverage ledgers are useful technical
   closeout material. Do not delete those sections merely to shorten a report.
-  Keep them current, paper-specific, and clearly subordinate to the human
-  verdict; exclude raw source-paper text, private plans or handoffs, approval
+  Keep them current, paper-specific, and clearly subordinate to the summary.
+  Exclude raw source-paper text, private plans or handoffs, approval
   records, agent chronology, commands, and historical repair narratives.
   Every final report must include numbered Sections 1--21 from the report
-  template. Keep the Human Verdict brief and Completion status followed by a
+  template. Keep the summary brief and follow the completion status with a
   one-sentence recap. Explain any grouping across sections.
   Reorganize equivalent combined material without duplicating it;
   give each technical section concise paper-specific content or an explicit,
@@ -195,8 +195,9 @@ ledgers are maintenance records rather than human-facing release artifacts.
   do not replay semantic review or reissue a final closure receipt unless a
   receipt-bound mathematical input actually changed. This exception is not
   permission to leave a known-stale report or DAG until after closeout.
-- Keep the Human Verdict to the present paper-level disposition, covered
-  result family, and review state. Do not use it for source conventions,
+- Title Section 1 `Summary` for every report, including reports with no human
+  review. State the main conclusion and its scope. Report actual human review
+  separately in Section 2. Keep source conventions out of the summary, along with
   correction history, proof machinery, or an implementation inventory. A
   source-faithful representation or convention is not an additional assumption
   or proof-strategy deviation: use `None.` in Sections 6--7 unless there is a

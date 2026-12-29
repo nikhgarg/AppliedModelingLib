@@ -1,7 +1,7 @@
 # Final Validation Report: Iterative Local Voting for Collective Decision-making in Continuous Spaces
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The formalization establishes convergence of iterative local voting in the
 paper’s utility models. Proposition 2 describes the limit when coordinates

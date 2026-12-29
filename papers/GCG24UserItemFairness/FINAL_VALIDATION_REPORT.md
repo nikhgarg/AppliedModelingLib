@@ -1,7 +1,7 @@
 # Final Validation Report: User-item fairness tradeoffs in recommendations
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The formalization covers the named fairness tradeoff results and their Appendix D/E optimization arguments. With two opposing utility types, item fairness is least costly at a balanced population. Preference misestimation can be much more costly when full item fairness is imposed.
 

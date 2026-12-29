@@ -1,7 +1,7 @@
 # Final Validation Report: Redesigning Service Level Agreements: Equity and Efficiency in City Government Operations
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 **Formalized.** The five named propositions and two selected queueing/SLA
 displays have closed proofs on the stated admitted-stream model. No paper-level

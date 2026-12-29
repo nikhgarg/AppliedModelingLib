@@ -13,7 +13,7 @@
   "results": "Theorems 4.1, 6.2, 7.1–7.2, 8.2, 9.1 and 9.3, Lemmas 6.1, 8.1 and 9.2, and Corollary 4.2.",
   "lean_sha256": "d64efd5b210961f07e5771476ac09927906776398811a5978aff10b0a15043f0",
   "report_files": {
-    "FINAL_VALIDATION_REPORT.md": "f98fd69e91ded54484ffce63c4f95c8a266dbe15939d964c8f7082ce7df74ea2",
+    "FINAL_VALIDATION_REPORT.md": "6069689f493cb1c44d8e4cc6173abc1ee4fe0a6756251b707639b681ff22945a",
     "audit/checked_results.json": "b8888e1b7829b0fd460fd3a21326f1aa16ad14b412a2abdf4e6b9bb2d9abd47b",
     "docs/SOURCE_CLARIFICATIONS.md": "045e57718539cdcbde120f6ad9d959a9552b7e60ca8bc7d70a32710447ff88c7"
   }

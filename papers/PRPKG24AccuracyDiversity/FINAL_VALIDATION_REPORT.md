@@ -1,7 +1,7 @@
 # Final Validation Report: Reconciling the accuracy-diversity trade-off in recommendations
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 The selected accuracy–diversity results are proved in the formulations
 reported below, including statement corrections and additional domain

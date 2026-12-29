@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "LBG24SpatialUnderreporting",
-  "report_sha256": "0a5161a95e1976cf358d64a008d28ab403a41d85026dbf2f64cd9c324489f707",
+  "report_sha256": "724c355ea2b7de41bc7c7a6c4afb5d3d6d7c5e247f62d297080545d1ad47dfb0",
   "source_files": {
     "audit/paper_statement_map.json": "fb3720b0bbf1036915a7b4639792d80c82354ae5c8cf30deed023e4cefcfb4aa",
     "audit/obligation_evidence/current_accepted_graph.json": "2ca179daba4a3ca64f9a6d9b9b93d2f28995ee3c1a9e1ed51df95423a7e6cd5a",
     "audit/obligation_evidence/accepted_graphs/sha256/80/80be721f98a072d6eb17a1dce51210f873efb3211114f0f86d35c74ed63006be.json": "90b89c25dc243019516ee309c1d46eaf4a2ff256baf08f1c23106f43903aaeff",
-    "docs/REPORT_MEMO_COVERAGE.json": "d48f6661a9be000940e853fa0dd839f8255fceafed9c732763021b18b53282f5"
+    "docs/REPORT_MEMO_COVERAGE.json": "8713accb24afd7d009cb18d8609fae8ff4b840789d45a93fc98934d073d7cb3f"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "4b6f615fe9480483fad75f0b1a70d883b59b0f420648d6dcf9ffb0fd6047631d"

@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "LBG22StrategicRanking",
-  "report_sha256": "c3713638774808b98dc80ff06620f196fd2db5907045e6e139dc3e7c3ef53b6f",
+  "report_sha256": "09d8c9a3dfd48ae5edcdb386238f3b0fdb2dfe16afa67c234a6a4ab44e0289d7",
   "source_files": {
     "audit/paper_statement_map.json": "045b3e8b0ae0b9a8702657128a923280e9c1cf2b1116b205d5608a271c0642da",
     "audit/obligation_evidence/current_accepted_graph.json": "ebe7469364afab39d9cf49aaca96c15a450e1e05e3a0047f1d623dab987eb1b3",
     "audit/obligation_evidence/accepted_graphs/sha256/69/69319b9edee55b5deee58c4412af71b1c142d166ef7433d24bca39c57861e869.json": "22a28738554c420d832061372d876d4f86eb13b15d493ad1926ec7229eceb553",
-    "docs/REPORT_MEMO_COVERAGE.json": "5bd3213183045b823a84651bf1725745028609498f92c4883ad51df40fee38a8"
+    "docs/REPORT_MEMO_COVERAGE.json": "21ce313c08dc46e3187786f9d14ac218370a196b2bdeff14579a374f02e1e69f"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "131f4676cd258186a8e12db779a03572cc8059a4780d614f3e95fb1d3f8eeebd"

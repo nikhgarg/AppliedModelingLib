@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "PG23MonocultureMatching",
-  "report_sha256": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121",
+  "report_sha256": "ef8a4f7a0a01e00dcfb1f0472404f52bc90c2ec74e63c860232e4e4fda252b96",
   "source_files": {
     "audit/paper_statement_map.json": "abe5b4eac10e85cb022610fc6c88bb2e747067f0814fe39dc3736fc32de7b3b9",
     "audit/obligation_evidence/current_accepted_graph.json": "d7ae6a90a1abe99a4e2736bbbdaa7941b5d795ee3e92adf58fad56e7283da2d7",
     "audit/obligation_evidence/accepted_graphs/sha256/59/5991735710ceb751e4ff88f098649723a876989e1a24d2ee8e13c91527968a6f.json": "f0897a9aac580c43e03697bcc3f853b4d31d31a71d8b0b836b6f0f4f0e4a5bd7",
-    "docs/REPORT_MEMO_COVERAGE.json": "e696ecd2b884e077455089ea36bc2765f7c0c5d240fbcd10b98f31640a024ac5"
+    "docs/REPORT_MEMO_COVERAGE.json": "4a20dddb798ce7d6458182700c4837afadc84ad66f0e2d4d3f6111b0c695737d"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "c073ede5ecadf9ea518c2c3c9ea66f063cf068c5d492c95601118b26946b4748"

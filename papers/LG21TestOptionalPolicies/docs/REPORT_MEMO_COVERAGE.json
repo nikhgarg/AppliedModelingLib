@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "LG21TestOptionalPolicies",
-  "report_sha256": "d711a544868fcf723c0e31a3096ae067fb374388fb601f9ce88cf09c7e393a76",
+  "report_sha256": "d3e89a44e8140f6bccdf92464ab6d502264d1f7e949e02a9da865f735a74c9fc",
   "source_items_sha256": "ff14fc31aeeed5a0700626711806637e2f7165ff7a5e3a202144c508e2a8edf7",
   "all_selected_semantic_review_sha256": "917eea4905139f9fb7dd4a1e0c69937121155fe0c7b596be880eba6e3b3afe40",
   "report_inventory_complete": true,

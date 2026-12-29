@@ -1,7 +1,7 @@
 # Final Validation Report: [Full Paper Title]
 Updated: YYYY-MM-DD
 
-## 1. Human Verdict
+## 1. Summary
 Not started. No formalization or paper-correctness assessment has been
 completed yet, and no human dashboard sign-off has been recorded.
 

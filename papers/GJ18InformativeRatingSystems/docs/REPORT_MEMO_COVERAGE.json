@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "GJ18InformativeRatingSystems",
-  "report_sha256": "ab0b70a2f226851a583fc07e7b8c49c87f035c11047c6bf0077dccc0415ffe1d",
+  "report_sha256": "109292a297bf69aa4e172f97ccc74abc6c5420b23bb211159e91ce0dcbdae6cf",
   "source_items_sha256": "b456c5c90a998c428324c030a9cf3d6ccff6b646fbcb9bcc49ef8a5de03b8712",
   "all_selected_semantic_review_sha256": "1d357c8e66e07992beb8295b5776ec2aa7d88ecec5280ea4a0db714e6628ed2c",
   "report_inventory_complete": true,

@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 Formalized. Lean proves the three lower bounds in Theorems 3 and 12 and Corollary 13 without assuming Alon’s rank theorem. Only the separate restatement of that cited theorem and Corollary 8 use it as a hypothesis.
 

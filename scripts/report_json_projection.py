@@ -662,6 +662,25 @@ def _visible_markdown_lines(text, *, reject_raw_html=False):
         yield start, offset, visible
 
 
+def with_summary_heading(text: str) -> str:
+    """Update only the opening title on a reader copy of an older report.
+
+    Keep the authenticated input intact, including examples, audit text and
+    the actual human review record. New reports already use the template.
+    """
+    if "Human Verdict" not in text:
+        return text
+    for start, end, visible in _visible_markdown_lines(text):
+        if not re.match(r"^ {0,3}##[ \t]+", visible):
+            continue
+        if re.fullmatch(r" {0,3}##[ \t]+1\.[ \t]+Human Verdict[ \t]*", visible.rstrip("\r\n")):
+            raw = text.encode("utf-8")
+            line = raw[start:end].replace(b"Human Verdict", b"Summary", 1)
+            return (raw[:start] + line + raw[end:]).decode("utf-8")
+        break
+    return text
+
+
 def _visible_headings(raw):
     """Bounded ATX selector, not a general Markdown/HTML renderer."""
     headings = []
@@ -986,7 +1005,7 @@ def prepare_canonical_from_intake(folder, classification):
             relative = finding["finding_ref"]["path"]
             if relative not in snapshots:
                 snapshots[relative] = _local_snapshot(folder, relative)
-    text = rc.replace_owned_table(old.decode("utf-8"),
+    text = rc.replace_owned_table(with_summary_heading(old.decode("utf-8")),
         rc.markdown_table(rc.display_rows(classification, {})), initialize=True)
     record = extract(folder.name, text, classification)
     record["schema"] = 4
@@ -1579,7 +1598,8 @@ def render(record, classification=None, *, require_review=True, public=False, fo
     if require_review and record.get("schema") != 3:
         problems += rc._record_consistency_errors(classification)
     if problems: raise rc.ClassificationError("; ".join(problems))
-    return render_text(record, classification)
+    text = render_text(record, classification)
+    return with_summary_heading(text) if public else text
 
 
 def reader_material_errors(folder, record, classification, *, report_bytes=None, schemas=None):
@@ -1690,7 +1710,7 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     record, classification = rc.read_object(args.record), rc.read_object(args.classification)
-    text = render(record, classification, folder=args.paper_folder)
+    text = with_summary_heading(render(record, classification, folder=args.paper_folder))
     if args.output:
         with args.output.open("x") as handle: handle.write(text)
     else: print(text, end="")

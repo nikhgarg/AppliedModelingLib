@@ -1,6 +1,6 @@
 # Final Validation Report: EFX for Additive Chores: Nonexistence, Pareto Incompatibility, and Bi-Valued Existence
 
-## 1. Human Verdict
+## 1. Summary
 
 When four people divide indivisible chores, they can always find an EFX allocation if each chore has one of two possible costs. With three possible costs, such an allocation can fail to exist.
 

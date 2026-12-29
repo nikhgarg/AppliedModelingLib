@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "GCG24UserItemFairness",
-  "report_sha256": "4b703629a0a9ee6ffc06dcc453ac1b200e67993833e4a87e8fb18b40a0f79b91",
+  "report_sha256": "985ab7b86a9c79a200964fb15deba60bd6a41a91de2e290a16c1d96ad3dcf9f5",
   "source_items_sha256": "293211b566aecb4bc63f0ad3d1ea2e85c1ccf95c8cf0b6d1f7c80ec57f367da3",
   "all_selected_semantic_review_sha256": "b813b6aee34b3e49c1d6713d74e3d6fb241676018b62768575a89ed85acbdc89",
   "report_inventory_complete": true,

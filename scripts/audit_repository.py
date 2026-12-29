@@ -1530,9 +1530,7 @@ def check_paper_contract(include_active: bool) -> list[Finding]:
 
 
 FINAL_REPORT_STATUS_LINE_RE = SHARED_FINAL_REPORT_STATUS_LINE_RE
-FINAL_REPORT_HUMAN_VERDICT_RE = re.compile(
-    r"(?mi)^##+\s+(?:\d+\.\s*)?Human\s+Verdict\b"
-)
+FINAL_REPORT_SUMMARY_RE = re.compile(r"(?m)^## 1\. Summary[ \t]*$")
 FINAL_REPORT_CLOSEOUT_STATUS_RE = SHARED_FINAL_REPORT_CLOSEOUT_STATUS_RE
 FINAL_REPORT_SOURCE_SCOPE_RE = re.compile(
     r"(?mi)^##+\s+(?:\d+\.\s*)?Source\s+(?:and|And)\s+Scope\b"
@@ -1750,55 +1748,55 @@ def check_final_report_human_facing_front_matter(
                     "final validation report should put `Updated: YYYY-MM-DD` directly below the title",
                 )
             )
-        human_verdict = FINAL_REPORT_HUMAN_VERDICT_RE.search(report_text)
-        if not human_verdict:
+        summary_heading = FINAL_REPORT_SUMMARY_RE.search(report_text)
+        if not summary_heading:
             findings.append(
                 Finding(
                     "WARN",
                     report,
-                    "final validation report should start with a short `Human Verdict` section",
+                    "final validation report should start with `## 1. Summary`",
                 )
             )
             continue
-        next_heading = re.search(r"(?m)^##+\s+", report_text[human_verdict.end():])
-        front_matter_end = human_verdict.end() + next_heading.start() if next_heading else min(
+        next_heading = re.search(r"(?m)^##+\s+", report_text[summary_heading.end():])
+        front_matter_end = summary_heading.end() + next_heading.start() if next_heading else min(
             len(report_text),
-            human_verdict.start() + 3000,
+            summary_heading.start() + 3000,
         )
-        front_matter = report_text[human_verdict.start():front_matter_end]
-        verdict_body = front_matter.split("\n", 1)[1] if "\n" in front_matter else ""
+        front_matter = report_text[summary_heading.start():front_matter_end]
+        summary_body = front_matter.split("\n", 1)[1] if "\n" in front_matter else ""
 
-        if re.search(r"(?m)^###", verdict_body):
+        if re.search(r"(?m)^###", summary_body):
             findings.append(
                 Finding(
                     "WARN",
                     report,
-                    "Human Verdict should be concise prose, not nested audit subsections",
+                    "Keep the summary short and move audit details to later sections",
                 )
             )
-        if FINAL_REPORT_MACHINE_FRONT_MATTER_RE.search(verdict_body):
+        if FINAL_REPORT_MACHINE_FRONT_MATTER_RE.search(summary_body):
             findings.append(
                 Finding(
                     "WARN",
                     report,
-                    "Human Verdict should avoid commands, Lean identifiers, validator ledgers, "
-                    "and audit counters; move machine evidence below Source and Scope",
+                    "Move commands, Lean identifiers, validator ledgers, "
+                    "and audit counters from the summary to the technical sections",
                 )
             )
-        if len(re.findall(r"\b\w+\b", verdict_body)) > 140:
+        if len(re.findall(r"\b\w+\b", summary_body)) > 140:
             findings.append(
                 Finding(
                     "WARN",
                     report,
-                    "Human Verdict is too long; keep it to a few researcher-facing sentences",
+                    "Keep the summary to a few sentences for researchers",
                 )
             )
-        if len(re.findall(r"(?m)^\s*-\s+", verdict_body)) >= 3:
+        if len(re.findall(r"(?m)^\s*-\s+", summary_body)) >= 3:
             findings.append(
                 Finding(
                     "WARN",
                     report,
-                    "Human Verdict looks like an audit ledger; use short prose instead",
+                    "Write the summary in short paragraphs",
                 )
             )
         if FINAL_REPORT_OLD_FINAL_VERDICT_RE.search(report_text):
@@ -1829,7 +1827,7 @@ def check_final_report_human_facing_front_matter(
             )
 
         closeout = FINAL_REPORT_CLOSEOUT_STATUS_RE.search(report_text)
-        source_scope = FINAL_REPORT_SOURCE_SCOPE_RE.search(report_text, human_verdict.end())
+        source_scope = FINAL_REPORT_SOURCE_SCOPE_RE.search(report_text, summary_heading.end())
         summary = FINAL_REPORT_RESEARCHER_SUMMARY_RE.search(report_text)
         remaining = FINAL_REPORT_REMAINING_BOUNDARIES_RE.search(report_text)
         additional = FINAL_REPORT_ADDITIONAL_ASSUMPTIONS_RE.search(report_text)
@@ -1865,7 +1863,7 @@ def check_final_report_human_facing_front_matter(
                     )
                 )
         present_positions = [
-            human_verdict.start(),
+            summary_heading.start(),
             *[
                 match.start()
                 for match in [
@@ -1888,7 +1886,7 @@ def check_final_report_human_facing_front_matter(
                 Finding(
                     "WARN",
                     report,
-                    "final validation report should order front sections as Human Verdict, "
+                    "final validation report should order front sections as Summary, "
                     "Closeout Status, Source and Scope, Researcher Summary, "
                     "Remaining Boundaries, Additional Assumptions, Proof-Strategy "
                     "Deviations, Proof Tricks, Generalizations/Conjectures/"
@@ -1897,7 +1895,7 @@ def check_final_report_human_facing_front_matter(
                 )
             )
         if detailed:
-            pre_detail = report_text[human_verdict.start():detailed.start()]
+            pre_detail = report_text[summary_heading.start():detailed.start()]
             if FINAL_REPORT_CHECKLIST_HEADING_RE.search(pre_detail):
                 findings.append(
                     Finding(

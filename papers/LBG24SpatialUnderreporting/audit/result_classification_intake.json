@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "0a5161a95e1976cf358d64a008d28ab403a41d85026dbf2f64cd9c324489f707",
+    "FINAL_VALIDATION_REPORT.md": "724c355ea2b7de41bc7c7a6c4afb5d3d6d7c5e247f62d297080545d1ad47dfb0",
     "audit/paper_statement_map.json": "fb3720b0bbf1036915a7b4639792d80c82354ae5c8cf30deed023e4cefcfb4aa",
     "PaperInterface.lean": "50fd74f59ab333e7542de1d7ff2d8ba02395b14ab17f81f80b078ac12bf7d782",
     "ProofInterface.lean": "f1c3f278cbd4a3b3f09cd9074ee4c61a0b202e36b046f07502aa65f06e6e11b5"
@@ -90,7 +90,7 @@
         {
           "artifact_ref": {
             "path": "papers/LBG24SpatialUnderreporting/FINAL_VALIDATION_REPORT.md",
-            "sha256": "0a5161a95e1976cf358d64a008d28ab403a41d85026dbf2f64cd9c324489f707"
+            "sha256": "724c355ea2b7de41bc7c7a6c4afb5d3d6d7c5e247f62d297080545d1ad47dfb0"
           },
           "selector": "whole artifact",
           "kind": "transport"

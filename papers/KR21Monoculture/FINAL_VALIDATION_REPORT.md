@@ -1,6 +1,6 @@
 # Final Validation Report: Algorithmic Monoculture and Social Welfare
 
-## 1. Human Verdict
+## 1. Summary
 
 For every positive level of human accuracy, a more accurate shared algorithm can be strictly dominant for both firms even though two independent human evaluations yield higher expected total welfare. This comparison uses the paper’s two preference conditions and the regularity assumptions below. The general Mallows likelihood-ratio inequality in Appendix D.1 remains open.
 

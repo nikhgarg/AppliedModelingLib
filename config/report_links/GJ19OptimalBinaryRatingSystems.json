@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "GJ19OptimalBinaryRatingSystems",
-  "report_sha256": "7573391cdc51b2fb0b755cd4d70d35fc31609f6ac1649f4db5f0b67047acc9e0",
+  "report_sha256": "988f922bccbacf25b602b297a1fd6a2e39e1ba7ddca5be38be62acef20e62936",
   "source_files": {
     "audit/obligation_evidence/current_accepted_graph.json": "617c4d60decbedc58765fd2276b8c08b98c15097b767267cc1b41329744f4997",
     "audit/obligation_evidence/accepted_graphs/sha256/77/77105f7b1bb6b06fc2ac30ea9bf41555893a086e68239129ce00dbc3722f63ff.json": "af2c2ca6255d658a8082fe0e9d7bbc594530b6f31c12dca017661aa9d7f3daf2",

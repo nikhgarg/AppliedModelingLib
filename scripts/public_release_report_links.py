@@ -257,7 +257,10 @@ def validate(paper, text, record, documents):
 
 def reader_markdown(paper, text, record, documents):
     """Project a copy only; do not rewrite the Markdown bound to audit evidence."""
+    from scripts.report_json_projection import with_summary_heading
+
     selected = validate(paper, text, record, documents)
+    text = with_summary_heading(text)
     annotated = any(v["links"] or v.get("context") for v in selected.values())
     graded = any(any(grade is not None for grade in data.get("categories", {}).values())
                  for data in selected.values())

@@ -1,8 +1,8 @@
 {
   "schema": 3,
   "paper": "GHW01DigitalGoods",
-  "report_sha256": "f98fd69e91ded54484ffce63c4f95c8a266dbe15939d964c8f7082ce7df74ea2",
-  "scope_sha256": "c0466c613888899522486483b97cc490aab7d97c10b82ef3d4d088a38c21d648",
+  "report_sha256": "6069689f493cb1c44d8e4cc6173abc1ee4fe0a6756251b707639b681ff22945a",
+  "scope_sha256": "94bbdc50eaaefc3c4adda172b204b3f885b1cf2a1d61be51aebb3b6d8da1b935",
   "source_files": {
     "audit/checked_results.json": "b8888e1b7829b0fd460fd3a21326f1aa16ad14b412a2abdf4e6b9bb2d9abd47b"
   },

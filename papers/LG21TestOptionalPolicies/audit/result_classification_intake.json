@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06",
+    "FINAL_VALIDATION_REPORT.md": "888435d595c9886500b8bf6633ac090e26edf939bfd9befc5224a2aa05f9b1be",
     "audit/paper_statement_map.json": "fa02972f5708ddff672b96c9cd78bbf51c1eafab69a5c3d1bb6ef22a233fa0a1",
     "PaperInterface.lean": "6a2a77314a1562e72908025a85929d44c50221278b3ff7a3be2158b52ed890e7",
     "ProofInterface.lean": "08acd4a7ad4e8ad5eaa3f5813a8572384cf0557bab59a29d956bdb5c423a830e"
@@ -202,7 +202,7 @@
         {
           "artifact_ref": {
             "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
-            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+            "sha256": "888435d595c9886500b8bf6633ac090e26edf939bfd9befc5224a2aa05f9b1be"
           },
           "selector": "whole artifact",
           "kind": "transport"
@@ -265,7 +265,7 @@
         {
           "artifact_ref": {
             "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
-            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+            "sha256": "888435d595c9886500b8bf6633ac090e26edf939bfd9befc5224a2aa05f9b1be"
           },
           "selector": "Section 4, Theorem 3.2",
           "kind": "report"
@@ -330,7 +330,7 @@
         {
           "artifact_ref": {
             "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
-            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+            "sha256": "888435d595c9886500b8bf6633ac090e26edf939bfd9befc5224a2aa05f9b1be"
           },
           "selector": "Section 4, Theorem 3.2",
           "kind": "report"
@@ -377,7 +377,7 @@
         {
           "artifact_ref": {
             "path": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
-            "sha256": "52d10353a074496f3ec0c02d51fbd1a7bd0a7c2a1ee9e74841a9d235cc736c06"
+            "sha256": "888435d595c9886500b8bf6633ac090e26edf939bfd9befc5224a2aa05f9b1be"
           },
           "selector": "Section 4, Reporting-conditioned fairness generalization",
           "kind": "report"

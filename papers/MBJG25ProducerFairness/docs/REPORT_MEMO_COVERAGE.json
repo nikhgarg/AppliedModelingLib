@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "MBJG25ProducerFairness",
-  "report_sha256": "91047377e95438a7dc33af5b00da8bd13bdee7aac00c535647e9755fc1eafdca",
+  "report_sha256": "b2d23fc2835169e41180f62199773761449626a684795d408beb0d146de8261f",
   "source_items_sha256": "8d9207d59d61f1e68a71f8435c95a16f545ea72e1329f9cf7109e1dd4834dce5",
   "all_selected_semantic_review_sha256": "ab614e4e10296d4e1441d51c08990a103157ea4b40b7b5d4e7453f8083022a0e",
   "report_inventory_complete": true,

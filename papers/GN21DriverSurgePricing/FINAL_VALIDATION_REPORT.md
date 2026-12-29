@@ -1,7 +1,7 @@
 # Final Validation Report: Driver Surge Pricing
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 A driver can earn more by declining some trips under multiplicative pricing. Theorem 3 shows how the platform can set prices so that taking every surge trip is optimal. Its proof fixes prices before comparing driver policies. Three appendix lemmas still cover only a single interval of accepted trip lengths.
 

@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 Predicting the most likely class for each person maximizes expected accuracy with Bayes probabilities. The predicted class shares can still differ from the population shares. A joint rule can balance accuracy against how closely those shares match a reference distribution. The calibrated bias bound remains open. At full weight on accuracy, ties allow different choices of a most likely class.
 

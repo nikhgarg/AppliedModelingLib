@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "CGGG20SelectiveInformationAcquisition",
-  "report_sha256": "0cc9e23ebc8352124b376e38334b735cecd12d3a10b791d650edc6c2fd9c4b76",
+  "report_sha256": "f511a90ae96bbd7d4bfe24b8120316b21da5a797ada490421d26e8bbc47f381c",
   "source_items_sha256": "bf79585229c339cfb5e9186d12953c8bdfc6dc73ab75ca4cdd5ab13bfa4edf1e",
   "all_selected_semantic_review_sha256": "68724b66d1c3fe992402ce019a01544e5c353f856aa305549ba8e4694fcfc325",
   "report_inventory_complete": true,

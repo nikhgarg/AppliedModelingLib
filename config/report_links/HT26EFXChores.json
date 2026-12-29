@@ -1,8 +1,8 @@
 {
   "schema": 3,
   "paper": "HT26EFXChores",
-  "report_sha256": "4159ff31e19709fb74d35445520b4cd06b958384d8387d4d618c5b92e68b3012",
-  "scope_sha256": "fcdbc12971bef4086aeab8acac5405761e3247f746055568c7761a0eaae45e80",
+  "report_sha256": "e0bcd4dd9ce982beb73f3ef1489d185cbbec2000bebd8edcc879a180261d9284",
+  "scope_sha256": "563f2a476f7d4c3aa6bad709c9d4d00c3ccf2506e0a74b92b06eaf88beff1bf6",
   "source_files": {
     "audit/checked_results.json": "3fffc8592ae1a0508a9dbb8ac0219d0ddfb3f9b068d49f5fb4dcac7bb34deca2"
   },

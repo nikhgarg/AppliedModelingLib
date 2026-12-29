@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582",
+    "FINAL_VALIDATION_REPORT.md": "9164b5dade28ed7eb4feee00f03d60bf2cd52d3d97ba1f5605aec56deb90d450",
     "audit/paper_statement_map.json": "c4b16584e9dddb354e8a0fe89ed69ed2f04b927fa07009118e0d512aefc9a9f3",
     "PaperInterface.lean": "3586425ffc05920cff050d707870cfaee559945d9a3b2bfc32fe9b8ce527d7bc",
     "ProofInterface.lean": "df99e74541fcb3f948c5d20726b12313588d9f0822848d04b019d748488063ce"
@@ -238,7 +238,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+            "sha256": "9164b5dade28ed7eb4feee00f03d60bf2cd52d3d97ba1f5605aec56deb90d450"
           },
           "selector": "whole artifact",
           "kind": "transport"
@@ -363,7 +363,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+            "sha256": "9164b5dade28ed7eb4feee00f03d60bf2cd52d3d97ba1f5605aec56deb90d450"
           },
           "selector": "Section 4, Theorem 2(i)",
           "kind": "report"
@@ -410,7 +410,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+            "sha256": "9164b5dade28ed7eb4feee00f03d60bf2cd52d3d97ba1f5605aec56deb90d450"
           },
           "selector": "Section 4, Theorem 1(iii) general bound",
           "kind": "report"
@@ -457,7 +457,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+            "sha256": "9164b5dade28ed7eb4feee00f03d60bf2cd52d3d97ba1f5605aec56deb90d450"
           },
           "selector": "Section 4, Theorem 1(iii), tightness",
           "kind": "report"
@@ -504,7 +504,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+            "sha256": "9164b5dade28ed7eb4feee00f03d60bf2cd52d3d97ba1f5605aec56deb90d450"
           },
           "selector": "Section 4, Theorem 2(ii)",
           "kind": "report"
@@ -551,7 +551,7 @@
         {
           "artifact_ref": {
             "path": "papers/DSWG24DiscretizationBias/FINAL_VALIDATION_REPORT.md",
-            "sha256": "45374a669624d1b8095b38becadab1b0ee14cfee480106774d4afe48ac12a582"
+            "sha256": "9164b5dade28ed7eb4feee00f03d60bf2cd52d3d97ba1f5605aec56deb90d450"
           },
           "selector": "Section 4, Theorem 2(iii), independent rules",
           "kind": "report"

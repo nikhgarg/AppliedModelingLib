@@ -13,7 +13,7 @@
   "results": "Theorems 1–3, Propositions 1–6, Lemmas 1–7 and Remark 3.",
   "lean_sha256": "91e441a5ec41317a58e279c36242dae099458888fef488b88049dbfc1201e4d6",
   "report_files": {
-    "FINAL_VALIDATION_REPORT.md": "4159ff31e19709fb74d35445520b4cd06b958384d8387d4d618c5b92e68b3012",
+    "FINAL_VALIDATION_REPORT.md": "e0bcd4dd9ce982beb73f3ef1489d185cbbec2000bebd8edcc879a180261d9284",
     "audit/checked_results.json": "3fffc8592ae1a0508a9dbb8ac0219d0ddfb3f9b068d49f5fb4dcac7bb34deca2"
   }
 }

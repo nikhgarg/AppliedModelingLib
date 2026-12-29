@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "GCG24UserItemFairness",
-  "report_sha256": "e975ad79aac4d8ca5c6221155b53a0dd26f1a4e31c4ea4d696ada5c1f07bbb02",
+  "report_sha256": "71072cfe4420dcb9b1e988710f585a01161dfe47c3f848f7304b14af095a44aa",
   "source_files": {
     "audit/paper_statement_map.json": "fb756e3e3848e96d5512ba646e57c79c30cf3090593ceeb5bd80369799cb050d",
     "audit/obligation_evidence/current_accepted_graph.json": "0e07fbaaaf845381de9423650839f2471515d1baac0324f76ff3ac9e7d05a454",
     "audit/obligation_evidence/accepted_graphs/sha256/1d/1dd12a72b9241c9c9967725e2ea1b01cdf3a7c370bc15334468ae71ad8d4b053.json": "3bfae022ec5719cd06392f718d26ef1f3e7a865ed310e8c081cab655d58f1c36",
-    "docs/REPORT_MEMO_COVERAGE.json": "a3db08904b05bbf31bc59e3ab19f72157fa376dcd4b4ed587241a0b8bb904725"
+    "docs/REPORT_MEMO_COVERAGE.json": "933847a1785a2fb3c6bb1926bd70b1d705d568cfa6b0861cdec7f4c8375cf2c3"
   },
   "documents": {
     "docs/APPENDIX_E_LEMMA15_SOURCE_NOTE.md": "475d7c4c3e98675e1a330909999b4d30c2e88656205486de3e5312cf21fb479d",

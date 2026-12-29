@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 Lean proves when producers can specialize in one genre. In the infinite-producer model it constructs two genres for users whose preferences form a strictly acute angle, in any finite dimension. The table distinguishes the stronger appendix construction from the main text’s planar description.
 

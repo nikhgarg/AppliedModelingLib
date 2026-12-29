@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "GKGMM19IterativeLocalVoting",
-  "report_sha256": "1940950c0c3cd4632fc3ebda0e17fc798911cf944cd30b1243fa7fa7e5977922",
+  "report_sha256": "91524bbf51e36d8d31a522328f6b33462e7a0bf9f8d3ac548975e9ccc901da51",
   "source_files": {
     "audit/paper_statement_map.json": "7aa078430563137f70b40d7494c490a0eda03cdfeabb49caf4da81e5fe7402ce",
     "audit/obligation_evidence/current_accepted_graph.json": "996944f9c673ed1d88521ec69b7abd05b153f47c169ae16ebd8b582b6f10c107",
     "audit/obligation_evidence/accepted_graphs/sha256/99/99e4baab2dc895fbefb0333ecdb204bbce0fd94bafb01c2ab39bb0cb8eb3a853.json": "200b9d3c92692633ef7f9d394b082ab8b990dcbf850eee0e7e782ef6baeb4564",
-    "docs/REPORT_MEMO_COVERAGE.json": "b632e39f003a2da1be0235d222f929da2c1c4dd6851943bc04893e0aaddedf08"
+    "docs/REPORT_MEMO_COVERAGE.json": "16c3ab48ab04088882af1c5be7a57784a8af6d209cc0276a7a7cd0c0470983ce"
   },
   "documents": {
     "docs/APPENDIX_LEMMA2_LINF_L1_SOURCE_NOTE.md": "8596c804a4a78ebd8a55e11f81e24bb0e6645ec1624e94ecb883e874aba53151",

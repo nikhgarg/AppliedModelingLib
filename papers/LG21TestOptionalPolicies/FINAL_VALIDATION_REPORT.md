@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27
 
-## 1. Human Verdict
+## 1. Summary
 
 When the school cannot see who has access to testing, every equilibrium that meets the local entry condition violates all three fairness criteria. This holds under either reporting rule. When the school can see access, resampling achieves observable and demographic fairness. Theorem 3.2 is proved for a narrower class of estimates.
 

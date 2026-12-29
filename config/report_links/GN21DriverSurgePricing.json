@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "GN21DriverSurgePricing",
-  "report_sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0",
+  "report_sha256": "1b3b7dc25ec3c499a0ee638e88589d5b32271628521fd88f895531de24831f81",
   "source_files": {
     "audit/paper_statement_map.json": "e1c9f52e5f9db748e5f5096155a7b5679a601daf60ea29fa4d0c1f1c34e29e4e",
     "audit/obligation_evidence/current_accepted_graph.json": "6b8dbd1bae5cde1759c2ccba9a9433ec03fb3368682fbbe7f664b11a8e0251e7",
     "audit/obligation_evidence/accepted_graphs/sha256/94/94cc0dfbd1f171eae519eb6b6de86530d73efc04283a804a6b7e40eb62cbf139.json": "abcc210b0764e52fe7349065fd6ce3944dcd93881e3ab2156c54a4cff1fb5853",
-    "docs/REPORT_MEMO_COVERAGE.json": "472bc4bdcfb724edb79a0247d918b53df9e0e16794113d5f2f1c38d0eff25eab"
+    "docs/REPORT_MEMO_COVERAGE.json": "7b6ea767ca9b4847e40b368b0d0f274b6b106e14eaa6cbc5018e7447965692e7"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "1ffb35fcdf95b14a16d61d42553277f6255f155ca683557957f020b2a590bc64",

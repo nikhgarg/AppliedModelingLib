@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121",
+    "FINAL_VALIDATION_REPORT.md": "ef8a4f7a0a01e00dcfb1f0472404f52bc90c2ec74e63c860232e4e4fda252b96",
     "audit/paper_statement_map.json": "abe5b4eac10e85cb022610fc6c88bb2e747067f0814fe39dc3736fc32de7b3b9",
     "PaperInterface.lean": "0a95955845c900330d77c7ce81101eeea05e763ec251629cfe32a757b63eeb60",
     "ProofInterface.lean": "717baf1349295fe3dfa6c4f87771a16ecd2dfea10c0f51aeaa3cbf47b64538e6"
@@ -76,7 +76,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",
-            "sha256": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121"
+            "sha256": "ef8a4f7a0a01e00dcfb1f0472404f52bc90c2ec74e63c860232e4e4fda252b96"
           },
           "selector": "Section 4, Proposition 6",
           "kind": "report"
@@ -123,7 +123,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG23MonocultureMatching/FINAL_VALIDATION_REPORT.md",
-            "sha256": "5209a975e758cdaa9cf09df95205b37503f5730ed9485a3873e0d3fb38fcb121"
+            "sha256": "ef8a4f7a0a01e00dcfb1f0472404f52bc90c2ec74e63c860232e4e4fda252b96"
           },
           "selector": "Section 4, Theorem 2",
           "kind": "report"

@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702",
+    "FINAL_VALIDATION_REPORT.md": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53",
     "audit/paper_statement_map.json": "b7048140852bffb4bfb2f36f76b472ec80bb4713b9511918f409ca2c75b658fc",
     "PaperInterface.lean": "6b28fd63b40651fba3ea69a6523d496672c355d6df6b84cc5ab98958a483f417",
     "ProofInterface.lean": "c17bf36ba77dfd355a817db53dc08729cca16fadc7f0c46f2ec609e0d3959261"
@@ -95,7 +95,7 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+            "sha256": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53"
           },
           "selector": "Section 4, Corollary 3",
           "kind": "report"
@@ -142,7 +142,7 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+            "sha256": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53"
           },
           "selector": "Section 4, Lemma 10",
           "kind": "report"
@@ -189,7 +189,7 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+            "sha256": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53"
           },
           "selector": "Section 4, Lemma 11",
           "kind": "report"
@@ -236,7 +236,7 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+            "sha256": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53"
           },
           "selector": "Section 4, Lemma 12",
           "kind": "report"
@@ -283,7 +283,7 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+            "sha256": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53"
           },
           "selector": "Section 4, Proposition 10",
           "kind": "report"
@@ -354,7 +354,7 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+            "sha256": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53"
           },
           "selector": "Section 4, Theorem 3",
           "kind": "report"
@@ -422,7 +422,7 @@
         {
           "artifact_ref": {
             "path": "papers/JGS23SupplySideRecommenderSystems/FINAL_VALIDATION_REPORT.md",
-            "sha256": "f271e548c9c64931bea2b39683288dd61e49b4e4209fd0abdec4a38e089ad702"
+            "sha256": "a84815736bbc77d00318e1ba6aa004509ea3256575e1aaa0d82e0ca911e81b53"
           },
           "selector": "whole artifact",
           "kind": "transport"

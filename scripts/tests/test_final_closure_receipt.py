@@ -57,7 +57,7 @@ class FinalClosureReceiptTests(unittest.TestCase):
         (folder / "source.txt").write_text("Theorem 1. True.\n", encoding="utf-8")
         (folder / "FINAL_VALIDATION_REPORT.md").write_text(
             "# Direct row review\n\n"
-            "## 1. Human Verdict\n\n"
+            "## 1. Summary\n\n"
             "Formalized.\n\n"
             "## 12. Detailed Formalization Evidence\n\n"
             "Every selected source row was reviewed.\n",
@@ -451,7 +451,7 @@ class FinalClosureReceiptTests(unittest.TestCase):
                 self.write_historical_receipt(root)
                 (folder / "FINAL_VALIDATION_REPORT.md").write_text(
                     "# Direct row review\n\n"
-                    "## 1. Human Verdict\n\n"
+                    "## 1. Summary\n\n"
                     "Formalized.\n\n"
                     "## 12. Detailed Formalization Evidence\n\n"
                     "Changed direct row review.\n",

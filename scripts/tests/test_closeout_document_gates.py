@@ -26,7 +26,7 @@ class CloseoutDocumentGateTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (folder / "FINAL_VALIDATION_REPORT.md").write_text(
-                "## 1. Human Verdict\nTheorem `raw-name` is checked.\n",
+                "## 1. Summary\nTheorem `raw-name` is checked.\n",
                 encoding="utf-8",
             )
             early = closeout_document_hard_errors(

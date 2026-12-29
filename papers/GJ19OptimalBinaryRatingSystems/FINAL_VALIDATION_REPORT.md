@@ -4,7 +4,7 @@ Updated: 2026-10-27
 
 The checked contracts cover ranking rates, optimization, adaptive runtime, learning and uniform-matching convergence. Source clarifications and remaining scope boundaries are stated below.
 
-## 1. Human Verdict
+## 1. Summary
 
 Lean proves the selected ranking-rate, optimization, adaptive-runtime, learning and uniform-matching convergence contracts. The population rate uses the cross-bin welfare objective and essential cell coefficients. These are source clarifications. The displayed Bernoulli KL definition has a local sign typo.
 

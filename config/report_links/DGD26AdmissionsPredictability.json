@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "DGD26AdmissionsPredictability",
-  "report_sha256": "40d0cc678644e2acd12a4005547674f448fe778ad1502461ebaf2092e37c7797",
+  "report_sha256": "af6d93e965634231750cc24b965f90b3539c6ecd7d128eb84672ed5397fe8e63",
   "source_files": {
     "audit/paper_statement_map.json": "086ef880804db944dbe8c8543f06053a0c1e445aef5fb5fa463e31a68a74c8e6",
     "audit/obligation_evidence/current_accepted_graph.json": "6cc7132cedf04eed6419955036c31d9010e24aafa10cffe8b95fa19b37353315",
     "audit/obligation_evidence/accepted_graphs/sha256/5e/5ef3a4b2e88009d2e3039d2bb6b33c236e21e18f82ce3349e822d8af49913c69.json": "6a06125027139ae135565d2e23ee7cffc2ae93b4466d84540d6fa808c10b1a14",
-    "docs/REPORT_MEMO_COVERAGE.json": "204e71ff2aa521ae54080b4e10d1b10d07ace34300ec394a55d67a3df29c8402"
+    "docs/REPORT_MEMO_COVERAGE.json": "5b3b918f92f92fbb2f64f316d8e67dad70cf70a65e78419a24e54e728d764544"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "17b2191c7b19176421d111e07873ec082b3c9f524a0a5fc7874d11e4b450bc6c"

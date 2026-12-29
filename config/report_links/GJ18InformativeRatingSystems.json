@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "GJ18InformativeRatingSystems",
-  "report_sha256": "7a96e4ef4c66f26c6b6c6d15c364a9ecd48c35c581c77f2b2f09bc17b4628700",
+  "report_sha256": "5bd12e84e6554ab86e224a14580eb74e72ab1880ec7f1821c5c2d32999130893",
   "source_files": {
     "audit/paper_statement_map.json": "0de6effb039be3d8fd405912bb623e648ae2214863cbc420f85b4709d5cffc16",
     "audit/obligation_evidence/current_accepted_graph.json": "28b013b2ad0f95b523eb66cd99c4efd69ffdda360187bac108942457541ac471",
     "audit/obligation_evidence/accepted_graphs/sha256/6a/6ac6b1793a255c77dd7ed3e192bef6dc3d0489c5a6d7469c7a6e50e3dfaabb24.json": "8ba41bfcd9c5c0998348d44ef62d30b92cf335606ac48709900e547147070021",
-    "docs/REPORT_MEMO_COVERAGE.json": "af06570912bcaf6fe76d562bba16950100d2883ef98269b94d5a8b1628a2644a"
+    "docs/REPORT_MEMO_COVERAGE.json": "1b3fa345985342bc24a2ced507e34367ec453b7c24ff1cb5f27d7d161d19cb4b"
   },
   "documents": {
     "docs/GOVERNING_MODEL_CLARIFICATION.md": "a9b5ef655406674e7a1758bc15263642388382e94ba9dd282c02aa69a5bea8f8"

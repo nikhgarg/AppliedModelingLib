@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "paper": "GKGMM19IterativeLocalVoting",
-  "report_sha256": "829d52018dc1c58d11f084ce75b56da77c7cda6c44377b18688ca8a0b6bc7be0",
+  "report_sha256": "0022deb33dc43cd45038807addd6b6d9652e0904b5024674e5a7bd0e9e9f7a7a",
   "source_items_sha256": "df90d9744ebf1b8d744c4e63924882540389724e7523ed550393fda71b54874a",
   "all_selected_semantic_review_sha256": "1a0211020255167d936d0b01038b5d0756280ae4d7672dc53691bb4843dbe15e",
   "report_inventory_complete": true,

@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef",
+    "FINAL_VALIDATION_REPORT.md": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6",
     "audit/paper_statement_map.json": "ed80fd9bfede3c1ec7dd2a04a6a26fb8f191c55d9d184d8e9c504b626a26c255",
     "PaperInterface.lean": "5a08843a790a069169c1e92b77327d83995ec1bad6e69d8115ade6b08bd0538b",
     "ProofInterface.lean": "8a5bf31038d3982bef74439326ba727d50d2ed4ca873596150192529280dc6f8"
@@ -75,7 +75,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
+            "sha256": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6"
           },
           "selector": "Section 4, Appendix Proposition 4",
           "kind": "report"
@@ -122,7 +122,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
+            "sha256": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6"
           },
           "selector": "Section 4, Appendix Proposition 14",
           "kind": "report"
@@ -169,7 +169,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
+            "sha256": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6"
           },
           "selector": "Section 4, Appendix Proposition 9",
           "kind": "report"
@@ -231,7 +231,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
+            "sha256": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6"
           },
           "selector": "Section 4, Appendix Proposition 10",
           "kind": "report"
@@ -286,7 +286,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
+            "sha256": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6"
           },
           "selector": "Section 4, Appendix Proposition 15",
           "kind": "report"
@@ -338,7 +338,7 @@
         {
           "artifact_ref": {
             "path": "papers/PG24NoisyMatchingMarkets/FINAL_VALIDATION_REPORT.md",
-            "sha256": "27b1d78c8239e7246fedc5850363ab582b29464158350f8dd44fecb60c8c4cef"
+            "sha256": "9f1a6191a1d61e91a7f836270ea3ea79ed78c703f3bf417f8b6c164d13410ab6"
           },
           "selector": "whole artifact",
           "kind": "transport"

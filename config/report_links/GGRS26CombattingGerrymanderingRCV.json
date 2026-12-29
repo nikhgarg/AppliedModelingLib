@@ -1,12 +1,12 @@
 {
   "schema": 2,
   "paper": "GGRS26CombattingGerrymanderingRCV",
-  "report_sha256": "e9d3a01bef4e374e529a311621a8721f6adf70699140d28f8f5573cf2358f0de",
+  "report_sha256": "eafa5684a1fe64a7e21f2bf99d5dcb20a248d05035856008f61a284460577fc8",
   "source_files": {
     "audit/paper_statement_map.json": "448394d2661c177e965f67c97af97e4e9b9aeaf00a1960e6d68b1cf151902490",
     "audit/obligation_evidence/current_accepted_graph.json": "259a824a85e4028f8723b072e7e04322d6581e150b6274b21b87c04f5ecbf0d7",
     "audit/obligation_evidence/accepted_graphs/sha256/0f/0f3fdc68ff5454594d71ce605a7faf1dda272944c10c9ee97093003e0faa8ab0.json": "de090e446c8ebe677a571819c8152c42734d585ec646afd9e2ec44310ead2f5b",
-    "docs/REPORT_MEMO_COVERAGE.json": "5fd0e78477422aa289f196f25455a44fa7cd8145f1eb2842c02f892aaa39f116"
+    "docs/REPORT_MEMO_COVERAGE.json": "9ef1e333afec845d3145de6775dc3d555a0f8d3daf45d6469b297333aefece7b"
   },
   "documents": {
     "docs/SOURCE_CLARIFICATIONS.md": "d584415e1d1bf687d9f0dcdafabfd4e6a1a1fe9aa2c770f345041231f41653e9"

@@ -5,7 +5,7 @@
   "state": "pending",
   "acceptance_credential": false,
   "input_files": {
-    "FINAL_VALIDATION_REPORT.md": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0",
+    "FINAL_VALIDATION_REPORT.md": "1b3b7dc25ec3c499a0ee638e88589d5b32271628521fd88f895531de24831f81",
     "audit/paper_statement_map.json": "e1c9f52e5f9db748e5f5096155a7b5679a601daf60ea29fa4d0c1f1c34e29e4e",
     "PaperInterface.lean": "5eef423787edfad3b0a1eaf4de5f01baf29b34d7a49aebeb186ae58a36c55ff7",
     "ProofInterface.lean": "2b1724e5cf32fbe415afee63ff9675302e8dbf8d46080a951cf9a583204d43f2"
@@ -144,7 +144,7 @@
         {
           "artifact_ref": {
             "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+            "sha256": "1b3b7dc25ec3c499a0ee638e88589d5b32271628521fd88f895531de24831f81"
           },
           "selector": "whole artifact",
           "kind": "transport"
@@ -207,7 +207,7 @@
         {
           "artifact_ref": {
             "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+            "sha256": "1b3b7dc25ec3c499a0ee638e88589d5b32271628521fd88f895531de24831f81"
           },
           "selector": "Section 4, Lemma 6",
           "kind": "report"
@@ -254,7 +254,7 @@
         {
           "artifact_ref": {
             "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+            "sha256": "1b3b7dc25ec3c499a0ee638e88589d5b32271628521fd88f895531de24831f81"
           },
           "selector": "Section 4, Lemma 9",
           "kind": "report"
@@ -301,7 +301,7 @@
         {
           "artifact_ref": {
             "path": "papers/GN21DriverSurgePricing/FINAL_VALIDATION_REPORT.md",
-            "sha256": "b4ac8a11175ac107b44f1b214538b340ad81254e5154657c28317f73a33aa6f0"
+            "sha256": "1b3b7dc25ec3c499a0ee638e88589d5b32271628521fd88f895531de24831f81"
           },
           "selector": "Section 4, Lemma 10",
           "kind": "report"

@@ -1,6 +1,6 @@
 # Final Validation Report: Competitive Auctions and Digital Goods
 
-## 1. Human Verdict
+## 1. Summary
 
 A seller can supply a digital good to any number of buyers. How much revenue can an auction earn compared with the best single price chosen after seeing all the bids? The paper gives guarantees for two randomized auctions. For deterministic auctions in the model, the share of that benchmark can be arbitrarily small.
 

@@ -515,9 +515,12 @@
       "llm_as_judge_translation": "recorded review: 15/15 source-to-Spec judgments matched; see current report for scope",
       "llm_as_judge_paper_coverage": "recorded review: 15/15 selected target judgments matched; see current report for scope",
       "lean_loc": 212250,
-      "main_note": "Formalization gap: Theorem 3.1 assumes stability against profitable group entry; voluntary Lemma 4.1 assumes maximal participation. Deriving these refinements from the paper’s equilibrium definition remains unproved.",
+      "main_note": "",
       "main_note_citation": null,
-      "main_note_review": null,
+      "main_note_review": {
+        "status": "agent_draft",
+        "note": "Machine-checked proof and automated semantic-audit evidence do not constitute human approval. Do not mark this summary human-approved without explicit review."
+      },
       "paper_folder": "papers/LG21TestOptionalPolicies",
       "review_entrypoint": "papers/LG21TestOptionalPolicies/FINAL_VALIDATION_REPORT.md",
       "artifacts": {
@@ -738,7 +741,7 @@
       "llm_as_judge_translation": "recorded review: 19/19 source-to-Spec judgments matched; see current report for scope",
       "llm_as_judge_paper_coverage": "recorded review: 19/19 selected target judgments matched; see current report for scope",
       "lean_loc": 30658,
-      "main_note": "Proposition 1 uses two very minor additional assumptions. The observed first-report rate is positive and the common distribution of incident durations has a density. The other cases remain unproved.",
+      "main_note": "",
       "main_note_citation": null,
       "main_note_review": null,
       "paper_folder": "papers/LBG24SpatialUnderreporting",
